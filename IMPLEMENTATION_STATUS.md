@@ -7,7 +7,8 @@
 - Sixteen authored exercise-physiology units covering homeostasis, cell transport, energy expenditure (BMR/TEF/NEAT/EAT), obesity physiology and weight-loss adaptation, energy systems, VO₂/steady state, thresholds/EPOC, cardiovascular and respiratory systems, thermoregulation, fatigue, endurance adaptations, ATP-PCr, glycolysis, oxidative metabolism and applied programming. Selected units cite the uploaded Campus Shiyalim PDF by page range.
 - Ten authored strength-science units covering neuromuscular adaptation, hypertrophy, programming variables, power/plyometrics, exercise selection, maximal/relative strength, rep ranges/RIR, strength program design, load/recovery and hybrid application.
 - Eight authored endurance/running units covering aerobic base, intensity zones, running economy, intervals/tempo, long runs, 5K-to-marathon planning, field/lab testing and load monitoring.
-- Dynamic lesson and exam loading for ten authored courses: physiology, training science, biomechanics, strength, endurance, hybrid sport, coaching, sports nutrition and research literacy.
+- Dynamic lesson and exam loading for ten authored courses: physiology, training science, biomechanics, strength, endurance, hybrid sport, coaching, sports nutrition, research literacy and functional/field/combat conditioning.
+- Current authored content inventory: 81 learning units, 231 retrieval questions and 517 explanatory sections across ten courses.
 - Dynamic lesson renderer for authored units; remaining curriculum entries are explicitly shown as outlines rather than falsely presented as complete lessons.
 - Subject-specific exams draw from authored course question banks; the mixed exam combines all authored banks. Unit practice is optional from the lesson flow; completing a lesson does not force a quiz. Unit mastery can still be assessed through the optional retrieval quiz.
 - Local browser progress and an active spaced-retrieval review notebook: answered questions are stored with their prompt/options/answer/explanation, scheduled at 1/3/7/14/30-day intervals after successful recall, and wrong answers return the next day. Due questions can be launched as a dedicated review session.
@@ -31,7 +32,7 @@
 - The anatomy model is a male adult skeleton + muscles. It does not include skin, organs, vessels, nerves, ligaments or a female body. It is an educational visualization, not a diagnostic tool.
 - The model is loaded from jsDelivr with a GitHub raw fallback; it is not vendored in this repository. Production should pin an upstream commit and mirror the asset with its full CC BY-SA 4.0 notices.
 - Kinematic pivots are schematic and heuristic; the model is not a validated anatomical rig and does not simulate internal forces, tissue loading or injury risk.
-- Several major courses are now authored in depth, but the complete academy curriculum is not finished. The special-sport outline and additional advanced units still need authoring and review.
+- All ten currently listed courses have authored lesson content, but the complete professional academy curriculum is not finished. Advanced specializations, further case studies, more assessment items and independent subject-matter review remain necessary.
 - Question banks are still compact (typically three retrieval questions per new unit) and have not undergone independent subject-matter review; the mastery system needs automated validation and expansion.
 - Spaced-retrieval scheduler now supports active review sessions and persists question data locally; automated scheduler tests, cross-device sync and broader validation remain outstanding.
 - LocalStorage is single-device prototype storage; no account sync, backend, backups or multi-user permissions.
