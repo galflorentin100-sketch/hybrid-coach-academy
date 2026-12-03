@@ -11,6 +11,8 @@
 - Dynamic lesson renderer for authored units; remaining curriculum entries are explicitly shown as outlines rather than falsely presented as complete lessons.
 - Subject-specific exams draw from authored course question banks; the mixed exam combines all authored banks. Lesson completion requires at least 80% on the unit retrieval quiz.
 - Local browser progress and an active spaced-retrieval review notebook: answered questions are stored with their prompt/options/answer/explanation, scheduled at 1/3/7/14/30-day intervals after successful recall, and wrong answers return the next day. Due questions can be launched as a dedicated review session.
+- Interactive 3D anatomy and kinematics use the same single Écorché GLB model and shared Three.js scene; heuristic pivots articulate the selected mesh for schematic movement teaching.
+- Simplified the anatomy lab controls: camera view and visible anatomical layers are selected from two dropdowns; movement preset is one dropdown with one playback toggle.
 - Interactive 3D anatomy viewer integration using the Écorché GLB model:
   - 634 individually named anatomical meshes (as documented upstream).
   - orbit/drag rotation, pinch/scroll zoom, touch support through OrbitControls.
@@ -27,6 +29,7 @@
 ## Critical limitations — not production complete
 - The anatomy model is a male adult skeleton + muscles. It does not include skin, organs, vessels, nerves, ligaments or a female body. It is an educational visualization, not a diagnostic tool.
 - The model is loaded from the upstream GitHub raw host, not vendored in this repository. Production should pin an upstream commit and mirror the asset with its full CC BY-SA 4.0 notices.
+- Kinematic pivots are schematic and heuristic; the model is not a validated anatomical rig and does not simulate internal forces, tissue loading or injury risk.
 - Several major courses are now authored in depth, but the complete academy curriculum is not finished. The special-sport outline and additional advanced units still need authoring and review.
 - Question banks are still compact (typically three retrieval questions per new unit) and have not undergone independent subject-matter review; the mastery system needs automated validation and expansion.
 - Spaced-retrieval scheduler now supports active review sessions and persists question data locally; automated scheduler tests, cross-device sync and broader validation remain outstanding.
@@ -45,6 +48,7 @@
 - Added 15 curated source links across the hybrid course, including peer-reviewed reviews, IOC consensus guidance, official HYROX rules, CrossFit training materials, World Triathlon coach education, and professional reference texts.
 - Added an optional lesson-level source section that distinguishes research references, official rules, professional texts, and video resources.
 - Reworked the visual system toward a futuristic holographic anatomy aesthetic: neon cyan/blue lighting, grid/orbit layers, glowing hero anatomy illustration, glass-like cards, and more prominent 3D model illumination. The interface retains three simple primary modes.
+- Simplified the Anatomy Lab controls by replacing 14 camera/layer/motion preset buttons with compact dropdowns and one playback toggle.
 - Reused the same single Écorché 3D model and WebGL scene in both the home hero and the full Anatomy Lab. The model is moved between the two containers when navigation changes; no duplicate anatomy model is loaded.
 - Added a six-unit coaching-practice course with 18 retrieval questions covering intake, testing, programming, cueing, behavior change and special populations; integrated it into Study and Exam.
 - Added a six-unit sports-nutrition/recovery course with 18 retrieval questions covering energy balance, macros, protein, fueling, hydration and sleep; integrated it into Study and Exam, with clear referral boundaries.
