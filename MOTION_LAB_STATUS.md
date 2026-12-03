@@ -4,7 +4,8 @@
 - The anatomy viewer and kinematics controls use the **same Écorché GLB model, Three.js scene, renderer and camera**. There is one anatomical model, not a second mannequin or duplicate motion model.
 - The 634 named meshes are grouped heuristically under approximate shoulder, elbow, wrist, hip, knee, ankle and trunk pivots. The pivots are calculated from the model's bounding box and mesh positions.
 - The same model can be rotated, zoomed, searched, selected and viewed from front, side or posterior directions. Muscle/skeleton visibility can be filtered.
-- Movement controls cover shoulder, elbow, forearm, wrist, hip, knee, ankle and trunk actions. Presets include neutral standing, squat, lunge and overhead reach.
+- The selector now contains 31 movement analyses covering shoulder actions, scapular rotation/protraction/retraction, elbow/forearm/wrist, hip/knee/ankle, pelvic tilt, trunk flexion/extension/rotation and foot pronation/supination/inversion/eversion. Presets include neutral standing, squat, lunge and overhead reach.
+- The nine newly added scapular, trunk, pelvic and foot analyses are educational readouts; those complex motions are not independently animated by the current heuristic rig.
 - Smooth looping squat playback is available. Exercise biomechanics entries link to relevant joint-movement analysis and available anatomy profiles.
 - The lab interface uses compact selectors for camera view, anatomical layers and movement preset; playback uses one toggle control.
 
@@ -15,7 +16,7 @@
 - Exercise analyses are educational models. Technique varies with body proportions, equipment, training goal and individual capability.
 
 ## Next build sequence
-1. Add smooth playback for hinge, lunge, push, pull, gait, jump and landing while keeping the same shared model.
+1. Add smooth playback for hinge, lunge, push, pull, gait, jump and landing while keeping the same shared model, without implying unvalidated joint motion.
 2. Add pause, slow motion, frame stepping and replay for each supported movement.
 3. Improve joint-specific articulation: scapular upward rotation, clavicular motion, pelvic tilt, spinal segments, ankle/foot complex and left/right asymmetry.
 4. Add a visible movement timeline with phase labels and synchronized joint-angle readouts.
