@@ -49,12 +49,13 @@
 - Added an optional lesson-level source section that distinguishes research references, official rules, professional texts, and video resources.
 - Reworked the visual system toward a futuristic holographic anatomy aesthetic: neon cyan/blue lighting, grid/orbit layers, glowing hero anatomy illustration, glass-like cards, and more prominent 3D model illumination. The interface retains three simple primary modes.
 - Simplified the Anatomy Lab controls by replacing 14 camera/layer/motion preset buttons with compact dropdowns and one playback toggle.
+- Simplified the Exam screen from a long list of subject buttons to one subject dropdown, one start button, one mixed-exam button and one review button.
 - Reused the same single Écorché 3D model and WebGL scene in both the home hero and the full Anatomy Lab. The model is moved between the two containers when navigation changes; no duplicate anatomy model is loaded.
 - Added a six-unit coaching-practice course with 18 retrieval questions covering intake, testing, programming, cueing, behavior change and special populations; integrated it into Study and Exam.
 - Added a six-unit sports-nutrition/recovery course with 18 retrieval questions covering energy balance, macros, protein, fueling, hydration and sleep; integrated it into Study and Exam, with clear referral boundaries.
 - Added a six-unit research-literacy course with 18 retrieval questions on study design, bias, statistics, critical appraisal and evidence-informed decisions; integrated it into Study and Exam.
 - Added a six-unit training-science course with 18 retrieval questions on principles, load variables, adaptation, periodization, warm-up, speed and power; integrated it into Study and Exam.
-- Expanded the Exam screen to provide one exam per authored subject plus a mixed exam; corrected full-exam state so a previous lesson is not accidentally marked complete by an unrelated exam.
+- Expanded the Exam screen to provide one exam per authored subject plus a mixed exam, then consolidated subject selection into one dropdown to reduce visual clutter; corrected full-exam state so a previous lesson is not accidentally marked complete by an unrelated exam.
 - Added an active recall workflow: answered questions are stored with full answer data and can be practiced again when due; incorrect answers return the next day.
 - Simplified Study navigation by removing a duplicate shortcut to the Anatomy Lab; the app keeps only the three primary modes.
 - Expanded exercise physiology to 14 authored units, strength science to 10, and endurance/running to 8. Across nine authored courses, the academy currently contains 68 complete learning units and 192 retrieval questions.
