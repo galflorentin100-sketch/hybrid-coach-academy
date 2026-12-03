@@ -2,13 +2,13 @@
 
 ## Implemented on this branch
 - Exactly three primary user modes: Study, Exam, and Anatomy Lab; the Study course list no longer repeats the anatomy-lab shortcut.
-- Focused academy shell with only two top-level modes: Study and Exam.
+- Exactly three primary modes: Study, Exam, and Anatomy Lab; no fourth top-level mode.
 - Hebrew RTL, responsive styling, lesson/course navigation.
 - Five authored core exercise-physiology units in `content/physiology-core.json` (homeostasis, cell membrane transport, ATP/energy systems, VO₂/steady state, thresholds/EPOC), each with objectives, explanations, coaching implications, misconceptions, a case and retrieval questions.
 - Four authored strength-science units in `content/strength-core.json` (neuromuscular adaptation, hypertrophy, programming variables, power/plyometrics), each with objectives, explanations, coaching implications, misconceptions, a case and retrieval questions.
 - Four authored endurance and running units in `content/endurance-core.json` (aerobic base, intensity zones, running economy, intervals/tempo), each with objectives, explanations, coaching implications, misconceptions, a case and retrieval questions.
-- Dynamic lesson and exam loading for physiology, strength, endurance, and biomechanics courses.
-- Dynamic lesson renderer for those five units; remaining curriculum entries are explicitly shown as outlines rather than falsely presented as complete lessons.
+- Dynamic lesson and exam loading for physiology, strength, endurance, biomechanics, hybrid performance, coaching practice, and sports nutrition/recovery.
+- Shared dynamic lesson renderer for authored units; remaining curriculum entries are explicitly shown as outlines rather than falsely presented as complete lessons.
 - Physiology exam draws questions from the authored units; lesson completion requires at least 80% on that unit's retrieval quiz.
 - Local browser progress and a basic incorrect-answer review list.
 - Interactive 3D anatomy viewer integration using the Écorché GLB model:
@@ -18,6 +18,11 @@
   - layer filters for muscles and skeleton.
   - structure search and camera reset.
 - Attribution and model-license notice in the product blueprint.
+
+## Evidence and content quality policy
+- Do not treat YouTube popularity or search ranking as evidence quality. Prefer peer-reviewed systematic reviews/meta-analyses, consensus statements, official sport rulebooks, and recognized professional textbooks; use practitioner videos for demonstrations, not as the sole authority for physiological claims.
+- Every authored unit should distinguish established findings, uncertain evidence, practical coaching interpretation, and official rules that may change by season.
+- The hybrid course includes curated starting references, not an exhaustive literature review or permission to reproduce copyrighted course/video material.
 
 ## Critical limitations — not production complete
 - The anatomy model is a male adult skeleton + muscles. It does not include skin, organs, vessels, nerves, ligaments or a female body. It is an educational visualization, not a diagnostic tool.
@@ -34,6 +39,9 @@
 - Merged PR #7 into main: anatomy catalog expanded to 34 curated profiles, 22 movement analyses, and 12 exercise biomechanics analyses linked to anatomy and movement.
 - Added a six-unit biomechanics and kinesiology course with 18 retrieval questions; integrated it into both Study and Exam.
 - Added a six-unit hybrid-performance course with 18 retrieval questions covering concurrent training, HYROX, CrossFit, triathlon, OCR/Ninja and combat-sport conditioning; integrated it into Study and Exam.
+- Added 15 curated source links across the hybrid course, including peer-reviewed reviews, IOC consensus guidance, official HYROX rules, CrossFit training materials, World Triathlon coach education, and professional reference texts.
+- Added an optional lesson-level source section that clearly distinguishes research references, official rules, professional texts, and video resources.
+- Reworked the visual system toward a futuristic holographic anatomy aesthetic: neon cyan/blue lighting, grid/orbit layers, glowing hero anatomy illustration, glass-like cards, and more prominent 3D model illumination. The interface retains three simple primary modes.
 - Added a six-unit coaching-practice course with 18 retrieval questions covering intake, testing, programming, cueing, behavior change and special populations; integrated it into Study and Exam.
 - Added a six-unit sports-nutrition/recovery course with 18 retrieval questions covering energy balance, macros, protein, fueling, hydration and sleep; integrated it into Study and Exam, with clear referral boundaries.
 - Added a six-unit research-literacy course with 18 retrieval questions on study design, bias, statistics, critical appraisal and evidence-informed decisions; integrated it into Study and Exam.
