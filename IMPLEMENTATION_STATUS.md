@@ -53,7 +53,7 @@
 - Expanded the Exam screen to provide one exam per authored subject plus a mixed exam; corrected full-exam state so a previous lesson is not accidentally marked complete by an unrelated exam.
 - Added an active recall workflow: answered questions are stored with full answer data and can be practiced again when due; incorrect answers return the next day.
 - Simplified Study navigation by removing a duplicate shortcut to the Anatomy Lab; the app keeps only the three primary modes.
-- Added five authored physiology units, four authored strength-science units and four authored endurance/running units with dynamic renderers and question banks.
+- Expanded exercise physiology to 14 authored units, strength science to 10, and endurance/running to 8. Across nine authored courses, the academy currently contains 68 complete learning units and 192 retrieval questions.
 - Replaced the previous misleading behavior where every course unit opened the same generic lesson.
 - Corrected lesson progress so only a successful unit quiz (80%+) marks a unit complete.
 - Added a 1/3/7/14/30-day retrieval interval progression; incorrect retrieval resets to a next-day review.
