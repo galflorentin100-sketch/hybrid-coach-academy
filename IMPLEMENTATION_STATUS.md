@@ -49,7 +49,7 @@
 - Added a jsDelivr model-loading route with GitHub raw fallback and resize handling when the shared anatomy canvas moves between home and the Anatomy Lab.
 - Hardened local progress loading against malformed stored JSON.
 - Expanded exercise physiology to 14 units, strength science to 10 units, and endurance/running to 8 units, aligning each authored course with the full unit list displayed in Study.
-- Merged PR #7 into main: anatomy catalog expanded to 34 curated profiles, 22 movement analyses, and 12 exercise biomechanics analyses linked to anatomy and movement.
+- Merged PR #7 into main: anatomy catalog expanded to 34 curated profiles, 31 movement analyses, and 12 exercise biomechanics analyses linked to anatomy and movement.
 - Added a six-unit biomechanics and kinesiology course with 18 retrieval questions; integrated it into both Study and Exam.
 - Expanded hybrid-performance to ten units covering concurrent training, HYROX, CrossFit, triathlon, swimming, cycling, OCR/Ninja and sport-specific skills; integrated the course into Study and Exam.
 - Added a three-unit functional/field/combat-conditioning course and integrated it into Study, the subject selector and mixed exam.
