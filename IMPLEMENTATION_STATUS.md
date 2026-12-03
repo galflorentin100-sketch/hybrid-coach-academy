@@ -7,9 +7,9 @@
 - Sixteen authored exercise-physiology units covering homeostasis, cell transport, energy expenditure (BMR/TEF/NEAT/EAT), obesity physiology and weight-loss adaptation, energy systems, VO₂/steady state, thresholds/EPOC, cardiovascular and respiratory systems, thermoregulation, fatigue, endurance adaptations, ATP-PCr, glycolysis, oxidative metabolism and applied programming. Selected units cite the uploaded Campus Shiyalim PDF by page range.
 - Ten authored strength-science units covering neuromuscular adaptation, hypertrophy, programming variables, power/plyometrics, exercise selection, maximal/relative strength, rep ranges/RIR, strength program design, load/recovery and hybrid application.
 - Eight authored endurance/running units covering aerobic base, intensity zones, running economy, intervals/tempo, long runs, 5K-to-marathon planning, field/lab testing and load monitoring.
-- Dynamic lesson and exam loading for nine authored courses: physiology, training science, biomechanics, strength, endurance, hybrid sport, coaching, sports nutrition and research literacy.
+- Dynamic lesson and exam loading for ten authored courses: physiology, training science, biomechanics, strength, endurance, hybrid sport, coaching, sports nutrition and research literacy.
 - Dynamic lesson renderer for authored units; remaining curriculum entries are explicitly shown as outlines rather than falsely presented as complete lessons.
-- Subject-specific exams draw from authored course question banks; the mixed exam combines all authored banks. Lesson completion requires at least 80% on the unit retrieval quiz.
+- Subject-specific exams draw from authored course question banks; the mixed exam combines all authored banks. Unit practice is optional from the lesson flow; completing a lesson does not force a quiz. Unit mastery can still be assessed through the optional retrieval quiz.
 - Local browser progress and an active spaced-retrieval review notebook: answered questions are stored with their prompt/options/answer/explanation, scheduled at 1/3/7/14/30-day intervals after successful recall, and wrong answers return the next day. Due questions can be launched as a dedicated review session.
 - Interactive 3D anatomy and kinematics use the same single Écorché GLB model and shared Three.js scene; heuristic pivots articulate the selected mesh for schematic movement teaching.
 - Simplified the anatomy lab controls: camera view and visible anatomical layers are selected from two dropdowns; movement preset is one dropdown with one playback toggle.
@@ -28,7 +28,7 @@
 
 ## Critical limitations — not production complete
 - The anatomy model is a male adult skeleton + muscles. It does not include skin, organs, vessels, nerves, ligaments or a female body. It is an educational visualization, not a diagnostic tool.
-- The model is loaded from the upstream GitHub raw host, not vendored in this repository. Production should pin an upstream commit and mirror the asset with its full CC BY-SA 4.0 notices.
+- The model is loaded from jsDelivr with a GitHub raw fallback; it is not vendored in this repository. Production should pin an upstream commit and mirror the asset with its full CC BY-SA 4.0 notices.
 - Kinematic pivots are schematic and heuristic; the model is not a validated anatomical rig and does not simulate internal forces, tissue loading or injury risk.
 - Several major courses are now authored in depth, but the complete academy curriculum is not finished. The special-sport outline and additional advanced units still need authoring and review.
 - Question banks are still compact (typically three retrieval questions per new unit) and have not undergone independent subject-matter review; the mastery system needs automated validation and expansion.
@@ -36,11 +36,18 @@
 - LocalStorage is single-device prototype storage; no account sync, backend, backups or multi-user permissions.
 - Coach and trainee applications are not yet implemented as production services.
 - No nutrition prescription engine, clinical workflows, billing, messaging or production security.
-- GitHub Pages deployment and physical iPhone QA have not been verified from this branch.
+- GitHub Pages deployment, live browser behavior, physical iPhone QA, and WebGL model loading have not been verified from this branch.
 
-- CSS and inline JavaScript syntax checks are not a substitute for live browser, WebGL, and iPhone testing.
+- Latest inline scripts pass syntax checks; this is not a substitute for live browser, WebGL, and iPhone testing.
 
 ## Work completed in this iteration
+- Removed the duplicate top navigation buttons; the home screen remains the single entry point to Study, Exam, and Anatomy Lab.
+- Rebuilt authored lessons as page-based, slide-like learning screens with progress, previous/next navigation, optional practice, and direct movement to the next topic.
+- Added an SVG concept map to every authored lesson: curated diagrams for key physiology, biomechanics, training, sport, nutrition, research and coaching concepts, with objective-derived maps for other topics.
+- Added a more colorful lesson visual system and expanded desktop layouts while retaining mobile responsiveness.
+- Removed duplicate action buttons in the movement and exercise-analysis selectors; changing a selection now updates its analysis directly.
+- Added a jsDelivr model-loading route with GitHub raw fallback and resize handling when the shared anatomy canvas moves between home and the Anatomy Lab.
+- Hardened local progress loading against malformed stored JSON.
 - Expanded exercise physiology to 14 units, strength science to 10 units, and endurance/running to 8 units, aligning each authored course with the full unit list displayed in Study.
 - Merged PR #7 into main: anatomy catalog expanded to 34 curated profiles, 22 movement analyses, and 12 exercise biomechanics analyses linked to anatomy and movement.
 - Added a six-unit biomechanics and kinesiology course with 18 retrieval questions; integrated it into both Study and Exam.
