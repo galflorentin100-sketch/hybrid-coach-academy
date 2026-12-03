@@ -121,6 +121,39 @@ button:focus-visible{outline:2px solid #8af4ff;outline-offset:3px;box-shadow:0 0
 .figure-scroll{overflow-x:auto;overscroll-behavior-inline:contain}.unit-figure svg{display:block;width:100%;min-width:600px;max-height:190px}
 .unit-figure small{display:block;color:#88aabc;font-size:11px;margin-top:8px}
 </style>
+<script>
+(function(){
+  let reported=false;
+  function showEngineFailure(){
+    if(reported)return;
+    reported=true;
+    const status=document.getElementById('anatomy-load');
+    const badge=document.getElementById('anatomy-status');
+    if(status)status.innerHTML='מנוע התלת־ממד לא הצליח להיטען. בדוק חיבור אינטרנט או תאימות WebGL, ואז רענן את האפליקציה.';
+    if(badge)badge.textContent='שגיאה בהפעלת מנוע 3D';
+    const host=document.getElementById('anatomy-stage');
+    if(host && !host.querySelector('canvas')){
+      const note=document.createElement('div');
+      note.style.cssText='padding:24px;text-align:center;color:#dffaff;line-height:1.7';
+      note.innerHTML='<b>לא ניתן להפעיל כרגע את המעבדה התלת־ממדית</b><p>ייתכן שהדפדפן חסם טעינת ספרייה חיצונית או שאינו תומך ב־WebGL.</p><button type="button" onclick="location.reload()">נסה לטעון מחדש</button>';
+      host.replaceChildren(note);
+    }
+  }
+  window.addEventListener('error',function(e){
+    const msg=String(e.message||'');
+    if(/module|three|webgl|import|meshopt/i.test(msg) || (e.filename && /three|index\.html/i.test(e.filename))) showEngineFailure();
+  });
+  window.addEventListener('unhandledrejection',function(e){
+    const msg=String(e.reason && (e.reason.message||e.reason));
+    if(/module|three|webgl|import|meshopt|fetch/i.test(msg)) showEngineFailure();
+  });
+  setTimeout(function(){
+    const status=document.getElementById('anatomy-load');
+    const canvas=document.querySelector('#anatomy-stage canvas');
+    if(status && !canvas && /טוען|מתחבר|מוריד/.test(status.textContent||'')) showEngineFailure();
+  },25000);
+})();
+</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body><main class="shell">
