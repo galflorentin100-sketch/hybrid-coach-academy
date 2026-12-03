@@ -134,6 +134,16 @@ if(host){
   const ids=(links[p.name]||[]).filter(id=>document.querySelector('#movement-select option[value="'+id+'"]'));
   el.innerHTML='<h4>'+p.name+'</h4>'+rows.map(r=>'<div class="profile-row"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>').join('')+(ids.length?'<div class="profile-row"><b>תנועות קשורות במעבדה</b><div class="motion-actions">'+ids.map(id=>'<button type="button" data-movement="'+id+'">'+(names[id]||id)+'</button>').join('')+'</div></div>':'');
   el.querySelectorAll('[data-movement]').forEach(btn=>btn.addEventListener('click',()=>{const sel=document.getElementById('movement-select');sel.value=btn.dataset.movement;showMovementAnalysis();}));
+ }
+ function showPick(m){if(selected&&selected.material.emissive)selected.material.emissive.setHex(0x000000);selected=m;if(!m){label.textContent='בחר מבנה אנטומי';meta.textContent='לחץ על שריר או עצם כדי לראות את שמו והשכבה האנטומית.';renderAnatomyProfile('');return} if(m.material.emissive)m.material.emissive.setHex(0x267b91);const d=m.userData||{};label.textContent=d.name||m.name||'מבנה אנטומי';meta.textContent=[d.layer,d.side,d.group,d.tissue].filter(Boolean).join(' · ')||'מבנה במודל האנטומי';renderAnatomyProfile(d.name||m.name);}
+ renderer.domElement.addEventListener('pointerup',e=>{pointer.set((e.clientX/renderer.domElement.clientWidth)*2-1,-(e.clientY/renderer.domElement.clientHeight)*2+1);ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(meshes.filter(m=>m.visible),false)[0];showPick(hit?hit.object:null)});
+ window.anatomyReset=()=>{camera.position.set(1.35,1.2,4.2);controls.target.set(0,.9,0);controls.update();showPick(null)};
+ window.anatomyView=(view)=>{const target=new THREE.Vector3(0,.9,0),distance=4.2;const positions={front:new THREE.Vector3(0,1.2,distance),side:new THREE.Vector3(distance,1.2,0),back:new THREE.Vector3(0,1.2,-distance)};camera.position.copy(positions[view]||positions.front);controls.target.copy(target);camera.lookAt(target);controls.update()};
+ window.anatomyLayer=(m)=>{mode=m;meshes.forEach(o=>{const l=o.userData.layer;o.visible=m==='both'||(m==='bones'?l==='skeleton':l!=='skeleton')});showPick(null)};
+ const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+ loader.load('https://raw.githubusercontent.com/Charleeh/ecorche/main/model/ecorche.meshopt.glb',gltf=>{
+  allModel=gltf.scene;scene.add(allModel);allModel.traverse(o=>{if(o.isMesh){meshes.push(o);o.material=o.material.clone();const n=(o.name||'').toLowerCase();o.userData.name=o.name||'מבנה אנטומי';o.userData.layer=/(bone|skeleton|femur|tibia|fibula|humer|ulna|radius|patella|vertebra|pelvis|sacrum|clavicle|scapula|sternum|rib|skull)/i.test(n)?'skeleton':'muscles';}});buildKinematicGroups();applyMotion();showMovementAnalysis();
+  window.anatomyLayer('both');status.textContent='נטען בהצלחה · '+meshes.length+' מבנים לבחירה';document.getElementById('anatomy-status').textContent='Écorché · '+meshes.length+' מבנים · גרירה לסיבוב · צביטה לזום';
  },xhr=>{if(xhr.total)status.textContent='טעינה '+Math.round(xhr.loaded/xhr.total*100)+'%';},err=>{status.textContent='לא הצלחנו לטעון את המודל. בדוק חיבור אינטרנט ונסה לרענן.';document.getElementById('anatomy-status').textContent='שגיאת טעינת מודל';console.error(err)});
 
 
