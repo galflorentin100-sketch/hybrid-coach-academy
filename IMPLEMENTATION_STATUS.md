@@ -1,27 +1,34 @@
-# Implementation status and release truth
+# Implementation status — 3 December 2026
 
-This branch is a first product foundation, not a completed professional academy. It establishes the two-mode navigation, mobile-first visual direction, a small working lesson/exam flow, local progress, and an explicit anatomy-lab integration contract.
+## Implemented on this branch
+- Focused academy shell with only two top-level modes: Study and Exam.
+- Hebrew RTL, responsive styling, lesson/course navigation.
+- Sample physiology lesson and demonstration assessment flow.
+- Local browser progress and a basic incorrect-answer review list.
+- Interactive 3D anatomy viewer integration using the Écorché GLB model:
+  - 634 individually named anatomical meshes (as documented upstream).
+  - orbit/drag rotation, pinch/scroll zoom, touch support through OrbitControls.
+  - selectable structures and structure labels/metadata.
+  - layer filters for muscles and skeleton.
+  - structure search and camera reset.
+- Attribution and model-license notice in the product blueprint.
 
-## Working now
-- Two primary entry points: Study and Exam.
-- Course outline navigation.
-- One authored sample learning unit on energy systems.
-- Small demonstration question bank with answer explanations.
-- Local progress and a basic error review list.
-- Hebrew RTL responsive styling.
+## Critical limitations — not production complete
+- The anatomy model is a male adult skeleton + muscles. It does not include skin, organs, vessels, nerves, ligaments or a female body. It is an educational visualization, not a diagnostic tool.
+- The model is loaded from the upstream GitHub raw host, not vendored in this repository. Production should pin an upstream commit and mirror the asset with its full CC BY-SA 4.0 notices.
+- The course list is a curriculum outline, not fully authored lessons. Only the sample unit and a small demo question bank are currently implemented.
+- No reviewed, comprehensive question bank or validated mastery engine yet.
+- LocalStorage is single-device prototype storage; no account sync, backend, backups or multi-user permissions.
+- Coach and trainee applications are not yet implemented as production services.
+- No nutrition prescription engine, clinical workflows, billing, messaging or production security.
+- GitHub Pages deployment and physical iPhone QA have not been verified from this branch.
 
-## Not yet complete
-- The curriculum outline is not equivalent to complete authored course content.
-- The current quiz bank is a demonstration set, not an exam-grade question bank.
-- Spaced repetition is a basic prototype and requires a robust tested algorithm.
-- Anatomy lab does not yet contain the required realistic licensed 3D human model.
-- No authenticated backend, coach workspace, trainee app, nutrition planner, or production-grade program builder is included yet.
-- No professional certification is awarded.
-
-## Immediate engineering work
-1. Split monolithic page into app shell, curriculum data, lesson renderer, exam engine and progress service.
-2. Author and scientifically review every curriculum unit, starting with material the user supplied for exercise physiology.
-3. Integrate a licensed anatomy GLB/GLTF asset with region metadata and touch interactions.
-4. Replace demo quizzes with validated question banks and case-based assessment.
-5. Implement mastery tracking and spaced retrieval with automated tests.
-6. Add backend/auth only when multi-user data and coach-trainee workflows are ready.
+## Next release gates
+1. Pin and vendor the anatomy model, structure metadata, attribution and source license; test load, picking, layers and iPhone performance.
+2. Build a content schema and author the full core curriculum unit-by-unit, including objectives, prerequisites, teaching, examples, diagrams, case studies, retrieval questions and references.
+3. Ingest the user's Campus Shiyalim materials and explicitly map overlap vs advanced extension.
+4. Build a reviewed assessment bank, error taxonomy, mastery state machine and tested spaced-retrieval scheduler.
+5. Replace single-file architecture with maintainable app modules and automated tests.
+6. Build secure backend, identity, role-based access and consent.
+7. Build Coach workspace and Hybrid Beast trainee app on the shared data model.
+8. Complete privacy, security, accessibility, performance and professional-scope review before public launch.
