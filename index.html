@@ -171,7 +171,8 @@ async function loadLesson(id,index){state.last=id;state.lastUnit=index;save();co
 function escHTML(v){return String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
 function visualCards(text){const parts=String(text||'').split(/(?<=[.!?])\s+/).filter(Boolean);const labels=['רעיון מרכזי','מנגנון או קשר','נקודה ליישום'];const icons=['◈','⌁','✧'];const bits=(parts.length?parts:[String(text||'')]).slice(0,3);return '<div class="lesson-visual"><div class="visual-heading">מפת הבנה חזותית</div><div class="visual-cards">'+bits.map((v,i)=>'<div class="visual-card"><span class="visual-icon">'+icons[i]+'</span><b>'+labels[i]+'</b><p>'+escHTML(v)+'</p></div>').join('')+'</div></div>'}
 
-function renderUnitFigure(id){
+function renderUnitFigure(unit){
+ const id=unit.id;
  const diagrams={
   homeostasis:{title:'לולאת משוב שלילי',nodes:['קולטן מזהה שינוי','מרכז בקרה משווה','איבר מטרה מגיב','המשתנה מתקרב לטווח']},
   atp:{title:'שלוש מערכות לחידוש ATP — פועלות במקביל',nodes:['ATP–PCr\\nקצב מהיר · קיבולת קטנה','גליקוליזה\\nקצב בינוני–גבוה','חמצונית\\nקצב מתון · קיבולת גדולה']},
@@ -197,16 +198,16 @@ function renderUnitFigure(id){
   'program-design':{title:'תהליך תכנון תוכנית אימון',nodes:['הערכה ותשאול','מטרות ויעדים','תוכנית ומינון','מעקב והתאמה']},
   'field-tactical':{title:'דרישות משימה בשטח',nodes:['תנועה ונשיאה','מאמץ מחזורי','עומס סביבתי','קבלת החלטות תחת עייפות']}
  };
- const d=diagrams[id];if(!d)return '';
+ const d=diagrams[id]||{title:'מפת מושגים — '+(unit.title||'הנושא'),nodes:[unit.objectives?.[0]||'מטרת הלמידה',unit.sections?.[0]?.[0]||'מנגנון מרכזי',(unit.coach||'יישום באימון').slice(0,90)]};
  const nodes=d.nodes,boxW=nodes.length===3?280:220,gap=nodes.length===3?34:18,total=nodes.length*boxW+(nodes.length-1)*gap,height=150;
- const rects=nodes.map((n,i)=>{const x=i*(boxW+gap),lines=n.split('\\\\n');return '<g><rect x="'+x+'" y="26" width="'+boxW+'" height="94" rx="16" fill="'+(['#123e57','#27244f','#17483f','#3c2b4b'][i%4])+'" stroke="'+(['#5eddf1','#a69cff','#7be1b3','#d59be7'][i%4])+'" stroke-width="2"/><text x="'+(x+boxW/2)+'" y="'+(lines.length>1?62:79)+'" text-anchor="middle" fill="#effaff" font-size="17" font-weight="700">'+lines.map((line,j)=>'<tspan x="'+(x+boxW/2)+'" dy="'+(j===0?0:22)+'">'+escHTML(line)+'</tspan>').join('')+'</text></g>'+ (i<nodes.length-1?'<path d="M '+(x+boxW+3)+' 73 h '+(gap-10)+' m -9 -7 l 9 7 -9 7" fill="none" stroke="#7cecff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>':'')}).join('');
+ const rects=nodes.map((n,i)=>{const x=i*(boxW+gap),lines=n.split('\\n');return '<g><rect x="'+x+'" y="26" width="'+boxW+'" height="94" rx="16" fill="'+(['#123e57','#27244f','#17483f','#3c2b4b'][i%4])+'" stroke="'+(['#5eddf1','#a69cff','#7be1b3','#d59be7'][i%4])+'" stroke-width="2"/><text x="'+(x+boxW/2)+'" y="'+(lines.length>1?62:79)+'" text-anchor="middle" fill="#effaff" font-size="17" font-weight="700">'+lines.map((line,j)=>'<tspan x="'+(x+boxW/2)+'" dy="'+(j===0?0:22)+'">'+escHTML(line)+'</tspan>').join('')+'</text></g>'+ (i<nodes.length-1?'<path d="M '+(x+boxW+3)+' 73 h '+(gap-10)+' m -9 -7 l 9 7 -9 7" fill="none" stroke="#7cecff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>':'')}).join('');
  return '<figure class="unit-figure"><figcaption>'+escHTML(d.title)+'</figcaption><div class="figure-scroll"><svg viewBox="0 0 '+total+' '+height+'" role="img" aria-label="'+escHTML(d.title)+'">'+rects+'</svg></div><small>תרשים לימודי סכמטי — אינו מוצג כנתון מדידה</small></figure>';
 }
 
 function renderLesson(u){
  document.getElementById('lesson-title').textContent=u.title;
  document.getElementById('lesson-level').textContent='רמת עומק: '+(u.level||'ליבה')+' · שיעור בעמודים אינטראקטיביים';
- lessonSlides=[{title:'מטרות וידע מקדים',kind:'objectives',html:renderUnitFigure(u.id)+'<h2>בסוף השיעור תדע</h2><ul class="objective-list">'+(u.objectives||[]).map(x=>'<li>'+escHTML(x)+'</li>').join('')+'</ul>'+(u.prerequisites?.length?'<div class="prereq">ידע מקדים: '+u.prerequisites.map(escHTML).join(' · ')+'</div>':'')+(u.courseSource?'<div class="callout"><b>חומר הקורס</b><br>'+escHTML(u.courseSource.name)+' · '+escHTML(u.courseSource.pages)+'<p>'+escHTML(u.courseSource.note)+'</p></div>':'')}];
+ lessonSlides=[{title:'מטרות וידע מקדים',kind:'objectives',html:renderUnitFigure(u)+'<h2>בסוף השיעור תדע</h2><ul class="objective-list">'+(u.objectives||[]).map(x=>'<li>'+escHTML(x)+'</li>').join('')+'</ul>'+(u.prerequisites?.length?'<div class="prereq">ידע מקדים: '+u.prerequisites.map(escHTML).join(' · ')+'</div>':'')+(u.courseSource?'<div class="callout"><b>חומר הקורס</b><br>'+escHTML(u.courseSource.name)+' · '+escHTML(u.courseSource.pages)+'<p>'+escHTML(u.courseSource.note)+'</p></div>':'')}];
  (u.sections||[]).forEach((x,i)=>lessonSlides.push({title:x[0],kind:'concept',html:'<div class="concept-kicker">פרק '+(i+1)+' מתוך '+u.sections.length+'</div><h2>'+escHTML(x[0])+'</h2><p class="concept-copy">'+escHTML(x[1])+'</p>'+visualCards(x[1])}));
  lessonSlides.push({title:'יישום באימון',kind:'coach',html:'<div class="concept-kicker">מתיאוריה לפרקטיקה</div><h2>מה המאמן עושה עם הידע הזה?</h2><div class="coach-card">'+escHTML(u.coach||'')+'</div>'});
  if(u.misconceptions?.length)lessonSlides.push({title:'טעויות נפוצות',kind:'errors',html:'<div class="concept-kicker">דיוק מקצועי</div><h2>מה לא נכון לחשוב?</h2><div class="misconception-list">'+u.misconceptions.map((x,i)=>'<div class="misconception"><span>'+(i+1)+'</span><p>'+escHTML(x)+'</p></div>').join('')+'</div>'});
