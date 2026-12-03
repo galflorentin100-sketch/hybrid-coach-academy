@@ -1,12 +1,13 @@
 # Implementation status — 3 December 2026
 
 ## Implemented on this branch
+- Exactly three primary user modes: Study, Exam, and Anatomy Lab; the Study course list no longer repeats the anatomy-lab shortcut.
 - Focused academy shell with only two top-level modes: Study and Exam.
 - Hebrew RTL, responsive styling, lesson/course navigation.
 - Five authored core exercise-physiology units in `content/physiology-core.json` (homeostasis, cell membrane transport, ATP/energy systems, VO₂/steady state, thresholds/EPOC), each with objectives, explanations, coaching implications, misconceptions, a case and retrieval questions.
 - Four authored strength-science units in `content/strength-core.json` (neuromuscular adaptation, hypertrophy, programming variables, power/plyometrics), each with objectives, explanations, coaching implications, misconceptions, a case and retrieval questions.
 - Four authored endurance and running units in `content/endurance-core.json` (aerobic base, intensity zones, running economy, intervals/tempo), each with objectives, explanations, coaching implications, misconceptions, a case and retrieval questions.
-- Dynamic lesson and exam loading for all three authored courses.
+- Dynamic lesson and exam loading for physiology, strength, endurance, and biomechanics courses.
 - Dynamic lesson renderer for those five units; remaining curriculum entries are explicitly shown as outlines rather than falsely presented as complete lessons.
 - Physiology exam draws questions from the authored units; lesson completion requires at least 80% on that unit's retrieval quiz.
 - Local browser progress and a basic incorrect-answer review list.
@@ -21,7 +22,7 @@
 ## Critical limitations — not production complete
 - The anatomy model is a male adult skeleton + muscles. It does not include skin, organs, vessels, nerves, ligaments or a female body. It is an educational visualization, not a diagnostic tool.
 - The model is loaded from the upstream GitHub raw host, not vendored in this repository. Production should pin an upstream commit and mirror the asset with its full CC BY-SA 4.0 notices.
-- The course list is a curriculum outline, not fully authored lessons. Only the sample unit and a small demo question bank are currently implemented.
+- The course list is a curriculum outline, not fully authored lessons. Only selected core units across physiology, strength, endurance, and biomechanics are authored; the remaining curriculum entries are still outlines.
 - No reviewed, comprehensive question bank or validated mastery engine yet.
 - Spaced-retrieval prototype stores question-level attempts and success streaks locally; it is not yet validated with automated tests and is not synced across devices.
 - LocalStorage is single-device prototype storage; no account sync, backend, backups or multi-user permissions.
@@ -30,6 +31,9 @@
 - GitHub Pages deployment and physical iPhone QA have not been verified from this branch.
 
 ## Work completed in this iteration
+- Merged PR #7 into main: anatomy catalog expanded to 34 curated profiles, 22 movement analyses, and 12 exercise biomechanics analyses linked to anatomy and movement.
+- Added a six-unit biomechanics and kinesiology course with 18 retrieval questions; integrated it into both Study and Exam.
+- Simplified Study navigation by removing a duplicate shortcut to the Anatomy Lab; the app keeps only the three primary modes.
 - Added five authored physiology units, four authored strength-science units and four authored endurance/running units with dynamic renderers and question banks.
 - Replaced the previous misleading behavior where every course unit opened the same generic lesson.
 - Corrected lesson progress so only a successful unit quiz (80%+) marks a unit complete.
