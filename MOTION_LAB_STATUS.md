@@ -1,32 +1,20 @@
-# Interactive Motion Lab — implementation notes
+# Motion Lab — current scope and next build
 
-## Purpose
-The anatomy area now has two distinct teaching tools:
-1. Écorché GLB viewer: a licensed, selectable static mesh model of muscles and skeleton.
-2. Procedural kinematics rig: a separate interactive 3D articulated teaching model. Users can change shoulder flexion, elbow flexion, hip flexion, knee flexion, ankle sagittal-plane angle, and trunk inclination, and use neutral/squat/lunge/overhead presets.
+The 3D motion lab now exposes controls for shoulder flexion/extension, shoulder abduction/adduction, shoulder internal/external rotation, elbow flexion/extension, forearm pronation/supination, wrist flexion/extension, hip flexion/extension, hip abduction/adduction, hip internal/external rotation, knee flexion/extension, ankle sagittal-plane motion, and trunk inclination.
 
-## Scientific and product boundaries
-- The procedural rig is a simplified kinematic visualization, not a biomechanically validated human digital twin.
-- Its segment lengths, joint axes, ranges, and presets are schematic. They are not normative ROM values, clinical measurements, or prescriptions.
-- It currently animates a limited set of degrees of freedom; it does not yet represent every anatomical joint or all three rotational axes.
-- The current rig does not deform muscles, simulate tendons, calculate joint moments, estimate forces, or infer injury risk.
-- The Écorché mesh is not rigged by this feature and remains static. Never describe the static GLB muscles as animated.
-- The shoulder girdle/scapulothoracic rhythm, spinal segment motion, pelvis motion, foot articulation, and left/right asymmetry are not yet modeled with sufficient fidelity.
-- Any future coaching feedback must distinguish measured inputs from inferred outputs and must not diagnose.
+Presets: neutral standing, squat, lunge, and overhead reach.
 
-## Next engineering milestones
-1. Expand joint degrees of freedom: shoulder flexion/extension, abduction/adduction, internal/external rotation; elbow flexion/extension; forearm pronation/supination; wrist flexion/extension and deviation; cervical and thoracic/lumbar motion; hip flexion/extension, abduction/adduction, rotation; knee flexion/extension and tibial rotation; ankle dorsiflexion/plantarflexion, inversion/eversion; subtalar and toe motion.
-2. Link each motion to planes, axes, osteokinematics, arthrokinematics, prime movers, synergists, antagonists, stabilizers, and exercise examples.
-3. Add slow playback, frame-by-frame controls, pause, repeat, and comparison of correct/incorrect movement strategies.
-4. Replace the procedural mannequin with a properly rigged, licensed anatomical model whose skeleton, muscles, and skin layers can be animated together.
-5. Validate joint axes, ranges, and movement sequences against anatomy/biomechanics references and expert review; test mobile touch and accessibility.
-6. Add camera presets (front/side/back), left/right selection, and synchronized angle readouts.
+## Important limits
+The procedural articulated rig is a teaching visualization, not a validated biomechanical simulation. Joint axes and ranges are schematic. It does not calculate muscle forces, joint moments, tissue loading, ground reaction forces, or injury risk. The licensed Écorché model remains a separate static mesh and is not rigged by this feature.
 
-## Current controls
-- Shoulder flexion
-- Elbow flexion
-- Hip flexion
-- Knee flexion
-- Ankle sagittal-plane angle
-- Trunk inclination
-- Presets: neutral, squat, lunge, overhead reach
+## Next build sequence
+1. Add animated playback with pause, slow motion, frame stepping, and looping for movement patterns.
+2. Add independent left/right joint controls and camera views (front, side, posterior).
+3. Model scapular upward rotation and clavicular motion during arm elevation; add spine segment articulation and pelvis tilt.
+4. Add foot/ankle complex and subtalar motion.
+5. Link every movement to osteokinematics, arthrokinematics, planes, axes, prime movers, synergists, antagonists, stabilizers, and coaching cues.
+6. Add movement analysis for squat, hinge, lunge, push, pull, gait, jump, and landing, with evidence-based and non-diagnostic feedback.
+7. Replace or augment the procedural rig with an appropriately licensed, anatomically rigged model and validate with qualified anatomy/biomechanics review.
+
+## Release gate
+Do not publish this as a clinically accurate digital human or claim that the static anatomy mesh is animated. Verify mobile interaction, accessibility, browser compatibility, model loading, and all motion limits before release.
