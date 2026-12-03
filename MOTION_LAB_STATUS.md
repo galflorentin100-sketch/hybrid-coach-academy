@@ -1,20 +1,26 @@
 # Motion Lab — current scope and next build
 
-The 3D motion lab now exposes controls for shoulder flexion/extension, shoulder abduction/adduction, shoulder internal/external rotation, elbow flexion/extension, forearm pronation/supination, wrist flexion/extension, hip flexion/extension, hip abduction/adduction, hip internal/external rotation, knee flexion/extension, ankle sagittal-plane motion, and trunk inclination.
-
-Presets: neutral standing, squat, lunge, and overhead reach.
+## Current implementation
+- The anatomy viewer and kinematics controls use the **same Écorché GLB model, Three.js scene, renderer and camera**. There is one anatomical model, not a second mannequin or duplicate motion model.
+- The 634 named meshes are grouped heuristically under approximate shoulder, elbow, wrist, hip, knee, ankle and trunk pivots. The pivots are calculated from the model's bounding box and mesh positions.
+- The same model can be rotated, zoomed, searched, selected and viewed from front, side or posterior directions. Muscle/skeleton visibility can be filtered.
+- Movement controls cover shoulder, elbow, forearm, wrist, hip, knee, ankle and trunk actions. Presets include neutral standing, squat, lunge and overhead reach.
+- Smooth looping squat playback is available. Exercise biomechanics entries link to relevant joint-movement analysis and available anatomy profiles.
+- The lab interface uses compact selectors for camera view, anatomical layers and movement preset; playback uses one toggle control.
 
 ## Important limits
-The procedural articulated rig is a teaching visualization, not a validated biomechanical simulation. Joint axes and ranges are schematic. It does not calculate muscle forces, joint moments, tissue loading, ground reaction forces, or injury risk. The licensed Écorché model remains a separate static mesh and is not rigged by this feature.
+- The articulation is a **schematic teaching approximation**, not an anatomically validated rig. Pivot positions and mesh grouping are heuristic; real joint axes, ranges, scapular motion, spinal segmentation and foot mechanics are not fully represented.
+- The GLB source model is a static mesh. It is moved by approximate pivots; this does not create true anatomical muscle deformation or validated joint articulation.
+- The system does not calculate muscle forces, internal joint moments, tissue loading, ground-reaction forces, tendon strain or injury risk.
+- Exercise analyses are educational models. Technique varies with body proportions, equipment, training goal and individual capability.
 
 ## Next build sequence
-1. Add animated playback with pause, slow motion, frame stepping, and looping for movement patterns.
-2. Add independent left/right joint controls and camera views (front, side, posterior).
-3. Model scapular upward rotation and clavicular motion during arm elevation; add spine segment articulation and pelvis tilt.
-4. Add foot/ankle complex and subtalar motion.
-5. Link every movement to osteokinematics, arthrokinematics, planes, axes, prime movers, synergists, antagonists, stabilizers, and coaching cues.
-6. Add movement analysis for squat, hinge, lunge, push, pull, gait, jump, and landing, with evidence-based and non-diagnostic feedback.
-7. Replace or augment the procedural rig with an appropriately licensed, anatomically rigged model and validate with qualified anatomy/biomechanics review.
+1. Add smooth playback for hinge, lunge, push, pull, gait, jump and landing while keeping the same shared model.
+2. Add pause, slow motion, frame stepping and replay for each supported movement.
+3. Improve joint-specific articulation: scapular upward rotation, clavicular motion, pelvic tilt, spinal segments, ankle/foot complex and left/right asymmetry.
+4. Add a visible movement timeline with phase labels and synchronized joint-angle readouts.
+5. Connect each phase to osteokinematics, arthrokinematics, planes, axes, agonists, synergists, antagonists, stabilizers and coaching cues.
+6. Replace heuristic pivots with a properly licensed, anatomically rigged model and validate it with qualified anatomy/biomechanics review.
 
 ## Release gate
-Do not publish this as a clinically accurate digital human or claim that the static anatomy mesh is animated. Verify mobile interaction, accessibility, browser compatibility, model loading, and all motion limits before release.
+Do not describe the current rig as a clinically accurate digital human or as a validated biomechanical simulation. Verify model loading, touch interaction, accessibility, browser compatibility, performance and all motion limits on physical devices before production release.
