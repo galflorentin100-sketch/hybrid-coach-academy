@@ -80,6 +80,20 @@
           "c": 2,
           "e": "סדר היחידות תלוי במטרה המרכזית ובתנאי המתאמן."
         }
+      ],
+      "references": [
+        {
+          "title": "Concurrent Strength and Endurance Training: A Systematic Review and Meta-Analysis",
+          "kind": "סקירה שיטתית ומטה־אנליזה",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37847373/",
+          "note": "סקירה על השפעת אימון משולב לפי מין ורמת אימון; יש לקרוא את תתי־הקבוצות ולא להסיק כלל אחיד."
+        },
+        {
+          "title": "Maximizing Adaptations in Concurrent Training: An Umbrella Review",
+          "kind": "סקירת־על",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41762427/",
+          "note": "סקירת־על עדכנית על תוצאות אירוביות, כוח, הספק והיפרטרופיה; חלק מהמסקנות מבוססות על מדגמים מוגבלים."
+        }
       ]
     },
     {
@@ -159,6 +173,26 @@
           "c": 2,
           "e": "תגובה מתמשכת של ירידה בביצוע ועייפות דורשת הערכה והתאמה."
         }
+      ],
+      "references": [
+        {
+          "title": "IOC Consensus Statement: How much is too much? Part 1",
+          "kind": "מסמך קונצנזוס",
+          "url": "https://bjsm.bmj.com/content/50/17/1030",
+          "note": "ניהול עומס, ניטור, התאוששות וגורמי סיכון; אין מדד יחיד שמנבא פציעה."
+        },
+        {
+          "title": "The Athlete Monitoring Cycle",
+          "kind": "מאמר יישומי",
+          "url": "https://doi.org/10.1136/BJSPORTS-2016-097298",
+          "note": "מודל של עומס חיצוני, תגובה פנימית, רווחה ומוכנות לאימון הבא."
+        },
+        {
+          "title": "Essentials of Strength Training and Conditioning, 4th ed.",
+          "kind": "ספר מקצועי",
+          "url": "https://us.humankinetics.com/products/essentials-of-strength-training-and-conditioning-4th-edition-with-hkpropel-access",
+          "note": "ספר יסוד מקצועי במדעי הכוח וההתניה; מתאים להעמקה רחבה בתכנון ובבדיקות."
+        }
       ]
     },
     {
@@ -237,6 +271,26 @@
           ],
           "c": 1,
           "e": "סימולציה מלאה יוצרת עומס גבוה ואינה נדרשת בתדירות גבוהה."
+        }
+      ],
+      "references": [
+        {
+          "title": "HYROX Official Rulebooks",
+          "kind": "תקנון רשמי",
+          "url": "https://hyrox.com/rulebook/",
+          "note": "המקור הקובע לסטנדרטים, קטגוריות, ציוד, מרחקים ומשקלים. יש לבדוק את הגרסה התקפה לעונה ולתחרות."
+        },
+        {
+          "title": "HYROX – The Fitness Race",
+          "kind": "מקור רשמי",
+          "url": "https://hyrox.com/the-fitness-race/",
+          "note": "תיאור פורמט המרוץ והתחנות באתר הרשמי."
+        },
+        {
+          "title": "HYROX Official YouTube",
+          "kind": "וידאו רשמי",
+          "url": "https://www.youtube.com/@HYROX_OFFICIAL",
+          "note": "סרטוני תחרות, הסברים, הדגמות ותוכן רשמי; וידאו אינו תחליף לתקנון."
         }
       ]
     },
@@ -318,6 +372,20 @@
           "c": 1,
           "e": "למידה מדורגת מאפשרת לפתח שליטה לפני הוספת עומס ומהירות."
         }
+      ],
+      "references": [
+        {
+          "title": "CrossFit Level 1 Training Guide",
+          "kind": "מדריך לימודי רשמי",
+          "url": "https://library.crossfit.com/free/pdf/CFJ_English_Level1_TrainingGuide.pdf",
+          "note": "יסודות תנועה, מכניקה, עקביות, עצימות וסקיילינג."
+        },
+        {
+          "title": "CrossFit FAQ – Exercises and Scaling",
+          "kind": "מקור רשמי",
+          "url": "https://www.crossfit.com/faq",
+          "note": "קישורים להדגמות ולמידע על התאמת אימונים."
+        }
       ]
     },
     {
@@ -396,6 +464,26 @@
           ],
           "c": 1,
           "e": "תכנון ענפי תלוי בדרישות ובמגבלות האישיות."
+        }
+      ],
+      "references": [
+        {
+          "title": "World Triathlon Education & Knowledge Hub",
+          "kind": "הכשרת מאמנים רשמית",
+          "url": "https://education.triathlon.org/",
+          "note": "קורסים ומשאבי ידע למאמני טריאתלון, כולל תכנון אימונים מבוסס מדעי הספורט."
+        },
+        {
+          "title": "World Triathlon Coach Education Documents",
+          "kind": "מסמכי הכשרה רשמיים",
+          "url": "https://triathlon.org/development/coach/coach-education-documents",
+          "note": "מסלולי הכשרה, תוכניות לימוד והנחיות למאמנים."
+        },
+        {
+          "title": "Essentials of Strength Training and Conditioning, 4th ed.",
+          "kind": "ספר מקצועי",
+          "url": "https://us.humankinetics.com/products/essentials-of-strength-training-and-conditioning-4th-edition-with-hkpropel-access",
+          "note": "עקרונות תכנון כוח והתניה התומכים בהכנה רב־ענפית."
         }
       ]
     },
@@ -476,6 +564,20 @@
           ],
           "c": 1,
           "e": "הכנה גופנית אינה מחליפה הסמכה ומיומנות בהדרכת ענף הלחימה."
+        }
+      ],
+      "references": [
+        {
+          "title": "Essentials of Strength Training and Conditioning, 4th ed.",
+          "kind": "ספר מקצועי",
+          "url": "https://us.humankinetics.com/products/essentials-of-strength-training-and-conditioning-4th-edition-with-hkpropel-access",
+          "note": "יסודות פיתוח כוח, הספק, בדיקות, תכנון והתאמות."
+        },
+        {
+          "title": "IOC Consensus Statement: Load in Sport and Risk of Injury",
+          "kind": "מסמך קונצנזוס",
+          "url": "https://bjsm.bmj.com/content/50/17/1030",
+          "note": "ניהול עומס והפחתת קפיצות לא מותאמות בעומס; הראיות משתנות בין ענפים ואוכלוסיות."
         }
       ]
     }
