@@ -346,11 +346,11 @@ updateHome();renderCourses();
 const host=document.getElementById('anatomy-stage');
 (async()=>{
 try{
- const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
- const {OrbitControls}=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js');
- const {GLTFLoader}=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js');
+ const THREE=await import('https://cdn.skypack.dev/three@0.170.0');
+ const {OrbitControls}=await import('https://cdn.skypack.dev/three@0.170.0/examples/jsm/controls/OrbitControls.js');
+ const {GLTFLoader}=await import('https://cdn.skypack.dev/three@0.170.0/examples/jsm/loaders/GLTFLoader.js');
  let MeshoptDecoder=null;
- try{({MeshoptDecoder}=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/meshopt_decoder.module.js'))}catch(decoderError){console.warn('Meshopt decoder unavailable; standard GLB models remain supported.',decoderError)}
+ try{({MeshoptDecoder}=await import('https://cdn.skypack.dev/three@0.170.0/examples/jsm/libs/meshopt_decoder.module.js'))}catch(decoderError){console.warn('Meshopt decoder unavailable; standard GLB models remain supported.',decoderError)}
 if(host){
  const status=document.getElementById('anatomy-load'), label=document.getElementById('anatomy-name'), meta=document.getElementById('anatomy-meta');
  const scene=new THREE.Scene(); scene.background=new THREE.Color(0x0b1421);
