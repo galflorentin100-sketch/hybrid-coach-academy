@@ -413,14 +413,14 @@ if(host){
  window.anatomyView=(view)=>{const target=new THREE.Vector3(0,.9,0),distance=4.2;const positions={front:new THREE.Vector3(0,1.2,distance),side:new THREE.Vector3(distance,1.2,0),back:new THREE.Vector3(0,1.2,-distance)};camera.position.copy(positions[view]||positions.front);controls.target.copy(target);camera.lookAt(target);controls.update()};
  window.anatomyLayer=(m)=>{mode=m;meshes.forEach(o=>{const l=o.userData.layer;o.visible=m==='both'||(m==='bones'?l==='skeleton':l!=='skeleton')});showPick(null)};
  const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
- const modelUrls=['https://raw.githubusercontent.com/Charleeh/ecorche/main/model/ecorche.meshopt.glb','https://cdn.jsdelivr.net/gh/Charleeh/ecorche@main/model/ecorche.meshopt.glb'];
+ const modelUrls=['https://raw.githubusercontent.com/Charleeh/ecorche/main/model/ecorche.glb','https://cdn.jsdelivr.net/gh/Charleeh/ecorche@main/model/ecorche.glb','https://raw.githubusercontent.com/Charleeh/ecorche/main/model/ecorche.meshopt.glb','https://cdn.jsdelivr.net/gh/Charleeh/ecorche@main/model/ecorche.meshopt.glb'];
  let modelLoaded=false,modelAttempt=0;
  const failModel=(message,err)=>{status.textContent=message;const badge=document.getElementById('anatomy-status');if(badge)badge.textContent='שגיאת טעינת מודל';if(err)console.error('Anatomy model load failed:',err);if(window.drawAnatomyFallback)window.drawAnatomyFallback(message)};
  const loadAnatomyModel=(attempt=0)=>{
   if(modelLoaded||attempt>=modelUrls.length)return;
   modelAttempt=attempt;let settled=false;
   status.textContent=attempt===0?'מתחבר למאגר המודל...':'מנסה מקור חלופי למודל...';
-  const timeout=setTimeout(()=>{if(settled||modelLoaded)return;settled=true;if(attempt+1<modelUrls.length){status.textContent='המקור הראשון לא הגיב. עובר למקור חלופי...';loadAnatomyModel(attempt+1)}else failModel('המודל לא הגיב בזמן. בדוק חיבור אינטרנט ונסה שוב.')},12000);
+  const timeout=setTimeout(()=>{if(settled||modelLoaded)return;settled=true;if(attempt+1<modelUrls.length){status.textContent='המקור הראשון לא הגיב. עובר למקור חלופי...';loadAnatomyModel(attempt+1)}else failModel('כל מקורות המודל לא הגיבו בזמן. בדוק חיבור אינטרנט והרשאות טעינה.')},12000);
   loader.load(modelUrls[attempt],gltf=>{
    if(modelLoaded)return;settled=true;clearTimeout(timeout);modelLoaded=true;
    try{
@@ -440,7 +440,7 @@ if(host){
   },xhr=>{if(settled||modelLoaded)return;if(xhr.total)status.textContent='מוריד מודל · '+Math.round(xhr.loaded/xhr.total*100)+'%';else status.textContent='מוריד את המודל התלת־ממדי...'},err=>{
    if(settled||modelLoaded)return;settled=true;clearTimeout(timeout);
    if(attempt+1<modelUrls.length){status.textContent='המקור לא זמין. מנסה כתובת חלופית...';loadAnatomyModel(attempt+1)}
-   else failModel('לא ניתן לטעון את המודל כרגע. בדוק חיבור אינטרנט ונסה לרענן.',err);
+   else failModel('נכשלו כל מקורות המודל (GLB רגיל וגם Meshopt). ייתכן שהדפדפן חוסם בקשת cross-origin או שהחיבור נכשל.',err);
   });
  };
  loadAnatomyModel();
