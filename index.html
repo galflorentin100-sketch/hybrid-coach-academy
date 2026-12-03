@@ -337,10 +337,37 @@ if(host){
  window.anatomyView=(view)=>{const target=new THREE.Vector3(0,.9,0),distance=4.2;const positions={front:new THREE.Vector3(0,1.2,distance),side:new THREE.Vector3(distance,1.2,0),back:new THREE.Vector3(0,1.2,-distance)};camera.position.copy(positions[view]||positions.front);controls.target.copy(target);camera.lookAt(target);controls.update()};
  window.anatomyLayer=(m)=>{mode=m;meshes.forEach(o=>{const l=o.userData.layer;o.visible=m==='both'||(m==='bones'?l==='skeleton':l!=='skeleton')});showPick(null)};
  const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
- const modelUrls=['https://cdn.jsdelivr.net/gh/Charleeh/ecorche@main/model/ecorche.meshopt.glb','https://raw.githubusercontent.com/Charleeh/ecorche/main/model/ecorche.meshopt.glb'];let modelAttempt=0;const loadAnatomyModel=()=>loader.load(modelUrls[modelAttempt],gltf=>{
-  allModel=gltf.scene;scene.add(allModel);allModel.traverse(o=>{if(o.isMesh){meshes.push(o);o.material=Array.isArray(o.material)?o.material.map(m=>m.clone()):o.material.clone();(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m&&m.emissive){m.emissive.set(0x123e5a);m.emissiveIntensity=.24;m.needsUpdate=true}});const n=(o.name||'').toLowerCase();o.userData.name=o.name||'מבנה אנטומי';o.userData.layer=/(bone|skeleton|femur|tibia|fibula|humer|ulna|radius|patella|vertebra|pelvis|sacrum|clavicle|scapula|sternum|rib|skull)/i.test(n)?'skeleton':'muscles';}});buildKinematicGroups();applyMotion();showMovementAnalysis();
-  window.anatomyLayer('both');status.textContent='נטען בהצלחה · '+meshes.length+' מבנים לבחירה';document.getElementById('anatomy-status').textContent='Écorché · '+meshes.length+' מבנים · גרירה לסיבוב · צביטה לזום';
- },xhr=>{if(xhr.total)status.textContent='טעינה '+Math.round(xhr.loaded/xhr.total*100)+'%';},err=>{if(modelAttempt<modelUrls.length-1){modelAttempt++;status.textContent='מנסה מקור חלופי למודל...';loadAnatomyModel()}else{status.textContent='לא הצלחנו לטעון את המודל. בדוק חיבור אינטרנט ונסה לרענן.';document.getElementById('anatomy-status').textContent='שגיאת טעינת מודל';console.error(err)}});loadAnatomyModel();
+ const modelUrls=['https://raw.githubusercontent.com/Charleeh/ecorche/main/model/ecorche.meshopt.glb','https://cdn.jsdelivr.net/gh/Charleeh/ecorche@main/model/ecorche.meshopt.glb'];
+ let modelLoaded=false,modelAttempt=0;
+ const failModel=(message,err)=>{status.textContent=message;const badge=document.getElementById('anatomy-status');if(badge)badge.textContent='שגיאת טעינת מודל';if(err)console.error('Anatomy model load failed:',err)};
+ const loadAnatomyModel=(attempt=0)=>{
+  if(modelLoaded||attempt>=modelUrls.length)return;
+  modelAttempt=attempt;let settled=false;
+  status.textContent=attempt===0?'מתחבר למאגר המודל...':'מנסה מקור חלופי למודל...';
+  const timeout=setTimeout(()=>{if(settled||modelLoaded)return;settled=true;if(attempt+1<modelUrls.length){status.textContent='המקור הראשון לא הגיב. עובר למקור חלופי...';loadAnatomyModel(attempt+1)}else failModel('המודל לא הגיב בזמן. בדוק חיבור אינטרנט ונסה שוב.')},12000);
+  loader.load(modelUrls[attempt],gltf=>{
+   if(modelLoaded)return;settled=true;clearTimeout(timeout);modelLoaded=true;
+   try{
+    allModel=gltf.scene;
+    allModel.updateMatrixWorld(true);
+    let bounds=new THREE.Box3().setFromObject(allModel),dimensions=bounds.getSize(new THREE.Vector3());
+    if(dimensions.y>0){allModel.scale.setScalar(1.8/dimensions.y);allModel.updateMatrixWorld(true);bounds=new THREE.Box3().setFromObject(allModel);const center=bounds.getCenter(new THREE.Vector3());allModel.position.x-=center.x;allModel.position.y-=bounds.min.y;allModel.position.z-=center.z;allModel.updateMatrixWorld(true)}
+    scene.add(allModel);
+    allModel.traverse(o=>{if(o.isMesh){meshes.push(o);o.material=Array.isArray(o.material)?o.material.map(m=>m.clone()):o.material.clone();(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m&&m.emissive){m.emissive.set(0x123e5a);m.emissiveIntensity=.24;m.needsUpdate=true}});const n=(o.name||'').toLowerCase();o.userData.name=o.name||'מבנה אנטומי';o.userData.layer=/(bone|skeleton|femur|tibia|fibula|humer|ulna|radius|patella|vertebra|pelvis|sacrum|clavicle|scapula|sternum|rib|skull)/i.test(n)?'skeleton':'muscles';}});
+    const badge=document.getElementById('anatomy-status');
+    if(badge)badge.textContent='המודל מוצג · '+meshes.length+' מבנים';
+    status.textContent='המודל נטען ומוצג · אפשר לסובב ולבחור מבנים';
+    try{buildKinematicGroups();applyMotion();showMovementAnalysis();window.anatomyLayer('both');}
+    catch(setupError){status.textContent='המודל מוצג. חלק מכלי ניתוח התנועה לא הופעלו.';console.error('Anatomy model setup failed:',setupError)}
+    resize();
+   }catch(renderError){failModel('הקובץ התקבל, אך לא ניתן להציג את המודל. נסה לרענן.',renderError)}
+  },xhr=>{if(settled||modelLoaded)return;if(xhr.total)status.textContent='מוריד מודל · '+Math.round(xhr.loaded/xhr.total*100)+'%';else status.textContent='מוריד את המודל התלת־ממדי...'},err=>{
+   if(settled||modelLoaded)return;settled=true;clearTimeout(timeout);
+   if(attempt+1<modelUrls.length){status.textContent='המקור לא זמין. מנסה כתובת חלופית...';loadAnatomyModel(attempt+1)}
+   else failModel('לא ניתן לטעון את המודל כרגע. בדוק חיבור אינטרנט ונסה לרענן.',err);
+  });
+ };
+ loadAnatomyModel();
 
 
   const movementData={
