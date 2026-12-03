@@ -36,6 +36,7 @@
 - Added a six-unit hybrid-performance course with 18 retrieval questions covering concurrent training, HYROX, CrossFit, triathlon, OCR/Ninja and combat-sport conditioning; integrated it into Study and Exam.
 - Added a six-unit coaching-practice course with 18 retrieval questions covering intake, testing, programming, cueing, behavior change and special populations; integrated it into Study and Exam.
 - Added a six-unit sports-nutrition/recovery course with 18 retrieval questions covering energy balance, macros, protein, fueling, hydration and sleep; integrated it into Study and Exam, with clear referral boundaries.
+- Added a six-unit research-literacy course with 18 retrieval questions on study design, bias, statistics, critical appraisal and evidence-informed decisions; integrated it into Study and Exam.
 - Expanded the Exam screen to provide one exam per authored subject plus a mixed exam; corrected full-exam state so a previous lesson is not accidentally marked complete by an unrelated exam.
 - Simplified Study navigation by removing a duplicate shortcut to the Anatomy Lab; the app keeps only the three primary modes.
 - Added five authored physiology units, four authored strength-science units and four authored endurance/running units with dynamic renderers and question banks.
