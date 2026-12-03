@@ -181,7 +181,22 @@ if(host){
   function showExerciseAnalysis(){
    const id=document.getElementById('exercise-select').value,d=exerciseData[id];if(!d)return;
    const rows=[['מטרה ודפוס',d.goal],['הכנה ועמדת מוצא',d.setup],['שלבי התנועה',d.phases],['מפרקים ותנועות',d.joints],['שרירים ותפקידיהם',d.muscles],['סוגי כיווץ',d.contraction],['ביומכניקה ומומנטים',d.mechanics],['וריאציות והשפעתן',d.variants],['דגשי הדרכה',d.cues],['דיוק ובטיחות',d.caution]];
-   document.getElementById('exercise-panel').innerHTML='<h3>'+d.title+'</h3>'+rows.map(r=>'<p><b>'+r[0]+':</b> '+r[1]+'</p>').join('');
+   const related={
+    squat:{moves:['hipFlexion','hipExtension','kneeFlexion','kneeExtension','ankleDorsiflexion'],muscles:['Gluteus maximus','Rectus femoris','Vastus lateralis','Gluteus medius','Soleus']},
+    deadlift:{moves:['hipFlexion','hipExtension','kneeFlexion','kneeExtension'],muscles:['Gluteus maximus','Biceps femoris','Semitendinosus','Semimembranosus','Latissimus dorsi']},
+    bench:{moves:['shoulderHorizontalAdduction','elbowFlexion','elbowExtension','shoulderFlexion'],muscles:['Pectoralis major','Deltoid','Triceps brachii']},
+    pullup:{moves:['shoulderFlexion','elbowFlexion','elbowExtension'],muscles:['Latissimus dorsi','Biceps brachii','Brachioradialis','Teres major']}
+   }[id];
+   const movementNames={hipFlexion:'כיפוף ירך',hipExtension:'פשיטת ירך',kneeFlexion:'כיפוף ברך',kneeExtension:'יישור ברך',ankleDorsiflexion:'כפיפה גבית בקרסול',shoulderHorizontalAdduction:'קירוב אופקי בכתף',elbowFlexion:'כיפוף מרפק',elbowExtension:'יישור מרפק',shoulderFlexion:'כיפוף כתף'};
+   const moveButtons=related.moves.filter(key=>document.querySelector('#movement-select option[value="'+key+'"]'));
+   const muscleButtons=related.muscles.filter(name=>anatomyProfiles.some(p=>p.name===name));
+   const panel=document.getElementById('exercise-panel');
+   panel.innerHTML='<h3>'+d.title+'</h3>'+rows.map(r=>'<p><b>'+r[0]+':</b> '+r[1]+'</p>').join('')+
+    '<div class="profile-row"><b>מעבר לניתוח תנועות</b><div class="motion-actions">'+moveButtons.map(key=>'<button type="button" data-exercise-movement="'+key+'">'+movementNames[key]+'</button>').join('')+'</div></div>'+
+    '<div class="profile-row"><b>פתיחת כרטיסי שריר קשורים</b><div class="motion-actions">'+muscleButtons.map(name=>'<button type="button" data-exercise-muscle="'+name+'">'+name+'</button>').join('')+'</div></div>';
+   panel.querySelectorAll('[data-exercise-movement]').forEach(btn=>btn.addEventListener('click',()=>{const sel=document.getElementById('movement-select');sel.value=btn.dataset.exerciseMovement;showMovementAnalysis();document.getElementById('biomech-panel').scrollIntoView({behavior:'smooth',block:'nearest'});}));
+   panel.querySelectorAll('[data-exercise-muscle]').forEach(btn=>btn.addEventListener('click',()=>{renderAnatomyProfile(btn.dataset.exerciseMuscle);document.getElementById('anatomy-profile').scrollIntoView({behavior:'smooth',block:'nearest'});}));
+
   }
   document.getElementById('exercise-analyze').addEventListener('click',showExerciseAnalysis);
   document.getElementById('exercise-select').addEventListener('change',showExerciseAnalysis);
