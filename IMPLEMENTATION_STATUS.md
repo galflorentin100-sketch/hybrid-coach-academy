@@ -3,7 +3,9 @@
 ## Implemented on this branch
 - Focused academy shell with only two top-level modes: Study and Exam.
 - Hebrew RTL, responsive styling, lesson/course navigation.
-- Sample physiology lesson and demonstration assessment flow.
+- Five authored core exercise-physiology units in `content/physiology-core.json` (homeostasis, cell membrane transport, ATP/energy systems, VO₂/steady state, thresholds/ EPOC), each with objectives, explanations, coaching implications, misconceptions, a case and retrieval questions.
+- Dynamic lesson renderer for those five units; remaining curriculum entries are explicitly shown as outlines rather than falsely presented as complete lessons.
+- Physiology exam draws questions from the authored units; lesson completion requires at least 80% on that unit's retrieval quiz.
 - Local browser progress and a basic incorrect-answer review list.
 - Interactive 3D anatomy viewer integration using the Écorché GLB model:
   - 634 individually named anatomical meshes (as documented upstream).
@@ -18,10 +20,17 @@
 - The model is loaded from the upstream GitHub raw host, not vendored in this repository. Production should pin an upstream commit and mirror the asset with its full CC BY-SA 4.0 notices.
 - The course list is a curriculum outline, not fully authored lessons. Only the sample unit and a small demo question bank are currently implemented.
 - No reviewed, comprehensive question bank or validated mastery engine yet.
+- Spaced-retrieval prototype stores question-level attempts and success streaks locally; it is not yet validated with automated tests and is not synced across devices.
 - LocalStorage is single-device prototype storage; no account sync, backend, backups or multi-user permissions.
 - Coach and trainee applications are not yet implemented as production services.
 - No nutrition prescription engine, clinical workflows, billing, messaging or production security.
 - GitHub Pages deployment and physical iPhone QA have not been verified from this branch.
+
+## Work completed in this iteration
+- Added five authored physiology units and a dynamic renderer.
+- Replaced the previous misleading behavior where every course unit opened the same generic lesson.
+- Corrected lesson progress so only a successful unit quiz (80%+) marks a unit complete.
+- Added a 1/3/7/14/30-day retrieval interval progression; incorrect retrieval resets to a next-day review.
 
 ## Next release gates
 1. Pin and vendor the anatomy model, structure metadata, attribution and source license; test load, picking, layers and iPhone performance.
