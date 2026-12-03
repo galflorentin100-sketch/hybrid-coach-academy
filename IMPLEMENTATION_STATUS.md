@@ -44,7 +44,8 @@
 - Expanded exercise physiology to 14 units, strength science to 10 units, and endurance/running to 8 units, aligning each authored course with the full unit list displayed in Study.
 - Merged PR #7 into main: anatomy catalog expanded to 34 curated profiles, 22 movement analyses, and 12 exercise biomechanics analyses linked to anatomy and movement.
 - Added a six-unit biomechanics and kinesiology course with 18 retrieval questions; integrated it into both Study and Exam.
-- Added a six-unit hybrid-performance course with 18 retrieval questions covering concurrent training, HYROX, CrossFit, triathlon, OCR/Ninja and combat-sport conditioning; integrated it into Study and Exam.
+- Expanded hybrid-performance to ten units covering concurrent training, HYROX, CrossFit, triathlon, swimming, cycling, OCR/Ninja and sport-specific skills; integrated the course into Study and Exam.
+- Added a three-unit functional/field/combat-conditioning course and integrated it into Study, the subject selector and mixed exam.
 - Added 15 curated source links across the hybrid course, including peer-reviewed reviews, IOC consensus guidance, official HYROX rules, CrossFit training materials, World Triathlon coach education, and professional reference texts.
 - Added an optional lesson-level source section that distinguishes research references, official rules, professional texts, and video resources.
 - Reworked the visual system toward a futuristic holographic anatomy aesthetic: neon cyan/blue lighting, grid/orbit layers, glowing hero anatomy illustration, glass-like cards, and more prominent 3D model illumination. The interface retains three simple primary modes.
@@ -58,7 +59,7 @@
 - Expanded the Exam screen to provide one exam per authored subject plus a mixed exam, then consolidated subject selection into one dropdown to reduce visual clutter; corrected full-exam state so a previous lesson is not accidentally marked complete by an unrelated exam.
 - Added an active recall workflow: answered questions are stored with full answer data and can be practiced again when due; incorrect answers return the next day.
 - Simplified Study navigation by removing a duplicate shortcut to the Anatomy Lab; the app keeps only the three primary modes.
-- Expanded exercise physiology to 16 authored units (including material mapped from the uploaded 149-page Campus Shiyalim course PDF), strength science to 10, and endurance/running to 8. Across nine authored courses, the academy currently contains 70 complete learning units and 198 retrieval questions.
+- Expanded exercise physiology to 16 authored units (including material mapped from the uploaded 149-page Campus Shiyalim course PDF), strength science to 10, and endurance/running to 8. Across ten authored courses, the academy currently contains 81 complete learning units and 231 retrieval questions.
 - Replaced the previous misleading behavior where every course unit opened the same generic lesson.
 - Corrected lesson progress so only a successful unit quiz (80%+) marks a unit complete.
 - Added a 1/3/7/14/30-day retrieval interval progression; incorrect retrieval resets to a next-day review.
