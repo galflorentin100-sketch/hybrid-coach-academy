@@ -5,7 +5,8 @@
 - Hebrew RTL, responsive styling, lesson/course navigation.
 - Five authored core exercise-physiology units in `content/physiology-core.json` (homeostasis, cell membrane transport, ATP/energy systems, VO₂/steady state, thresholds/EPOC), each with objectives, explanations, coaching implications, misconceptions, a case and retrieval questions.
 - Four authored strength-science units in `content/strength-core.json` (neuromuscular adaptation, hypertrophy, programming variables, power/plyometrics), each with objectives, explanations, coaching implications, misconceptions, a case and retrieval questions.
-- Dynamic lesson and exam loading for both authored courses.
+- Four authored endurance and running units in `content/endurance-core.json` (aerobic base, intensity zones, running economy, intervals/tempo), each with objectives, explanations, coaching implications, misconceptions, a case and retrieval questions.
+- Dynamic lesson and exam loading for all three authored courses.
 - Dynamic lesson renderer for those five units; remaining curriculum entries are explicitly shown as outlines rather than falsely presented as complete lessons.
 - Physiology exam draws questions from the authored units; lesson completion requires at least 80% on that unit's retrieval quiz.
 - Local browser progress and a basic incorrect-answer review list.
@@ -29,7 +30,7 @@
 - GitHub Pages deployment and physical iPhone QA have not been verified from this branch.
 
 ## Work completed in this iteration
-- Added five authored physiology units and four authored strength-science units with dynamic renderers and question banks.
+- Added five authored physiology units, four authored strength-science units and four authored endurance/running units with dynamic renderers and question banks.
 - Replaced the previous misleading behavior where every course unit opened the same generic lesson.
 - Corrected lesson progress so only a successful unit quiz (80%+) marks a unit complete.
 - Added a 1/3/7/14/30-day retrieval interval progression; incorrect retrieval resets to a next-day review.
