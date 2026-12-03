@@ -6,7 +6,7 @@
 - The same model can be rotated, zoomed, searched, selected and viewed from front, side or posterior directions. Muscle/skeleton visibility can be filtered.
 - The selector now contains 31 movement analyses covering shoulder actions, scapular rotation/protraction/retraction, elbow/forearm/wrist, hip/knee/ankle, pelvic tilt, trunk flexion/extension/rotation and foot pronation/supination/inversion/eversion. Presets include neutral standing, squat, lunge and overhead reach.
 - The new scapular, spinal, pelvic and foot analyses are educational readouts; those complex motions are not independently animated by the current heuristic rig.
-- Smooth looping squat playback is available. Exercise biomechanics entries link to relevant joint-movement analysis and available anatomy profiles.
+- Smooth looping squat playback is available. Twenty exercise biomechanics entries link to relevant joint-movement analysis and available anatomy profiles, including Olympic lifts and HYROX-style movements.
 - The lab interface uses compact selectors for camera view, anatomical layers and movement preset; playback uses one toggle control.
 
 ## Important limits
