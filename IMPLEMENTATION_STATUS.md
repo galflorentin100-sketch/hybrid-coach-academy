@@ -33,6 +33,7 @@
 ## Work completed in this iteration
 - Merged PR #7 into main: anatomy catalog expanded to 34 curated profiles, 22 movement analyses, and 12 exercise biomechanics analyses linked to anatomy and movement.
 - Added a six-unit biomechanics and kinesiology course with 18 retrieval questions; integrated it into both Study and Exam.
+- Expanded the Exam screen to provide one exam per authored subject plus a mixed exam; corrected full-exam state so a previous lesson is not accidentally marked complete by an unrelated exam.
 - Simplified Study navigation by removing a duplicate shortcut to the Anatomy Lab; the app keeps only the three primary modes.
 - Added five authored physiology units, four authored strength-science units and four authored endurance/running units with dynamic renderers and question banks.
 - Replaced the previous misleading behavior where every course unit opened the same generic lesson.
