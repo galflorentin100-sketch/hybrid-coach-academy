@@ -19,6 +19,11 @@
   - structure search and camera reset.
 - Attribution and model-license notice in the product blueprint.
 
+## Evidence and content quality policy
+- Do not treat YouTube popularity or search ranking as evidence quality. Prefer peer-reviewed systematic reviews/meta-analyses, consensus statements, official sport rulebooks, and recognized professional textbooks; use practitioner videos for demonstrations, not as the sole authority for physiological claims.
+- Every authored unit should distinguish established findings, uncertain evidence, practical coaching interpretation, and official rules that may change by season.
+- Curated references are starting points, not an exhaustive literature review or permission to reproduce copyrighted course/video material.
+
 ## Critical limitations — not production complete
 - The anatomy model is a male adult skeleton + muscles. It does not include skin, organs, vessels, nerves, ligaments or a female body. It is an educational visualization, not a diagnostic tool.
 - The model is loaded from the upstream GitHub raw host, not vendored in this repository. Production should pin an upstream commit and mirror the asset with its full CC BY-SA 4.0 notices.
@@ -30,10 +35,15 @@
 - No nutrition prescription engine, clinical workflows, billing, messaging or production security.
 - GitHub Pages deployment and physical iPhone QA have not been verified from this branch.
 
+- CSS and inline JavaScript syntax checks are not a substitute for live browser, WebGL, and iPhone testing.
+
 ## Work completed in this iteration
 - Merged PR #7 into main: anatomy catalog expanded to 34 curated profiles, 22 movement analyses, and 12 exercise biomechanics analyses linked to anatomy and movement.
 - Added a six-unit biomechanics and kinesiology course with 18 retrieval questions; integrated it into both Study and Exam.
 - Added a six-unit hybrid-performance course with 18 retrieval questions covering concurrent training, HYROX, CrossFit, triathlon, OCR/Ninja and combat-sport conditioning; integrated it into Study and Exam.
+- Added 15 curated source links across the hybrid course, including peer-reviewed reviews, IOC consensus guidance, official HYROX rules, CrossFit training materials, World Triathlon coach education, and professional reference texts.
+- Added an optional lesson-level source section that distinguishes research references, official rules, professional texts, and video resources.
+- Reworked the visual system toward a futuristic holographic anatomy aesthetic: neon cyan/blue lighting, grid/orbit layers, glowing hero anatomy illustration, glass-like cards, and more prominent 3D model illumination. The interface retains three simple primary modes.
 - Added a six-unit coaching-practice course with 18 retrieval questions covering intake, testing, programming, cueing, behavior change and special populations; integrated it into Study and Exam.
 - Added a six-unit sports-nutrition/recovery course with 18 retrieval questions covering energy balance, macros, protein, fueling, hydration and sleep; integrated it into Study and Exam, with clear referral boundaries.
 - Added a six-unit research-literacy course with 18 retrieval questions on study design, bias, statistics, critical appraisal and evidence-informed decisions; integrated it into Study and Exam.
