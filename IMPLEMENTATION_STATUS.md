@@ -13,6 +13,7 @@
 - Local browser progress and an active spaced-retrieval review notebook: answered questions are stored with their prompt/options/answer/explanation, scheduled at 1/3/7/14/30-day intervals after successful recall, and wrong answers return the next day. Due questions can be launched as a dedicated review session.
 - Interactive 3D anatomy and kinematics use the same single Écorché GLB model and shared Three.js scene; heuristic pivots articulate the selected mesh for schematic movement teaching.
 - Simplified the anatomy lab controls: camera view and visible anatomical layers are selected from two dropdowns; movement preset is one dropdown with one playback toggle.
+- Expanded the anatomy profile catalog with the four rotator cuff muscles, Teres major, Pectoralis minor, Vastus medialis/intermedius, Adductor magnus, Tibialis posterior, Fibularis brevis and Popliteus. Linked rotator-cuff profiles to overhead-press analysis.
 - Interactive 3D anatomy viewer integration using the Écorché GLB model:
   - 634 individually named anatomical meshes (as documented upstream).
   - orbit/drag rotation, pinch/scroll zoom, touch support through OrbitControls.
@@ -49,7 +50,7 @@
 - Added a jsDelivr model-loading route with GitHub raw fallback and resize handling when the shared anatomy canvas moves between home and the Anatomy Lab.
 - Hardened local progress loading against malformed stored JSON.
 - Expanded exercise physiology to 14 units, strength science to 10 units, and endurance/running to 8 units, aligning each authored course with the full unit list displayed in Study.
-- Merged PR #7 into main: anatomy catalog expanded to 34 curated profiles, 31 movement analyses, and 20 exercise biomechanics analyses linked to anatomy and movement.
+- Merged PR #7 into main: anatomy catalog expanded to 46 curated profiles, 31 movement analyses, and 20 exercise biomechanics analyses linked to anatomy and movement.
 - Added a six-unit biomechanics and kinesiology course with 18 retrieval questions; integrated it into both Study and Exam.
 - Expanded hybrid-performance to ten units covering concurrent training, HYROX, CrossFit, triathlon, swimming, cycling, OCR/Ninja and sport-specific skills; integrated the course into Study and Exam.
 - Added a three-unit functional/field/combat-conditioning course and integrated it into Study, the subject selector and mixed exam.
