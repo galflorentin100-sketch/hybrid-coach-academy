@@ -2,15 +2,15 @@
 
 ## Implemented on this branch
 - Exactly three primary user modes: Study, Exam, and Anatomy Lab; the Study course list no longer repeats the anatomy-lab shortcut.
-- Exactly three primary modes: Study, Exam, and Anatomy Lab; no fourth top-level mode.
+- Focused academy shell with only two top-level modes: Study and Exam.
 - Hebrew RTL, responsive styling, lesson/course navigation.
 - Five authored core exercise-physiology units in `content/physiology-core.json` (homeostasis, cell membrane transport, ATP/energy systems, VO₂/steady state, thresholds/EPOC), each with objectives, explanations, coaching implications, misconceptions, a case and retrieval questions.
 - Four authored strength-science units in `content/strength-core.json` (neuromuscular adaptation, hypertrophy, programming variables, power/plyometrics), each with objectives, explanations, coaching implications, misconceptions, a case and retrieval questions.
 - Four authored endurance and running units in `content/endurance-core.json` (aerobic base, intensity zones, running economy, intervals/tempo), each with objectives, explanations, coaching implications, misconceptions, a case and retrieval questions.
-- Dynamic lesson and exam loading for physiology, strength, endurance, biomechanics, hybrid performance, coaching practice, sports nutrition/recovery, and training science.
-- Shared dynamic lesson renderer for authored units; remaining curriculum entries are explicitly shown as outlines rather than falsely presented as complete lessons.
+- Dynamic lesson and exam loading for physiology, strength, endurance, and biomechanics courses.
+- Dynamic lesson renderer for those five units; remaining curriculum entries are explicitly shown as outlines rather than falsely presented as complete lessons.
 - Physiology exam draws questions from the authored units; lesson completion requires at least 80% on that unit's retrieval quiz.
-- Local browser progress and a basic incorrect-answer review list.
+- Local browser progress and an active spaced-retrieval review notebook: answered questions are stored with their prompt/options/answer/explanation, scheduled at 1/3/7/14/30-day intervals after successful recall, and wrong answers return the next day. Due questions can be launched as a dedicated review session.
 - Interactive 3D anatomy viewer integration using the Écorché GLB model:
   - 634 individually named anatomical meshes (as documented upstream).
   - orbit/drag rotation, pinch/scroll zoom, touch support through OrbitControls.
@@ -29,7 +29,7 @@
 - The model is loaded from the upstream GitHub raw host, not vendored in this repository. Production should pin an upstream commit and mirror the asset with its full CC BY-SA 4.0 notices.
 - The course list is a curriculum outline, not fully authored lessons. Only selected core units across physiology, strength, endurance, and biomechanics are authored; the remaining curriculum entries are still outlines.
 - No reviewed, comprehensive question bank or validated mastery engine yet.
-- Spaced-retrieval prototype stores question-level attempts and success streaks locally; it is not yet validated with automated tests and is not synced across devices.
+- Spaced-retrieval scheduler now supports active review sessions and persists question data locally; automated scheduler tests, cross-device sync and broader validation remain outstanding.
 - LocalStorage is single-device prototype storage; no account sync, backend, backups or multi-user permissions.
 - Coach and trainee applications are not yet implemented as production services.
 - No nutrition prescription engine, clinical workflows, billing, messaging or production security.
@@ -49,6 +49,7 @@
 - Added a six-unit research-literacy course with 18 retrieval questions on study design, bias, statistics, critical appraisal and evidence-informed decisions; integrated it into Study and Exam.
 - Added a six-unit training-science course with 18 retrieval questions on principles, load variables, adaptation, periodization, warm-up, speed and power; integrated it into Study and Exam.
 - Expanded the Exam screen to provide one exam per authored subject plus a mixed exam; corrected full-exam state so a previous lesson is not accidentally marked complete by an unrelated exam.
+- Added an active recall workflow: answered questions are stored with full answer data and can be practiced again when due; incorrect answers return the next day.
 - Simplified Study navigation by removing a duplicate shortcut to the Anatomy Lab; the app keeps only the three primary modes.
 - Added five authored physiology units, four authored strength-science units and four authored endurance/running units with dynamic renderers and question banks.
 - Replaced the previous misleading behavior where every course unit opened the same generic lesson.
