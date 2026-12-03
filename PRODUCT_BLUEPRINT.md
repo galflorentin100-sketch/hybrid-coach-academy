@@ -11,7 +11,7 @@ A rigorous, Hebrew-first professional learning system for developing a high-leve
 - Keep this repository dedicated to the academy until its first release. The other products are future modules, not fake menu items in the academy.
 
 ## UX rules
-1. Two primary modes only: Study and Exam.
+1. Exactly three primary modes: Study, Exam, and Anatomy Lab. Do not add more top-level modes.
 2. Resume the last lesson automatically.
 3. One clear next action on each screen.
 4. Breadcrumb/back navigation; no maze of nested menus.
