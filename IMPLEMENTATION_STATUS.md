@@ -7,7 +7,7 @@
 - Sixteen authored exercise-physiology units covering homeostasis, cell transport, energy expenditure (BMR/TEF/NEAT/EAT), obesity physiology and weight-loss adaptation, energy systems, VO₂/steady state, thresholds/EPOC, cardiovascular and respiratory systems, thermoregulation, fatigue, endurance adaptations, ATP-PCr, glycolysis, oxidative metabolism and applied programming. Selected units cite the uploaded Campus Shiyalim PDF by page range.
 - Ten authored strength-science units covering neuromuscular adaptation, hypertrophy, programming variables, power/plyometrics, exercise selection, maximal/relative strength, rep ranges/RIR, strength program design, load/recovery and hybrid application.
 - Eight authored endurance/running units covering aerobic base, intensity zones, running economy, intervals/tempo, long runs, 5K-to-marathon planning, field/lab testing and load monitoring.
-- Dynamic lesson and exam loading for nine authored courses: physiology, training science, biomechanics, strength, endurance, hybrid sport, coaching, sports nutrition and research literacy.
+- Dynamic lesson and exam loading for ten authored courses: physiology, training science, biomechanics, strength, endurance, hybrid sport, special conditioning, coaching, sports nutrition and research literacy.
 - Dynamic lesson renderer for authored units; remaining curriculum entries are explicitly shown as outlines rather than falsely presented as complete lessons.
 - Subject-specific exams draw from authored course question banks; the mixed exam combines all authored banks. Lesson completion requires at least 80% on the unit retrieval quiz.
 - Local browser progress and an active spaced-retrieval review notebook: answered questions are stored with their prompt/options/answer/explanation, scheduled at 1/3/7/14/30-day intervals after successful recall, and wrong answers return the next day. Due questions can be launched as a dedicated review session.
@@ -42,7 +42,7 @@
 
 ## Work completed in this iteration
 - Expanded exercise physiology to 14 units, strength science to 10 units, and endurance/running to 8 units, aligning each authored course with the full unit list displayed in Study.
-- Merged PR #7 into main: anatomy catalog expanded to 34 curated profiles, 22 movement analyses, and 12 exercise biomechanics analyses linked to anatomy and movement.
+- Merged PR #7 into main: anatomy catalog expanded to 34 curated profiles, 31 movement analyses, and 12 exercise biomechanics analyses linked to anatomy and movement.
 - Added a six-unit biomechanics and kinesiology course with 18 retrieval questions; integrated it into both Study and Exam.
 - Expanded hybrid-performance to ten units covering concurrent training, HYROX, CrossFit, triathlon, swimming, cycling, OCR/Ninja and sport-specific skills; integrated the course into Study and Exam.
 - Added a three-unit functional/field/combat-conditioning course and integrated it into Study, the subject selector and mixed exam.
