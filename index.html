@@ -141,7 +141,7 @@ button:focus-visible{outline:2px solid #8af4ff;outline-offset:3px;box-shadow:0 0
   }
   window.addEventListener('error',function(e){
     const msg=String(e.message||'');
-    if(/module|three|webgl|import|meshopt/i.test(msg) || (e.filename && /three|index\.html/i.test(e.filename))) showEngineFailure();
+    if(!document.querySelector('#anatomy-stage canvas') || /module|three|webgl|import|meshopt/i.test(msg) || (e.filename && /three|index\.html/i.test(e.filename))) showEngineFailure();
   });
   window.addEventListener('unhandledrejection',function(e){
     const msg=String(e.reason && (e.reason.message||e.reason));
@@ -151,11 +151,10 @@ button:focus-visible{outline:2px solid #8af4ff;outline-offset:3px;box-shadow:0 0
     const status=document.getElementById('anatomy-load');
     const canvas=document.querySelector('#anatomy-stage canvas');
     if(status && !canvas && /טוען|מתחבר|מוריד/.test(status.textContent||'')) showEngineFailure();
-  },25000);
+  },12000);
 })();
 </script>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body><main class="shell">
 <header class="top"><div class="brand"><div class="mark">H</div><div>HYBRID COACH <span style="color:var(--cyan)">ACADEMY</span></div></div></header>
@@ -302,10 +301,10 @@ function renderReview(){let el=document.getElementById('review-list');el.innerHT
 updateHome();renderCourses();
 </script>
 <script type="module">
-import * as THREE from 'three';
-import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import * as THREE from 'https://esm.sh/three@0.170.0';
+import {OrbitControls} from 'https://esm.sh/three@0.170.0/examples/jsm/controls/OrbitControls.js';
+import {GLTFLoader} from 'https://esm.sh/three@0.170.0/examples/jsm/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'https://esm.sh/three@0.170.0/examples/jsm/libs/meshopt_decoder.module.js';
 const host=document.getElementById('anatomy-stage');
 if(host){
  const status=document.getElementById('anatomy-load'), label=document.getElementById('anatomy-name'), meta=document.getElementById('anatomy-meta');
