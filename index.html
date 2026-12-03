@@ -90,7 +90,7 @@ if(host){
  window.anatomyLayer=(m)=>{mode=m;meshes.forEach(o=>{const l=o.userData.layer;o.visible=m==='both'||(m==='bones'?l==='skeleton':l!=='skeleton')});showPick(null)};
  const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
  loader.load('https://raw.githubusercontent.com/Charleeh/ecorche/main/model/ecorche.meshopt.glb',gltf=>{
-  allModel=gltf.scene;scene.add(allModel);allModel.traverse(o=>{if(o.isMesh){meshes.push(o);o.material=o.material.clone();}});buildKinematicGroups();applyMotion();
+  allModel=gltf.scene;scene.add(allModel);allModel.traverse(o=>{if(o.isMesh){meshes.push(o);o.material=o.material.clone();const n=(o.name||'').toLowerCase();o.userData.name=o.name||'מבנה אנטומי';o.userData.layer=/(bone|skeleton|femur|tibia|fibula|humer|ulna|radius|patella|vertebra|pelvis|sacrum|clavicle|scapula|sternum|rib|skull)/i.test(n)?'skeleton':'muscles';}});buildKinematicGroups();applyMotion();showMovementAnalysis();
   window.anatomyLayer('both');status.textContent='נטען בהצלחה · '+meshes.length+' מבנים לבחירה';document.getElementById('anatomy-status').textContent='Écorché · '+meshes.length+' מבנים · גרירה לסיבוב · צביטה לזום';
  },xhr=>{if(xhr.total)status.textContent='טעינה '+Math.round(xhr.loaded/xhr.total*100)+'%';},err=>{status.textContent='לא הצלחנו לטעון את המודל. בדוק חיבור אינטרנט ונסה לרענן.';document.getElementById('anatomy-status').textContent='שגיאת טעינת מודל';console.error(err)});
 
@@ -149,6 +149,8 @@ if(host){
    legs.push({side,hip:pivot(center.x+side*size.x*.10,box.min.y+size.y*.49,center.z),knee:pivot(center.x+side*size.x*.10,box.min.y+size.y*.27,center.z),ankle:pivot(center.x+side*size.x*.10,box.min.y+size.y*.075,center.z)});
   }
   trunkPivot=pivot(center.x,box.min.y+size.y*.70,center.z);
+  arms.forEach(a=>{a.shoulder.attach(a.elbow);a.elbow.attach(a.wrist)});
+  legs.forEach(l=>{l.hip.attach(l.knee);l.knee.attach(l.ankle)});
   for(const mesh of meshes){
    const bb=new THREE.Box3().setFromObject(mesh),c=bb.getCenter(new THREE.Vector3()),y=(c.y-box.min.y)/(size.y||1),dx=c.x-center.x,side=dx<0?-1:1,off=Math.abs(dx)/(size.x||1);let p=null;
    if(y>.47&&off>.13){const arm=arms.find(v=>v.side===side);p=y>.69?arm.shoulder:y>.55?arm.elbow:arm.wrist}
