@@ -129,14 +129,16 @@ button:focus-visible{outline:2px solid #8af4ff;outline-offset:3px;box-shadow:0 0
     if(!host)return;
     if(host.dataset.fallbackReady==='1')return;
     host.dataset.fallbackReady='1';
-    host.innerHTML='';
+    host.replaceChildren();
     host.style.display='block';
+    host.style.position='relative';
+    const status=document.getElementById('anatomy-load');
+    const badge=document.getElementById('anatomy-status');
     const viewer=document.createElement('model-viewer');
-    viewer.setAttribute('src','https://raw.githubusercontent.com/Charleeh/ecorche/main/model/ecorche.glb');
     viewer.setAttribute('alt','מודל תלת־ממדי אנטומי מלא של שרירים ושלד');
     viewer.setAttribute('camera-controls','');
     viewer.setAttribute('touch-action','pan-y');
-    viewer.setAttribute('interaction-prompt','none');
+    viewer.setAttribute('interaction-prompt','auto');
     viewer.setAttribute('shadow-intensity','1');
     viewer.setAttribute('exposure','1');
     viewer.setAttribute('environment-image','neutral');
@@ -145,23 +147,38 @@ button:focus-visible{outline:2px solid #8af4ff;outline-offset:3px;box-shadow:0 0
     viewer.setAttribute('max-camera-orbit','auto 170deg auto');
     viewer.style.cssText='display:block;width:100%;height:100%;min-height:390px;background:radial-gradient(ellipse,#18364a 0,#0b1421 68%);';
     host.appendChild(viewer);
-    const status=document.getElementById('anatomy-load');
-    const badge=document.getElementById('anatomy-status');
-    let loaded=false;
-    viewer.addEventListener('load',()=>{loaded=true;if(status)status.textContent='מודל אנטומי אמיתי נטען · שרירים ושלד · סובב וקרב/הרחק';if(badge)badge.textContent='Écorché · מודל תלת־ממדי'});
-    viewer.addEventListener('error',()=>{if(status)status.textContent='לא ניתן לטעון את מודל השרירים. בדוק חיבור לרשת או חסימת תוכן.';if(badge)badge.textContent='טעינת מודל נכשלה'});
-    const script=document.createElement('script');
-    script.type='module';
-    script.src='https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js';
-    script.onload=()=>{if(!loaded&&status)status.textContent='מאתחל מודל אנטומי מלא (שרירים ושלד)...'};
-    script.onerror=()=>{if(status)status.textContent='הדפדפן חסם את ספריית הצגת המודל. אין כאן איור חלופי מזויף.';if(badge)badge.textContent='ספריית תלת־ממד לא זמינה'};
-    document.head.appendChild(script);
-    if(status)status.textContent='טוען מודל אנטומי מלא: שרירים ושלד (634 מבנים)...';
+    const modelSources=[
+      'https://cdn.jsdelivr.net/gh/Charleeh/ecorche@main/model/ecorche.glb',
+      'https://raw.githubusercontent.com/Charleeh/ecorche/main/model/ecorche.glb'
+    ];
+    let modelIndex=0;
+    viewer.addEventListener('load',()=>{if(status)status.textContent='מודל אנטומי אמיתי נטען · שרירים ושלד · סובב וקרב/הרחק';if(badge)badge.textContent='Écorché · מודל תלת־ממדי'});
+    viewer.addEventListener('error',()=>{if(modelIndex+1<modelSources.length){modelIndex++;viewer.setAttribute('src',modelSources[modelIndex]);}else{if(status)status.textContent='המודל לא הצליח להיטען משני מקורות. ייתכן שהרשת או הדפדפן חוסמים קובצי GLB.';if(badge)badge.textContent='טעינת מודל נכשלה';}});
+    const libraries=[
+      'https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js',
+      'https://unpkg.com/@google/model-viewer@4.0.0/dist/model-viewer.min.js',
+      'https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js'
+    ];
+    const loadLibrary=(index)=>{
+      if(index>=libraries.length){if(status)status.textContent='שלוש ספריות התצוגה נחסמו. לא מוצג איור דמה — צריך לאפשר טעינת רכיבי 3D.';if(badge)badge.textContent='ספריית תלת־ממד חסומה';return;}
+      const script=document.createElement('script');
+      script.type='module';
+      script.src=libraries[index];
+      script.onload=()=>{
+        const ready=()=>{viewer.setAttribute('src',modelSources[0]);if(status)status.textContent='טוען מודל אנטומי מלא: שרירים ושלד (634 מבנים)...';};
+        if(customElements.get('model-viewer'))ready();
+        else customElements.whenDefined('model-viewer').then(ready).catch(()=>loadLibrary(index+1));
+      };
+      script.onerror=()=>loadLibrary(index+1);
+      document.head.appendChild(script);
+    };
+    if(status)status.textContent='מאתחל מציג תלת־ממד ומודל אנטומי מלא...';
     if(badge)badge.textContent='טוען מודל אנטומי אמיתי';
     const credit=document.createElement('div');
     credit.textContent='Écorché · 634 מבנים אנטומיים · CC BY-SA 4.0 · BodyParts3D ו־Z-Anatomy';
     credit.style.cssText='position:absolute;bottom:8px;left:10px;right:10px;text-align:center;font-size:10px;color:#9bb7c8;pointer-events:none';
-    host.style.position='relative';host.appendChild(credit);
+    host.appendChild(credit);
+    loadLibrary(0);
   }
 
   function showEngineFailure(){
@@ -424,7 +441,7 @@ if(host){
     let bounds=new THREE.Box3().setFromObject(allModel),dimensions=bounds.getSize(new THREE.Vector3());
     if(dimensions.y>0){allModel.scale.setScalar(1.8/dimensions.y);allModel.updateMatrixWorld(true);bounds=new THREE.Box3().setFromObject(allModel);const center=bounds.getCenter(new THREE.Vector3());allModel.position.x-=center.x;allModel.position.y-=bounds.min.y;allModel.position.z-=center.z;allModel.updateMatrixWorld(true)}
     scene.add(allModel);
-    allModel.traverse(o=>{if(o.isMesh){meshes.push(o);o.material=Array.isArray(o.material)?o.material.map(m=>m.clone()):o.material.clone();(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m&&m.emissive){m.emissive.set(0x123e5a);m.emissiveIntensity=.24;m.needsUpdate=true}});const n=(o.name||'').toLowerCase();o.userData.name=o.name||'מבנה אנטומי';o.userData.layer=/(bone|skeleton|femur|tibia|fibula|humer|ulna|radius|patella|vertebra|pelvis|sacrum|clavicle|scapula|sternum|rib|skull)/i.test(n)?'skeleton':'muscles';}});
+    allModel.traverse(o=>{if(o.isMesh){meshes.push(o);o.material=Array.isArray(o.material)?o.material.map(m=>m.clone()):o.material.clone();(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m&&m.emissive){m.emissive.set(0x123e5a);m.emissiveIntensity=.24;m.needsUpdate=true}});const meta=o.userData||{};const n=String(meta.name||o.name||'').toLowerCase();const sourceLayer=String(meta.layer||'').toLowerCase();meta.name=meta.name||o.name||'מבנה אנטומי';meta.originalLayer=meta.originalLayer||meta.layer||'';meta.layer=/skeleton|bone/i.test(sourceLayer)?'skeleton':/muscle/i.test(sourceLayer)?'muscles':/(bone|skeleton|femur|tibia|fibula|humer|ulna|radius|patella|vertebra|pelvis|sacrum|clavicle|scapula|sternum|rib|skull)/i.test(n)?'skeleton':'muscles';}});
     const badge=document.getElementById('anatomy-status');
     if(badge)badge.textContent='המודל מוצג · '+meshes.length+' מבנים';
     status.textContent='המודל נטען ומוצג · אפשר לסובב ולבחור מבנים';
