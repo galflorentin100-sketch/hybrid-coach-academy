@@ -291,7 +291,7 @@ select,input,textarea{border:1px solid #819cff55!important;border-radius:12px!im
       script.type='module';
       script.src=libraries[index];
       script.onload=()=>{
-        const ready=()=>{viewer.setAttribute('src',modelSources[0]);if(status)status.textContent='טוען מודל אנטומי מלא: שרירים ושלד (634 מבנים)...';};
+        const ready=()=>{viewer.setAttribute('src',modelSources[0]);if(status)status.textContent='מנוע '+activeProvider.name+' פעיל · טוען מודל אנטומי מלא: שרירים ושלד (634 מבנים)...';};
         if(customElements.get('model-viewer'))ready();
         else customElements.whenDefined('model-viewer').then(ready).catch(()=>loadLibrary(index+1));
       };
@@ -497,11 +497,20 @@ updateHome();renderCourses();
 const host=document.getElementById('anatomy-stage');
 (async()=>{
 try{
- const THREE=await import('https://cdn.skypack.dev/three@0.170.0');
- const {OrbitControls}=await import('https://cdn.skypack.dev/three@0.170.0/examples/jsm/controls/OrbitControls.js');
- const {GLTFLoader}=await import('https://cdn.skypack.dev/three@0.170.0/examples/jsm/loaders/GLTFLoader.js');
- let MeshoptDecoder=null;
- try{({MeshoptDecoder}=await import('https://cdn.skypack.dev/three@0.170.0/examples/jsm/libs/meshopt_decoder.module.js'))}catch(decoderError){console.warn('Meshopt decoder unavailable; standard GLB models remain supported.',decoderError)}
+ let THREE=null,OrbitControls=null,GLTFLoader=null,MeshoptDecoder=null,activeProvider=null;
+ const providers=[
+  {name:'esm.sh',three:'https://esm.sh/three@0.170.0',controls:'https://esm.sh/three@0.170.0/examples/jsm/controls/OrbitControls.js',loader:'https://esm.sh/three@0.170.0/examples/jsm/loaders/GLTFLoader.js',meshopt:'https://esm.sh/three@0.170.0/examples/jsm/libs/meshopt_decoder.module.js'},
+  {name:'Skypack',three:'https://cdn.skypack.dev/three@0.170.0',controls:'https://cdn.skypack.dev/three@0.170.0/examples/jsm/controls/OrbitControls.js',loader:'https://cdn.skypack.dev/three@0.170.0/examples/jsm/loaders/GLTFLoader.js',meshopt:'https://cdn.skypack.dev/three@0.170.0/examples/jsm/libs/meshopt_decoder.module.js'}
+ ];
+ for(const provider of providers){
+  try{
+   const modules=await Promise.all([import(provider.three),import(provider.controls),import(provider.loader)]);
+   THREE=modules[0];OrbitControls=modules[1].OrbitControls;GLTFLoader=modules[2].GLTFLoader;activeProvider=provider;
+   try{({MeshoptDecoder}=await import(provider.meshopt))}catch(decoderError){console.warn('Meshopt decoder unavailable from '+provider.name,decoderError)}
+   break;
+  }catch(providerError){console.warn('3D engine provider failed: '+provider.name,providerError)}
+ }
+ if(!THREE||!OrbitControls||!GLTFLoader)throw new Error('All Three.js module providers failed');
 if(host){
  const status=document.getElementById('anatomy-load'), label=document.getElementById('anatomy-name'), meta=document.getElementById('anatomy-meta');
  const scene=new THREE.Scene(); scene.background=new THREE.Color(0x0b1421);
