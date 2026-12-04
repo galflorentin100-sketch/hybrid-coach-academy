@@ -86,7 +86,12 @@ for course_id, filename in course_files.items():
             for slide in deep_dive:
                 if not slide.get("title") or not slide.get("body") or not slide.get("application"):
                     errors.append(f"{filename}/{unit_id}: incomplete deepDive slide")
+        question_ids = set()
         for question in unit.get("questions", []):
+            question_id = question.get("id", "")
+            if not question_id or question_id in question_ids:
+                errors.append(f"{filename}/{unit_id}: missing or duplicate question id {question_id!r}")
+            question_ids.add(question_id)
             if not question.get("q") or not isinstance(question.get("a"), list) or len(question["a"]) < 3:
                 errors.append(f"{filename}/{unit_id}: malformed question {question.get('id')}")
                 continue
@@ -114,6 +119,13 @@ else:
                     break
     except Exception as exc:
         errors.append(f"Invalid anatomy structure catalog: {exc}")
+
+if 'class="anatomy-workspace"' not in html or 'class="anatomy-stage-dock"' not in html or 'class="anatomy-console"' not in html:
+    errors.append("Anatomy Lab must use the persistent 3D workspace and independent information console")
+if 'id="anatomy-stage"' not in html or html.count('id="anatomy-stage"') != 1:
+    errors.append("Anatomy Lab must contain exactly one interactive 3D stage")
+if "systems-core.json" not in html:
+    errors.append("Human body systems course is not connected to the academy UI")
 
 # Syntax-check every inline script with the Node version on the GitHub runner.
 scripts = re.findall(r"<script\b([^>]*)>([\s\S]*?)</script\s*>", html, flags=re.I)
