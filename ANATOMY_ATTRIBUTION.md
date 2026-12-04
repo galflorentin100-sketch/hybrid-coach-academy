@@ -2,7 +2,7 @@
 
 The interactive anatomy viewer uses **Écorché** by Charleeh:
 - Project: https://github.com/Charleeh/ecorche
-- Model: `model/ecorche.glb` and optional `model/ecorche.meshopt.glb` fallback.
+- Preferred web model: `model/ecorche.meshopt.glb` (5.7 MB upstream); fallback: `model/ecorche.glb` (13.7 MB upstream). The meshopt decoder is loaded with the Three.js engine.
 - Pinned upstream commit: `320805e06aee51e2e6f6b22533eb2a59d43f2d4d` (7 October 2026).
 - License: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
 - The model contains named adult male skeletal and muscular structures. It does not represent all human anatomy.
