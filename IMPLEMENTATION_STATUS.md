@@ -4,11 +4,11 @@
 - Exactly three primary user modes: Study, Exam, and Anatomy Lab; the Study course list no longer repeats the anatomy-lab shortcut.
 - Focused academy shell with exactly three top-level modes: Study, Exam, and Anatomy Lab.
 - Hebrew RTL, responsive styling, lesson/course navigation.
-- Sixteen authored exercise-physiology units covering homeostasis, cell transport, energy expenditure (BMR/TEF/NEAT/EAT), obesity physiology and weight-loss adaptation, energy systems, VO₂/steady state, thresholds/EPOC, cardiovascular and respiratory systems, thermoregulation, fatigue, endurance adaptations, ATP-PCr, glycolysis, oxidative metabolism and applied programming. Selected units cite the uploaded Campus Shiyalim PDF by page range.
+- Seventeen authored exercise-physiology units covering homeostasis, cell transport, energy expenditure (BMR/TEF/NEAT/EAT), obesity physiology and weight-loss adaptation, energy systems, VO₂/steady state, thresholds/EPOC, cardiovascular and respiratory systems, thermoregulation, fatigue, endurance adaptations, ATP-PCr, glycolysis, oxidative metabolism and applied programming. Selected units cite the uploaded Campus Shiyalim PDF by page range.
 - Ten authored strength-science units covering neuromuscular adaptation, hypertrophy, programming variables, power/plyometrics, exercise selection, maximal/relative strength, rep ranges/RIR, strength program design, load/recovery and hybrid application.
 - Eight authored endurance/running units covering aerobic base, intensity zones, running economy, intervals/tempo, long runs, 5K-to-marathon planning, field/lab testing and load monitoring.
 - Dynamic lesson and exam loading for eleven authored courses: physiology, training science, biomechanics, strength, endurance, hybrid sport, coaching, sports nutrition, research literacy and functional/field/combat conditioning.
-- Current authored content inventory: 95 learning units, 327 retrieval questions and 595 explanatory sections across eleven courses. The internal body-systems course adds seven units and 61 questions; six units map to the uploaded Campus Shiyalim internal-systems slides and one renal/fluid-balance unit is labeled as a professional extension. The training-science course now includes four applied units on sprint speed, reactive agility/change of direction, mobility and plyometrics. Sports nutrition adds micronutrients, supplements and REDs.
+- Current authored content inventory after the 4 December 2026 metabolism addition: 96 learning units, 333 retrieval questions and 601 explanatory sections across eleven courses. The internal body-systems course adds seven units and 61 questions; six units map to the uploaded Campus Shiyalim internal-systems slides and one renal/fluid-balance unit is labeled as a professional extension. The training-science course now includes four applied units on sprint speed, reactive agility/change of direction, mobility and plyometrics. Sports nutrition adds micronutrients, supplements and REDs.
 - Dynamic lesson renderer for authored units; remaining curriculum entries are explicitly shown as outlines rather than falsely presented as complete lessons.
 - Subject-specific exams draw from authored course question banks; the mixed exam combines all authored banks. Unit practice is optional from the lesson flow; completing a lesson does not force a quiz. Unit mastery can still be assessed through the optional retrieval quiz.
 - Local browser progress and an active spaced-retrieval review notebook: answered questions are stored with their prompt/options/answer/explanation, scheduled at 1/3/7/14/30-day intervals after successful recall, and wrong answers return the next day. Due questions can be launched as a dedicated review session.
@@ -68,7 +68,7 @@
 - Expanded the Exam screen to provide one exam per authored subject plus a mixed exam, then consolidated subject selection into one dropdown to reduce visual clutter; corrected full-exam state so a previous lesson is not accidentally marked complete by an unrelated exam.
 - Added an active recall workflow: answered questions are stored with full answer data and can be practiced again when due; incorrect answers return the next day.
 - Simplified Study navigation by removing a duplicate shortcut to the Anatomy Lab; the app keeps only the three primary modes.
-- Expanded exercise physiology to 16 authored units (including material mapped from the uploaded 149-page Campus Shiyalim course PDF), strength science to 10, and endurance/running to 8. Across ten authored courses, the academy currently contains 81 complete learning units and 231 retrieval questions.
+- Expanded exercise physiology to 16 authored units (including material mapped from the uploaded 149-page Campus Shiyalim course PDF), strength science to 10, and endurance/running to 8. Across eleven authored courses, the academy currently contains 96 complete learning units and 333 retrieval questions.
 - Replaced the previous misleading behavior where every course unit opened the same generic lesson.
 - Corrected lesson progress so only a successful unit quiz (80%+) marks a unit complete.
 - Added a 1/3/7/14/30-day retrieval interval progression; incorrect retrieval resets to a next-day review.
@@ -85,6 +85,7 @@
 
 
 ## Latest audit and repair — 4 December 2026
+- Added a dedicated physiology lesson on metabolism, catabolism/anabolism, ATP coupling, carbohydrates, fats, proteins and fuel selection, mapped to pages 36–44 of the uploaded 149-page exercise-physiology PDF. The lesson explicitly corrects the oversimplified claim that breaking a chemical bond by itself releases energy.
 - Added the Campus Shiyalim internal body-systems course: nervous, cardiovascular/blood, respiratory, digestive, endocrine, immune, and renal/fluid-balance systems.
 - Integrated the new course into Study, subject exams, and the mixed exam. Six core units map to the uploaded 142-page internal-systems deck; renal/fluid balance is explicitly marked as an advanced extension.
 - Added 61 retrieval questions to the systems course, including 26 curated and explained questions adapted from the uploaded 13-page multiple-choice review bank.
@@ -97,3 +98,9 @@
 - Added one advanced deep-dive slide to every learning unit: 95 slides total, each pairing a mechanism or applied concept with a coaching application. The original concept sections still average roughly 30 words each, so further expansion, diagrams, source-level review and more varied assessment types remain necessary before the product can credibly claim academy-level depth.
 
 - Release validation now requires every unit to include a complete deep-dive teaching slide with a coaching application.
+
+
+## 4 December 2026 — source alignment follow-up
+- Mapped the previously uncovered pages 36–44 of the user's exercise-physiology PDF into a new lesson in the physiology pathway.
+- Physiology now contains 17 authored units; academy inventory is 96 units, 333 retrieval questions and 601 explanatory sections across 11 courses.
+- The new lesson distinguishes the uploaded course's foundational framing from more precise biochemical language and avoids presenting glycogen-store estimates as fixed values for every person.
