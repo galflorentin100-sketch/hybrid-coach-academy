@@ -107,9 +107,12 @@ if profile_start < 0 or profile_end < 0:
     errors.append("Curated anatomy profile registry is missing")
 else:
     profile_region = html[profile_start:profile_end]
-    profile_count = len(re.findall(r"\{keys\s*:", profile_region)) + len(re.findall(r"\{\s*\"keys\"\s*:", profile_region))
+    profile_names = re.findall(r"""(?:\"name\"|name)\s*:\s*[\"']([^\"']+)[\"']""", profile_region)
+    profile_count = len(set(profile_names))
     if profile_count < 67:
-        errors.append(f"Expected at least 67 curated anatomy profiles, found {profile_count}")
+        errors.append(f"Expected at least 67 unique curated anatomy profiles, found {profile_count}")
+    if "seenProfileNames" not in profile_region:
+        errors.append("Anatomy profile registry must deduplicate repeated names")
 
 catalog_path = CONTENT / "anatomy-structures.json"
 if not catalog_path.exists():
