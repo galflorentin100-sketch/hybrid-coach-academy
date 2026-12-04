@@ -428,6 +428,86 @@ button:active,.mode:active{transform:scale(.985)}
  .anatomy-console .motion-actions:has(#movement-select) .movement-scrub{grid-column:2;grid-row:3}
 }
 
+
+/* DOCUMENT READER — structured, multi-page textbook experience */
+#lesson.view{max-width:1500px;margin:0 auto;padding-bottom:42px}
+#lesson .lesson{max-width:none;width:100%;margin:0 auto}
+#lesson .lesson>h1{font-size:clamp(28px,4vw,46px);margin:8px 0 6px}
+#lesson #lesson-level{margin-bottom:22px}
+.reader-shell{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;align-items:start;direction:rtl}
+.reader-sidebar{position:sticky;top:18px;max-height:calc(100vh - 36px);overflow:auto;padding:18px 13px;border:1px solid rgba(126,160,255,.22);border-radius:18px;background:linear-gradient(160deg,rgba(17,29,61,.96),rgba(8,15,34,.96));box-shadow:0 16px 42px #02061766}
+.reader-sidebar-title{display:flex;align-items:center;gap:9px;padding:0 8px 13px;border-bottom:1px solid #ffffff16;font-weight:800;color:#e8f2ff}
+.reader-live-dot{width:8px;height:8px;border-radius:50%;background:#69f4d1;box-shadow:0 0 12px #69f4d1}
+.reader-toc{display:grid;gap:5px;padding-top:12px}
+.reader-toc-item{display:flex;align-items:center;gap:10px;text-align:right;width:100%;border:1px solid transparent;background:transparent;color:#b9c7e4;border-radius:10px;padding:10px 8px;cursor:pointer;font:inherit;font-size:13px;line-height:1.4}
+.reader-toc-item:hover{background:#ffffff0b;color:#fff}
+.reader-toc-item.active{background:linear-gradient(100deg,#2b3974aa,#0c647088);border-color:#6cceff66;color:#fff;box-shadow:inset -3px 0 #70eaff,0 0 18px #5b9dff19}
+.reader-toc-number{font-size:10px;letter-spacing:.08em;color:#7ceaff;font-variant-numeric:tabular-nums}
+.reader-sidebar-foot{display:flex;justify-content:space-between;padding:14px 7px 0;margin-top:10px;border-top:1px solid #ffffff16;color:#8798bb;font-size:11px}
+.reader-main{min-width:0}
+.reader-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 4px 12px;color:#a9badb;font-size:12px}
+.reader-toolbar>div:first-child{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.reader-book-label{color:#80eaff;letter-spacing:.12em;font-weight:800;font-size:10px}
+.reader-page-count{color:#c5d2eb}
+.reader-progress{height:4px;width:120px;background:#ffffff17;border-radius:20px;overflow:hidden}
+.reader-progress span,.reader-nav-track i{display:block;height:100%;background:linear-gradient(90deg,#5eeaff,#a58bff,#ff83d4);border-radius:20px}
+.reader-paper{position:relative;min-height:650px;display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(152,178,255,.32);border-radius:17px;background:linear-gradient(145deg,#fbfdff 0%,#f3f6ff 100%);color:#17243c;box-shadow:0 22px 70px #02061788,0 0 38px #6d79ff12}
+.reader-paper:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background:linear-gradient(90deg,transparent 0,transparent 97%,#c8d4e9 97%,#c8d4e9 97.2%,transparent 97.2%)}
+.reader-paper-top{display:flex;justify-content:space-between;align-items:center;padding:18px 38px;border-bottom:1px solid #dbe3f1;color:#60708b;font-size:11px;letter-spacing:.06em}
+.reader-paper-top span:last-child{font-weight:800;color:#697b9d}
+.reader-paper-content{position:relative;z-index:1;flex:1;padding:38px clamp(24px,5vw,68px) 52px;font-size:16px;line-height:1.95}
+.reader-paper-content h2{font-size:clamp(25px,3vw,34px);line-height:1.25;letter-spacing:-.035em;color:#182744;margin:8px 0 22px}
+.reader-paper-content h3{font-size:20px;color:#263b61}
+.reader-paper-content p{color:#33435e;line-height:2;margin:0 0 20px}
+.reader-paper-content li{color:#33435e;line-height:1.85;margin:8px 0}
+.reader-paper-content .concept-kicker{color:#586c9b;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.reader-paper-content .concept-copy{font-size:17px;line-height:2.05;max-width:850px}
+.reader-paper-content .deep-dive-card,.reader-paper-content .coach-card,.reader-paper-content .case-card{background:#eaf1ff;border:1px solid #d5e0f4;border-radius:14px;padding:22px;color:#273956}
+.reader-paper-content .deep-dive-application{background:#e0f7f6;border-right:3px solid #13a8a8;border-radius:8px;padding:14px 18px;margin-top:20px}
+.reader-paper-content .unit-figure{background:#edf3ff;border:1px solid #dce5f5;border-radius:14px;padding:16px}
+.reader-paper-content .unit-figure figcaption{color:#25395e;font-weight:800;margin-bottom:10px}
+.reader-paper-content .unit-figure small{color:#657694}
+.reader-paper-content .callout,.reader-paper-content .prereq{background:#edf2ff;border-color:#d8e2f5;color:#344765}
+.reader-paper-content .reference-list a{color:#315bb3}
+.reader-paper-footer{display:flex;align-items:center;justify-content:space-between;padding:14px 38px;border-top:1px solid #dbe3f1;color:#8794aa;font-size:9px;letter-spacing:.06em}
+.reader-paper-footer b{font-size:12px;color:#61749a}
+.reader-navigation{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px}
+.reader-navigation button{border-radius:12px;min-height:44px}
+.reader-nav-center{display:flex;align-items:center;gap:10px;color:#9eafd0;font-size:11px;white-space:nowrap}
+.reader-nav-track{display:block;width:78px;height:4px;border-radius:10px;background:#ffffff20;overflow:hidden}
+.reader-nav-track i{display:block}
+.reader-bottom-actions{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+@media(max-width:900px){
+ .reader-shell{grid-template-columns:1fr;gap:12px}
+ .reader-sidebar{position:relative;top:auto;max-height:none;padding:10px 12px}
+ .reader-sidebar-title{padding-bottom:8px}
+ .reader-toc{display:flex;overflow-x:auto;gap:6px;padding:9px 0 3px;scrollbar-width:thin}
+ .reader-toc-item{flex:0 0 auto;width:auto;max-width:210px;padding:8px 10px;white-space:nowrap}
+ .reader-sidebar-foot{display:none}
+ .reader-paper{min-height:560px}
+}
+@media(max-width:560px){
+ #lesson.view{padding-left:10px;padding-right:10px}
+ .reader-paper{min-height:0;border-radius:13px}
+ .reader-paper-top{padding:12px 16px}
+ .reader-paper-content{padding:24px 19px 32px;font-size:15px;line-height:1.85}
+ .reader-paper-content .concept-copy{font-size:16px}
+ .reader-paper-footer{padding:11px 16px}
+ .reader-navigation{gap:8px}
+ .reader-navigation button{padding:9px 11px;font-size:12px;min-height:42px}
+ .reader-nav-center{display:none}
+ .reader-bottom-actions{flex-wrap:wrap}
+ .reader-bottom-actions button{font-size:12px}
+}
+@media print{
+ body{background:#fff!important;color:#111!important}
+ .reader-sidebar,.reader-toolbar,.reader-navigation,.reader-bottom-actions,.back{display:none!important}
+ .reader-shell{display:block}
+ .reader-paper{box-shadow:none;border:0;border-radius:0;background:#fff;min-height:0;break-after:page}
+ .reader-paper-content{padding:18mm;color:#111}
+ .reader-paper-content p,.reader-paper-content li{color:#222}
+}
+
 </style>
 <script>
 (function(){
@@ -626,7 +706,18 @@ function renderLesson(u){
 }
 function renderLessonSlide(){
  const total=lessonSlides.length,slide=lessonSlides[lessonSlideIndex],pct=Math.round((lessonSlideIndex+1)/total*100),last=lessonSlideIndex===total-1,c=courses.find(x=>x.id===state.last),hasNext=c&&state.lastUnit<c.units.length-1;
- document.getElementById('lesson-content').innerHTML='<div class="slide-top"><span>עמוד '+(lessonSlideIndex+1)+' / '+total+'</span><span>'+pct+'% מהשיעור</span></div><div class="slide-progress"><span style="width:'+pct+'%"></span></div><section class="lesson-slide kind-'+slide.kind+'">'+slide.html+'</section><div class="slide-nav"><button class="secondary" id="slide-prev" '+(lessonSlideIndex===0?'disabled':'')+'>→ הקודם</button><button class="primary" id="slide-next">'+(last?(hasNext?'לנושא הבא ←':'סיום השיעור'):'העמוד הבא ←')+'</button></div><div class="slide-optional"><button class="quiet" id="slide-back">חזרה לרשימת הנושאים</button>'+(last&&currentUnit?.questions?.length?'<button class="secondary" id="slide-quiz">תרגול קצר (רשות)</button>':'')+'</div>';
+ const toc=lessonSlides.map((item,i)=>'<button class="reader-toc-item '+(i===lessonSlideIndex?'active':'')+'" data-page="'+i+'" aria-current="'+(i===lessonSlideIndex?'page':'false')+'"><span class="reader-toc-number">'+String(i+1).padStart(2,'0')+'</span><span>'+escHTML(item.title)+'</span></button>').join('');
+ document.getElementById('lesson-content').innerHTML=
+ '<div class="reader-shell">'+
+  '<aside class="reader-sidebar"><div class="reader-sidebar-title"><span class="reader-live-dot"></span> תוכן העניינים</div><div class="reader-toc">'+toc+'</div><div class="reader-sidebar-foot"><span>'+total+' עמודים</span><span>'+pct+'% הושלמו</span></div></aside>'+
+  '<div class="reader-main">'+
+   '<div class="reader-toolbar"><div><span class="reader-book-label">HYBRID COACH ACADEMY</span><span class="reader-page-count">עמוד '+(lessonSlideIndex+1)+' מתוך '+total+'</span></div><div class="reader-progress"><span style="width:'+pct+'%"></span></div></div>'+
+   '<article class="reader-paper kind-'+slide.kind+'"><div class="reader-paper-top"><span>'+escHTML(slide.title)+'</span><span>'+String(lessonSlideIndex+1).padStart(2,'0')+'</span></div><div class="reader-paper-content">'+slide.html+'</div><div class="reader-paper-footer"><span>HYBRID COACH ACADEMY · ספריית הלימוד המקצועית</span><b>'+String(lessonSlideIndex+1).padStart(2,'0')+'</b></div></article>'+
+   '<div class="reader-navigation"><button class="secondary" id="slide-prev" '+(lessonSlideIndex===0?'disabled':'')+'>→ העמוד הקודם</button><div class="reader-nav-center"><span>'+pct+'% מהפרק</span><span class="reader-nav-track"><i style="width:'+pct+'%"></i></span></div><button class="primary" id="slide-next">'+(last?(hasNext?'המשך לנושא הבא ←':'סיום היחידה'):'העמוד הבא ←')+'</button></div>'+
+   '<div class="reader-bottom-actions"><button class="quiet" id="slide-back">חזרה לתוכן הקורס</button>'+(last&&currentUnit?.questions?.length?'<button class="secondary" id="slide-quiz">תרגול ידע קצר (רשות)</button>':'')+'</div>'+
+  '</div>'+
+ '</div>';
+ document.querySelectorAll('.reader-toc-item').forEach(btn=>btn.addEventListener('click',()=>{lessonSlideIndex=Number(btn.dataset.page);renderLessonSlide();}));
  document.getElementById('slide-prev')?.addEventListener('click',()=>{if(lessonSlideIndex>0){lessonSlideIndex--;renderLessonSlide();window.scrollTo({top:0,behavior:'smooth'})}});
  document.getElementById('slide-next')?.addEventListener('click',()=>{if(!last){lessonSlideIndex++;renderLessonSlide();window.scrollTo({top:0,behavior:'smooth'})}else if(hasNext)loadLesson(state.last,state.lastUnit+1);else openCourse(state.last)});
  document.getElementById('slide-back')?.addEventListener('click',()=>openCourse(state.last));
