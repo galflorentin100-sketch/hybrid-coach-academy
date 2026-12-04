@@ -1123,7 +1123,8 @@ if(host){
  const searchList=document.getElementById('anatomy-search-list');
  const refreshAnatomySuggestions=(query)=>{
   if(!searchList)return;searchList.innerHTML='';const q=(query||'').trim().toLowerCase();if(q.length<2)return;
-  const alias=anatomyAliases.find(([he])=>he===q||he.includes(q)||q.includes(he));
+  const findAnatomyAlias=q=>(q.length<3||q==='שריר'||q==='עצם')?null:anatomyAliases.find(([he])=>he===q||he.includes(q)||q.includes(he));
+  const alias=findAnatomyAlias(q);
   const term=alias?alias[1]:q;
   structureCatalog.filter(x=>(x.name||'').toLowerCase().includes(term)).slice(0,12).forEach(x=>{const option=document.createElement('option');option.value=x.name;searchList.appendChild(option)});
  };
