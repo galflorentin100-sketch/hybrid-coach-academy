@@ -46,3 +46,6 @@ Do not describe the current rig as a clinically accurate digital human or as a v
 - The lab is arranged as a persistent 3D viewport beside an independent information console. The page scrolls naturally while the 3D stage remains sticky, so there is no nested scroll area to fight with.
 - On narrow screens the model occupies a compact sticky top viewport while the rest of the page scrolls normally. The advanced joint sliders and exercise analysis remain collapsed until requested.
 - The curated anatomy profile library now contains 67 profiles. Other structures display only available source metadata; no origin, insertion or innervation is invented for uncurated meshes.
+
+- The anatomy console is now split into two focused modes: **מבנה אנטומי** and **ניתוח תנועה**. The 3D model remains mounted and visible while the user switches modes; the movement view exposes a focused joint-motion demo with a scrub control, while advanced joint sliders and exercise breakdown stay collapsed until requested.
+- On mobile, the structure/motion tabs sit below the sticky search/filter row to avoid overlapping controls.
