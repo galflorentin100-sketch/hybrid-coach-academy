@@ -894,6 +894,87 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .anatomy-stage-dock{height:34svh!important;min-height:205px!important}
 }
 
+
+/* ACCESSIBILITY + SIMPLE READER + USABLE ANATOMY LAB — Dec 2026 */
+.reader-paper-content .deep-dive-card,
+.reader-paper-content .coach-card,
+.reader-paper-content .case-card,
+.reader-paper-content .callout,
+.reader-paper-content .prereq,
+.reader-paper-content .unit-figure{
+  background:#fff!important;
+  color:#292640!important;
+  border:1px solid #ded8ed!important;
+  box-shadow:0 5px 18px rgba(65,48,105,.06)!important;
+}
+.reader-paper-content .deep-dive-card *,
+.reader-paper-content .coach-card *,
+.reader-paper-content .case-card *,
+.reader-paper-content .callout *,
+.reader-paper-content .prereq *,
+.reader-paper-content .unit-figure *{color:#37334f!important}
+.reader-paper-content .deep-dive-application{background:#eaf8f3!important;color:#244b43!important;border-right-color:#18a889!important}
+.reader-paper-content .deep-dive-application *{color:#244b43!important}
+.reader-paper-content .concept-kicker,.reader-paper-content .unit-figure small{color:#625b79!important}
+.reader-paper-content a{color:#5140a0!important;text-decoration:underline;text-underline-offset:3px}
+.reader-paper-content strong,.reader-paper-content b{color:#292344}
+.reader-paper-content h3{color:#493477!important}
+.reader-paper-content .unit-figure figcaption{color:#302747!important}
+.reader-sidebar,.reader-sidebar *{text-shadow:none}
+.reader-toc-item{color:#45405e!important}
+.reader-toc-item.active{color:#30224f!important}
+.reader-toolbar,.reader-page-count{color:#514c69!important}
+.reader-paper-top,.reader-paper-footer{color:#5e5874!important}
+.reader-paper-footer b{color:#493477!important}
+.reader-paper-content{overflow-wrap:anywhere;word-break:normal}
+.reader-paper-content p,.reader-paper-content li{color:#34334d!important}
+.reader-paper-content h2{color:#282344!important}
+.reader-paper-content .concept-copy{color:#34334d!important}
+
+/* No nested scrolling on the anatomy screen: let the document scroll naturally. */
+#anatomy.view.active{height:auto!important;max-height:none!important;min-height:calc(100svh - 70px);display:block!important;overflow:visible!important;padding-bottom:28px}
+#anatomy.view.active>.back{margin:8px 0}
+.anatomy-workspace{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr)!important;align-items:start!important;overflow:visible!important;height:auto!important;min-height:0!important}
+.anatomy-stage-dock{position:sticky!important;top:12px!important;height:min(76svh,720px)!important;min-height:360px!important;max-height:720px!important;z-index:3}
+.anatomy-console{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;padding:4px 4px 30px!important}
+.anatomy-console .anatomy-tools{position:sticky;top:8px;z-index:6}
+.anatomy-mode-switch{position:sticky;top:64px;z-index:5}
+#anatomy-motion-panel .motion-lab{margin-top:0}
+#anatomy-motion-panel .motion-actions{align-items:center}
+#anatomy-motion-panel #movement-select{width:100%;min-width:0!important;max-width:100%;color:#302b4b!important;background:#fff!important;border:1px solid #cfc6e4!important}
+#anatomy-motion-panel .motion-readout{background:#fff!important;border:1px solid #dcd5ec!important;color:#302b4b!important;line-height:1.7}
+#anatomy-motion-panel .motion-readout p{color:#45405e!important}
+#anatomy-motion-panel .motion-readout b{color:#4f378e!important}
+#anatomy-motion-panel .joint-control{background:#fff!important;border:1px solid #ded8ed!important}
+#anatomy-motion-panel .joint-control small{color:#625d77!important}
+#anatomy-motion-panel .joint-control label{color:#302b4b!important}
+#anatomy-motion-panel .motion-stage{background:linear-gradient(145deg,#f2efff,#e7fbff)!important;border-color:#d5cbed!important}
+#anatomy-stage-slot .anatomy-stage{touch-action:pan-y!important}
+.anatomy-stage-dock .anatomy-stage canvas{touch-action:pan-y!important}
+@media(max-width:820px){
+ #anatomy.view.active{min-height:0;padding-bottom:36px}
+ .anatomy-workspace{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ .anatomy-stage-dock{position:sticky!important;top:6px!important;height:42svh!important;min-height:250px!important;max-height:390px!important}
+ .anatomy-console{overflow:visible!important;height:auto!important;max-height:none!important;padding:0 2px 28px!important}
+ .anatomy-console .anatomy-tools{position:relative!important;top:auto!important;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px}
+ .anatomy-mode-switch{position:sticky;top:4px;z-index:7;background:#fff!important;border-color:#ddd5ed!important}
+ .anatomy-mode-switch button{color:#514080!important;background:#f8f6ff!important}
+ .anatomy-mode-switch button[aria-selected="true"]{background:linear-gradient(110deg,#dffaff,#eee6ff,#ffe8f4)!important;color:#35265b!important}
+ .anatomy-info{margin-top:10px}
+ #anatomy-motion-panel .motion-stage{height:270px}
+ #anatomy-motion-panel .motion-controls{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+ .reader-paper-content{font-size:16px!important;line-height:1.9!important;padding:24px 18px 32px!important}
+ .reader-paper-content h2{font-size:24px!important}
+ .reader-paper-content h3{font-size:19px!important}
+ .reader-paper-content .deep-dive-card,.reader-paper-content .coach-card,.reader-paper-content .case-card,.reader-paper-content .callout,.reader-paper-content .prereq,.reader-paper-content .unit-figure{padding:15px!important}
+ .anatomy-stage-dock{height:38svh!important;min-height:230px!important;max-height:330px!important}
+ .anatomy-mode-switch{top:2px}
+ #anatomy-motion-panel .motion-actions{display:flex;flex-wrap:wrap}
+ #anatomy-motion-panel .motion-actions select{width:100%}
+}
+
 </style>
 <script>
 (function(){
@@ -1401,9 +1482,13 @@ if(host){
   document.getElementById('exercise-analyze').addEventListener('click',showExerciseAnalysis);
   document.getElementById('exercise-select').addEventListener('change',showExerciseAnalysis);
   function showMovementAnalysis(){
-   const id=document.getElementById('movement-select').value,d=movementData[id];if(!d)return;
+   const select=document.getElementById('movement-select');
+   const panel=document.getElementById('biomech-panel');
+   if(!select||!panel){console.warn('Movement analysis UI is not available');return}
+   const id=select.value,d=movementData[id];
+   if(!d){panel.innerHTML='<b>לא נמצאו נתוני ניתוח לתנועה שנבחרה.</b>';return}
    const rows=[['מפרק',d.joint],['מישור',d.plane],['ציר',d.axis],['הגדרת התנועה',d.action],['אגוניסטים',d.agonist],['סינרגיסטים / מסייעים',d.synergist],['אנטגוניסטים',d.antagonist],['מייצבים',d.stabilizer],['קונצנטרי',d.concentric],['אקסצנטרי',d.eccentric],['איזומטרי',d.isometric],['מומנט וזרוע מומנט',d.moment],['יחסי אורך–מתח',d.length],['אי־ספיקה אקטיבית',d.active],['אי־ספיקה פסיבית',d.passive],['יישום למאמן',d.cues],['דיוק והסתייגויות',d.caution]];
-   document.getElementById('biomech-panel').innerHTML='<h3>'+d.title+'</h3>'+rows.map(x=>'<p><b>'+x[0]+':</b> '+x[1]+'</p>').join('');
+   panel.innerHTML='<h3>'+d.title+'</h3>'+rows.filter(x=>x[1]).map(x=>'<p><b>'+x[0]+':</b> '+x[1]+'</p>').join('');
   }
   window.showMovementAnalysis=showMovementAnalysis;
   document.getElementById('movement-select').addEventListener('change',showMovementAnalysis);
