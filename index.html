@@ -748,6 +748,92 @@ select option{background:#fff;color:#24223d}
 .course-item:hover{transform:translateY(-2px);border-color:var(--course-accent)!important;box-shadow:0 12px 30px color-mix(in srgb,var(--course-accent),transparent 82%)!important}
 @media(max-width:560px){.course-item{padding:14px 14px 14px 12px;gap:8px}.course-item-copy b{font-size:14px}.course-item-copy small{font-size:11px}}
 
+
+/* READABILITY + BRIGHT SPECTRUM REDESIGN */
+:root{
+ color-scheme:light;
+ --bg:#f7f5ff;--panel:#ffffff;--panel2:#fff8fc;--line:#e3def0;
+ --text:#28233f;--muted:#56536f;
+ --cyan:#078b9d;--blue:#526ee8;--lime:#299b78;
+ --pink:#d94e9e;--violet:#7952d5;--amber:#bd7417;
+}
+html{background:#f7f5ff}
+body{
+ color:#28233f!important;
+ background:
+ radial-gradient(ellipse at 8% 0%,#ffe4f1 0,transparent 34%),
+ radial-gradient(ellipse at 92% 7%,#dff8ff 0,transparent 32%),
+ radial-gradient(ellipse at 75% 88%,#eee5ff 0,transparent 35%),
+ #f7f5ff!important;
+}
+.shell{max-width:1240px}
+.top{border-color:#e3def0}
+.brand{color:#28233f!important}
+.brand span{color:#7952d5!important}
+.mark{color:#fff!important;border:0;background:linear-gradient(135deg,#18b9bd,#7860e8 55%,#ed73b2);box-shadow:0 6px 18px #8665d544}
+.eyebrow{color:#6746ad!important;font-weight:800;letter-spacing:.12em}
+.hero{padding-top:34px}
+.hero h1{color:#28233f!important}
+.hero .neon-text{background:linear-gradient(90deg,#3976dc,#8857d9 46%,#df5da4 82%,#e79a45);-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important}
+.hero p,.hero-copy p{color:#45415f!important;font-size:clamp(15px,1.35vw,18px);line-height:1.8;font-weight:550;max-width:690px}
+.hero-tags span{color:#50446f!important;background:#fff!important;border:1px solid #ded5f2!important;box-shadow:0 4px 12px #7760a411}
+.hero-visual{background:linear-gradient(145deg,#e8faff 0%,#f1eaff 52%,#ffeaf4 100%)!important;border:1px solid #ded6f1!important;box-shadow:0 20px 55px #6d55a51c!important}
+.hero-grid{opacity:.3!important}
+.hero-orbit{border-color:#8064d655!important}
+.hero-data,.hero-caption,.home-model-credit{color:#383052!important;background:#ffffffdf!important;border:1px solid #dcd3ef!important;text-shadow:none!important;box-shadow:0 4px 14px #6e5b9917}
+.holo-chip{color:#3b315b!important;background:#fff!important;border:1px solid #d7c9f0!important;box-shadow:0 8px 22px #7961aa25!important}
+.holo-chip-a span{background:#1db9ad!important}
+.mode{background:linear-gradient(145deg,#fff 0%,#f5f0ff 60%,#fff1f7 100%)!important;border:1px solid #ded7ee!important;box-shadow:0 10px 28px #67538d14!important;color:#28233f!important}
+.mode:nth-child(2){background:linear-gradient(145deg,#fff,#eefaff 75%,#f3f0ff)!important}
+.mode:nth-child(3){background:linear-gradient(145deg,#fff,#f0fff9 60%,#fff2f7)!important}
+.mode h2{color:#292442!important}
+.mode p,.mode small{color:#514d69!important;font-size:14px!important;line-height:1.65}
+.mode .glyph{color:#8055d8!important}
+.mode:nth-child(2) .glyph{color:#138fa5!important}
+.mode:nth-child(3) .glyph{color:#d04c96!important}
+.mode:after{border-color:#a88cdb33!important;box-shadow:0 0 0 18px #a88cdb0b,0 0 0 36px #a88cdb08!important}
+.panel,.metric,.resume,.item,.anatomy-info,.motion-readout,.joint-control{
+ background:#fff!important;color:#292442!important;border-color:#e1dbee!important;
+ box-shadow:0 6px 20px #6c58920c;
+}
+.panel p,.panel small,.metric span,.resume .muted,.item small,.note,.muted,.crumb{
+ color:#56536f!important;
+}
+.section-head h2{color:#302947!important}
+.primary{background:linear-gradient(110deg,#596fe9,#a15bd2 62%,#e46ba6)!important;color:#fff!important;border:0!important;box-shadow:0 5px 14px #8b63d52c}
+.secondary{background:#f0eaff!important;color:#513b91!important;border:1px solid #d7c8f1!important}
+.quiet{background:#fff!important;color:#51446f!important;border:1px solid #ddd5ec!important}
+.quick-nav button{background:#fff!important;color:#44385f!important;border-color:#ded6ee!important}
+.quick-nav .lab-link{background:#f7efff!important;color:#7148b7!important;border-color:#cbb8ec!important}
+.item{background:linear-gradient(110deg,#fff,#faf7ff)!important}
+.item b,.item strong{color:#2d2748!important}
+.tag{background:#f4efff!important;color:#6244a7!important;border-color:#d9c9f2!important}
+.eyebrow,.hero-caption,.home-model-credit{font-weight:750}
+.hero-caption{font-size:12px!important;letter-spacing:.12em;padding:8px 12px!important;border-radius:99px!important}
+#anatomy .anatomy-stage,.motion-stage{background:radial-gradient(ellipse at 50% 35%,#effbff 0,#e9e5fa 62%,#f8eefa 100%)!important;border-color:#d9d0eb!important}
+.anatomy-info,.motion-readout,.joint-control{background:#fff!important}
+.anatomy-profile .profile-row b{color:#332b50!important}
+.anatomy-profile .profile-row span,.anatomy-status,.joint-control small{color:#55516e!important}
+.anatomy-tools button,.motion-actions button{background:#f3effb!important;color:#514078!important;border-color:#ddd3ee!important}
+.anatomy-tools input,.anatomy-tools select,.motion-actions select,.exam-controls select{background:#fff!important;color:#302947!important;border-color:#dcd4eb!important}
+.lesson p,.lesson li{color:#39354f!important}
+.feedback.correct{background:#e4f8ee!important;color:#176746!important}
+.feedback.wrong{background:#fff0f2!important;color:#9e3450!important}
+.reader-ribbon{background:linear-gradient(105deg,#fff,#f4efff 45%,#eafaff 78%,#fff0f7)!important}
+.reader-ribbon-status,.reader-ribbon-brand small{color:#514b6b!important}
+.reader-ribbon-tools button{color:#514078!important;background:#fff!important}
+.reader-toc-item{color:#45415f!important}
+.reader-sidebar-title{color:#302947!important}
+.course-item-copy small{color:#48445f!important;font-size:13px!important}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8860dc!important;outline-offset:3px}
+@media(max-width:620px){
+ .hero{padding-top:24px}
+ .hero p,.hero-copy p{font-size:14px;line-height:1.7}
+ .hero-caption{font-size:10px!important;letter-spacing:.06em}
+ .mode p,.mode small{font-size:12px!important}
+ .course-item-copy small{font-size:12px!important}
+}
+
 </style>
 <script>
 (function(){
