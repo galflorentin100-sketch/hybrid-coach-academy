@@ -19,3 +19,9 @@ Upstream model documentation and limitations: https://github.com/Charleeh/ecorch
 - The searchable 634-entry structure catalog is mirrored at `content/anatomy-structures.json` from `model/ecorche.structures.json` in the same pinned upstream revision.
 - Catalog fields include structure name, layer, side, source and FMA identifier where supplied. The catalog is attribution data, not a complete origin/insertion/innervation reference.
 - The upstream project and catalog are distributed under CC BY-SA 4.0; attribution and share-alike requirements apply to adapted material.
+
+
+## Required attribution text
+Écorché (github.com/Charleeh/ecorche), CC BY-SA 4.0. Based on BodyParts3D, © The Database Center for Life Science, CC BY 4.0, and Z-Anatomy by Gauthier Kervyn, CC BY-SA 4.0.
+
+Source datasets: [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/) and [Z-Anatomy](https://www.z-anatomy.com/). FMA identifiers refer to the [Foundational Model of Anatomy](https://bioportal.bioontology.org/ontologies/FMA).
