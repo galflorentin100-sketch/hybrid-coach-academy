@@ -96,6 +96,25 @@ for course_id, filename in course_files.items():
             if not question.get("e"):
                 errors.append(f"{filename}/{unit_id}: missing explanation for {question.get('id')}")
 
+catalog_path = CONTENT / "anatomy-structures.json"
+if not catalog_path.exists():
+    errors.append("Missing 634-structure anatomy catalog")
+else:
+    try:
+        catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+        if len(catalog) != 634:
+            errors.append(f"Anatomy catalog should contain 634 structures, found {len(catalog)}")
+        names = [x.get("name") for x in catalog]
+        if len(names) != len(set(names)):
+            errors.append("Anatomy catalog contains duplicate structure names")
+        for item in catalog:
+            for field in ("name", "layer", "side", "source", "fma"):
+                if not item.get(field):
+                    errors.append(f"Anatomy catalog entry missing {field}: {item.get('name')}")
+                    break
+    except Exception as exc:
+        errors.append(f"Invalid anatomy structure catalog: {exc}")
+
 # Syntax-check every inline script with the Node version on the GitHub runner.
 scripts = re.findall(r"<script\b([^>]*)>([\s\S]*?)</script\s*>", html, flags=re.I)
 checked = 0
