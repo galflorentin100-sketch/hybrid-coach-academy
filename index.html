@@ -732,7 +732,19 @@ if(host){
  window.motionStep=direction=>{window.motionStop();playbackPhase=(playbackPhase+(direction/8)+1)%1;applySquatPhase(playbackPhase)};
  document.getElementById('motion-speed')?.addEventListener('change',()=>{if(playbackFrame!==null)window.motionPlay()});
  window.motionReset=()=>{playbackPhase=0;window.motionPreset('neutral')};
- const search=document.getElementById('anatomy-search');search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();if(!q){if(status)status.textContent='מודל Écorché · 634 מבנים נפרדים';return}const found=meshes.find(m=>(m.userData.name||m.name||'').toLowerCase().includes(q));if(found){window.anatomyLayer('both');showPick(found);const box=new THREE.Box3().setFromObject(found),center=box.getCenter(new THREE.Vector3());controls.target.copy(center);camera.position.copy(center.clone().add(new THREE.Vector3(.6,.25,1.2)));}else if(status){status.textContent='לא נמצאה התאמה. נסה שם באנגלית או חלק משם המבנה.'}});
+ const search=document.getElementById('anatomy-search');
+ const anatomyAliases=[
+  ['שריר החזה הגדול','pectoralis major'],['חזה גדול','pectoralis major'],['חזה קטן','pectoralis minor'],['רחב גבי','latissimus dorsi'],['דלתא','deltoid'],['דו ראשי','biceps brachii'],['בייספס','biceps brachii'],['תלת ראשי','triceps brachii'],['טרייספס','triceps brachii'],['ארבע ראשי','quadriceps'],['ישר ירכי','rectus femoris'],['עכוז גדול','gluteus maximus'],['עכוז תיכון','gluteus medius'],['תאומים','gastrocnemius'],['סולאוס','soleus'],['טיביאליס קדמי','tibialis anterior'],['המסטרינג','biceps femoris'],['מסטרינג','biceps femoris'],['מקרבים','adductor'],['מסובבי כתף','rotator cuff'],['עגול גדול','teres major'],['טרפז','trapezius'],['מעוינים','rhomboid'],['מסור קדמי','serratus anterior'],['זוקפי הגב','erector spinae'],['ישר בטני','rectus abdominis'],['שכמה','scapula'],['עצם הבריח','clavicle'],['בריח','clavicle'],['עצם הזרוע','humerus'],['ירך','femur'],['שוקה','tibia'],['שוקית','fibula'],['פיקת הברך','patella'],['אגן','pelvis'],['צלע','rib'],['חוליה','vertebra'],['חישור','radius'],['גומד','ulna']
+ ];
+ search.addEventListener('input',()=>{
+  const q=search.value.trim().toLowerCase();
+  if(!q){if(status)status.textContent='מודל Écorché · 634 מבנים נפרדים';return}
+  const alias=anatomyAliases.find(([he])=>he===q||he.includes(q)||q.includes(he));
+  const terms=[q,...(alias?[alias[1]]:[])];
+  const found=meshes.find(m=>{const name=(m.userData.name||m.name||'').toLowerCase();return terms.some(term=>name.includes(term))});
+  if(found){window.anatomyLayer('both');showPick(found);const box=new THREE.Box3().setFromObject(found),center=box.getCenter(new THREE.Vector3());controls.target.copy(center);camera.position.copy(center.clone().add(new THREE.Vector3(.6,.25,1.2)));}
+  else if(status){status.textContent='לא נמצאה התאמה. נסה שם בעברית או באנגלית, למשל "חזה גדול" או "pectoralis major".'}
+ });
 }
 
 }catch(moduleError){
