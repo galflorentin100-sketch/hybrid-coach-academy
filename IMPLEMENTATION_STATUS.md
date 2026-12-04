@@ -94,4 +94,6 @@
 - Added an esm.sh-first, Skypack-second Three.js module fallback and pinned the Écorché model to upstream commit 320805e06aee51e2e6f6b22533eb2a59d43f2d4d.
 - Added a static release validator and made GitHub Pages deployment depend on it. The first run exposed a duplicate `showMovementAnalysis` declaration in the module script, which has been removed; the next validation run must confirm the repair.
 
-- Added 14 advanced deep-dive slides with mechanisms and coaching applications across internal systems, athletic capacities and sports nutrition. These are the first depth pass; the base sections across the other courses still average roughly 30 words each and must be expanded before the product can credibly claim academy-level depth.
+- Added one advanced deep-dive slide to every learning unit: 95 slides total, each pairing a mechanism or applied concept with a coaching application. The original concept sections still average roughly 30 words each, so further expansion, diagrams, source-level review and more varied assessment types remain necessary before the product can credibly claim academy-level depth.
+
+- Release validation now requires every unit to include a complete deep-dive teaching slide with a coaching application.
