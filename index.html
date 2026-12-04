@@ -370,6 +370,51 @@ button:not(.mode):not(.primary):hover{
  *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+
+/* SPECTRUM FINISH — high-energy visuals with calm, obvious interaction */
+:root{--cyan:#55f4ff;--violet:#a78bff;--pink:#ff79cf;--mint:#8dffd0;--amber:#ffc46b}
+::selection{background:rgba(167,139,255,.42);color:#fff}
+button,select,input,.mode,.panel,.metric,.anatomy-info,.motion-readout{transition:background .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease}
+.hero h1{ text-wrap:balance; text-shadow:0 0 34px rgba(110,132,255,.16)}
+.hero-visual{position:relative;isolation:isolate;overflow:hidden}
+.hero-visual:before{content:"";position:absolute;inset:-35%;z-index:-1;pointer-events:none;background:conic-gradient(from 30deg,transparent 0 18%,rgba(81,243,255,.10) 25%,transparent 34%,rgba(255,110,199,.10) 52%,transparent 64%,rgba(183,123,255,.12) 78%,transparent 90%);filter:blur(28px);animation:spectrum-drift 18s linear infinite}
+@keyframes spectrum-drift{to{transform:rotate(360deg)}}
+.mode{position:relative;isolation:isolate;overflow:hidden;min-height:156px;border-radius:22px}
+.mode:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.65;background:radial-gradient(circle at 100% 0%,color-mix(in srgb,var(--mode-accent),transparent 76%),transparent 54%)}
+.mode .glyph{display:grid;place-items:center;width:54px;height:54px;border-radius:17px;background:linear-gradient(145deg,color-mix(in srgb,var(--mode-accent),transparent 82%),rgba(255,255,255,.035));border:1px solid color-mix(in srgb,var(--mode-accent),transparent 55%);box-shadow:inset 0 0 20px color-mix(in srgb,var(--mode-accent),transparent 88%),0 0 22px color-mix(in srgb,var(--mode-accent),transparent 87%)}
+.mode h2{letter-spacing:-.025em}
+.mode p{color:#c4d2eb}
+.panel,.metric,.anatomy-info,.motion-readout,.deep-dive-card{backdrop-filter:blur(14px)}
+.anatomy-stage-dock{border-radius:26px;padding:7px}
+.anatomy-console .anatomy-tools{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) auto;align-items:center}
+.anatomy-console .anatomy-tools input,.anatomy-console .anatomy-tools select,.anatomy-console .anatomy-tools button{min-width:0;width:100%;border-radius:12px}
+.anatomy-console .anatomy-info{border:1px solid rgba(167,139,255,.26);border-radius:18px;background:linear-gradient(140deg,rgba(22,32,68,.88),rgba(10,18,39,.94))}
+.anatomy-profile h4{color:#82f5ff}
+.motion-stage{border-color:rgba(81,243,255,.3);background:radial-gradient(ellipse at 50% 35%,rgba(91,118,255,.24),transparent 58%),radial-gradient(ellipse at 50% 85%,rgba(255,105,201,.12),transparent 55%),#081328;box-shadow:inset 0 0 35px rgba(81,243,255,.07)}
+.motion-readout{border-color:rgba(81,243,255,.25);background:linear-gradient(120deg,rgba(13,35,59,.92),rgba(29,20,59,.9))}
+.lab-advanced>summary{color:#e4d9ff}
+.lab-advanced[open]{border-color:rgba(183,123,255,.4);box-shadow:0 0 24px rgba(183,123,255,.08)}
+.anatomy-console .motion-actions select,.anatomy-console .motion-actions button{border-radius:12px}
+button.primary:hover,.primary:hover{transform:translateY(-2px);filter:saturate(1.15);box-shadow:0 12px 30px rgba(68,119,255,.35),0 0 24px rgba(81,243,255,.15)}
+button:active,.mode:active{transform:scale(.985)}
+:focus-visible{outline:2px solid #7df5ff!important;outline-offset:3px}
+@media(max-width:820px){
+ .anatomy-console .anatomy-tools{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr) auto}
+ .anatomy-stage-dock{border-radius:20px;box-shadow:0 10px 36px #0008,0 0 28px rgba(81,243,255,.13)}
+ .anatomy-console{border-color:rgba(167,139,255,.22);background:rgba(6,12,28,.72);backdrop-filter:blur(12px)}
+ .mode{min-height:132px}
+}
+@media(max-width:480px){
+ .anatomy-console .anatomy-tools{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"search reset" "view layer"}
+ .anatomy-console .anatomy-tools input{grid-area:search;width:100%}
+ .anatomy-console .anatomy-tools button{grid-area:reset}
+ .anatomy-console .anatomy-tools select:first-of-type{grid-area:view}
+ .anatomy-console .anatomy-tools select:last-of-type{grid-area:layer}
+ .anatomy-console .anatomy-tools select{width:100%;font-size:12px}
+ .mode{min-height:116px}
+}
+@media(prefers-reduced-motion:reduce){.hero-visual:before{animation:none}}
+
 </style>
 <script>
 (function(){
