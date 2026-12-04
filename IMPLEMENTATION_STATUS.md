@@ -104,3 +104,6 @@
 - Mapped the previously uncovered pages 36–44 of the user's exercise-physiology PDF into a new lesson in the physiology pathway.
 - Physiology now contains 17 authored units; academy inventory is 96 units, 333 retrieval questions and 601 explanatory sections across 11 courses.
 - The new lesson distinguishes the uploaded course's foundational framing from more precise biochemical language and avoids presenting glycogen-store estimates as fixed values for every person.
+
+- Added a pinned, attributed 634-entry Écorché structure catalog (names, layers, sides and FMA IDs where supplied) with Hebrew/English search suggestions. The curated anatomical database now contains 55 profiles with origin, insertion, innervation, action and coaching notes; the remaining catalog structures show metadata only rather than guessed anatomy.
+- The same GLB is used for anatomy selection and kinematic controls. Articulation still uses heuristic pivot placement, not a validated skeletal rig or muscle deformation simulation; the UI now states this limitation explicitly.
