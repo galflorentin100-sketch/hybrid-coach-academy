@@ -140,6 +140,15 @@ if 'id="anatomy-stage"' not in html or html.count('id="anatomy-stage"') != 1:
 if "systems-core.json" not in html:
     errors.append("Human body systems course is not connected to the academy UI")
 
+if html.count('id="anatomy-stage"') != 1:
+    errors.append("Anatomy Lab must contain exactly one persistent 3D stage")
+if "function setAnatomyMode(mode)" not in html or 'data-anatomy-mode="structure"' not in html or 'data-anatomy-mode="motion"' not in html:
+    errors.append("Anatomy Lab structure/motion modes are not fully wired")
+if 'id="movement-demo-play"' not in html or 'id="movement-demo-scrub"' not in html:
+    errors.append("Interactive movement demonstration controls are missing")
+if "anatomy-stage-dock" not in html or "position:sticky" not in html:
+    errors.append("Persistent anatomy stage layout is missing")
+
 # Syntax-check every inline script with the Node version on the GitHub runner.
 scripts = re.findall(r"<script\b([^>]*)>([\s\S]*?)</script\s*>", html, flags=re.I)
 checked = 0
