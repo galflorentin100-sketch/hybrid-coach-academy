@@ -90,12 +90,12 @@ for course_id, filename in course_files.items():
                 errors.append(f"{filename}/{unit_id}: missing explanation for {question.get('id')}")
 
 # Syntax-check every inline script with the Node version on the GitHub runner.
-scripts = re.findall(r"<script\\b([^>]*)>([\\s\\S]*?)</script\\s*>", html, flags=re.I)
+scripts = re.findall(r"<script\b([^>]*)>([\s\S]*?)</script\s*>", html, flags=re.I)
 checked = 0
 for attrs, source in scripts:
-    if re.search(r"\\bsrc\\s*=", attrs, flags=re.I) or not source.strip():
+    if re.search(r"\bsrc\s*=", attrs, flags=re.I) or not source.strip():
         continue
-    is_module = re.search(r'type\\s*=\\s*["\\']module["\\']', attrs, flags=re.I)
+    is_module = re.search(r"""type\s*=\s*["']module["']""", attrs, flags=re.I)
     suffix = ".mjs" if is_module else ".js"
     with tempfile.NamedTemporaryFile("w", suffix=suffix, encoding="utf-8", delete=False) as handle:
         handle.write(source)
@@ -104,7 +104,7 @@ for attrs, source in scripts:
     temp_path.unlink(missing_ok=True)
     checked += 1
     if result.returncode:
-        errors.append(f"Inline {'module' if is_module else 'classic'} script syntax error:\\n{result.stderr.strip()}")
+        errors.append(f"Inline {'module' if is_module else 'classic'} script syntax error:\n{result.stderr.strip()}")
 
 if errors:
     print("ACADEMY VALIDATION FAILED")
