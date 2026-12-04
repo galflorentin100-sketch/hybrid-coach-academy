@@ -40,3 +40,9 @@ Do not describe the current rig as a clinically accurate digital human or as a v
 - Curated profiles: 55 structures with origin/landmarks, insertion, innervation, action, coaching application and caveats.
 - Uncurated structures expose catalog metadata only; no origin/insertion or innervation is fabricated.
 - The same GLB is animated by heuristic pivot groups. This is not a biomechanically validated rig and does not deform muscles or calculate force/moments.
+
+
+## 4 December 2026 — workspace refinement
+- The lab is arranged as a persistent 3D viewport beside an independent information console. The console scrolls internally so the model remains visible while searching structures, reviewing profiles or changing movement analysis.
+- On narrow screens the model occupies a compact sticky top viewport and the information console scrolls separately. The advanced joint sliders and exercise analysis remain collapsed until requested.
+- The curated anatomy profile library now contains 67 profiles. Other structures display only available source metadata; no origin, insertion or innervation is invented for uncurated meshes.
