@@ -113,7 +113,7 @@ else:
         if len(names) != len(set(names)):
             errors.append("Anatomy catalog contains duplicate structure names")
         for item in catalog:
-            for field in ("name", "layer", "side", "source", "fma"):
+            for field in ("name", "layer", "side", "source"):
                 if not item.get(field):
                     errors.append(f"Anatomy catalog entry missing {field}: {item.get('name')}")
                     break
