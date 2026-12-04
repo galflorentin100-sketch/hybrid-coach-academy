@@ -1,7 +1,7 @@
 # Motion Lab — current scope and next build
 
 ## Current implementation
-- The anatomy viewer and kinematics controls use the **same Écorché GLB model, Three.js scene, renderer and camera**. There is one anatomical model, not a second mannequin or duplicate motion model.
+- The Anatomy Lab anatomy viewer and kinematics controls use the **same Écorché GLB model, Three.js scene, renderer and camera**. The home hero preview uses a separate model-viewer instance of the same pinned asset. There is one anatomical model, not a second mannequin or duplicate motion model.
 - The 634 named meshes are grouped heuristically under approximate shoulder, elbow, wrist, hip, knee, ankle and trunk pivots. The pivots are calculated from the model's bounding box and mesh positions.
 - The same model can be rotated, zoomed, searched, selected and viewed from front, side or posterior directions. Muscle/skeleton visibility can be filtered.
 - The selector now contains 31 movement analyses covering shoulder actions, scapular rotation/protraction/retraction, elbow/forearm/wrist, hip/knee/ankle, pelvic tilt, trunk flexion/extension/rotation and foot pronation/supination/inversion/eversion. Presets include neutral standing, squat, lunge and overhead reach.
@@ -25,3 +25,11 @@
 
 ## Release gate
 Do not describe the current rig as a clinically accurate digital human or as a validated biomechanical simulation. Verify model loading, touch interaction, accessibility, browser compatibility, performance and all motion limits on physical devices before production release.
+
+
+## 4 December 2026 audit
+- The GLB source is now pinned to upstream commit 320805e06aee51e2e6f6b22533eb2a59d43f2d4d rather than a moving `main` branch.
+- Three.js module loading now tries esm.sh first and Skypack second; the model-viewer fallback remains available if the interactive engine fails.
+- The duplicate `showMovementAnalysis` declaration that prevented the module script from parsing has been removed. A new release validation job runs Node syntax checks before Pages deployment.
+- The anatomy workspace keeps the 3D stage visible while the information console scrolls independently; advanced joint sliders and exercise analysis are collapsed by default to reduce clutter.
+- Remaining limitation: the Écorché model is static geometry articulated with heuristic pivots, not a validated anatomical rig or a force simulation.
