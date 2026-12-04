@@ -7,8 +7,8 @@
 - Sixteen authored exercise-physiology units covering homeostasis, cell transport, energy expenditure (BMR/TEF/NEAT/EAT), obesity physiology and weight-loss adaptation, energy systems, VO₂/steady state, thresholds/EPOC, cardiovascular and respiratory systems, thermoregulation, fatigue, endurance adaptations, ATP-PCr, glycolysis, oxidative metabolism and applied programming. Selected units cite the uploaded Campus Shiyalim PDF by page range.
 - Ten authored strength-science units covering neuromuscular adaptation, hypertrophy, programming variables, power/plyometrics, exercise selection, maximal/relative strength, rep ranges/RIR, strength program design, load/recovery and hybrid application.
 - Eight authored endurance/running units covering aerobic base, intensity zones, running economy, intervals/tempo, long runs, 5K-to-marathon planning, field/lab testing and load monitoring.
-- Dynamic lesson and exam loading for ten authored courses: physiology, training science, biomechanics, strength, endurance, hybrid sport, coaching, sports nutrition, research literacy and functional/field/combat conditioning.
-- Current authored content inventory: 81 learning units, 231 retrieval questions and 517 explanatory sections across ten courses.
+- Dynamic lesson and exam loading for eleven authored courses: physiology, training science, biomechanics, strength, endurance, hybrid sport, coaching, sports nutrition, research literacy and functional/field/combat conditioning.
+- Current authored content inventory: 88 learning units, 292 retrieval questions and 559 explanatory sections across eleven courses. The new internal body-systems course adds seven units and 61 questions; six units map to the uploaded Campus Shiyalim internal-systems slides and one renal/fluid-balance unit is labeled as a professional extension.
 - Dynamic lesson renderer for authored units; remaining curriculum entries are explicitly shown as outlines rather than falsely presented as complete lessons.
 - Subject-specific exams draw from authored course question banks; the mixed exam combines all authored banks. Unit practice is optional from the lesson flow; completing a lesson does not force a quiz. Unit mastery can still be assessed through the optional retrieval quiz.
 - Local browser progress and an active spaced-retrieval review notebook: answered questions are stored with their prompt/options/answer/explanation, scheduled at 1/3/7/14/30-day intervals after successful recall, and wrong answers return the next day. Due questions can be launched as a dedicated review session.
@@ -30,15 +30,15 @@
 
 ## Critical limitations — not production complete
 - The anatomy model is a male adult skeleton + muscles. It does not include skin, organs, vessels, nerves, ligaments or a female body. It is an educational visualization, not a diagnostic tool.
-- The model is loaded from jsDelivr with a GitHub raw fallback; it is not vendored in this repository. Production should pin an upstream commit and mirror the asset with its full CC BY-SA 4.0 notices.
+- The model is pinned to upstream Écorché commit 320805e06aee51e2e6f6b22533eb2a59d43f2d4d and loaded from jsDelivr/GitHub raw with an esm.sh → Skypack module fallback. It is not vendored in this repository; production should mirror the asset and retain its full CC BY-SA 4.0 notices.
 - Kinematic pivots are schematic and heuristic; the model is not a validated anatomical rig and does not simulate internal forces, tissue loading or injury risk.
 - All ten currently listed courses have authored lesson content, but the complete professional academy curriculum is not finished. Advanced specializations, further case studies, more assessment items and independent subject-matter review remain necessary.
-- Question banks are still compact (typically three retrieval questions per new unit) and have not undergone independent subject-matter review; the mastery system needs automated validation and expansion.
+- Question banks remain compact relative to a complete professional academy and still require independent subject-matter review. The internal-systems course includes 61 questions, including curated adaptations of the uploaded Campus Shiyalim multiple-choice bank; answer keys and explanations still need formal review.
 - Spaced-retrieval scheduler now supports active review sessions and persists question data locally; automated scheduler tests, cross-device sync and broader validation remain outstanding.
 - LocalStorage is single-device prototype storage; no account sync, backend, backups or multi-user permissions.
 - Coach and trainee applications are not yet implemented as production services.
 - No nutrition prescription engine, clinical workflows, billing, messaging or production security.
-- GitHub Pages deployment, live browser behavior, physical iPhone QA, and WebGL model loading have not been verified from this branch.
+- GitHub Actions now gates Pages deployment on JSON/content checks, duplicate-ID checks and Node syntax checks for inline scripts. Live browser behavior, physical iPhone QA, WebGL model loading and CDN fallback behavior still require device testing.
 
 - Latest inline scripts pass syntax checks; this is not a substitute for live browser, WebGL, and iPhone testing.
 
@@ -74,11 +74,22 @@
 - Added a 1/3/7/14/30-day retrieval interval progression; incorrect retrieval resets to a next-day review.
 
 ## Next release gates
-1. Pin and vendor the anatomy model, structure metadata, attribution and source license; test load, picking, layers and iPhone performance.
+1. Mirror/vendor the pinned anatomy model, structure metadata, attribution and source license; test load, picking, layers and iPhone performance.
 2. Build a content schema and author the full core curriculum unit-by-unit, including objectives, prerequisites, teaching, examples, diagrams, case studies, retrieval questions and references.
 3. Ingest the user's Campus Shiyalim materials and explicitly map overlap vs advanced extension.
 4. Build a reviewed assessment bank, error taxonomy, mastery state machine and tested spaced-retrieval scheduler.
-5. Replace single-file architecture with maintainable app modules and automated tests.
+5. Replace single-file architecture with maintainable app modules; static release validation is now present, but behavioral tests are still needed.
 6. Build secure backend, identity, role-based access and consent.
 7. Build Coach workspace and Hybrid Beast trainee app on the shared data model.
 8. Complete privacy, security, accessibility, performance and professional-scope review before public launch.
+
+
+## Latest audit and repair — 4 December 2026
+- Added the Campus Shiyalim internal body-systems course: nervous, cardiovascular/blood, respiratory, digestive, endocrine, immune, and renal/fluid-balance systems.
+- Integrated the new course into Study, subject exams, and the mixed exam. Six core units map to the uploaded 142-page internal-systems deck; renal/fluid balance is explicitly marked as an advanced extension.
+- Added 61 retrieval questions to the systems course, including 26 curated and explained questions adapted from the uploaded 13-page multiple-choice review bank.
+- Fixed the home resume action so it reloads the last saved course and unit rather than opening an empty/stale lesson screen.
+- Simplified the Anatomy Lab default state: movement preset and playback remain visible; joint sliders and detailed exercise analysis are progressively disclosed in collapsed sections.
+- Corrected a stray HTML character in the anatomy information panel.
+- Added an esm.sh-first, Skypack-second Three.js module fallback and pinned the Écorché model to upstream commit 320805e06aee51e2e6f6b22533eb2a59d43f2d4d.
+- Added a static release validator and made GitHub Pages deployment depend on it. The first run exposed a duplicate `showMovementAnalysis` declaration in the module script, which has been removed; the next validation run must confirm the repair.
