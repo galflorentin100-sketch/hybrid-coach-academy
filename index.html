@@ -246,6 +246,13 @@ select,input,textarea{border:1px solid #819cff55!important;border-radius:12px!im
  .anatomy-console{height:calc(100dvh - 40dvh - 88px);min-height:215px}
 }
 
+
+.deep-dive-card{padding:clamp(18px,3vw,30px);border:1px solid rgba(101,242,255,.22);border-radius:18px;background:linear-gradient(145deg,rgba(15,38,58,.78),rgba(6,17,30,.9));box-shadow:inset 0 1px rgba(255,255,255,.04)}
+.deep-dive-card>p{font-size:clamp(16px,1.4vw,20px);line-height:2;color:#d8eaf5;margin:0}
+.deep-dive-application{margin-top:20px;padding-top:16px;border-top:1px solid rgba(101,242,255,.16)}
+.deep-dive-application b{color:var(--cyan)}
+.deep-dive-application p{line-height:1.85;color:#b8d0df;margin:8px 0 0}
+
 </style>
 <script>
 (function(){
@@ -434,6 +441,7 @@ function renderLesson(u){
  document.getElementById('lesson-level').textContent='רמת עומק: '+(u.level||'ליבה')+' · שיעור בעמודים אינטראקטיביים';
  lessonSlides=[{title:'מטרות וידע מקדים',kind:'objectives',html:renderUnitFigure(u)+'<h2>בסוף השיעור תדע</h2><ul class="objective-list">'+(u.objectives||[]).map(x=>'<li>'+escHTML(x)+'</li>').join('')+'</ul>'+(u.prerequisites?.length?'<div class="prereq">ידע מקדים: '+u.prerequisites.map(escHTML).join(' · ')+'</div>':'')+(u.courseSource?'<div class="callout"><b>חומר הקורס</b><br>'+escHTML(u.courseSource.name)+' · '+escHTML(u.courseSource.pages)+'<p>'+escHTML(u.courseSource.note)+'</p></div>':'')}];
  (u.sections||[]).forEach((x,i)=>lessonSlides.push({title:x[0],kind:'concept',html:'<div class="concept-kicker">פרק '+(i+1)+' מתוך '+u.sections.length+'</div><h2>'+escHTML(x[0])+'</h2><p class="concept-copy">'+escHTML(x[1])+'</p>'+visualCards(x[1])}));
+ (u.deepDive||[]).forEach((x,i)=>lessonSlides.push({title:x.title||('העמקה '+(i+1)),kind:'deep-dive',html:'<div class="concept-kicker">העמקה מקצועית · '+(i+1)+' מתוך '+u.deepDive.length+'</div><h2>'+escHTML(x.title||'העמקה')+'</h2><div class="deep-dive-card"><p>'+escHTML(x.body||'')+'</p>'+(x.application?'<div class="deep-dive-application"><b>יישום למאמן</b><p>'+escHTML(x.application)+'</p></div>':'')+'</div>'}));
  lessonSlides.push({title:'יישום באימון',kind:'coach',html:'<div class="concept-kicker">מתיאוריה לפרקטיקה</div><h2>מה המאמן עושה עם הידע הזה?</h2><div class="coach-card">'+escHTML(u.coach||'')+'</div>'});
  if(u.misconceptions?.length)lessonSlides.push({title:'טעויות נפוצות',kind:'errors',html:'<div class="concept-kicker">דיוק מקצועי</div><h2>מה לא נכון לחשוב?</h2><div class="misconception-list">'+u.misconceptions.map((x,i)=>'<div class="misconception"><span>'+(i+1)+'</span><p>'+escHTML(x)+'</p></div>').join('')+'</div>'});
  if(u.case)lessonSlides.push({title:'מקרה יישומי',kind:'case',html:'<div class="concept-kicker">חשיבה של מאמן</div><h2>מקרה מהשטח</h2><div class="case-card">'+escHTML(u.case)+'</div><p class="muted">נסה לנסח תשובה לפני שתמשיך. אפשר להתקדם גם בלי מבחן.</p>'});
