@@ -690,13 +690,6 @@ if(host){
   window.showMovementAnalysis=showMovementAnalysis;
   document.getElementById('movement-select').addEventListener('change',showMovementAnalysis);
 
-  function showMovementAnalysis(){
-   const id=document.getElementById('movement-select').value,d=movementData[id];if(!d)return;
-   const rows=[['מפרק',d.joint],['מישור',d.plane],['ציר',d.axis],['הגדרת התנועה',d.action],['אגוניסטים',d.agonist],['סינרגיסטים / מסייעים',d.synergist],['אנטגוניסטים',d.antagonist],['מייצבים',d.stabilizer],['קונצנטרי',d.concentric],['אקסצנטרי',d.eccentric],['איזומטרי',d.isometric],['מומנט וזרוע מומנט',d.moment],['יחסי אורך–מתח',d.length],['אי־ספיקה אקטיבית',d.active],['אי־ספיקה פסיבית',d.passive],['יישום למאמן',d.cues],['דיוק והסתייגויות',d.caution]];
-   document.getElementById('biomech-panel').innerHTML='<h3>'+d.title+'</h3>'+rows.map(x=>'<p><b>'+x[0]+':</b> '+x[1]+'</p>').join('');
-  }
-  window.showMovementAnalysis=showMovementAnalysis;
-  document.getElementById('movement-select').addEventListener('change',showMovementAnalysis);
  // Unified anatomical + kinematic model: joint controls drive segments of the same licensed mesh.
  const jointIds=['shoulder','elbow','shoulderAbd','shoulderRot','forearm','wrist','hip','hipAbd','hipRot','knee','ankle','trunk'];
  const vals={shoulder:20,elbow:20,shoulderAbd:0,shoulderRot:0,forearm:0,wrist:0,hip:0,hipAbd:0,hipRot:0,knee:0,ankle:0,trunk:0};
