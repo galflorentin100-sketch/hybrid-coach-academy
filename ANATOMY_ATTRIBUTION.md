@@ -13,3 +13,9 @@ Required credit:
 The model and adaptations must retain the applicable ShareAlike licensing. Do not remove upstream license and attribution notices. The asset is for education and visualization, not diagnosis or clinical decision-making.
 
 Upstream model documentation and limitations: https://github.com/Charleeh/ecorche
+
+
+## Structure catalog
+- The searchable 634-entry structure catalog is mirrored at `content/anatomy-structures.json` from `model/ecorche.structures.json` in the same pinned upstream revision.
+- Catalog fields include structure name, layer, side, source and FMA identifier where supplied. The catalog is attribution data, not a complete origin/insertion/innervation reference.
+- The upstream project and catalog are distributed under CC BY-SA 4.0; attribution and share-alike requirements apply to adapted material.
