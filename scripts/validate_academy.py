@@ -106,9 +106,10 @@ profile_end = html.find("function renderAnatomyProfile", profile_start)
 if profile_start < 0 or profile_end < 0:
     errors.append("Curated anatomy profile registry is missing")
 else:
-    profile_count = len(re.findall(r"\{keys\s*:", html[profile_start:profile_end]))
-    if profile_count < 55:
-        errors.append(f"Expected at least 55 curated anatomy profiles, found {profile_count}")
+    profile_region = html[profile_start:profile_end]
+    profile_count = len(re.findall(r"\{keys\s*:", profile_region)) + len(re.findall(r"\{\s*\"keys\"\s*:", profile_region))
+    if profile_count < 67:
+        errors.append(f"Expected at least 67 curated anatomy profiles, found {profile_count}")
 
 catalog_path = CONTENT / "anatomy-structures.json"
 if not catalog_path.exists():
