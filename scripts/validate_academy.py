@@ -101,6 +101,15 @@ for course_id, filename in course_files.items():
             if not question.get("e"):
                 errors.append(f"{filename}/{unit_id}: missing explanation for {question.get('id')}")
 
+profile_start = html.find("const anatomyProfiles=[")
+profile_end = html.find("function renderAnatomyProfile", profile_start)
+if profile_start < 0 or profile_end < 0:
+    errors.append("Curated anatomy profile registry is missing")
+else:
+    profile_count = len(re.findall(r"\{keys\s*:", html[profile_start:profile_end]))
+    if profile_count < 55:
+        errors.append(f"Expected at least 55 curated anatomy profiles, found {profile_count}")
+
 catalog_path = CONTENT / "anatomy-structures.json"
 if not catalog_path.exists():
     errors.append("Missing 634-structure anatomy catalog")
