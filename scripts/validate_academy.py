@@ -79,6 +79,13 @@ for course_id, filename in course_files.items():
         for field in ("title", "objectives", "prerequisites", "sections", "coach", "case", "evidence", "questions"):
             if not unit.get(field):
                 errors.append(f"{filename}/{unit_id}: missing {field}")
+        deep_dive = unit.get("deepDive")
+        if not isinstance(deep_dive, list) or not deep_dive:
+            errors.append(f"{filename}/{unit_id}: missing deepDive teaching slide")
+        else:
+            for slide in deep_dive:
+                if not slide.get("title") or not slide.get("body") or not slide.get("application"):
+                    errors.append(f"{filename}/{unit_id}: incomplete deepDive slide")
         for question in unit.get("questions", []):
             if not question.get("q") or not isinstance(question.get("a"), list) or len(question["a"]) < 3:
                 errors.append(f"{filename}/{unit_id}: malformed question {question.get('id')}")
