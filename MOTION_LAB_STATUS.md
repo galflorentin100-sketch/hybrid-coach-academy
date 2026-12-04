@@ -31,7 +31,7 @@ Do not describe the current rig as a clinically accurate digital human or as a v
 - The GLB source is now pinned to upstream commit 320805e06aee51e2e6f6b22533eb2a59d43f2d4d rather than a moving `main` branch.
 - Three.js module loading now tries esm.sh first and Skypack second; the model-viewer fallback remains available if the interactive engine fails.
 - The duplicate `showMovementAnalysis` declaration that prevented the module script from parsing has been removed. A new release validation job runs Node syntax checks before Pages deployment.
-- The anatomy workspace keeps the 3D stage visible while the information console scrolls independently; advanced joint sliders and exercise analysis are collapsed by default to reduce clutter.
+- The anatomy workspace keeps the 3D stage sticky while the page scrolls naturally; advanced joint sliders and exercise analysis are collapsed by default to reduce clutter.
 - Remaining limitation: the Écorché model is static geometry articulated with heuristic pivots, not a validated anatomical rig or a force simulation.
 
 
@@ -43,6 +43,6 @@ Do not describe the current rig as a clinically accurate digital human or as a v
 
 
 ## 4 December 2026 — workspace refinement
-- The lab is arranged as a persistent 3D viewport beside an independent information console. The console scrolls internally so the model remains visible while searching structures, reviewing profiles or changing movement analysis.
-- On narrow screens the model occupies a compact sticky top viewport and the information console scrolls separately. The advanced joint sliders and exercise analysis remain collapsed until requested.
+- The lab is arranged as a persistent 3D viewport beside an independent information console. The page scrolls naturally while the 3D stage remains sticky, so there is no nested scroll area to fight with.
+- On narrow screens the model occupies a compact sticky top viewport while the rest of the page scrolls normally. The advanced joint sliders and exercise analysis remain collapsed until requested.
 - The curated anatomy profile library now contains 67 profiles. Other structures display only available source metadata; no origin, insertion or innervation is invented for uncurated meshes.
