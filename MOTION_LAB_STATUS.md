@@ -37,7 +37,7 @@ Do not describe the current rig as a clinically accurate digital human or as a v
 
 ## Structure catalog and profile coverage
 - Searchable catalog: 634 named structures with layer, side, source and FMA identifiers where available.
-- Curated profiles: 55 structures with origin/landmarks, insertion, innervation, action, coaching application and caveats.
+- Curated profiles: 67 structures with origin/landmarks, insertion, innervation, action, coaching application and caveats.
 - Uncurated structures expose catalog metadata only; no origin/insertion or innervation is fabricated.
 - The same GLB is animated by heuristic pivot groups. This is not a biomechanically validated rig and does not deform muscles or calculate force/moments.
 
