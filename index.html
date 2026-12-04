@@ -72,9 +72,9 @@ button:focus-visible{outline:2px solid #8af4ff;outline-offset:3px;box-shadow:0 0
 
 /* One shared 3D anatomy scene: hero preview and full anatomy lab */
 #home-holo-slot{position:absolute;inset:0;width:100%;height:100%;z-index:1;min-width:0}
-#home-holo-slot .anatomy-stage{height:100%;width:100%;border:0!important;border-radius:50%;background:transparent!important;box-shadow:none!important}
-#home-holo-slot .anatomy-stage:after{opacity:.32;border-radius:50%}
-#home-holo-slot .anatomy-stage canvas{border-radius:50%}
+#home-holo-slot #home-anatomy-preview{height:100%;width:100%;border:0;background:transparent;--poster-color:transparent}
+#home-holo-slot .home-model-credit{position:absolute;bottom:7%;left:0;right:0;text-align:center;font-size:9px;letter-spacing:.08em;color:#9bb7c8;pointer-events:none}
+#anatomy-stage-slot .anatomy-stage{height:390px;width:100%}
 #anatomy-stage-slot{min-width:0;min-height:390px}
 .hero-orbit,.hero-grid,.hero-data,.hero-caption{pointer-events:none}
 .hero-orbit,.hero-grid{z-index:2}
@@ -205,12 +205,25 @@ button:focus-visible{outline:2px solid #8af4ff;outline-offset:3px;box-shadow:0 0
   },12000);
 })();
 </script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+<script>
+(function(){
+ const urls=['https://unpkg.com/@google/model-viewer@4.0.0/dist/model-viewer.min.js','https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js'];
+ function fallback(i){
+  if(i>=urls.length)return;
+  const sc=document.createElement('script');sc.type='module';sc.src=urls[i];
+  sc.onerror=()=>fallback(i+1);document.head.appendChild(sc);
+ }
+ const primary=document.querySelector('script[src*="cdn.jsdelivr.net/npm/@google/model-viewer"]');
+ if(primary)primary.addEventListener('error',()=>fallback(0));
+})();
+</script>
 
 </head>
 <body><main class="shell">
 <header class="top"><div class="brand"><div class="mark">H</div><div>HYBRID COACH <span style="color:var(--cyan)">ACADEMY</span></div></div></header>
 <section id="home" class="view active">
-<div class="hero hero-future"><div class="hero-copy"><div class="eyebrow"><span class="pulse-dot"></span> HUMAN PERFORMANCE · KNOWLEDGE SYSTEM</div><h1>Become the<br><span class="neon-text">Hybrid Coach.</span></h1><p>האקדמיה למדעי הגוף, תנועה וביצועים. לומדים להבין את הגוף, לתכנן אימון ולפתח ספורטאים — מהיסודות ועד לרמת מומחה.</p><div class="hero-tags"><span>ANATOMY</span><span>BIOMECHANICS</span><span>PERFORMANCE</span></div></div><div class="hero-visual"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-grid"></div><div id="home-holo-slot"><div class="anatomy-stage" id="anatomy-stage"><div style="text-align:center;padding:25px"><b>טוען מודל אנטומי תלת־ממדי...</b><p class="note" id="anatomy-load">הורדת מודל לימודי מורשה, כ־6MB.</p></div></div></div><div class="hero-data data-top">KINETIC SYSTEM <b>01</b></div><div class="hero-data data-bottom">HUMAN PERFORMANCE <b>∞</b></div><div class="hero-caption">ANATOMY / MOVEMENT / PERFORMANCE</div></div></div>
+<div class="hero hero-future"><div class="hero-copy"><div class="eyebrow"><span class="pulse-dot"></span> HUMAN PERFORMANCE · KNOWLEDGE SYSTEM</div><h1>Become the<br><span class="neon-text">Hybrid Coach.</span></h1><p>האקדמיה למדעי הגוף, תנועה וביצועים. לומדים להבין את הגוף, לתכנן אימון ולפתח ספורטאים — מהיסודות ועד לרמת מומחה.</p><div class="hero-tags"><span>ANATOMY</span><span>BIOMECHANICS</span><span>PERFORMANCE</span></div></div><div class="hero-visual"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-grid"></div><div id="home-holo-slot"><model-viewer id="home-anatomy-preview" src="https://cdn.jsdelivr.net/gh/Charleeh/ecorche@main/model/ecorche.glb" alt="מודל אנטומי תלת־ממדי של שרירים ושלד" camera-controls interaction-prompt="none" shadow-intensity="1" exposure="1" environment-image="neutral" camera-orbit="0deg 75deg 2.7m" style="display:block;width:100%;height:100%;background:transparent"></model-viewer><div class="home-model-credit">Écorché · מודל שרירים ושלד</div></div><div class="hero-data data-top">KINETIC SYSTEM <b>01</b></div><div class="hero-data data-bottom">HUMAN PERFORMANCE <b>∞</b></div><div class="hero-caption">ANATOMY / MOVEMENT / PERFORMANCE</div></div></div>
 <div class="modes modes-three">
 <button class="mode" onclick="show('study')"><div class="glyph">◈</div><h2>לימוד</h2><p>מסלול לימוד רציף והסברים מקצועיים.</p></button>
 <button class="mode" onclick="show('exam')"><div class="glyph">⌁</div><h2>מבחן</h2><p>בדיקת ידע, הבנה ויישום.</p></button>
@@ -247,7 +260,7 @@ found:[{q:'מה מתאר עקרון הספציפיות?',a:['הסתגלות תל
 };
 let state;try{state=JSON.parse(localStorage.getItem('hca-state')||'{"done":[],"review":{},"last":"phys","lastUnit":0,"attempts":{}}')}catch(e){state={done:[],review:{},last:'phys',lastUnit:0,attempts:{}}}if(!state||typeof state!=='object')state={done:[],review:{},last:'phys',lastUnit:0,attempts:{}};state.done=Array.isArray(state.done)?state.done:[];state.review=state.review&&typeof state.review==='object'?state.review:{};let activeQuiz=[],qi=0,score=0,selected=-1,answered=false,currentUnit=null,lessonSlides=[],lessonSlideIndex=0,physiologyContent=null,strengthContent=null,enduranceContent=null,biomechanicsContent=null,hybridContent=null,coachingContent=null,nutritionContent=null,researchContent=null,trainingScienceContent=null,specialContent=null;
 function save(){localStorage.setItem('hca-state',JSON.stringify(state));updateHome()}
-function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));const view=document.getElementById(id);if(!view)return;view.classList.add('active');const stage=document.getElementById('anatomy-stage');const target=document.getElementById(id==='home'?'home-holo-slot':id==='anatomy'?'anatomy-stage-slot':'');if(stage&&target&&stage.parentElement!==target){target.appendChild(stage);requestAnimationFrame(()=>window.anatomyResize?.())}window.scrollTo({top:0,behavior:'smooth'});if(id==='study')renderCourses();if(id==='review')renderReview()}
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));const view=document.getElementById(id);if(!view)return;view.classList.add('active');if(id==='anatomy')requestAnimationFrame(()=>window.anatomyResize?.());window.scrollTo({top:0,behavior:'smooth'});if(id==='study')renderCourses();if(id==='review')renderReview()}
 function updateHome(){document.getElementById('done-count').textContent=state.done.length;let due=Object.values(state.review).filter(x=>x.due<=Date.now()).length;document.getElementById('due-count').textContent=due;let total=courses.reduce((n,c)=>n+c.units.length,0);let p=Math.round(state.done.length/total*100);document.getElementById('progress-bar').style.width=Math.min(p,100)+'%';document.getElementById('progress-label').textContent=p+'% מהיחידות הזמינות הושלמו';let c=courses.find(x=>x.id===state.last)||courses[0];document.getElementById('resume-title').textContent=c.name;document.getElementById('resume-sub').textContent=c.units[state.lastUnit||0]||'המשך המסלול';}
 function renderCourses(){let el=document.getElementById('course-list');el.innerHTML='';courses.forEach(c=>{let d=document.createElement('button');d.className='item';d.innerHTML='<span><b>'+c.name+'</b><small>'+c.units.length+' יחידות · '+c.desc+'</small></span><span class="tag">פתיחה</span>';d.onclick=()=>openCourse(c.id);el.appendChild(d)})}
 function openCourse(id){let c=courses.find(x=>x.id===id);state.last=id;save();document.getElementById('course-title').textContent=c.name;document.getElementById('course-desc').textContent=c.desc;let el=document.getElementById('unit-list');el.innerHTML='';c.units.forEach((u,i)=>{let key=id+':'+i;let b=document.createElement('button');b.className='item';b.innerHTML='<span><b>'+String(i+1).padStart(2,'0')+'. '+u+'</b><small>'+(state.done.includes(key)?'הושלם':'יחידת לימוד')+'</small></span><span class="tag">ללמוד</span>';b.onclick=()=>loadLesson(id,i);el.appendChild(b)});show('course')}
