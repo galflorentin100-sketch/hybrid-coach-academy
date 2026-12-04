@@ -8,7 +8,7 @@
 - Ten authored strength-science units covering neuromuscular adaptation, hypertrophy, programming variables, power/plyometrics, exercise selection, maximal/relative strength, rep ranges/RIR, strength program design, load/recovery and hybrid application.
 - Eight authored endurance/running units covering aerobic base, intensity zones, running economy, intervals/tempo, long runs, 5K-to-marathon planning, field/lab testing and load monitoring.
 - Dynamic lesson and exam loading for eleven authored courses: physiology, training science, biomechanics, strength, endurance, hybrid sport, coaching, sports nutrition, research literacy and functional/field/combat conditioning.
-- Current authored content inventory after the 4 December 2026 metabolism addition: 96 learning units, 333 retrieval questions and 601 explanatory sections across eleven courses. The internal body-systems course adds seven units and 61 questions; six units map to the uploaded Campus Shiyalim internal-systems slides and one renal/fluid-balance unit is labeled as a professional extension. The training-science course now includes four applied units on sprint speed, reactive agility/change of direction, mobility and plyometrics. Sports nutrition adds micronutrients, supplements and REDs.
+- Current authored content inventory after the 4 December 2026 metabolism addition: 98 learning units, 341 retrieval questions and 601+ explanatory sections across eleven courses. The internal body-systems course adds seven units and 61 questions; six units map to the uploaded Campus Shiyalim internal-systems slides and one renal/fluid-balance unit is labeled as a professional extension. The training-science course now includes four applied units on sprint speed, reactive agility/change of direction, mobility and plyometrics. Sports nutrition adds micronutrients, supplements and REDs.
 - Dynamic lesson renderer for authored units; remaining curriculum entries are explicitly shown as outlines rather than falsely presented as complete lessons.
 - Subject-specific exams draw from authored course question banks; the mixed exam combines all authored banks. Unit practice is optional from the lesson flow; completing a lesson does not force a quiz. Unit mastery can still be assessed through the optional retrieval quiz.
 - Local browser progress and an active spaced-retrieval review notebook: answered questions are stored with their prompt/options/answer/explanation, scheduled at 1/3/7/14/30-day intervals after successful recall, and wrong answers return the next day. Due questions can be launched as a dedicated review session.
@@ -22,6 +22,9 @@
   - layer filters for muscles and skeleton.
   - structure search and camera reset.
 - Attribution and model-license notice in the product blueprint.
+
+
+- Added two advanced applied-biomechanics units: active/passive insufficiency and muscle roles in kinetic chains. Each includes structured teaching, coaching application, misconceptions, a case study, four retrieval questions and a practical deep dive. Both are exposed in the Study course navigation.
 
 ## Evidence and content quality policy
 - Do not treat YouTube popularity or search ranking as evidence quality. Prefer peer-reviewed systematic reviews/meta-analyses, consensus statements, official sport rulebooks, and recognized professional textbooks; use practitioner videos for demonstrations, not as the sole authority for physiological claims.
