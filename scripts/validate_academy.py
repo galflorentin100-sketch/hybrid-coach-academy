@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Static release checks for Hybrid Coach Academy. No third-party packages required."""
+from __future__ import annotations
+import json, pathlib, re, subprocess, sys, tempfile
+from html.parser import HTMLParser
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+INDEX = ROOT / "index.html"
+CONTENT = ROOT / "content"
+errors: list[str] = []
+
+class AuditParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.ids: list[str] = []
+        self.details_open = 0
+        self.details_close = 0
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if values.get("id"):
+            self.ids.append(values["id"])
+        if tag == "details":
+            self.details_open += 1
+    def handle_endtag(self, tag):
+        if tag == "details":
+            self.details_close += 1
+
+if not INDEX.exists():
+    errors.append("index.html is missing")
+    html = ""
+else:
+    html = INDEX.read_text(encoding="utf-8")
+
+parser = AuditParser()
+parser.feed(html)
+duplicates = sorted({x for x in parser.ids if parser.ids.count(x) > 1})
+if duplicates:
+    errors.append("Duplicate HTML IDs: " + ", ".join(duplicates))
+if parser.details_open != parser.details_close:
+    errors.append(f"Unbalanced details elements: {parser.details_open} open, {parser.details_close} close")
+if "function resumeLesson()" not in html or 'onclick="resumeLesson()"' not in html:
+    errors.append("Home resume action is not wired to resumeLesson()")
+
+course_files = {
+    "phys": "physiology-core.json",
+    "found": "training-science-core.json",
+    "biomech": "biomechanics-core.json",
+    "strength": "strength-core.json",
+    "endurance": "endurance-core.json",
+    "hybrid": "hybrid-core.json",
+    "special": "special-core.json",
+    "coach": "coaching-core.json",
+    "nutrition": "nutrition-core.json",
+    "research": "research-core.json",
+    "systems": "systems-core.json",
+}
+for course_id, filename in course_files.items():
+    path = CONTENT / filename
+    if not path.exists():
+        errors.append(f"Missing content file for {course_id}: {filename}")
+        continue
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        errors.append(f"Invalid JSON in {filename}: {exc}")
+        continue
+    if data.get("courseId") != course_id:
+        errors.append(f"{filename}: courseId does not match {course_id}")
+    units = data.get("units")
+    if not isinstance(units, list) or not units:
+        errors.append(f"{filename}: no learning units")
+        continue
+    seen = set()
+    for unit in units:
+        unit_id = unit.get("id", "")
+        if not unit_id or unit_id in seen:
+            errors.append(f"{filename}: missing or duplicate unit id {unit_id!r}")
+        seen.add(unit_id)
+        for field in ("title", "objectives", "prerequisites", "sections", "coach", "case", "evidence", "questions"):
+            if not unit.get(field):
+                errors.append(f"{filename}/{unit_id}: missing {field}")
+        for question in unit.get("questions", []):
+            if not question.get("q") or not isinstance(question.get("a"), list) or len(question["a"]) < 3:
+                errors.append(f"{filename}/{unit_id}: malformed question {question.get('id')}")
+                continue
+            answer = question.get("c")
+            if not isinstance(answer, int) or answer < 0 or answer >= len(question["a"]):
+                errors.append(f"{filename}/{unit_id}: invalid answer index for {question.get('id')}")
+            if not question.get("e"):
+                errors.append(f"{filename}/{unit_id}: missing explanation for {question.get('id')}")
+
+# Syntax-check every inline script with the Node version on the GitHub runner.
+scripts = re.findall(r"<script\\b([^>]*)>([\\s\\S]*?)</script\\s*>", html, flags=re.I)
+checked = 0
+for attrs, source in scripts:
+    if re.search(r"\\bsrc\\s*=", attrs, flags=re.I) or not source.strip():
+        continue
+    is_module = re.search(r'type\\s*=\\s*["\\']module["\\']', attrs, flags=re.I)
+    suffix = ".mjs" if is_module else ".js"
+    with tempfile.NamedTemporaryFile("w", suffix=suffix, encoding="utf-8", delete=False) as handle:
+        handle.write(source)
+        temp_path = pathlib.Path(handle.name)
+    result = subprocess.run(["node", "--check", str(temp_path)], text=True, capture_output=True)
+    temp_path.unlink(missing_ok=True)
+    checked += 1
+    if result.returncode:
+        errors.append(f"Inline {'module' if is_module else 'classic'} script syntax error:\\n{result.stderr.strip()}")
+
+if errors:
+    print("ACADEMY VALIDATION FAILED")
+    for error in errors:
+        print(" - " + error)
+    sys.exit(1)
+
+unit_count = 0
+question_count = 0
+for filename in course_files.values():
+    data = json.loads((CONTENT / filename).read_text(encoding="utf-8"))
+    unit_count += len(data["units"])
+    question_count += sum(len(u["questions"]) for u in data["units"])
+print(f"ACADEMY VALIDATION PASSED — {len(course_files)} courses, {unit_count} units, {question_count} questions, {checked} inline scripts.")
