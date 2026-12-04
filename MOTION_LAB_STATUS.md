@@ -33,3 +33,10 @@ Do not describe the current rig as a clinically accurate digital human or as a v
 - The duplicate `showMovementAnalysis` declaration that prevented the module script from parsing has been removed. A new release validation job runs Node syntax checks before Pages deployment.
 - The anatomy workspace keeps the 3D stage visible while the information console scrolls independently; advanced joint sliders and exercise analysis are collapsed by default to reduce clutter.
 - Remaining limitation: the Écorché model is static geometry articulated with heuristic pivots, not a validated anatomical rig or a force simulation.
+
+
+## Structure catalog and profile coverage
+- Searchable catalog: 634 named structures with layer, side, source and FMA identifiers where available.
+- Curated profiles: 55 structures with origin/landmarks, insertion, innervation, action, coaching application and caveats.
+- Uncurated structures expose catalog metadata only; no origin/insertion or innervation is fabricated.
+- The same GLB is animated by heuristic pivot groups. This is not a biomechanically validated rig and does not deform muscles or calculate force/moments.
