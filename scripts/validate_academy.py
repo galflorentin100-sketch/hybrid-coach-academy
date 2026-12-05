@@ -212,6 +212,49 @@ else:
     missing_demos = sorted(movement_ids - demo_ids)
     if missing_demos:
         errors.append("Movement demonstrations missing: " + ", ".join(missing_demos))
+
+# Every exercise selector entry must have a complete analysis and anatomy/movement links.
+exercise_select = re.search(r'<select[^>]*id="exercise-select"[^>]*>([\\s\\S]*?)</select>', html)
+exercise_ids = set(re.findall(r'<option[^>]*value="([^"]+)"', exercise_select.group(1))) if exercise_select else set()
+exercise_start = html.find("const exerciseData={")
+exercise_end = html.find("function showExerciseAnalysis", exercise_start)
+if exercise_start < 0 or exercise_end < 0:
+    errors.append("Exercise biomechanics data registry is missing")
+else:
+    exercise_region = html[exercise_start:exercise_end]
+    exercise_profile_ids = set(re.findall(r"^\\s*([A-Za-z][A-Za-z0-9]*):\\s*\\{", exercise_region, flags=re.M))
+    exercise_profile_ids.update(re.findall(r'"([A-Za-z][A-Za-z0-9]*)":\\s*\\{', exercise_region))
+    missing_exercises = sorted(exercise_ids - exercise_profile_ids)
+    if missing_exercises:
+        errors.append("Exercise analysis profiles missing: " + ", ".join(missing_exercises))
+    related_start = html.find("const related={", exercise_end)
+    related_end = html.find("}[id];", related_start)
+    if related_start < 0 or related_end < 0:
+        errors.append("Exercise-to-anatomy and movement links are missing")
+    else:
+        related_region = html[related_start:related_end]
+        related_ids = set(re.findall(r"([A-Za-z][A-Za-z0-9]*):\\s*\\{moves:", related_region))
+        if exercise_ids - related_ids:
+            errors.append("Exercise links missing for: " + ", ".join(sorted(exercise_ids - related_ids)))
+        movement_names_start = html.find("const movementNames={", related_end)
+        movement_names_end = html.find("const moveButtons", movement_names_start)
+        movement_names_region = html[movement_names_start:movement_names_end]
+        movement_label_ids = set(re.findall(r"([A-Za-z][A-Za-z0-9]*):", movement_names_region))
+        linked_moves = set()
+        for move_list in re.findall(r"moves:\\[([^\\]]+)\\]", related_region):
+            linked_moves.update(re.findall(r"'([A-Za-z][A-Za-z0-9]*)'", move_list))
+        if linked_moves - movement_label_ids:
+            errors.append("Exercise movement labels missing: " + ", ".join(sorted(linked_moves - movement_label_ids)))
+        anatomy_start = html.find("const anatomyProfiles=[")
+        anatomy_end = html.find("function renderAnatomyProfile", anatomy_start)
+        anatomy_region = html[anatomy_start:anatomy_end]
+        anatomy_names = set(re.findall(r"(?:\\"name\\"|name)\\s*:\\s*[\\"']([^\\"']+)[\\"']", anatomy_region))
+        linked_muscles = set()
+        for muscle_list in re.findall(r"muscles:\\[([^\\]]+)\\]", related_region):
+            linked_muscles.update(re.findall(r"'([^']+)'", muscle_list))
+        if linked_muscles - anatomy_names:
+            errors.append("Exercise muscle profile links missing: " + ", ".join(sorted(linked_muscles - anatomy_names)))
+
 if "visualCards(x[1])" in html:
     errors.append("Learning reader still injects generated blue visual cards")
 if "lessonLoadToken" not in html or "requestToken!==lessonLoadToken" not in html:
