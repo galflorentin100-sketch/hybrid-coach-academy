@@ -47,4 +47,5 @@ Important model limits: the published rigged file exposes superficial muscle geo
 - academy/data/muscles.json — muscle-part vocabulary for the rigged model
 - academy/assets/ — model attribution and licence
 - content/ — structured learning content and the wider anatomy catalogue
-- index.html — previous app version retained as a reference
+- index.html — redirects to the rebuilt academy by default
+- legacy.html — previous app version retained as a fallback
