@@ -2278,9 +2278,13 @@ if(host){
  const controls=new OrbitControls(camera,renderer.domElement); controls.target.set(0,.9,0); controls.enableDamping=true; controls.dampingFactor=.07; controls.minDistance=.35; controls.maxDistance=7;
  const meshes=[]; let selected=null, mode='both', allModel=null;
  const ray=new THREE.Raycaster(), pointer=new THREE.Vector2();
+ let anatomyMixer=null,anatomyClips=[],activeNativeAction=null,previousFrameTime=performance.now();
  const resize=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)};window.anatomyResize=resize;
  if('ResizeObserver' in window)new ResizeObserver(resize).observe(host);window.addEventListener('resize',resize,{passive:true});
- function animate(){requestAnimationFrame(animate);if(!sceneActive)return;controls.update();renderer.render(scene,camera)} animate();
+ function animate(){requestAnimationFrame(animate);const now=performance.now(),delta=Math.min((now-previousFrameTime)/1000,.05);previousFrameTime=now;if(anatomyMixer)anatomyMixer.update(delta);if(!sceneActive)return;controls.update();renderer.render(scene,camera)} animate();
+ window.anatomyAssetReport={loaded:false,meshCount:0,skinnedMeshCount:0,skeletonCount:0,boneCount:0,animationCount:0,animationNames:[]};
+ window.anatomyPlayAssetAnimation=(index=0)=>{if(!anatomyMixer||!anatomyClips[index])return false;if(activeNativeAction)activeNativeAction.stop();activeNativeAction=anatomyMixer.clipAction(anatomyClips[index]);activeNativeAction.reset().play();return true};
+ window.anatomyStopAssetAnimation=()=>{if(activeNativeAction)activeNativeAction.stop();activeNativeAction=null};
  const anatomyProfiles=[
  {keys:['pectoralis major'],name:'Pectoralis major',type:'שריר',origin:'חלק קלביקולרי: החצי המדיאלי של עצם הבריח; חלק סטרנוקוסטלי: עצם החזה וסחוסי הצלעות העליונות; סיבים תחתונים עשויים לכלול גם אפונורוזה של האלכסוני החיצוני.',insertion:'השפה הלטרלית של החריץ הבין־גבשושי בעצם הזרוע (lateral lip of intertubercular sulcus).',nerve:'Lateral ו־medial pectoral nerves (שורשים אופייניים C5–T1, עם שונות בין חלקי השריר).',action:'קירוב אופקי וכפיפה בכתף; קירוב וסיבוב פנימי. החלק הקלביקולרי מסייע בכפיפה, והסטרנוקוסטלי יכול לסייע בפשיטה מכפיפה.',coach:'לחיצת חזה, שכיבות סמיכה ו־cable fly. התפקיד היחסי משתנה לפי זווית הזרוע וקו המשיכה.',caution:'אין להתייחס לכל סיבי השריר כיחידה תפקודית זהה; זווית הזרוע משנה את התרומה היחסית.'},
  {keys:['latissimus dorsi'],name:'Latissimus dorsi',type:'שריר',origin:'זיזים קוציים באזור החזי התחתון והמותני דרך fascia thoracolumbar, רכס הכסל, וצלעות תחתונות; לעיתים סיבים מזווית התחתונה של השכמה.',insertion:'רצפת החריץ הבין־גבשושי בעצם הזרוע.',nerve:'Thoracodorsal nerve (C6–C8).',action:'פשיטה, קירוב וסיבוב פנימי של הכתף; יכול לסייע בהורדת חגורת הכתפיים ובייצוב הגו בתלייה.',coach:'מתח, חתירה, pulldown וטיפוס. בחתירה נתח גם את תנועת השכמה ולא רק את הכתף.',caution:'השריר חוצה את מפרק הכתף אך אינו מניע ישיר של מפרק המרפק.'},
@@ -2429,12 +2433,18 @@ function showPick(m){
    if(modelLoaded)return;settled=true;clearTimeout(timeout);modelLoaded=true;
    try{
     allModel=gltf.scene;
+    let skinnedMeshCount=0,skeletonCount=0,boneCount=0;
+    allModel.traverse(node=>{if(node.isSkinnedMesh){skinnedMeshCount++;if(node.skeleton){skeletonCount++;boneCount=Math.max(boneCount,node.skeleton.bones?.length||0)}}});
+    anatomyClips=Array.isArray(gltf.animations)?gltf.animations:[];
+    anatomyMixer=anatomyClips.length?new THREE.AnimationMixer(allModel):null;
+    window.anatomyAssetReport={loaded:true,meshCount:0,skinnedMeshCount,skeletonCount,boneCount,animationCount:anatomyClips.length,animationNames:anatomyClips.map(clip=>clip.name||'Animation')};
     allModel.updateMatrixWorld(true);
     let bounds=new THREE.Box3().setFromObject(allModel),dimensions=bounds.getSize(new THREE.Vector3());
     if(dimensions.y>0){allModel.scale.setScalar(1.8/dimensions.y);allModel.updateMatrixWorld(true);bounds=new THREE.Box3().setFromObject(allModel);const center=bounds.getCenter(new THREE.Vector3());allModel.position.x-=center.x;allModel.position.y-=bounds.min.y;allModel.position.z-=center.z;allModel.updateMatrixWorld(true)}
     scene.add(allModel);
     const modelBounds=new THREE.Box3().setFromObject(allModel),modelMidX=modelBounds.getCenter(new THREE.Vector3()).x;
     allModel.traverse(o=>{if(o.isMesh){meshes.push(o);o.material=Array.isArray(o.material)?o.material.map(m=>m.clone()):o.material.clone();(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m&&m.emissive){m.emissive.set(0x30243d);m.emissiveIntensity=.055;m.needsUpdate=true}});const meta=o.userData||{};const n=String(meta.name||o.name||'').toLowerCase();const sourceLayer=String(meta.layer||'').toLowerCase();meta.name=meta.name||o.name||'מבנה אנטומי';meta.originalLayer=meta.originalLayer||meta.layer||'';meta.layer=/skeleton|bone/i.test(sourceLayer)?'skeleton':/muscle/i.test(sourceLayer)?'muscles':/(bone|skeleton|femur|tibia|fibula|humer|ulna|radius|patella|vertebra|pelvis|sacrum|clavicle|scapula|sternum|rib|skull)/i.test(n)?'skeleton':'muscles';if(meta.side!=='left'&&meta.side!=='right'){if(/\\bleft\\b/i.test(n))meta.side='left';else if(/\\bright\\b/i.test(n))meta.side='right';else{const meshCenter=new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3());meta.side=meshCenter.x<modelMidX?'right':'left'}}}});
+    window.anatomyAssetReport.meshCount=meshes.length;
     const badge=document.getElementById('anatomy-status');
     if(badge)badge.textContent='מוכן';
     status.textContent='מוכן';const loadOverlay=document.querySelector('.anatomy-load-overlay');if(loadOverlay)loadOverlay.hidden=true;
@@ -2689,10 +2699,23 @@ function showPick(m){
   function stopMovementDemo(){
    if(movementDemoFrame!==null)cancelAnimationFrame(movementDemoFrame);
    movementDemoFrame=null;
+   window.anatomyStopAssetAnimation?.();
+   activeNativeAction=null;
    if(movementDemoButton){movementDemoButton.textContent=movementDemoPhase>=.999?'↺ הדגם שוב':'▶ הדגם תנועה';movementDemoButton.setAttribute('aria-pressed','false')}
   }
   function startMovementDemo(){
    const demo=activeMovementDemo();if(!demo)return;
+   stopMovementDemo();
+   const selectedId=document.getElementById('movement-select')?.value||'';
+   const terms=selectedId.toLowerCase().replace(/[^a-z0-9]/g,'');
+   const nativeIndex=anatomyClips.findIndex(clip=>String(clip.name||'').toLowerCase().replace(/[^a-z0-9]/g,'').includes(terms)&&terms.length>2);
+   if(nativeIndex>=0&&anatomyMixer){
+    const clip=anatomyClips[nativeIndex],notice=document.getElementById('motion-demo-status');
+    activeNativeAction=anatomyMixer.clipAction(clip);activeNativeAction.reset().setLoop(THREE.LoopRepeat,Infinity).setEffectiveTimeScale(Math.max(.25,Number(document.getElementById('motion-speed')?.value||1))).play();
+    if(notice)notice.textContent='מנגן הנפשה מקורית של המודל: '+(clip.name||'תנועה');
+    if(movementDemoButton){movementDemoButton.textContent='Ⅱ עצור';movementDemoButton.setAttribute('aria-pressed','true')}
+    return;
+   }
    const rigReady=!!window.anatomyRigStatus?.ready;
    if(!rigReady){const notice=document.getElementById('motion-demo-status');if(notice)notice.textContent='הנפשה מושבתת: חיבורי המודל אינם מספיקים לתנועה אמינה.';return}
    const notice=document.getElementById('motion-demo-status');
@@ -2713,7 +2736,7 @@ function showPick(m){
    };
    movementDemoFrame=requestAnimationFrame(tick);
   }
-  movementDemoButton.addEventListener('click',()=>movementDemoFrame===null?startMovementDemo():stopMovementDemo());
+  movementDemoButton.addEventListener('click',()=>movementDemoFrame===null&&!activeNativeAction?startMovementDemo():stopMovementDemo());
   movementScrub.addEventListener('input',()=>{stopMovementDemo();if(movementDemoPhase===0)prepareMovementDemo();applyMovementDemo(Number(movementScrub.value)/100)});
   document.getElementById('movement-select').addEventListener('change',()=>{
    stopMovementDemo();window.motionStop?.();movementDemoPhase=0;prepareMovementDemo();applyMovementDemo(0);
