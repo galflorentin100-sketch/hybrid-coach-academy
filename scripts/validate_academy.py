@@ -152,6 +152,18 @@ if 'function placeAnatomyStage(destination)' not in html or "placeAnatomyStage('
     errors.append("The shared anatomy scene must move between the home preview and anatomy lab")
 if "systems-core.json" not in html:
     errors.append("Human body systems course is not connected to the academy UI")
+
+# Release guardrails for the unified anatomy/motion workspace and interface.
+if "const inferredSide=metadataSide" not in html or "Math.abs(dx)>size.x*.025" not in html:
+    errors.append("Kinematic rig must infer left/right limb sides when GLB metadata is absent")
+if "movementDemoButton.setAttribute('aria-pressed','true')" not in html or "movementDemoButton.setAttribute('aria-pressed','false')" not in html:
+    errors.append("Movement playback must expose a consistent pressed/running state")
+if "scrubControl.disabled=!rigReady" not in html:
+    errors.append("Movement scrubber must be disabled when the 3D rig is unavailable")
+if "focused anatomy lab redesign" not in html or "Product-wide visual system" not in html:
+    errors.append("The academy-wide visual refresh is missing")
+if "if(status)status.textContent=rigMessage;  if(status)status.textContent=rigMessage;" in html:
+    errors.append("Duplicate anatomy status assignment remains")
 if "state.lastPage=lessonSlideIndex" not in html or "Number(state.lastPage)" not in html:
     errors.append("The lesson reader must persist and restore its last page")
 if "correct-answer" not in html or "btns.forEach((button,index)" not in html:
