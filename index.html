@@ -2123,6 +2123,72 @@ html,body{max-width:100%;overflow-x:hidden}
   .anatomy-mode-switch button{font-size:10px}
 }
 
+
+/* HYBRID ACADEMY — focused mobile-first interface */
+:root{--bg:#f6f5f8;--panel:#fff;--panel2:#f1eff5;--line:#e4dfeb;--text:#27243a;--muted:#716d7e;--cyan:#7654b8;--blue:#7654b8}
+body{background:#f6f5f8!important;color:#27243a!important}
+@media(max-width:820px){
+ .shell{width:100%!important;max-width:100%!important;padding:10px 12px 40px!important}
+ header.top{position:relative!important;top:auto!important;z-index:10!important;margin:0 0 12px!important;padding:10px!important;display:flex!important;flex-direction:column!important;gap:10px!important;border:1px solid #e5dfec!important;border-radius:20px!important;background:#fff!important;box-shadow:0 6px 24px #3023470c!important}
+ .brand{justify-content:center!important;color:#29253b!important;font-size:12px!important;letter-spacing:.1em!important}
+ .brand .mark{box-shadow:none!important;background:#f2edf9!important;color:#7654b8!important}
+ .quick-nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;width:100%!important}
+ .quick-nav button{min-width:0!important;padding:10px 4px!important;border-radius:12px!important;background:#f8f7fa!important;color:#4d465c!important;font-size:12px!important;white-space:nowrap!important}
+ .quick-nav button.lab-link{background:#f1ebf9!important;color:#6847a8!important}
+ #home .hero-future{display:flex!important;flex-direction:column!important;gap:10px!important;padding:0!important;margin:0!important;min-height:0!important;background:transparent!important;box-shadow:none!important}
+ #home .hero-visual{order:-1!important;width:100%!important;height:clamp(320px,52svh,470px)!important;min-height:320px!important;border-radius:20px!important;overflow:hidden!important;background:#101a2b!important}
+ #home .hero-visual .hero-orbit,#home .hero-visual .hero-grid,#home .hero-data,#home .hero-caption{display:none!important}
+ #home-holo-slot,#home-holo-slot #anatomy-stage-slot{width:100%!important;height:100%!important;min-height:0!important}
+ #home-holo-slot #anatomy-stage{height:100%!important;min-height:0!important;background:#101a2b!important}
+ #home .hero-copy{padding:12px 4px 4px!important;text-align:center!important;color:#29253b!important}
+ #home .hero-copy .eyebrow,#home .hero-tags{display:none!important}
+ #home .hero-copy h1{font-size:clamp(28px,8vw,38px)!important;line-height:1.12!important;margin:4px 0 8px!important;color:#29253b!important}
+ #home .hero-copy p{font-size:13px!important;line-height:1.6!important;margin:0 auto!important;max-width:34rem!important;color:#716d7e!important}
+ #home .modes{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;margin:14px 0 22px!important}
+ #home .mode{min-height:75px!important;padding:10px 4px!important;border:1px solid #e5dfec!important;border-radius:14px!important;background:#fff!important;box-shadow:none!important}
+ #home .mode .glyph{font-size:17px!important;color:#7654b8!important}
+ #home .mode h2{font-size:13px!important;margin:4px 0 0!important;color:#40384e!important}
+ #home .mode p{display:none!important}
+ #home .quickstart{display:none!important}
+ #home .section{margin-top:16px!important}
+ #home .resume{display:flex!important;flex-direction:column!important;gap:10px!important;background:#fff!important;color:#29253b!important;border:1px solid #e5dfec!important;box-shadow:none!important}
+ .anatomy-workspace{display:flex!important;flex-direction:column!important;gap:12px!important;margin-top:10px!important}
+ .anatomy-stage-dock{position:relative!important;top:auto!important;z-index:1!important;width:100%!important;height:clamp(320px,52svh,470px)!important;min-height:320px!important;max-height:470px!important;padding:0!important;border:0!important;border-radius:20px!important;overflow:hidden!important;background:#101a2b!important;box-shadow:none!important}
+ #anatomy-stage-slot{height:100%!important;min-height:0!important}
+ #anatomy-stage-slot .anatomy-stage{height:100%!important;min-height:0!important;border:0!important;border-radius:20px!important;background:#101a2b!important}
+ .anatomy-console{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;padding:0!important;border:0!important;background:transparent!important}
+ .anatomy-console .anatomy-tools{position:static!important;display:flex!important;flex-wrap:wrap!important;gap:7px!important;padding:0!important;margin:0 0 10px!important;border:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important}
+ .anatomy-tools input{flex:1 1 100%!important;width:100%!important;min-height:44px!important;background:#fff!important;color:#29253b!important;border:1px solid #e5dfec!important;border-radius:12px!important;padding:10px 12px!important;font-size:14px!important}
+ .anatomy-tools select{flex:1!important;min-height:42px!important;background:#fff!important;color:#29253b!important;border:1px solid #e5dfec!important;border-radius:12px!important}
+ .anatomy-tools button{min-height:42px!important;background:#f1edf6!important;color:#624b88!important;border:0!important;border-radius:12px!important}
+ .anatomy-mode-switch{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;padding:5px!important;margin:0 0 12px!important;border-radius:14px!important;background:#ebe8ef!important}
+ .anatomy-mode-switch button{min-width:0!important;padding:10px 4px!important;border:0!important;border-radius:10px!important;background:transparent!important;color:#625d6b!important;font-size:12px!important}
+ .anatomy-mode-switch button[aria-selected=true]{background:#fff!important;color:#6245a0!important;box-shadow:0 1px 5px #21183212!important}
+ .anatomy-info,.motion-lab{padding:14px!important;margin:0!important;border:1px solid #e5dfec!important;border-radius:16px!important;background:#fff!important;color:#29253b!important;box-shadow:none!important}
+ .anatomy-info h3,.motion-lab h2{font-size:17px!important;color:#4e3b70!important}
+ .anatomy-info>p,.anatomy-status,.model-attribution,.lab-advanced{display:none!important}
+ .anatomy-profile{display:none;margin:12px 0 0!important;padding:12px 0 0!important;border-top:1px solid #eee9f2!important;color:#4b4655!important}
+ .anatomy-profile[hidden]{display:none!important}
+ .anatomy-profile:not([hidden]){display:block!important}
+ .anatomy-profile .profile-heading span,.anatomy-profile .profile-related>b{font-size:11px!important;color:#8b7a9f!important}
+ .anatomy-profile h4{font-size:19px!important;color:#6044a0!important;margin:3px 0 10px!important}
+ .anatomy-profile .profile-row{display:grid!important;grid-template-columns:90px 1fr!important;gap:8px!important;padding:8px 0!important;margin:0!important;border-bottom:1px solid #f0edf3!important}
+ .anatomy-profile .profile-row b{color:#6c6475!important;font-size:12px!important}
+ .anatomy-profile .profile-row span{color:#383344!important;font-size:13px!important;line-height:1.55!important}
+ .anatomy-profile .motion-actions button{background:#f2edf8!important;color:#6044a0!important;border:0!important;border-radius:10px!important}
+ .motion-lab{margin-top:0!important}
+ .motion-lab p,.motion-readout p{color:#716d7e!important;line-height:1.65!important}
+ .motion-readout{background:#f8f6fa!important;border:1px solid #e9e3ef!important;color:#383344!important}
+ .motion-readout b{color:#6245a0!important}
+ .motion-actions select,.motion-actions button{background:#f4f1f7!important;color:#443b53!important;border:1px solid #e5dfec!important}
+ .joint-control{background:#faf9fb!important;border:1px solid #e9e3ef!important;color:#393344!important}
+}
+@media(min-width:821px){
+ .anatomy-workspace{grid-template-columns:minmax(0,1.25fr) minmax(340px,.75fr)!important}
+ .anatomy-stage-dock{position:sticky!important;top:16px!important;height:calc(100vh - 32px)!important;min-height:540px!important}
+ .anatomy-console{height:auto!important;max-height:none!important;overflow:visible!important}
+}
+
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand"><div class="mark">H</div><div>HYBRID COACH <span style="color:var(--cyan)">ACADEMY</span></div></div><nav class="quick-nav" aria-label="ניווט ראשי"><button type="button" onclick="show('study')">לימוד</button><button type="button" onclick="show('exam')">מבחן</button><button type="button" class="lab-link" onclick="show('anatomy')">מעבדה אנטומית</button></nav></header>
@@ -2537,18 +2603,21 @@ if(host){
  for(let i=0;i<anatomyProfiles.length;i++){const profileName=anatomyProfiles[i].name;if(seenProfileNames.has(profileName))anatomyProfiles.splice(i--,1);else seenProfileNames.add(profileName);}
  let structureCatalog=[];
  const anatomyMetaLabels={layer:{skeleton:'שלד','deep muscles':'שרירים עמוקים','superficial muscles':'שרירים שטחיים'},side:{left:'שמאל',right:'ימין',midline:'קו אמצע'},tissue:{bone:'עצם',cartilage:'סחוס',eye:'עין',tooth:'שן'}};
- function renderAnatomyProfile(meshName){const el=document.getElementById('anatomy-profile');if(!el)return;const n=(meshName||'').toLowerCase().replace(/[^a-z0-9]/g,'');const p=anatomyProfiles.find(x=>x.keys.some(k=>n.includes(k.replace(/[^a-z0-9]/g,''))));const metaEntry=structureCatalog.find(x=>(x.name||'').toLowerCase()===(meshName||'').toLowerCase());
-  if(!p){
-   const info=metaEntry?[['סוג רקמה',anatomyMetaLabels.tissue[metaEntry.tissue]||(metaEntry.layer==='skeleton'?'מבנה שלדי':'שריר')],['שכבה',anatomyMetaLabels.layer[metaEntry.layer]||metaEntry.layer],['צד',anatomyMetaLabels.side[metaEntry.side]||metaEntry.side],['מזהה אנטומי',metaEntry.fma],['מקור הנתונים',metaEntry.source]]:[];
-   const escMeta=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-   el.innerHTML='<h4>פרטי המבנה · '+escMeta(meshName||'')+'</h4>'+(info.length?info.filter(r=>r[1]!==undefined&&r[1]!==null&&r[1]!=='').map(r=>'<div class="profile-row"><b>'+r[0]+'</b><span>'+escMeta(r[1])+'</span></div>').join(''):'')+'<p class="note">למבנה זה עדיין אין כרטיס מאומת של מוצא, אחז, עצבוב ופעולה. לא נציג פרטים כאלה בניחוש.</p>';return;
-  }const rows=[['סוג',p.type],...(metaEntry?[['שכבה',metaEntry.layer],['צד',metaEntry.side],['מזהה אנטומי',metaEntry.fma]]:[]),['מוצא / מאפיינים',p.origin],['אחז / ציוני דרך',p.insertion],['עצבוב',p.nerve],['פעולות / תפקיד',p.action],['יישום באימון',p.coach],['הערות מקצועיות',p.caution]];const links={'Pectoralis major':['shoulderHorizontalAdduction','shoulderInternalRotation'],'Latissimus dorsi':['shoulderExtension','shoulderInternalRotation'],'Deltoid':['shoulderAbduction','shoulderFlexion','shoulderHorizontalAbduction'],'Biceps brachii':['elbowFlexion','forearmSupination'],'Triceps brachii':['elbowExtension'],'Rectus femoris':['kneeExtension','hipFlexion'],'Vastus lateralis':['kneeExtension'],'Gluteus maximus':['hipExtension'],'Gastrocnemius':['anklePlantarflexion','kneeFlexion'],'Soleus':['anklePlantarflexion'],'Gluteus medius':['hipAbduction'],'Iliopsoas':['hipFlexion'],'Biceps femoris':['kneeFlexion','hipExtension'],'Semitendinosus':['kneeFlexion','hipExtension'],'Semimembranosus':['kneeFlexion','hipExtension'],'Adductor longus':['hipAdduction'],'Tibialis anterior':['ankleDorsiflexion'],'Brachioradialis':['elbowFlexion'],'Pronator teres':['forearmPronation'],'Supinator':['forearmSupination']};
+ function renderAnatomyProfile(meshName){
+  const el=document.getElementById('anatomy-profile');if(!el)return;
+  const n=(meshName||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  const p=anatomyProfiles.find(x=>x.keys.some(k=>n.includes(k.replace(/[^a-z0-9]/g,''))));
+  if(!meshName||!p){el.hidden=true;el.innerHTML='';return;}
+  const safe=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const rows=[['מוצא',p.origin],['אחז',p.insertion],['עצבוב',p.nerve],['פעולה',p.action],['יישום באימון',p.coach]].filter(r=>r[1]&&String(r[1]).trim());
+  const links={'Pectoralis major':['shoulderHorizontalAdduction','shoulderInternalRotation'],'Latissimus dorsi':['shoulderExtension','shoulderInternalRotation'],'Deltoid':['shoulderAbduction','shoulderFlexion','shoulderHorizontalAbduction'],'Biceps brachii':['elbowFlexion','forearmSupination'],'Triceps brachii':['elbowExtension'],'Rectus femoris':['kneeExtension','hipFlexion'],'Vastus lateralis':['kneeExtension'],'Gluteus maximus':['hipExtension'],'Gastrocnemius':['anklePlantarflexion','kneeFlexion'],'Soleus':['anklePlantarflexion'],'Gluteus medius':['hipAbduction'],'Iliopsoas':['hipFlexion'],'Biceps femoris':['kneeFlexion','hipExtension'],'Semitendinosus':['kneeFlexion','hipExtension'],'Semimembranosus':['kneeFlexion','hipExtension'],'Adductor longus':['hipAdduction'],'Tibialis anterior':['ankleDorsiflexion'],'Brachioradialis':['elbowFlexion'],'Pronator teres':['forearmPronation'],'Supinator':['forearmSupination']};
   const names={shoulderHorizontalAdduction:'קירוב אופקי בכתף',shoulderInternalRotation:'סיבוב פנימי בכתף',shoulderExtension:'פשיטת כתף',shoulderAbduction:'הרחקת כתף',shoulderFlexion:'כיפוף כתף',shoulderHorizontalAbduction:'הרחקה אופקית בכתף',elbowFlexion:'כיפוף מרפק',forearmSupination:'סופינציה',elbowExtension:'יישור מרפק',kneeExtension:'יישור ברך',hipFlexion:'כיפוף ירך',hipExtension:'פשיטת ירך',anklePlantarflexion:'כפיפה כפית בקרסול',kneeFlexion:'כיפוף ברך',hipAbduction:'הרחקת ירך',hipAdduction:'קירוב ירך',ankleDorsiflexion:'כפיפה גבית בקרסול',forearmPronation:'פרונציה'};
   const ids=(links[p.name]||[]).filter(id=>document.querySelector('#movement-select option[value="'+id+'"]'));
-  el.innerHTML='<h4>'+p.name+'</h4>'+rows.map(r=>'<div class="profile-row"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>').join('')+(ids.length?'<div class="profile-row"><b>תנועות קשורות במעבדה</b><div class="motion-actions">'+ids.map(id=>'<button type="button" data-movement="'+id+'">'+(names[id]||id)+'</button>').join('')+'</div></div>':'');
+  el.hidden=false;
+  el.innerHTML='<div class="profile-heading"><span>כרטיס שריר</span><h4>'+safe(p.name)+'</h4></div>'+rows.map(r=>'<div class="profile-row"><b>'+r[0]+'</b><span>'+safe(r[1])+'</span></div>').join('')+(ids.length?'<div class="profile-related"><b>תנועות קשורות</b><div class="motion-actions">'+ids.map(id=>'<button type="button" data-movement="'+id+'">'+(names[id]||id)+'</button>').join('')+'</div></div>':'');
   el.querySelectorAll('[data-movement]').forEach(btn=>btn.addEventListener('click',()=>{const sel=document.getElementById('movement-select');window.setAnatomyMode?.('motion');if(sel)sel.value=btn.dataset.movement;showMovementAnalysis();document.getElementById('anatomy-motion-panel')?.scrollIntoView({behavior:'smooth',block:'start'});}));
  }
- function focusAnatomyObject(object){
+function focusAnatomyObject(object){
   if(!object||!camera||!controls)return;
   const bounds=new THREE.Box3().setFromObject(object);
   if(bounds.isEmpty())return;
