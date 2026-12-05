@@ -166,4 +166,158 @@ function selectAnatomy(i){
 }
 
 init();
+</script>
+<script type="module">
+let THREE,OrbitControls,GLTFLoader;
+try{
+ const mods=await Promise.all([import('three'),import('three/addons/controls/OrbitControls.js'),import('three/addons/loaders/GLTFLoader.js')]);
+ THREE=mods[0];OrbitControls=mods[1].OrbitControls;GLTFLoader=mods[2].GLTFLoader;
+}catch(firstError){
+ try{const mods=await Promise.all([import('https://esm.sh/three@0.170.0'),import('https://esm.sh/three@0.170.0/examples/jsm/controls/OrbitControls.js'),import('https://esm.sh/three@0.170.0/examples/jsm/loaders/GLTFLoader.js')]);THREE=mods[0];OrbitControls=mods[1].OrbitControls;GLTFLoader=mods[2].GLTFLoader}
+ catch(secondError){const status=document.getElementById('anatomy-load');if(status)status.textContent='ספריית התלת־ממד לא נטענה בדפדפן הזה.';throw secondError}
+}
+const stage=document.getElementById('anatomy-stage'),canvas=document.getElementById('anatomy-canvas');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x07111b);
+const camera=new THREE.PerspectiveCamera(32,1,.05,30);camera.position.set(.15,1.02,3.45);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+scene.add(new THREE.HemisphereLight(0xddeeff,0x263344,2.1));
+const keyLight=new THREE.DirectionalLight(0xffffff,2.5);keyLight.position.set(3,4,3);scene.add(keyLight);
+const rimLight=new THREE.DirectionalLight(0x55dce7,1.5);rimLight.position.set(-3,2,-3);scene.add(rimLight);
+const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,.91,0);controls.enableDamping=true;controls.dampingFactor=.075;controls.enablePan=false;controls.minDistance=1.65;controls.maxDistance=5.4;controls.rotateSpeed=.72;controls.zoomSpeed=.8;controls.touches.ONE=THREE.TOUCH.ROTATE;controls.touches.TWO=THREE.TOUCH.DOLLY_ROTATE;
+renderer.domElement.style.touchAction='none';
+let skin=null,muscles=[],parts=[],muscleById=new Map(),partAttribute=null,colorAttribute=null,selectedPart=null,active=!!stage.closest('#home')?.classList.contains('active'),playing=false,phase=0,lastTime=0;
+const boneMap=new Map(),baseQuaternions=new Map(),raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
+const escapeHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+function resize(){const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+window.resizeAnatomy3D=resize;
+window.setAnatomyActive=value=>{active=!!value;if(active)resize()};
+window.resetAnatomyView=()=>{camera.position.set(.15,1.02,3.45);controls.target.set(0,.91,0);controls.update();resize()};
+function setStatus(text){const el=document.getElementById('anatomy-status');if(el)el.textContent=text}
+function displayMuscle(muscle,part,side){
+ const name=document.getElementById('anatomy-name'),meta=document.getElementById('anatomy-meta'),profile=document.getElementById('anatomy-profile');
+ if(!muscle){if(name)name.textContent=part?'מבנה שאינו משויך לשריר':'בחר שריר במודל';if(meta)meta.textContent=part?'המודל כולל גם משטחי עצם וגיד שאינם מפורטים כשרירים במאגר.':'לחץ על שריר במודל או חפש לפי שם.';if(profile)profile.innerHTML='';return}
+ if(name)name.textContent=muscle.names?.en?.primary||muscle.id;
+ if(meta)meta.textContent=(muscle.latin||'')+' · '+(muscle.layer||'')+' · '+(side==='L'?'שמאל':'ימין');
+ const label=muscle.names?.en?.primary||muscle.id;
+ const curated=(window.academyProfiles||[]).find(p=>(p.keys||[]).some(k=>norm(label).includes(norm(k))||norm(muscle.id).includes(norm(k))));
+ const rows=curated?[['מוצא',curated.origin],['אחז',curated.insertion],['עצבוב',curated.nerve],['פעולה',curated.action],['יישום באימון',curated.coach],['הערה מקצועית',curated.caution]]:[['פעולה',muscle.action],['קבוצת שרירים',muscle.group],['שכבה',muscle.layer]];
+ if(profile)profile.innerHTML=rows.filter(x=>x[1]).map(x=>'<div class="profile-row"><b>'+x[0]+'</b><span>'+escapeHtml(x[1])+'</span></div>').join('')+'<p class="notice">הנתונים מוצגים לצורכי לימוד ואינם מדידה קלינית.</p>';
+}
+function paint(predicate){
+ if(!skin||!partAttribute||!colorAttribute)return;const arr=colorAttribute.array;
+ for(let i=0;i<partAttribute.count;i++){const pid=partAttribute.getX(i),pi=pid>0?Math.floor((pid-1)/2):-1;let c=pid===0?[.77,.73,.66]:[.64,.34,.38];if(predicate&&predicate(pi,pid))c=[.25,.9,.83];arr[i*3]=c[0];arr[i*3+1]=c[1];arr[i*3+2]=c[2]}
+ colorAttribute.needsUpdate=true;
+}
+function selectPartId(pid){
+ if(!pid){displayMuscle(null,null,null);paint(null);return}
+ const pi=Math.floor((pid-1)/2),side=(pid-1)%2===0?'L':'R',part=parts[pi],muscle=part?muscleById.get(part.muscle):null;
+ if(!muscle){displayMuscle(null,part,side);paint(null);return}
+ displayMuscle(muscle,part,side);paint(i=>i===pi);
+}
+function partIdFromHit(hit){const ids=[hit.face.a,hit.face.b,hit.face.c].map(v=>partAttribute.getX(v));const valid=ids.filter(v=>v>0);if(!valid.length)return 0;return valid.sort((a,b)=>valid.filter(x=>x===b).length-valid.filter(x=>x===a).length)[0]}
+function muscleMatches(m,q){const n=norm(q);return [m.id,m.latin,m.names?.en?.primary,...(m.names?.en?.aliases||[])].some(x=>norm(x).includes(n))}
+function chooseMuscle(m){if(!m)return;const i=parts.findIndex(p=>p.muscle===m.id);if(i<0)return;selectPartId(1+i*2);const input=document.getElementById('anatomy-search');if(input)input.value=m.names?.en?.primary||m.id}
+function searchMuscle(q){
+ const input=document.getElementById('anatomy-search'),list=document.getElementById('anatomy-search-list'),query=String(q||'').trim();
+ if(list){list.innerHTML='';if(query.length>=2)muscles.filter(m=>muscleMatches(m,query)).slice(0,14).forEach(m=>{const o=document.createElement('option');o.value=m.names?.en?.primary||m.id;list.appendChild(o)})}
+ if(query.length<2)return;const match=muscles.find(m=>muscleMatches(m,query));if(match)chooseMuscle(match);
+}
+const search=document.getElementById('anatomy-search');
+search?.addEventListener('input',()=>searchMuscle(search.value));
+search?.addEventListener('change',()=>{const m=muscles.find(x=>muscleMatches(x,search.value));if(m)chooseMuscle(m)});
+function roleMuscles(text){const value=norm(text);return muscles.filter(m=>[m.id,m.names?.en?.primary,...(m.names?.en?.aliases||[])].map(norm).filter(Boolean).some(n=>n.length>3&&value.includes(n)))}
+function highlightMovement(id){
+ const d=window.academyMovementData?.[id];if(!d||!partAttribute)return;
+ const roles=[['agonist',d.agonist],['synergist',d.synergist],['antagonist',d.antagonist],['stabilizer',d.stabilizer]],map=new Map();
+ for(const [role,txt] of roles)for(const m of roleMuscles(txt||''))map.set(m.id,role);
+ const arr=colorAttribute.array;
+ for(let i=0;i<partAttribute.count;i++){const pid=partAttribute.getX(i),pi=pid>0?Math.floor((pid-1)/2):-1,p=parts[pi],role=p?map.get(p.muscle):null;let c=pid===0?[.77,.73,.66]:[.64,.34,.38];if(role==='agonist')c=[.25,.9,.83];else if(role==='synergist')c=[.42,.66,1];else if(role==='antagonist')c=[.95,.62,.3];else if(role==='stabilizer')c=[.35,.77,.57];arr[i*3]=c[0];arr[i*3+1]=c[1];arr[i*3+2]=c[2]}
+ colorAttribute.needsUpdate=true;
+}
+function showMovementAnalysis(){
+ const id=document.getElementById('movement-select')?.value,d=window.academyMovementData?.[id],panel=document.getElementById('biomech-panel');if(!d||!panel)return;
+ const rows=[['מפרק',d.joint],['מישור',d.plane],['ציר',d.axis],['תיאור התנועה',d.action],['אגוניסטים',d.agonist],['סינרגיסטים',d.synergist],['אנטגוניסטים',d.antagonist],['מייצבים',d.stabilizer],['כיווץ קונצנטרי',d.concentric],['כיווץ אקסצנטרי',d.eccentric],['כיווץ איזומטרי',d.isometric],['מומנט וזרוע מומנט',d.moment],['אורך–מתח',d.length],['אי־ספיקה אקטיבית',d.active],['אי־ספיקה פסיבית',d.passive],['יישום באימון',d.cues]].filter(x=>x[1]);
+ panel.innerHTML='<div class="callout"><b>'+escapeHtml(d.title)+'</b>'+rows.map(x=>'<p><b>'+x[0]+':</b> '+escapeHtml(x[1])+'</p>').join('')+'</div>';highlightMovement(id);
+}
+window.showMovementAnalysis=showMovementAnalysis;
+document.getElementById('movement-select')?.addEventListener('change',()=>{stopDemo();showMovementAnalysis()});
+function showExerciseAnalysis(){
+ const id=document.getElementById('exercise-select')?.value,d=window.academyExerciseData?.[id],panel=document.getElementById('exercise-panel');if(!d||!panel)return;
+ const rows=[['מטרה ודפוס',d.goal],['הכנה ועמדת מוצא',d.setup],['שלבי התנועה',d.phases],['מפרקים ותנועות',d.joints],['שרירים ותפקידיהם',d.muscles],['סוגי כיווץ',d.contraction],['ביומכניקה ומומנטים',d.mechanics],['אורך–מתח ואי־ספיקה',d.length],['וריאציות והשפעתן',d.variants],['דגשי הדרכה',d.cues],['דיוק ובטיחות',d.caution]].filter(x=>x[1]);
+ panel.innerHTML='<div class="callout"><b>'+escapeHtml(d.title)+'</b>'+rows.map(x=>'<p><b>'+x[0]+':</b> '+escapeHtml(x[1])+'</p>').join('')+'</div>';
+}
+window.showExerciseAnalysis=showExerciseAnalysis;
+document.getElementById('exercise-select')?.addEventListener('change',showExerciseAnalysis);
+document.getElementById('exercise-analyze')?.addEventListener('click',showExerciseAnalysis);
+function resetPose(){for(const [n,b] of boneMap){const q=baseQuaternions.get(n);if(q)b.quaternion.copy(q)}}
+function rotateBone(n,axis,angle){const b=boneMap.get(n),base=baseQuaternions.get(n);if(!b||!base)return;const v=axis==='z'?new THREE.Vector3(0,0,1):new THREE.Vector3(1,0,0);b.quaternion.copy(base).multiply(new THREE.Quaternion().setFromAxisAngle(v,THREE.MathUtils.degToRad(angle)))}
+function applyPose(preset,t){resetPose();const e=.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,t)));for(const [n,axis,angle] of preset)rotateBone(n,axis,angle*e)}
+function movementPreset(id){
+ const both=(bone,axis,angle)=>[[bone+'.L',axis,angle],[bone+'.R',axis,angle]];
+ if(id==='shoulderFlexion')return both('upperarm','x',-115);
+ if(id==='shoulderExtension')return both('upperarm','x',55);
+ if(id==='shoulderAbduction')return [...both('upperarm','z',-85)];
+ if(id==='shoulderHorizontalAbduction')return both('upperarm','x',35);
+ if(id==='shoulderHorizontalAdduction')return both('upperarm','x',-35);
+ if(id==='elbowFlexion')return both('forearm','x',115);
+ if(id==='elbowExtension')return both('forearm','x',-15);
+ if(id==='hipFlexion')return both('thigh','x',-95);
+ if(id==='hipExtension')return both('thigh','x',45);
+ if(id==='hipAbduction')return both('thigh','z',-30);
+ if(id==='kneeFlexion')return both('shin','x',105);
+ if(id==='kneeExtension')return both('shin','x',-10);
+ if(id==='ankleDorsiflexion')return both('foot','x',-18);
+ if(id==='anklePlantarflexion')return both('foot','x',28);
+ if(id==='squat'||id==='backSquat')return [...both('thigh','x',-70),...both('shin','x',95),['spine_02','x',-12],['spine_03','x',-12]];
+ if(id==='hinge'||id==='deadlift')return [...both('thigh','x',-65),['spine_01','x',20],['spine_02','x',20],['spine_03','x',12]];
+ if(id.toLowerCase().includes('shoulder'))return both('upperarm','x',-60);
+ if(id.toLowerCase().includes('elbow'))return both('forearm','x',95);
+ if(id.toLowerCase().includes('hip'))return both('thigh','x',-75);
+ if(id.toLowerCase().includes('knee'))return both('shin','x',90);
+ return null;
+}
+function exercisePreset(id){
+ if(id==='squat')return movementPreset('squat');if(id==='deadlift')return movementPreset('deadlift');
+ if(id==='bench')return [...movementPreset('shoulderHorizontalAbduction'),...movementPreset('elbowFlexion')];
+ if(id==='pullup')return [...movementPreset('shoulderExtension'),...movementPreset('elbowFlexion')];
+ if(id==='pushup')return [...movementPreset('shoulderHorizontalAbduction'),...movementPreset('elbowFlexion')];
+ if(id==='burpee')return movementPreset('squat');return movementPreset(id);
+}
+let currentPreset=null;
+function stopDemo(){playing=false;const b=document.getElementById('movement-demo-play');if(b)b.textContent='▶ הצג תנועה'}
+function applyDemo(v){if(!currentPreset)return;phase=v;applyPose(currentPreset,v);const el=document.getElementById('movement-demo-angle');if(el)el.textContent=Math.round(v*100)+'%'}
+document.getElementById('movement-demo-play')?.addEventListener('click',()=>{if(!skin)return;playing=!playing;const b=document.getElementById('movement-demo-play');if(b)b.textContent=playing?'Ⅱ עצור':'▶ הצג תנועה';if(playing&&!currentPreset)currentPreset=movementPreset(document.getElementById('movement-select')?.value)||movementPreset('squat')});
+document.getElementById('movement-demo-scrub')?.addEventListener('input',e=>{stopDemo();if(!currentPreset)currentPreset=movementPreset(document.getElementById('movement-select')?.value)||movementPreset('squat');applyDemo(Number(e.target.value)/100)});
+document.getElementById('movement-select')?.addEventListener('change',()=>{currentPreset=movementPreset(document.getElementById('movement-select').value);resetPose();const el=document.getElementById('movement-demo-scrub');if(el)el.value=0;applyDemo(0)});
+document.getElementById('exercise-select')?.addEventListener('change',()=>{currentPreset=exercisePreset(document.getElementById('exercise-select').value)});
+const loader=new GLTFLoader(),urls=['https://cdn.jsdelivr.net/gh/heatsy-app/heatsy-body-model@6cf6a0ae7c63bcffca1137ddcec14a31b7254a6d/model/body_superficial.app5m.glb','https://raw.githubusercontent.com/heatsy-app/heatsy-body-model/6cf6a0ae7c63bcffca1137ddcec14a31b7254a6d/model/body_superficial.app5m.glb'];
+async function loadModel(){
+ const label=document.getElementById('anatomy-load');let gltf=null,error=null;
+ for(const url of urls){try{gltf=await loader.loadAsync(url,x=>{if(label&&x.total)label.textContent='טוען מודל אנטומי · '+Math.round(x.loaded/x.total*100)+'%'});break}catch(e){error=e}}
+ if(!gltf)throw error||new Error('Model unavailable');
+ const root=gltf.scene;scene.add(root);root.traverse(o=>{if(o.isSkinnedMesh)skin=o});
+ if(!skin)throw new Error('No skinned mesh in anatomy model');
+ skin.frustumCulled=false;skin.skeleton.pose();
+ const mats=Array.isArray(skin.material)?skin.material:[skin.material];mats.forEach(m=>{if(m.color)m.color.set(0xffffff);m.roughness=.78;m.metalness=.04;m.vertexColors=true;m.needsUpdate=true});
+ const g=skin.geometry;partAttribute=g.getAttribute('_part_id')||g.getAttribute('_PART_ID')||g.getAttribute('part_id');if(!partAttribute)throw new Error('Part id attribute missing');
+ colorAttribute=new THREE.BufferAttribute(new Float32Array(partAttribute.count*3),3);g.setAttribute('color',colorAttribute);
+ const data=await fetch('./data/muscles.json').then(r=>{if(!r.ok)throw new Error('Muscle data unavailable');return r.json()});parts=data.parts||[];muscles=data.muscles||[];muscleById=new Map(muscles.map(m=>[m.id,m]));
+ for(const b of skin.skeleton.bones){boneMap.set(b.name,b);baseQuaternions.set(b.name,b.quaternion.clone())}
+ paint(null);controls.target.set(0,.91,0);camera.position.set(.15,1.02,3.45);controls.update();
+ if(label)label.textContent='מודל אנטומי מוכן · שלד מונפש';
+ setStatus('מוכן · 56 עצמות שלד');
+ const movement=document.getElementById('movement-select');if(movement&&movement.options.length)currentPreset=movementPreset(movement.value)||movementPreset('squat');
+ if(window.renderMovementOptions)window.renderMovementOptions();if(window.renderExerciseOptions)window.renderExerciseOptions();
+ showMovementAnalysis();showExerciseAnalysis();resize();
+}
+let pointerStart=null;
+canvas.addEventListener('pointerdown',e=>{pointerStart={x:e.clientX,y:e.clientY}});
+canvas.addEventListener('pointerup',e=>{if(!skin||!pointerStart)return;const moved=Math.hypot(e.clientX-pointerStart.x,e.clientY-pointerStart.y);pointerStart=null;if(moved>6)return;pointer.set((e.clientX/renderer.domElement.clientWidth)*2-1,-(e.clientY/renderer.domElement.clientHeight)*2+1);raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObject(skin,false)[0];if(hit)selectPartId(partIdFromHit(hit))});
+if('ResizeObserver'in window)new ResizeObserver(resize).observe(stage);
+window.addEventListener('resize',resize,{passive:true});
+function animate(now){requestAnimationFrame(animate);const dt=Math.min(.05,(now-lastTime)/1000||0);lastTime=now;if(playing&&currentPreset){phase+=dt*Number(document.getElementById('motion-speed')?.value||1)/2.8;if(phase>2)phase-=2;const p=phase<=1?phase:2-phase;applyDemo(p)}if(active){controls.update();renderer.render(scene,camera)}}
+loadModel().catch(e=>{console.error('Anatomy model failed',e);const label=document.getElementById('anatomy-load');if(label)label.textContent='טעינת המודל נכשלה. נסה לרענן או לפתוח ב-Safari עדכני.';setStatus('טעינת מודל נכשלה')});
+requestAnimationFrame(animate);
 </script></body></html>
