@@ -92,6 +92,26 @@
           "body": "תרגיל אינו פונקציונלי רק מפני שהוא נראה מורכב או משתמש בכמה מפרקים. פונקציונליות נבחנת לפי העברה למטרה: קימה, נשיאה, טיפוס, ריצה, עבודה או פעילות ספורטיבית. יש לבחור תרגיל שמפתח יכולת רלוונטית, ניתן למדידה ומאפשר עומס מתאים. לפעמים תרגיל פשוט ומבודד הוא הדרך היעילה ביותר לפתח חוליה חסרה.",
           "application": "התחל מניתוח המשימה והיכולת הנדרשת, ואז בחר תרגיל. אל תבחר תרגיל בגלל מראהו בלבד."
         }
+      ],
+      "references": [
+        {
+          "title": "WHO Guidelines on Physical Activity and Sedentary Behaviour (2020)",
+          "url": "https://www.who.int/publications/i/item/9789240015128",
+          "kind": "הנחיה בינלאומית",
+          "note": "המלצות פעילות גופנית לילדים, מבוגרים, מבוגרים יותר, הריון ואוכלוסיות עם מצבים כרוניים או מוגבלות."
+        },
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "עקרונות תכנון הכנה גופנית, כוח, סבולת והספק."
+        },
+        {
+          "title": "CrossFit — Education Resources and Training Guides",
+          "url": "https://www.crossfit.com/education/resources",
+          "kind": "מקור מקצועי רשמי",
+          "note": "מקור לתנועות, מתודולוגיה והתאמות אימון; אינו מחליף הכשרה או הערכת סיכון."
+        }
       ]
     },
     {
@@ -182,6 +202,26 @@
           "title": "נשיאת עומס ותנועה בשטח",
           "body": "תנועה בשטח עם ציוד משנה את מרכז המסה, דרישות היציבה, ההליכה והעומס על כף הרגל, הברך והגב. הכנה כוללת כוח רגליים וגו, סבולת אירובית, נשיאה הדרגתית, מיומנות תנועה והתאוששות. יש להתאים משקל, מרחק, קצב, שטח ונעליים. העלאה מהירה של משקל הנשיאה עלולה ליצור עומס יתר.",
           "application": "התחל בעומס קל ובשטח פשוט, הגדל משתנה אחד בכל פעם ועקוב אחר כאב, שפשופים והתאוששות."
+        }
+      ],
+      "references": [
+        {
+          "title": "WHO Guidelines on Physical Activity and Sedentary Behaviour (2020)",
+          "url": "https://www.who.int/publications/i/item/9789240015128",
+          "kind": "הנחיה בינלאומית",
+          "note": "המלצות פעילות גופנית לילדים, מבוגרים, מבוגרים יותר, הריון ואוכלוסיות עם מצבים כרוניים או מוגבלות."
+        },
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "עקרונות תכנון הכנה גופנית, כוח, סבולת והספק."
+        },
+        {
+          "title": "CrossFit — Education Resources and Training Guides",
+          "url": "https://www.crossfit.com/education/resources",
+          "kind": "מקור מקצועי רשמי",
+          "note": "מקור לתנועות, מתודולוגיה והתאמות אימון; אינו מחליף הכשרה או הערכת סיכון."
         }
       ]
     },
@@ -274,6 +314,26 @@
           "body": "מאמצי לחימה כוללים התפרצויות קצרות, מאבק איזומטרי, אחיזה, שינויי גובה, תנועה והפוגות משתנות. הכנה גופנית יכולה לפתח כוח מרבי, הספק, סבולת מקומית ויכולת לחזור על מאמצים, אך הדרישות תלויות בסגנון ובחוקים. אימון כושר אינו מלמד טכניקת לחימה ואינו מחליף אימון מקצועי בענף.",
           "application": "תאם את ההכנה עם מאמן הלחימה, ואל תעמיס סבבים קשים על חשבון טכניקה, התאוששות או בריאות."
         }
+      ],
+      "references": [
+        {
+          "title": "WHO Guidelines on Physical Activity and Sedentary Behaviour (2020)",
+          "url": "https://www.who.int/publications/i/item/9789240015128",
+          "kind": "הנחיה בינלאומית",
+          "note": "המלצות פעילות גופנית לילדים, מבוגרים, מבוגרים יותר, הריון ואוכלוסיות עם מצבים כרוניים או מוגבלות."
+        },
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "עקרונות תכנון הכנה גופנית, כוח, סבולת והספק."
+        },
+        {
+          "title": "CrossFit — Education Resources and Training Guides",
+          "url": "https://www.crossfit.com/education/resources",
+          "kind": "מקור מקצועי רשמי",
+          "note": "מקור לתנועות, מתודולוגיה והתאמות אימון; אינו מחליף הכשרה או הערכת סיכון."
+        }
       ]
     },
     {
@@ -364,6 +424,26 @@
           "title": "מתכנון מכשול לתוכנית אימון",
           "body": "לכל מכשול רשום: מיומנות נדרשת, כוח, טווח תנועה, אחיזה, זמן חשיפה, רמת סיכון ותנאי עייפות. בחר תרגיל פשוט שמפתח את החוליה החסרה, הגדר מדד התקדמות, ורק לאחר שליטה הוסף מורכבות. כך נמנעים מאימון אקראי שמרגיש קשה אך אינו בהכרח משפר ביצוע.",
           "application": "בחר שלושה מכשולים במסלול, דרג את דרישותיהם, ובנה לכל אחד תרגיל מיומנות ותרגיל פיתוח יכולת."
+        }
+      ],
+      "references": [
+        {
+          "title": "WHO Guidelines on Physical Activity and Sedentary Behaviour (2020)",
+          "url": "https://www.who.int/publications/i/item/9789240015128",
+          "kind": "הנחיה בינלאומית",
+          "note": "המלצות פעילות גופנית לילדים, מבוגרים, מבוגרים יותר, הריון ואוכלוסיות עם מצבים כרוניים או מוגבלות."
+        },
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "עקרונות תכנון הכנה גופנית, כוח, סבולת והספק."
+        },
+        {
+          "title": "CrossFit — Education Resources and Training Guides",
+          "url": "https://www.crossfit.com/education/resources",
+          "kind": "מקור מקצועי רשמי",
+          "note": "מקור לתנועות, מתודולוגיה והתאמות אימון; אינו מחליף הכשרה או הערכת סיכון."
         }
       ]
     },
@@ -456,6 +536,26 @@
           "body": "מבחן שימושי מגדיר מראש משקל, מרחק, שטח, ציוד, זמן מנוחה ותנאי סביבה. מודדים זמן, קצב, איכות ביצוע, עצירות ותחושת מאמץ. אם משנים כמה תנאים בין בדיקות, קשה לדעת מה גרם לשינוי. מבחן צריך להיות בטוח, רלוונטי ומותאם לרמת המתאמן.",
           "application": "כתוב פרוטוקול בדיקה קצר, כולל תנאי עצירה, ואז השתמש בו שוב לאחר בלוק אימון."
         }
+      ],
+      "references": [
+        {
+          "title": "WHO Guidelines on Physical Activity and Sedentary Behaviour (2020)",
+          "url": "https://www.who.int/publications/i/item/9789240015128",
+          "kind": "הנחיה בינלאומית",
+          "note": "המלצות פעילות גופנית לילדים, מבוגרים, מבוגרים יותר, הריון ואוכלוסיות עם מצבים כרוניים או מוגבלות."
+        },
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "עקרונות תכנון הכנה גופנית, כוח, סבולת והספק."
+        },
+        {
+          "title": "CrossFit — Education Resources and Training Guides",
+          "url": "https://www.crossfit.com/education/resources",
+          "kind": "מקור מקצועי רשמי",
+          "note": "מקור לתנועות, מתודולוגיה והתאמות אימון; אינו מחליף הכשרה או הערכת סיכון."
+        }
       ]
     },
     {
@@ -546,6 +646,26 @@
           "title": "הכנה גופנית תומכת בענף",
           "body": "תוכנית הכנה גופנית טובה משלימה את הדרישות שהאימון הטכני אינו מכסה במידה מספקת. היא אינה מנסה להפוך כל אימון לקרב. יש לבחור יכולת אחת או שתיים לשיפור, למקם את האימונים ביחס לספארינג, ולמדוד אם חל שיפור בלי ירידה באיכות הטכנית.",
           "application": "תעד שבוע אימונים מלא, כולל טכניקה, ספארינג, כוח וסבולת, ואז זהה היכן ניתן להוסיף עומס והיכן נדרשת התאוששות."
+        }
+      ],
+      "references": [
+        {
+          "title": "WHO Guidelines on Physical Activity and Sedentary Behaviour (2020)",
+          "url": "https://www.who.int/publications/i/item/9789240015128",
+          "kind": "הנחיה בינלאומית",
+          "note": "המלצות פעילות גופנית לילדים, מבוגרים, מבוגרים יותר, הריון ואוכלוסיות עם מצבים כרוניים או מוגבלות."
+        },
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "עקרונות תכנון הכנה גופנית, כוח, סבולת והספק."
+        },
+        {
+          "title": "CrossFit — Education Resources and Training Guides",
+          "url": "https://www.crossfit.com/education/resources",
+          "kind": "מקור מקצועי רשמי",
+          "note": "מקור לתנועות, מתודולוגיה והתאמות אימון; אינו מחליף הכשרה או הערכת סיכון."
         }
       ]
     }
