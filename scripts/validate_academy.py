@@ -302,6 +302,15 @@ if "reader-print-document" not in html or "reader-print-page" not in html:
 if ".anatomy-console{height:auto!important" not in html or "overflow:visible!important" not in html:
     errors.append("Mobile anatomy console must use natural page scrolling")
 
+if 'aria-label="ניווט ראשי"' not in html or "show('study')" not in html or "show('exam')" not in html or "show('anatomy')" not in html:
+    errors.append("The three primary learning modes must remain directly accessible from the header")
+if "course-progress-caption" not in html or "course-completion" not in html:
+    errors.append("Curriculum list must display per-course completion progress")
+if 'id="quiz-progress-fill"' not in html or "function retryCurrentQuiz()" not in html or "quiz-result-actions" not in html:
+    errors.append("Quiz sessions must show progress and actionable end-of-test results")
+if "#anatomy .anatomy-stage-dock{height:auto!important;min-height:0!important;max-height:none!important" not in html:
+    errors.append("Mobile anatomy stage must not inherit a fixed-height dock that clips the model")
+
 if errors:
     print("ACADEMY VALIDATION FAILED")
     for error in errors:
