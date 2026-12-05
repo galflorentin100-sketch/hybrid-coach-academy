@@ -83,6 +83,20 @@
           "body": "הומאוסטזיס אינו מצב שבו כל הערכים קבועים, אלא שמירה על טווחים תפקודיים באמצעות חיישנים, מרכזי בקרה ואיברי מטרה. לדוגמה, עלייה בטמפרטורת הגוף מפעילה מנגנוני פיזור חום; שינוי בגלוקוז בדם משפיע על הפרשת אינסולין וגלוקגון. במאמץ נקודת האיזון משתנה זמנית כדי לאפשר ביצוע, ולאחריו הגוף פועל להשבת התנאים. חשוב להבחין בין תגובה תקינה למאמץ לבין הפרעה מתמשכת.",
           "application": "כשמדד משתנה, שאל מהו הגירוי, מהו מנגנון הפיצוי ומהו זמן ההתאוששות — אל תפרש מספר יחיד ללא הקשר."
         }
+      ],
+      "references": [
+        {
+          "title": "Exercise Physiology: Nutrition, Energy, and Human Performance, 9th ed. — McArdle, Katch & Katch (2023)",
+          "url": "https://shop.lww.com/Exercise-Physiology/p/9781975217297",
+          "kind": "ספר לימוד",
+          "note": "ספר יסוד עדכני בפיזיולוגיה של המאמץ, מערכות אנרגיה, תזונה והסתגלות."
+        },
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "עקרונות הערכה, בדיקות, מרשם פעילות גופנית ובטיחות."
+        }
       ]
     },
     {
@@ -164,6 +178,20 @@
           "title": "מפל ריכוזים ומעבר דרך ממברנה",
           "body": "ממברנת התא בררנית: חומרים מסוימים עוברים בדיפוזיה פשוטה, אחרים דרך תעלות או נשאים, וחומרים נוספים דורשים אנרגיה להובלה נגד מפל ריכוזים. מפלי נתרן ואשלגן חיוניים לפוטנציאל הממברנה ולהולכה עצבית; מפלי יונים גם תומכים בכיווץ שריר ובוויסות נפח התא. משאבת נתרן-אשלגן צורכת ATP כדי לשמר את המפל לאורך זמן.",
           "application": "השתמש במושג 'מפל' כדי להבין מדוע תא צריך אנרגיה גם במנוחה, ולא רק בזמן כיווץ."
+        }
+      ],
+      "references": [
+        {
+          "title": "Exercise Physiology: Nutrition, Energy, and Human Performance, 9th ed. — McArdle, Katch & Katch (2023)",
+          "url": "https://shop.lww.com/Exercise-Physiology/p/9781975217297",
+          "kind": "ספר לימוד",
+          "note": "ספר יסוד עדכני בפיזיולוגיה של המאמץ, מערכות אנרגיה, תזונה והסתגלות."
+        },
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "עקרונות הערכה, בדיקות, מרשם פעילות גופנית ובטיחות."
         }
       ]
     },
@@ -411,6 +439,20 @@
           "body": "הוצאה אנרגטית כוללת חילוף חומרים במנוחה, אפקט תרמי של המזון, פעילות גופנית מתוכננת ו-NEAT. היחס בין המרכיבים משתנה בין אנשים ובין ימים. כאשר צריכת האנרגיה יורדת, לעיתים יש ירידה לא מודעת בתנועה ספונטנית ושינויים בהוצאה האנרגטית, ולכן חישוב קלורי הוא אומדן ולא מדידה מושלמת. מעקב מגמה לאורך זמן אמין יותר מחישוב חד-פעמי.",
           "application": "בניתוח שינוי משקל, בדוק מגמה של כמה שבועות, עקביות, פעילות יומיומית, שינה ורעב — לא רק נוסחה."
         }
+      ],
+      "references": [
+        {
+          "title": "Exercise Physiology: Nutrition, Energy, and Human Performance, 9th ed. — McArdle, Katch & Katch (2023)",
+          "url": "https://shop.lww.com/Exercise-Physiology/p/9781975217297",
+          "kind": "ספר לימוד",
+          "note": "ספר יסוד עדכני בפיזיולוגיה של המאמץ, מערכות אנרגיה, תזונה והסתגלות."
+        },
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "עקרונות הערכה, בדיקות, מרשם פעילות גופנית ובטיחות."
+        }
       ]
     },
     {
@@ -515,6 +557,20 @@
           "body": "רקמת שומן היא רקמה אנדוקרינית פעילה, ולא רק מאגר אנרגיה. היא מפרישה אותות המשפיעים על רעב, שובע, דלקת ומטבוליזם. ירידה במשקל משנה גם אותות הורמונליים ויכולה להגביר רעב ולהפחית הוצאה אנרגטית, ולכן שמירת משקל לאחר ירידה דורשת אסטרטגיה ארוכת טווח. אין להסיק בריאות או כושר ממשקל בלבד; הרכב גוף, תפקוד, מדדים קליניים והקשר חשובים.",
           "application": "בנה תהליך סביב הרגלים, כוח, כושר ובריאות; אל תבטיח קצב ירידה אחיד ואל תשתמש בשיימינג."
         }
+      ],
+      "references": [
+        {
+          "title": "Exercise Physiology: Nutrition, Energy, and Human Performance, 9th ed. — McArdle, Katch & Katch (2023)",
+          "url": "https://shop.lww.com/Exercise-Physiology/p/9781975217297",
+          "kind": "ספר לימוד",
+          "note": "ספר יסוד עדכני בפיזיולוגיה של המאמץ, מערכות אנרגיה, תזונה והסתגלות."
+        },
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "עקרונות הערכה, בדיקות, מרשם פעילות גופנית ובטיחות."
+        }
       ]
     },
     {
@@ -613,6 +669,20 @@
           "body": "ATP מספק אנרגיה כאשר הקשר הפוספטי האחרון עובר הידרוליזה ל-ADP ופוספט. מאגר ה-ATP בשריר קטן, ולכן יש לחדש אותו ללא הפסקה דרך מערכת הפוספאגן, גליקוליזה ומטבוליזם חמצוני. כל המערכות פעילות במקביל; התרומה היחסית תלויה בעצימות, משך, זמינות מצעים, חמצן ואימון. אין 'מעבר מתג' חד בין אירובי לאנאירובי.",
           "application": "כאשר אתה מתכנן אינטרוולים, חשוב על משך המאמץ והמנוחה ועל היכולת לחדש ATP בין החזרות."
         }
+      ],
+      "references": [
+        {
+          "title": "Exercise Physiology: Nutrition, Energy, and Human Performance, 9th ed. — McArdle, Katch & Katch (2023)",
+          "url": "https://shop.lww.com/Exercise-Physiology/p/9781975217297",
+          "kind": "ספר לימוד",
+          "note": "ספר יסוד עדכני בפיזיולוגיה של המאמץ, מערכות אנרגיה, תזונה והסתגלות."
+        },
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "עקרונות הערכה, בדיקות, מרשם פעילות גופנית ובטיחות."
+        }
       ]
     },
     {
@@ -700,6 +770,20 @@
           "body": "VO₂max משקף את היכולת המשולבת לקלוט חמצן, להעבירו בדם ולהשתמש בו בשריר. הוא מושפע מתפוקת הלב, כמות ההמוגלובין, זרימת הדם לשריר, צפיפות מיטוכונדריות ויכולת מיצוי חמצן. ערך יחסי למסת גוף יכול להשתפר גם עקב ירידה במשקל, אך אין בכך בהכרח שינוי זהה ביכולת המוחלטת. מדידת מעבדה דורשת פרוטוקול וקריטריונים מתאימים.",
           "application": "הבחן בין VO₂ מוחלט (ליטר לדקה) ליחסי (מ״ל לק״ג לדקה) כשאתה מפרש תוצאות."
         }
+      ],
+      "references": [
+        {
+          "title": "Exercise Physiology: Nutrition, Energy, and Human Performance, 9th ed. — McArdle, Katch & Katch (2023)",
+          "url": "https://shop.lww.com/Exercise-Physiology/p/9781975217297",
+          "kind": "ספר לימוד",
+          "note": "ספר יסוד עדכני בפיזיולוגיה של המאמץ, מערכות אנרגיה, תזונה והסתגלות."
+        },
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "עקרונות הערכה, בדיקות, מרשם פעילות גופנית ובטיחות."
+        }
       ]
     },
     {
@@ -786,6 +870,20 @@
           "title": "ספים אינם מתג אירובי-אנאירובי",
           "body": "ספי מאמץ מתארים נקודות מעבר בדפוסי תגובה פיזיולוגיים, כגון שינוי באוורור, לקטט או יכולת לשמור על עצימות. הם אינם אומרים שמתחת לסף הגוף משתמש רק בשומן או שמעליו אין תרומה אירובית. שיטות זיהוי שונות עשויות להפיק ספים שונים, ולכן יש לציין באיזה פרוטוקול ומדד השתמשו. שימוש בספים לתכנון דורש שילוב עם קצב, הספק, דופק ותחושת מאמץ.",
           "application": "אל תעתיק אזורי דופק מאדם אחר. קבע אזורים לפי בדיקה או פרוטוקול מתאים ובדוק אותם מול תגובת המתאמן."
+        }
+      ],
+      "references": [
+        {
+          "title": "Exercise Physiology: Nutrition, Energy, and Human Performance, 9th ed. — McArdle, Katch & Katch (2023)",
+          "url": "https://shop.lww.com/Exercise-Physiology/p/9781975217297",
+          "kind": "ספר לימוד",
+          "note": "ספר יסוד עדכני בפיזיולוגיה של המאמץ, מערכות אנרגיה, תזונה והסתגלות."
+        },
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "עקרונות הערכה, בדיקות, מרשם פעילות גופנית ובטיחות."
         }
       ]
     },
@@ -881,6 +979,20 @@
           "body": "במאמץ עולה תפוקת הלב באמצעות שינוי בדופק ובנפח פעימה. במקביל מתרחשת הרחבת כלי דם בשרירים הפעילים ושינוי בזרימה לאיברים אחרים. החזר ורידי מושפע ממשאבת השרירים, נשימה ונפח הדם. אימון סבולת עשוי לשפר נפח פלזמה ונפח פעימה, כך שאותו קצב חיצוני עשוי לדרוש תגובה לבבית נמוכה יותר לאחר הסתגלות.",
           "application": "במעקב אימון השווה עומס חיצוני (קצב/הספק) לתגובה פנימית (דופק/RPE) בתנאים דומים."
         }
+      ],
+      "references": [
+        {
+          "title": "Exercise Physiology: Nutrition, Energy, and Human Performance, 9th ed. — McArdle, Katch & Katch (2023)",
+          "url": "https://shop.lww.com/Exercise-Physiology/p/9781975217297",
+          "kind": "ספר לימוד",
+          "note": "ספר יסוד עדכני בפיזיולוגיה של המאמץ, מערכות אנרגיה, תזונה והסתגלות."
+        },
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "עקרונות הערכה, בדיקות, מרשם פעילות גופנית ובטיחות."
+        }
       ]
     },
     {
@@ -973,6 +1085,20 @@
           "title": "אוורור ריאתי אינו צריכת חמצן",
           "body": "אוורור ריאתי הוא נפח האוויר הנכנס ויוצא בדקה; צריכת חמצן היא קצב השימוש בחמצן בגוף. היחס ביניהם משתנה לפי עצימות, יעילות נשימה, חלל מת, חילוף גזים ומצב מטבולי. במאמץ עולה בדרך כלל נפח הנשימה ובהמשך גם תדירותה. קצב נשימה גבוה אינו בהכרח מעיד לבדו על כושר נמוך, ויש להתחשב בחום, חרדה, מחלה ועצימות.",
           "application": "אל תשתמש בקצב נשימה כתחליף לדופק, RPE או בדיקת ביצוע; שלב כמה מדדים."
+        }
+      ],
+      "references": [
+        {
+          "title": "Exercise Physiology: Nutrition, Energy, and Human Performance, 9th ed. — McArdle, Katch & Katch (2023)",
+          "url": "https://shop.lww.com/Exercise-Physiology/p/9781975217297",
+          "kind": "ספר לימוד",
+          "note": "ספר יסוד עדכני בפיזיולוגיה של המאמץ, מערכות אנרגיה, תזונה והסתגלות."
+        },
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "עקרונות הערכה, בדיקות, מרשם פעילות גופנית ובטיחות."
         }
       ]
     },
@@ -1068,6 +1194,20 @@
           "body": "הגוף מייצר חום ממטבוליזם שרירי ומפזר אותו באמצעות קרינה, הולכה, הסעה ואידוי. במאמץ ובחום, אידוי זיעה נעשה מנגנון מרכזי. לחות גבוהה מקשה על אידוי, ורוח ותנועה עשויות לשפר אותו. התאקלמות לחום משנה את תחילת ההזעה, קצב ההזעה ונפח הפלזמה. התייבשות, ציוד מגן, חוסר שינה ותרופות עשויים להעלות סיכון.",
           "application": "בנה חשיפה הדרגתית לחום, הפחת עומס בתנאים קיצוניים והכר סימני מחלת חום; בלבול או שינוי הכרה הם מצב חירום."
         }
+      ],
+      "references": [
+        {
+          "title": "Exercise Physiology: Nutrition, Energy, and Human Performance, 9th ed. — McArdle, Katch & Katch (2023)",
+          "url": "https://shop.lww.com/Exercise-Physiology/p/9781975217297",
+          "kind": "ספר לימוד",
+          "note": "ספר יסוד עדכני בפיזיולוגיה של המאמץ, מערכות אנרגיה, תזונה והסתגלות."
+        },
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "עקרונות הערכה, בדיקות, מרשם פעילות גופנית ובטיחות."
+        }
       ]
     },
     {
@@ -1161,6 +1301,20 @@
           "title": "עייפות היא תופעה רב-גורמית",
           "body": "עייפות יכולה לנבוע משינויים במערכת העצבים המרכזית, במנגנוני הכיווץ בשריר, בזמינות ATP ומצעים, בהצטברות מטבוליטים, בחום, בכאב ובגורמים פסיכולוגיים. אין סמן יחיד שמסביר את כל העייפות. ההבחנה בין ירידה זמנית בביצוע, עומס לא מותאם ומצב רפואי דורשת הסתכלות על מגמות, תסמינים והקשר.",
           "application": "עקוב אחר ביצוע, RPE, שינה, מצב רוח, כאב ומוטיבציה. שינוי מתמשך או סימני מחלה מצריכים הפניה ולא רק הורדת נפח."
+        }
+      ],
+      "references": [
+        {
+          "title": "Exercise Physiology: Nutrition, Energy, and Human Performance, 9th ed. — McArdle, Katch & Katch (2023)",
+          "url": "https://shop.lww.com/Exercise-Physiology/p/9781975217297",
+          "kind": "ספר לימוד",
+          "note": "ספר יסוד עדכני בפיזיולוגיה של המאמץ, מערכות אנרגיה, תזונה והסתגלות."
+        },
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "עקרונות הערכה, בדיקות, מרשם פעילות גופנית ובטיחות."
         }
       ]
     },
@@ -1256,6 +1410,20 @@
           "body": "הסתגלות מרכזית כוללת בין היתר שיפור ביכולת הלב להזרים דם; הסתגלות היקפית כוללת שינויים בשריר כגון נימים, מיטוכונדריות ואנזימים חמצוניים. השילוב מאפשר לשמור על קצב נתון בעלות פיזיולוגית נמוכה יותר או לבצע יותר עבודה באותה תחושת מאמץ. הספציפיות של האימון קובעת אילו התאמות יקבלו דגש.",
           "application": "שלב אימוני נפח, אימוני סף ואינטרוולים לפי המטרה והיכולת, ולא רק אימונים קשים."
         }
+      ],
+      "references": [
+        {
+          "title": "Exercise Physiology: Nutrition, Energy, and Human Performance, 9th ed. — McArdle, Katch & Katch (2023)",
+          "url": "https://shop.lww.com/Exercise-Physiology/p/9781975217297",
+          "kind": "ספר לימוד",
+          "note": "ספר יסוד עדכני בפיזיולוגיה של המאמץ, מערכות אנרגיה, תזונה והסתגלות."
+        },
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "עקרונות הערכה, בדיקות, מרשם פעילות גופנית ובטיחות."
+        }
       ]
     },
     {
@@ -1349,6 +1517,20 @@
           "title": "מערכת הפוספאגן ומאמצים קצרים",
           "body": "מערכת ATP-PCr מחדשת ATP במהירות באמצעות העברת קבוצת פוספט מקריאטין פוספט ל-ADP. היא תורמת במיוחד למאמצים קצרים ועצימים כמו קפיצה, הרמה וספרינט קצר. מאגרי PCr מתחדשים בעיקר בעזרת מטבוליזם חמצוני בזמן המנוחה, ולכן אורך ההפסקה משפיע על איכות החזרה הבאה.",
           "application": "בתרגול כוח מתפרץ, תן מנוחה שמאפשרת לשמר מהירות והספק; מנוחה קצרה מדי תשנה את מטרת האימון."
+        }
+      ],
+      "references": [
+        {
+          "title": "Exercise Physiology: Nutrition, Energy, and Human Performance, 9th ed. — McArdle, Katch & Katch (2023)",
+          "url": "https://shop.lww.com/Exercise-Physiology/p/9781975217297",
+          "kind": "ספר לימוד",
+          "note": "ספר יסוד עדכני בפיזיולוגיה של המאמץ, מערכות אנרגיה, תזונה והסתגלות."
+        },
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "עקרונות הערכה, בדיקות, מרשם פעילות גופנית ובטיחות."
         }
       ]
     },
@@ -1444,6 +1626,20 @@
           "body": "גליקוליזה מפרקת גלוקוז או גליקוגן ומייצרת ATP במהירות. לקטט נוצר מפירובט ויכול לשמש דלק בשריר, בלב וברקמות אחרות או להשתתף במחזור קורי בכבד. יצירת לקטט אינה הוכחה להיעדר חמצן, והוא אינו פסולת בלבד. ריכוז לקטט בדם משקף איזון בין ייצור, מעבר ופינוי.",
           "application": "הסבר למתאמן שתחושת שריפה אינה 'חומצת חלב שנשארת בשריר ימים'; כאבי שרירים מאוחרים קשורים לתהליכים אחרים."
         }
+      ],
+      "references": [
+        {
+          "title": "Exercise Physiology: Nutrition, Energy, and Human Performance, 9th ed. — McArdle, Katch & Katch (2023)",
+          "url": "https://shop.lww.com/Exercise-Physiology/p/9781975217297",
+          "kind": "ספר לימוד",
+          "note": "ספר יסוד עדכני בפיזיולוגיה של המאמץ, מערכות אנרגיה, תזונה והסתגלות."
+        },
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "עקרונות הערכה, בדיקות, מרשם פעילות גופנית ובטיחות."
+        }
       ]
     },
     {
@@ -1538,6 +1734,20 @@
           "body": "במטבוליזם חמצוני, תוצרי פירוק פחמימות ושומנים עוברים תהליכים במיטוכונדריה ומייצרים ATP תוך שימוש בחמצן כקולט אלקטרונים סופי בשרשרת הנשימה. התהליך יעיל מבחינת תפוקת ATP אך קצבו מוגבל יחסית לגליקוליזה. אימון סבולת יכול להגדיל צפיפות מיטוכונדריות ויכולת חמצון מצעים.",
           "application": "השתמש באימונים רציפים ובאינטרוולים מתאימים כדי לפתח יכולת חמצונית, תוך התאמת עצימות להתאוששות."
         }
+      ],
+      "references": [
+        {
+          "title": "Exercise Physiology: Nutrition, Energy, and Human Performance, 9th ed. — McArdle, Katch & Katch (2023)",
+          "url": "https://shop.lww.com/Exercise-Physiology/p/9781975217297",
+          "kind": "ספר לימוד",
+          "note": "ספר יסוד עדכני בפיזיולוגיה של המאמץ, מערכות אנרגיה, תזונה והסתגלות."
+        },
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "עקרונות הערכה, בדיקות, מרשם פעילות גופנית ובטיחות."
+        }
       ]
     },
     {
@@ -1630,6 +1840,20 @@
           "title": "מהנתון הפיזיולוגי להחלטת אימון",
           "body": "נתון פיזיולוגי מקבל משמעות רק ביחס לשאלה: מה רוצים לשפר, באיזה תנאי נמדד, מהי שגיאת המדידה והאם השינוי גדול מהתנודתיות הרגילה. מאמן משלב מדדי ביצוע, תגובה סובייקטיבית והקשר חיים. אין צורך למדוד הכול; בוחרים מדדים שמובילים להחלטה מעשית ומשנים תוכנית כאשר יש סיבה ברורה.",
           "application": "לפני כל בדיקה כתוב מה ההחלטה שתתקבל לפי התוצאה. אם אין החלטה אפשרית, ייתכן שהבדיקה אינה נחוצה."
+        }
+      ],
+      "references": [
+        {
+          "title": "Exercise Physiology: Nutrition, Energy, and Human Performance, 9th ed. — McArdle, Katch & Katch (2023)",
+          "url": "https://shop.lww.com/Exercise-Physiology/p/9781975217297",
+          "kind": "ספר לימוד",
+          "note": "ספר יסוד עדכני בפיזיולוגיה של המאמץ, מערכות אנרגיה, תזונה והסתגלות."
+        },
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "עקרונות הערכה, בדיקות, מרשם פעילות גופנית ובטיחות."
         }
       ]
     }
