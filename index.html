@@ -2889,7 +2889,7 @@ function applyMotion(){
  function table(){
   const p=current();if(!p||!panel)return;
   const rows=[['מפרק',p[4]],['מישור',p[5]],['ציר',p[6]],['אגוניסטים',p[7]],['אנטגוניסטים',p[8]],['מייצבים',p[9]],['יישום למאמן',p[10]]];
-  panel.innerHTML='<div class="movement-analysis-table">'+rows.map(([k,v])=>'<div class="movement-analysis-row"><div class="movement-analysis-key">'+esc(k)+'</div><button type="button" class="movement-analysis-value" data-fallback-reveal aria-expanded="true"><span>'+esc(v)+'</span><em>הסתר לתרגול</em></button></div>').join('')+'</div><p class="note">המחשה סכמטית דו־ממדית של כיוון התנועה. היא אינה מודל 3D, מדידת כוח או אבחון.</p>';
+  panel.innerHTML='<div class="movement-analysis-table">'+rows.map(([k,v])=>'<div class="movement-analysis-row"><div class="movement-analysis-key">'+esc(k)+'</div><button type="button" class="movement-analysis-value" data-fallback-reveal aria-expanded="true"><span>'+esc(v)+'</span><em>הסתר לתרגול</em></button></div>').join('')+'</div><p class="note">הניתוח מציג את פעולת המפרקים והשרירים לפי הידע המקצועי. הנפשה זמינה רק כאשר מודל התלת־ממד ומנגנון התנועה נטענו בהצלחה.</p>';
   panel.querySelectorAll('[data-fallback-reveal]').forEach(btn=>btn.addEventListener('click',()=>{const hidden=btn.getAttribute('aria-expanded')==='true';btn.setAttribute('aria-expanded',hidden?'false':'true');btn.querySelector('span').hidden=hidden;btn.querySelector('em').textContent=hidden?'חשוף תשובה':'הסתר לתרגול'}));
  }
  function apply(t){
@@ -2915,8 +2915,9 @@ function applyMotion(){
   frame=requestAnimationFrame(tick);
  }
  if(movement){movement.addEventListener('change',choose);choose()}
- if(play)play.addEventListener('click',toggle);
- if(scrub)scrub.addEventListener('input',()=>{if(window.anatomyMotionModuleReady)return;stop();apply(Number(scrub.value)/100)});
- if(status&&!window.anatomyMotionModuleReady)status.textContent='מפעיל כלי תנועה עצמאיים...';
+ if(play){play.disabled=true;play.textContent='הנפשה לא זמינה'}
+ if(scrub)scrub.disabled=true;
+ document.querySelectorAll('#anatomy-motion-panel .joint-control input').forEach(control=>control.disabled=true);
+ if(status&&!window.anatomyMotionModuleReady)status.textContent='ניתוח ביומכני זמין · ההנפשה דורשת מודל תלת־ממדי פעיל';
 })();
 </script></body></html>
