@@ -2666,7 +2666,7 @@ function showPick(m){
   }
   function startMovementDemo(){
    const demo=activeMovementDemo();if(!demo)return;
-   const rigReady=!!window.anatomyRigStatus&&window.anatomyRigStatus.attachedMeshes>=20;
+   const rigReady=!!window.anatomyRigStatus?.ready;
    if(!rigReady){const notice=document.getElementById('motion-demo-status');if(notice)notice.textContent='הנפשה מושבתת: חיבורי המודל אינם מספיקים לתנועה אמינה.';return}
    const notice=document.getElementById('motion-demo-status');
    if(notice)notice.textContent='התנועה פועלת על המודל המשותף · המחשה קינמטית בקירוב';
@@ -2723,7 +2723,7 @@ function showPick(m){
    const valid=points.filter(Boolean);
    return valid.length?valid.reduce((sum,point)=>sum.add(point.clone()),new THREE.Vector3()).multiplyScalar(1/valid.length):fallback;
   };
-  let rigAttachedCount=0;
+  let rigAttachedCount=0,rigSkeletonCount=0,rigMuscleCount=0,rigLeftCount=0,rigRightCount=0;
   for(const sideName of ['left','right']){
    const humerus=namedBone(sideName,'humerus'),radius=namedBone(sideName,'radius'),ulna=namedBone(sideName,'ulna');
    const femur=namedBone(sideName,'femur'),tibia=namedBone(sideName,'tibia'),fibula=namedBone(sideName,'fibula');
@@ -2785,13 +2785,13 @@ function showPick(m){
    else if(!isSkeleton&&y>.59&&y<.86)target=trunkPivot;
    else if(!isMidline&&y>.47&&arm&&isSkeleton){target=y>.69?arm.shoulder:y>.55?arm.elbow:arm.wrist}
    else if(!isMidline&&y<.52&&leg&&isSkeleton){target=y>.36?leg.hip:y>.17?leg.knee:leg.ankle}
-   if(target){target.attach(mesh);rigAttachedCount++;}
+   if(target){target.attach(mesh);rigAttachedCount++;if(isSkeleton)rigSkeletonCount++;else rigMuscleCount++;if(sideName==='left')rigLeftCount++;else if(sideName==='right')rigRightCount++;}
   }
-  window.anatomyRigStatus={attachedMeshes:rigAttachedCount,armPivots:arms.length,legPivots:legs.length};
-  const rigReady=rigAttachedCount>=20;
+  const rigReady=rigSkeletonCount>=8&&rigMuscleCount>=8&&rigLeftCount>=6&&rigRightCount>=6;
+  window.anatomyRigStatus={ready:rigReady,attachedMeshes:rigAttachedCount,skeletonMeshes:rigSkeletonCount,muscleMeshes:rigMuscleCount,leftMeshes:rigLeftCount,rightMeshes:rigRightCount,armPivots:arms.length,legPivots:legs.length};
   const rigMessage=rigReady
-   ? 'המודל מחובר להדגמת תנועה בקירוב גאומטרי; אין כאן סימולציה של רקמות או כוחות.'
-   : 'המודל זמין לבחירת מבנים, אך חיבור התנועה לא הושלם. ההנפשה מושבתת.';
+   ? 'המחשת תנועה קינמטית על מקטעי המודל. אין עיוות שריר, סימולציית רקמות או חישוב כוחות.'
+   : 'המודל זמין לבחירת מבנים. אין מספיק מקטעים מחוברים להמחשת תנועה אמינה, ולכן ההנפשה מושבתת.';
   const rigStatus=document.getElementById('motion-demo-status');
   const playControl=document.getElementById('movement-demo-play');
   if(rigStatus)rigStatus.textContent=rigMessage;
