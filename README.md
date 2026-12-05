@@ -9,8 +9,8 @@ https://galflorentin100-sketch.github.io/hybrid-coach-academy/academy/
 ## New app experience\n\nThe rebuilt interface is available at `/academy/`. It uses a single shared anatomy viewer between the home screen and the lab, and loads the existing structured course library from `content/`. The legacy interface remains at the repository root while the new experience is validated.\n\n## Current learning library
 
 - 11 subject areas
-- 110 structured learning units
-- 376 practice questions
+- 112 structured learning units (counted from the current JSON library)
+- 388 practice questions (counted from the current JSON library)
 - Spaced-review scheduling and progress tracking
 - A 634-structure anatomical catalogue
 - 67 detailed anatomy profiles
@@ -31,7 +31,7 @@ Required credit:
 
 > Écorché (github.com/Charleeh/ecorche), CC BY-SA 4.0. Based on BodyParts3D, © The Database Center for Life Science, CC BY 4.0, and Z-Anatomy by Gauthier Kervyn, CC BY-SA 4.0.
 
-The upstream model's share-alike terms apply to the model and derivatives of its mesh. The app's kinematic movement rig is a geometric teaching approximation; it is not an authored anatomical skeleton, a muscle-deformation simulation, a force model, EMG, or a clinical measurement.
+The upstream model's share-alike terms apply to the model and derivatives of its mesh. The rebuilt academy currently uses the model for viewing and rotation only; it does not claim to provide rigged joint animation, muscle deformation, force simulation, EMG, or clinical measurement.
 
 ## Model limitations
 
@@ -41,6 +41,6 @@ The upstream model depicts one adult male in anatomical position. It contains na
 
 - Single-page app in `index.html`
 - Learning content stored as JSON under `content/`
-- Three.js / GLTFLoader for the anatomical viewer
+- The rebuilt `/academy/` experience uses one shared `<model-viewer>` instance; the legacy root experience retains its Three.js / GLTFLoader viewer
 - GitHub Pages deployment from `main`
 - Learning progress and review scheduling are stored locally in the browser
