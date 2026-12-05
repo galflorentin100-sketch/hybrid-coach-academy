@@ -1644,7 +1644,7 @@ if(host){
   if(!allModel||!meshes.length||arms.length||legs.length)return;
   allModel.updateMatrixWorld(true);
   const box=new THREE.Box3().setFromObject(allModel),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
-  const pivot=(x,y,z)=>{const p=new THREE.Group();p.position.set(x,y,z);allModel.add(p);return p};
+  const pivot=(x,y,z)=>{const p=new THREE.Group();const localPoint=allModel.worldToLocal(new THREE.Vector3(x,y,z));p.position.copy(localPoint);allModel.add(p);return p};
   for(const side of [-1,1]){
    arms.push({side,shoulder:pivot(center.x+side*size.x*.19,box.min.y+size.y*.78,center.z),elbow:pivot(center.x+side*size.x*.30,box.min.y+size.y*.62,center.z),wrist:pivot(center.x+side*size.x*.35,box.min.y+size.y*.48,center.z)});
    legs.push({side,hip:pivot(center.x+side*size.x*.10,box.min.y+size.y*.49,center.z),knee:pivot(center.x+side*size.x*.10,box.min.y+size.y*.27,center.z),ankle:pivot(center.x+side*size.x*.10,box.min.y+size.y*.075,center.z)});
