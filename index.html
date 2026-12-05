@@ -137,7 +137,7 @@ body{background:radial-gradient(ellipse at 12% 4%,rgba(93,63,210,.23),transparen
 .hero-tags span{border:1px solid #708cff55;background:#667bff12;color:#b9d8ff;border-radius:999px;padding:6px 11px;font-size:10px;letter-spacing:.13em}
 .hero-visual{position:relative;height:410px;min-width:0;border:1px solid #7c8dff38;border-radius:28px;background:radial-gradient(ellipse at 50% 48%,#253c6b66,transparent 55%),linear-gradient(145deg,#152448aa,#090f20cc);box-shadow:inset 0 0 60px #6c78ff12,0 18px 60px #0006;overflow:hidden}
 #home-holo-slot{position:absolute;inset:10px 12px 18px;z-index:2}
-#home-anatomy-preview{filter:drop-shadow(0 0 24px #55dcff55)}
+
 .home-model-credit{position:absolute;bottom:5px;left:12px;right:12px;text-align:center;color:#a8c8e7;font-size:10px;letter-spacing:.15em;text-shadow:0 2px 8px #000}
 .hero-grid{opacity:.32;background-image:linear-gradient(#789bff22 1px,transparent 1px),linear-gradient(90deg,#789bff22 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent)}
 .hero-orbit{border-color:#70dfff55;box-shadow:0 0 20px #6eafff22}
@@ -175,7 +175,7 @@ select,input,textarea{border:1px solid #819cff55!important;border-radius:12px!im
 /* HOLOGRAPHIC DETAIL LAYER */
 .hero-visual{perspective:1000px}
 .hero-visual:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;background:linear-gradient(135deg,#ffffff0b,transparent 30% 70%,#8c72ff12);box-shadow:inset 0 1px #ffffff20,inset 0 -1px #8b9dff18}
-#home-anatomy-preview{transform:translateZ(24px);filter:drop-shadow(0 0 30px #4beaff66) drop-shadow(0 18px 24px #0008)}
+
 .holo-chip{position:absolute;z-index:4;display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #86dfff55;border-radius:12px;background:linear-gradient(120deg,#0b1a32dc,#17183bdc);box-shadow:0 8px 24px #0006,0 0 22px #4beaff12;backdrop-filter:blur(12px);color:#c8e9ff;font-size:9px;font-weight:800;letter-spacing:.14em;pointer-events:none}
 .holo-chip-a{top:16px;left:16px;animation:chip-float 5s ease-in-out infinite}
 .holo-chip-a span{width:7px;height:7px;border-radius:50%;background:#68f3ff;box-shadow:0 0 12px #68f3ff;animation:chip-pulse 1.8s ease-in-out infinite}
@@ -186,7 +186,7 @@ select,input,textarea{border:1px solid #819cff55!important;border-radius:12px!im
 .mode:focus-visible{outline:2px solid #6deeff;outline-offset:4px}
 .section-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .resume{border-radius:22px;padding:20px 22px}
-@media(max-width:760px){.holo-chip{font-size:8px;padding:6px 9px}.holo-chip-a{top:10px;left:10px}.holo-chip-b{right:10px;bottom:36px}#home-anatomy-preview{filter:drop-shadow(0 0 20px #4beaff55)}}
+@media(max-width:760px){.holo-chip{font-size:8px;padding:6px 9px}.holo-chip-a{top:10px;left:10px}.holo-chip-b{right:10px;bottom:36px}}
 @media(prefers-reduced-motion:reduce){.holo-chip,.holo-chip-a span{animation:none!important}}
 
 
@@ -1660,7 +1660,7 @@ body,.view{font-size:16px!important;line-height:1.72!important;font-weight:500!i
 <body><main class="shell">
 <header class="top"><div class="brand"><div class="mark">H</div><div>HYBRID COACH <span style="color:var(--cyan)">ACADEMY</span></div></div></header>
 <section id="home" class="view active">
-<div class="hero hero-future"><div class="hero-copy"><div class="eyebrow"><span class="pulse-dot"></span> HUMAN PERFORMANCE · KNOWLEDGE SYSTEM</div><h1>Become the<br><span class="neon-text">Hybrid Coach.</span></h1><p>האקדמיה למדעי הגוף, תנועה וביצועים. לומדים להבין את הגוף, לתכנן אימון ולפתח ספורטאים — מהיסודות ועד לרמת מומחה.</p><div class="hero-tags"><span>ANATOMY</span><span>BIOMECHANICS</span><span>PERFORMANCE</span></div></div><div class="hero-visual"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-grid"></div><div id="home-holo-slot"><div class="home-model-credit">Écorché · מודל שרירים ושלד</div><div class="holo-chip holo-chip-a"><span></span> 3D ANATOMY</div><div class="holo-chip holo-chip-b">634 STRUCTURES</div></div><div class="hero-data data-top">KINETIC SYSTEM <b>01</b></div><div class="hero-data data-bottom">HUMAN PERFORMANCE <b>∞</b></div><div class="hero-caption">ANATOMY / MOVEMENT / PERFORMANCE</div></div></div>
+<div class="hero hero-future"><div class="hero-copy"><div class="eyebrow"><span class="pulse-dot"></span> HUMAN PERFORMANCE · KNOWLEDGE SYSTEM</div><h1>Become the<br><span class="neon-text">Hybrid Coach.</span></h1><p>האקדמיה למדעי הגוף, תנועה וביצועים. לומדים להבין את הגוף, לתכנן אימון ולפתח ספורטאים — מהיסודות ועד לרמת מומחה.</p><div class="hero-tags"><span>ANATOMY</span><span>BIOMECHANICS</span><span>PERFORMANCE</span></div></div><div class="hero-visual"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-grid"></div><div id="home-holo-slot"><div class="holo-chip holo-chip-a"><span></span> 3D ANATOMY</div><div class="holo-chip holo-chip-b">634 STRUCTURES</div></div><div class="hero-data data-top">KINETIC SYSTEM <b>01</b></div><div class="hero-data data-bottom">HUMAN PERFORMANCE <b>∞</b></div><div class="hero-caption">ANATOMY / MOVEMENT / PERFORMANCE</div></div></div>
 <div class="modes modes-three">
 <button class="mode" onclick="show('study')"><div class="glyph">◈</div><h2>לימוד</h2><p>מסלול לימוד רציף והסברים מקצועיים.</p></button>
 <button class="mode" onclick="show('exam')"><div class="glyph">⌁</div><h2>מבחן</h2><p>בדיקת ידע, הבנה ויישום.</p></button>
