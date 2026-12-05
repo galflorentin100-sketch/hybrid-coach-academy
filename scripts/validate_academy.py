@@ -169,8 +169,10 @@ if "function setAnatomyMode(mode)" not in html or 'data-anatomy-mode="structure"
     errors.append("Anatomy Lab structure/motion modes are not fully wired")
 if 'id="movement-demo-play"' not in html or 'id="movement-demo-scrub"' not in html:
     errors.append("Interactive movement demonstration controls are missing")
-if 'id="motion-svg-side"' not in html or 'id="motion-side-upper-arm"' not in html or 'id="motion-side-shin"' not in html:
-    errors.append("Sagittal movement illustration is missing its articulated side view")
+if 'motion-visual' in html or 'motion-svg-' in html:
+    errors.append("A duplicate 2D mannequin must not be shown beside the shared 3D anatomy model")
+if 'אותו מודל משמש לבחירת מבנים ולניתוח תנועה.' not in html:
+    errors.append("Anatomy and movement modes must explicitly reuse the same model")
 if 'transform-origin:center' in html:
     errors.append("Global SVG transform origin overrides joint pivots and breaks articulated movement")
 if 'window.anatomyMotionModuleReady=true' not in html or 'Independent fallbacks: learning tools remain usable' not in html:
