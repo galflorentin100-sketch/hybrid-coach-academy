@@ -1305,6 +1305,49 @@ body{background:#f5f4f7!important;color:#292638!important;font-family:Inter,-app
 .motion-readout p,.anatomy-info p{color:#6f6a79!important}
 @media(max-width:900px){.shell{padding:14px 14px 48px!important}.anatomy-stage-dock{top:8px!important}}
 @media(max-width:560px){.shell{padding:10px 12px 42px!important}.hero{padding:25px 0 14px!important}.anatomy-stage-dock{top:4px!important}}
+
+/* TEXTBOOK READER FINISH — no dark sidebar or low-contrast controls */
+.reader-sidebar{background:#fff!important;border:1px solid #e7e3eb!important;box-shadow:0 5px 20px rgba(43,34,58,.045)!important}
+.reader-sidebar-title{color:#393348!important;border-bottom-color:#ece8f0!important}
+.reader-live-dot{background:#6a9b7c!important;box-shadow:none!important}
+.reader-toc-item{color:#625c6d!important}
+.reader-toc-item:hover{background:#f7f4fa!important;color:#443854!important}
+.reader-toc-item.active{background:#f0ebf6!important;border-color:#e3d9ee!important;color:#4f3b6d!important;box-shadow:inset -3px 0 #8064a8!important}
+.reader-toc-number{color:#8166a7!important}
+.reader-sidebar-foot{border-top-color:#ece8f0!important;color:#777181!important}
+.reader-toolbar{color:#777181!important}
+.reader-book-label,.reader-page-count{color:#70558f!important}
+.reader-progress{background:#ebe7ef!important}
+.reader-progress span,.reader-nav-track i{background:linear-gradient(90deg,#8064a8,#6a9b7c)!important}
+.reader-paper{background:#fff!important;border-color:#e7e3eb!important;box-shadow:0 10px 35px rgba(43,34,58,.07)!important}
+.reader-paper:before{opacity:.12!important}
+.reader-paper-top{border-bottom-color:#ece8f0!important;color:#777181!important}
+.reader-paper-top span:last-child{color:#70558f!important}
+.reader-paper-content{color:#373243!important}
+.reader-paper-content h2,.reader-paper-content h3{color:#30283d!important}
+.reader-paper-content p,.reader-paper-content li{color:#514b5b!important}
+.reader-paper-content .concept-kicker{color:#8064a8!important}
+.reader-paper-content .deep-dive-card,.reader-paper-content .coach-card,.reader-paper-content .case-card{background:#f7f5f9!important;border:1px solid #e9e4ee!important;color:#40384d!important;box-shadow:none!important}
+.reader-paper-content .deep-dive-application{background:#f0f6f2!important;border-right-color:#6a9b7c!important;color:#355343!important}
+.reader-paper-content .unit-figure{background:#f8f7fa!important;border-color:#ece8f0!important}
+.reader-nav button,.reader-toolbar button{background:#fff!important;color:#55456c!important;border:1px solid #e7e3eb!important;border-radius:10px!important}
+.reader-nav button:hover,.reader-toolbar button:hover{background:#f5f1f8!important}
+.exam-controls select,.motion-actions select,.anatomy-tools select,.reader-toolbar select{background:#fff!important;color:#292638!important;border:1px solid #e3deea!important}
+.exam-controls select:focus,.motion-actions select:focus,.anatomy-tools select:focus{outline:3px solid #b8a4df!important}
+input,textarea{color:#292638}
+::placeholder{color:#938c9c!important;opacity:1}
+@media(max-width:820px){
+ .reader-shell{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ .reader-sidebar{position:relative!important;top:auto!important;max-height:220px!important}
+ .reader-toc{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .reader-paper{min-height:500px!important}
+}
+@media(max-width:560px){
+ .reader-sidebar{padding:12px!important}
+ .reader-toc-item{font-size:12px!important;padding:8px!important}
+ .reader-paper-content{padding:24px 20px 32px!important;font-size:15px!important}
+ .reader-paper-top{padding:13px 18px!important}
+}
 </style>
 <script>
 (function(){
