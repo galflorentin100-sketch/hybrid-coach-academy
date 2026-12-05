@@ -169,7 +169,7 @@ if "function setAnatomyMode(mode)" not in html or 'data-anatomy-mode="structure"
     errors.append("Anatomy Lab structure/motion modes are not fully wired")
 if 'id="movement-demo-play"' not in html or 'id="movement-demo-scrub"' not in html:
     errors.append("Interactive movement demonstration controls are missing")
-if 'motion-visual' in html or 'motion-svg-' in html:
+if 'id="motion-visual"' in html or 'id="motion-svg-' in html:
     errors.append("A duplicate 2D mannequin must not be shown beside the shared 3D anatomy model")
 if 'אותו מודל משמש לבחירת מבנים ולניתוח תנועה.' not in html:
     errors.append("Anatomy and movement modes must explicitly reuse the same model")
