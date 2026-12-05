@@ -1644,8 +1644,13 @@ body,.view{font-size:16px!important;line-height:1.72!important;font-weight:500!i
 #anatomy #motion-visual-angle{font-variant-numeric:tabular-nums;padding:3px 9px;border-radius:999px;background:#e6e0ef}
 #anatomy .motion-actions label{color:#353044!important;font-weight:700}
 #anatomy #motion-demo-status{color:#51485f!important;font-size:14px;line-height:1.65}
-#anatomy .motion-readout{color:#2e2938}
-#anatomy .motion-readout p{color:#514b5b;line-height:1.8}
+#anatomy .motion-readout{display:none!important}
+#anatomy .movement-analysis-value{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;width:100%;border:0;border-radius:0;background:#fff;text-align:right;cursor:pointer;color:#292638!important;font:inherit;line-height:1.8}
+#anatomy .movement-analysis-value span{flex:1;min-width:0}
+#anatomy .movement-analysis-value em{flex:0 0 auto;color:#78659f;font-size:12px;font-style:normal;font-weight:750}
+#anatomy .movement-analysis-value[aria-expanded="false"] span{display:none}
+#anatomy .movement-analysis-value[aria-expanded="false"] em{margin-inline-start:auto}
+#anatomy .movement-analysis-value:focus-visible{outline:3px solid #8c73b7;outline-offset:-3px}
 @media(max-width:600px){#anatomy #motion-visual{width:min(100%,280px);max-height:340px}#anatomy .motion-visual-wrap{margin-inline:0}}
 </style></head>
 <body><main class="shell">
@@ -2165,10 +2170,17 @@ function showPick(m){
    if(!d){panel.innerHTML='<b>לא נמצאו נתוני ניתוח לתנועה שנבחרה.</b>';return}
    const demo=movementDemoMap?.[id];
    const currentAngle=demo&&typeof vals!=='undefined'?vals[demo.joint]:null;
-   const rows=[['מפרק',d.joint],['מישור',d.plane],['ציר',d.axis],['זווית נוכחית במודל',currentAngle===null?null:currentAngle+'°'],['הגדרת התנועה',d.action],['אגוניסטים',d.agonist],['סינרגיסטים / מסייעים',d.synergist],['אנטגוניסטים',d.antagonist],['מייצבים',d.stabilizer],['קונצנטרי',d.concentric],['אקסצנטרי',d.eccentric],['איזומטרי',d.isometric],['מומנט וזרוע מומנט',d.moment],['יחסי אורך–מתח',d.length],['אי־ספיקה אקטיבית',d.active],['אי־ספיקה פסיבית',d.passive],['יישום למאמן',d.cues],['דיוק והסתייגויות',d.caution]];
-   const table='<div class="movement-analysis-table" role="table" aria-label="טבלת ניתוח תנועה">'+rows.filter(x=>x[1]!==undefined&&x[1]!==null&&x[1]!=='').map(x=>'<div class="movement-analysis-row" role="row"><div class="movement-analysis-key" role="rowheader">'+x[0]+'</div><div class="movement-analysis-value" role="cell">'+x[1]+'</div></div>').join('')+'</div>';
+   const rows=[['מפרק',d.joint],['מישור',d.plane],['ציר',d.axis],['אגוניסטים',d.agonist],['סינרגיסטים / מסייעים',d.synergist],['אנטגוניסטים',d.antagonist],['מייצבים',d.stabilizer],['כיווץ קונצנטרי',d.concentric],['כיווץ אקסצנטרי',d.eccentric],['כיווץ איזומטרי',d.isometric],['מומנט וזרוע מומנט',d.moment],['אורך–מתח',d.length],['אי־ספיקה אקטיבית',d.active],['אי־ספיקה פסיבית',d.passive],['יישום באימון',d.cues]];
+   const table='<div class="movement-analysis-table" role="table" aria-label="טבלת ניתוח תנועה">'+rows.filter(x=>x[1]!==undefined&&x[1]!==null&&x[1]!=='').map(x=>'<div class="movement-analysis-row" role="row"><div class="movement-analysis-key" role="rowheader">'+x[0]+'</div><button type="button" class="movement-analysis-value" role="cell" data-table-reveal aria-expanded="true"><span>'+x[1]+'</span><em>הסתר לתרגול</em></button></div>').join('')+'</div>';
    const curve='<section class="length-tension-visual"><h4>איך אורך השריר משנה את יכולת הפקת הכוח?</h4><svg viewBox="0 0 560 230" role="img" aria-label="עקומה סכמטית של קשר אורך שריר ומתח פעיל, פסיבי ומשולב"><path d="M55 18 V184 H530" fill="none" stroke="#7d8998" stroke-width="2"/><path d="M65 178 C130 168 170 70 270 48 C365 70 420 160 510 178" fill="none" stroke="#6e62b5" stroke-width="4"/><path d="M65 178 C300 178 355 170 405 138 C455 105 490 55 520 20" fill="none" stroke="#269b82" stroke-width="4"/><path d="M65 178 C130 168 170 72 270 50 C360 75 405 150 430 148 C470 140 495 65 520 20" fill="none" stroke="#d18a45" stroke-width="3" stroke-dasharray="7 5"/><path d="M270 48 V184" stroke="#a2aabb" stroke-dasharray="4 5"/><text x="270" y="205" text-anchor="middle" fill="currentColor" font-size="13">אורך מנוחה בקירוב</text><text x="18" y="110" transform="rotate(-90 18 110)" text-anchor="middle" fill="currentColor" font-size="13">כוח / מתח</text><text x="86" y="30" fill="#6e62b5" font-size="13">מתח פעיל</text><text x="410" y="32" fill="#269b82" font-size="13">מתח פסיבי</text><text x="405" y="180" fill="#d18a45" font-size="13">מתח כולל</text></svg><p>העקומה היא המחשה עקרונית ולא מדידה של שריר מסוים. במרכז הטווח חפיפת האקטין־מיוזין תומכת בכוח פעיל גבוה; במתיחה גדולה עולה תרומת הרכיבים הפסיביים.</p></section>';
-   panel.innerHTML='<h3>'+d.title+'</h3>'+table+curve+(demo?.proxy?'<p class="model-limit-note">ההדגמה כאן היא קירוב של תנועת הזרוע; המודל הנוכחי אינו מפריד קינמטית את השכמה או האגן למקטעים עצמאיים.</p>':'')+'<div class="muscle-highlight-legend"><b>השרירים במודל:</b> <span><i class="agonist"></i>אגוניסט ('+highlightCounts.agonist+')</span><span><i class="synergist"></i>מסייע ('+highlightCounts.synergist+')</span><span><i class="antagonist"></i>אנטגוניסט ('+highlightCounts.antagonist+')</span><span><i class="stabilizer"></i>מייצב ('+highlightCounts.stabilizer+')</span></div><p class="note"><b>הערת מודל:</b> הצבעים ומספרי המבנים מסמנים התאמה בין שמות המקטעים במודל לבין תפקידי השרירים בטקסט הלימודי. אותו שריר עשוי להיות מיוצג בכמה מקטעים; אין כאן מדידת פעילות או עוצמת הפעלה. הזווית מוצגת מתוך בקרת המודל הגאומטרי; אין כאן מדידת EMG או חישוב כוח שריר.</p>';
+   panel.innerHTML='<h3>'+d.title+'</h3>'+table+curve+(demo?.proxy?'<p class="model-limit-note">תנועת השכמה/האגן מוצגת כאן בקירוב של המקטע המחובר; המודל אינו מפריד אותם למפרקים עצמאיים.</p>':'');
+   panel.querySelectorAll('[data-table-reveal]').forEach(cell=>cell.addEventListener('click',()=>{
+    const hidden=cell.getAttribute('aria-expanded')==='true';
+    cell.setAttribute('aria-expanded',hidden?'false':'true');
+    const answer=cell.querySelector('span'),hint=cell.querySelector('em');
+    if(answer)answer.hidden=hidden;
+    if(hint)hint.textContent=hidden?'חשוף תשובה':'הסתר לתרגול';
+   }));
   }
   window.showMovementAnalysis=showMovementAnalysis;
   document.getElementById('movement-select').addEventListener('change',showMovementAnalysis);
@@ -2226,7 +2238,6 @@ function showPick(m){
    vals[demo.joint]=Math.round(value);
    const control=document.getElementById('joint-'+demo.joint);if(control)control.value=vals[demo.joint];
    applyMotion();
-   showMovementAnalysis();
    if(movementScrub)movementScrub.value=Math.round(movementDemoPhase*100);
    if(movementAngle)movementAngle.textContent=Math.round(value)+'°';
   }
@@ -2379,7 +2390,8 @@ function updateMotionIllustration(){
   const footL=get('motion-svg-shin-l'),footR=get('motion-svg-shin-r');
   if(footL){const foot=footL.querySelector('path:last-child');if(foot)foot.setAttribute('transform','rotate('+(-ankle)+' 150 470)')}
   if(footR){const foot=footR.querySelector('path:last-child');if(foot)foot.setAttribute('transform','rotate('+ankle+' 250 470)')}
-  set('motion-svg-torso','rotate('+(-trunk)+' 200 260) scale('+Math.max(.72,1-Math.abs(trunkRot)/220)+' 1 200 260)');
+  const torsoScale=Math.max(.72,1-Math.abs(trunkRot)/220);
+  set('motion-svg-torso','translate(200 260) rotate('+(-trunk)+') scale('+torsoScale+' 1) translate(-200 -260)');
   const active=activeMovementDemo?.();
   const title=get('motion-visual-title');if(title)title.textContent=active?.angle||'הדגמת תנועה';
   const angle=get('motion-visual-angle');if(angle){const value=active?vals[active.joint]:0;angle.textContent=Math.round(Number(value)||0)+'°'}
