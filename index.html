@@ -1770,8 +1770,9 @@ if(host){
   const box=new THREE.Box3().setFromObject(allModel),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
   const pivot=(point)=>{const p=new THREE.Group();p.position.copy(allModel.worldToLocal(point.clone()));allModel.add(p);return p};
   const namedBone=(side,bone)=>meshes.find(mesh=>{
+   const isSkeleton=mesh.userData?.layer==='skeleton';
    const name=String(mesh.userData?.name||mesh.name||'').toLowerCase().replace(/[_-]/g,' ');
-   return name.includes(side+' '+bone)||name.includes(bone+' '+side);
+   return isSkeleton&&(name.includes(side+' '+bone)||name.includes(bone+' '+side));
   });
   const endpoint=(mesh,proximal)=>{
    if(!mesh)return null;
