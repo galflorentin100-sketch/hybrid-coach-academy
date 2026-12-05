@@ -90,6 +90,20 @@
           "body": "ספציפיות קובעת שההסתגלות דומה לדרישה שהגוף פוגש; עומס יתר מספק גירוי גדול מהרגיל; הדרגתיות מאפשרת להסתגל בלי לקפוץ מהר מדי; הפיכות מתארת ירידה בהסתגלות כאשר מפסיקים את הגירוי. העקרונות אינם מתכונים נפרדים: הם מאזנים זה את זה. עומס גבוה מדי אינו בהכרח עומס יעיל, ועומס נמוך מדי עשוי שלא לייצר שינוי.",
           "application": "בכל תוכנית כתוב מה הגירוי הספציפי, איך תתקדם ואיך תזהה שהעומס גבוה מדי."
         }
+      ],
+      "references": [
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "תכנון אימון, פיתוח יכולות גופניות, עומס, התאוששות והכנה לביצועים."
+        },
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "עקרונות מרשם פעילות גופנית, הערכה והתאמה."
+        }
       ]
     },
     {
@@ -178,6 +192,20 @@
           "title": "משתני אימון והקשר ביניהם",
           "body": "נפח, עצימות, תדירות, צפיפות, משך, סוג תרגיל ומנוחה משפיעים זה על זה. לדוגמה, אם מקצרים מנוחה אך משאירים משקל וחזרות, צפיפות האימון עולה והיכולת לשמור על איכות עשויה לרדת. אין ערך 'נכון' לכל משתנה; הערך תלוי במטרה, ניסיון, ציוד וזמן התאוששות.",
           "application": "שנה משתנה אחד בכל פעם כאשר אפשר, כדי להבין מה גרם לשינוי בתגובה."
+        }
+      ],
+      "references": [
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "תכנון אימון, פיתוח יכולות גופניות, עומס, התאוששות והכנה לביצועים."
+        },
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "עקרונות מרשם פעילות גופנית, הערכה והתאמה."
         }
       ]
     },
@@ -269,6 +297,20 @@
           "body": "התגובה לאימון כוללת גם הפרעה זמנית ליכולת וגם תהליכי הסתגלות. עומס חיצוני זהה יכול ליצור עומס פנימי שונה בגלל שינה, תזונה, לחץ, מחלה וניסיון. התאוששות אינה רק יום מנוחה; היא כוללת שינה, זמינות אנרגטית, ניהול עומס ותכנון תדירות. סימני עומס לא מותאם נבחנים כמגמה: ירידה מתמשכת בביצוע, עייפות, הפרעות שינה, כאב או ירידה במוטיבציה.",
           "application": "השתמש בנתוני ביצוע ותחושה לאורך כמה שבועות. אל תסיק מסקנה מאימון חלש אחד, אך אל תתעלם ממגמה שלילית."
         }
+      ],
+      "references": [
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "תכנון אימון, פיתוח יכולות גופניות, עומס, התאוששות והכנה לביצועים."
+        },
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "עקרונות מרשם פעילות גופנית, הערכה והתאמה."
+        }
       ]
     },
     {
@@ -358,6 +400,20 @@
           "title": "תקופתיות לפי מטרות",
           "body": "תקופתיות מחלקת את האימון למקטעים בעלי דגשים שונים: שבועות (מיקרו), בלוקים של כמה שבועות (מזו) ותקופה ארוכה (מאקרו). ניתן לשנות נפח, עצימות, ספציפיות ומנוחה לפי שלב. מודלים ליניאריים, גליים וחסומים הם כלים ולא חוקים. בענפים היברידיים צריך לנהל כמה יכולות במקביל ולתעדף לפי לוח תחרויות.",
           "application": "בנה תוכנית לאחור ממועד היעד, הגדר יכולות עיקריות בכל בלוק והקצה זמן להתאוששות."
+        }
+      ],
+      "references": [
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "תכנון אימון, פיתוח יכולות גופניות, עומס, התאוששות והכנה לביצועים."
+        },
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "עקרונות מרשם פעילות גופנית, הערכה והתאמה."
         }
       ]
     },
@@ -449,6 +505,20 @@
           "body": "חימום יעיל מעלה בהדרגה טמפרטורה, זרימת דם, מוכנות עצבית-שרירית וטווח תנועה הנדרש למשימה. הוא יכול לכלול פעילות כללית, תנועתיות דינמית, תרגילים ספציפיים והתקדמות בעצימות. חימום אינו חייב להיות ארוך או זהה לכל אימון; הוא צריך להכין את הגוף למה שעומד לקרות.",
           "application": "התאם את החימום לענף: לפני ספרינט הוסף האצות הדרגתיות; לפני כוח הוסף סטים עולים של התרגיל."
         }
+      ],
+      "references": [
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "תכנון אימון, פיתוח יכולות גופניות, עומס, התאוששות והכנה לביצועים."
+        },
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "עקרונות מרשם פעילות גופנית, הערכה והתאמה."
+        }
       ]
     },
     {
@@ -538,6 +608,20 @@
           "title": "פיתוח יכולות מהירות והספק",
           "body": "מהירות, זריזות והספק דורשים הפקת כוח בזמן קצר, תיאום ומיומנות. כדי לשמר איכות יש לבצע אותם כשהמתאמן רענן יחסית, עם מנוחות שמאפשרות התאוששות. עומס עייפות גבוה יכול להפוך אימון מהירות לאימון סבולת. התקדמות צריכה לעבור משליטה בסיסית לביצוע מהיר ומורכב יותר.",
           "application": "מקם אימוני מהירות/הספק בתחילת יחידה או ביום נפרד, והפסק כאשר המהירות או הטכניקה יורדות."
+        }
+      ],
+      "references": [
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "תכנון אימון, פיתוח יכולות גופניות, עומס, התאוששות והכנה לביצועים."
+        },
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "עקרונות מרשם פעילות גופנית, הערכה והתאמה."
         }
       ]
     },
