@@ -249,6 +249,19 @@ if "if(scrub)scrub.disabled=true" not in html or "if(layer)layer.disabled=true" 
 # Per-course progress and the legacy fallback.
 if "course-progress-caption" not in html or "course-completion" not in html:
     errors.append("Course list must show per-course completion")
+manifest_path = ROOT / "manifest.webmanifest"
+if not manifest_path.exists() or '<link rel="manifest" href="./manifest.webmanifest">' not in html:
+    errors.append("Installable app manifest is missing")
+else:
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if manifest.get("display") != "standalone" or manifest.get("start_url") != "./":
+            errors.append("App manifest must launch in standalone mode at the root")
+        if not (ROOT / "academy" / "icon.svg").exists():
+            errors.append("App icon is missing")
+    except Exception as exc:
+        errors.append(f"Invalid app manifest: {exc}")
+
 if not (ROOT / "legacy.html").exists():
     errors.append("Previous app fallback legacy.html is missing")
 academy_redirect = ACADEMY / "index.html"
