@@ -257,6 +257,8 @@ else:
 
 if "visualCards(x[1])" in html:
     errors.append("Learning reader still injects generated blue visual cards")
+if "window.setAnatomyMode?.('motion')" not in html or "window.setAnatomyMode?.('structure')" not in html:
+    errors.append("Anatomy cross-links must switch to the panel they open")
 if "lessonLoadToken" not in html or "requestToken!==lessonLoadToken" not in html:
     errors.append("Lesson navigation must ignore stale asynchronous content loads")
 if "reader-print-document" not in html or "reader-print-page" not in html:
