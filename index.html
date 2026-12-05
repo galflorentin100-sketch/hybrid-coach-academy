@@ -2271,8 +2271,8 @@ function showPick(m){
    const rigReady=!!window.anatomyRigStatus&&window.anatomyRigStatus.attachedMeshes>=20;
    const notice=document.getElementById('motion-demo-status');
    if(notice)notice.textContent=rigReady
-    ?'ההדגמה פעילה · התנועה מוצגת באיור המפרקי ובמודל התלת־ממדי ככל שחיבורי הריג מאפשרים.'
-    :'ההדגמה פעילה באיור המפרקי. מודל התלת־ממד טרם חובר במלואו.';
+    ?'ההדגמה פעילה · האיור המפרקי מתעדכן בזמן אמת; המודל התלת־ממדי נע רק במקטעים שחוברו לריג.'
+    :'ההדגמה פעילה באיור המפרקי. חיבורי המודל התלת־ממדי עדיין חלקיים.';
    stopMovementDemo();window.motionStop?.();
    if(movementDemoPhase>=.999){movementDemoPhase=0;prepareMovementDemo();applyMovementDemo(0)}
    else if(movementDemoPhase===0)prepareMovementDemo();
@@ -2396,15 +2396,17 @@ function showPick(m){
 function updateMotionIllustration(){
   const get=id=>document.getElementById(id);
   const set=(id,value)=>{const el=get(id);if(el)el.setAttribute('transform',value)};
-  const sh=Number(vals.shoulder||0),abd=Number(vals.shoulderAbd||0),elbow=Number(vals.elbow||0);
-  const hip=Number(vals.hip||0),knee=Number(vals.knee||0),ankle=Number(vals.ankle||0);
+  const sh=Number(vals.shoulder||0),abd=Number(vals.shoulderAbd||0),shoulderRot=Number(vals.shoulderRot||0),elbow=Number(vals.elbow||0);
+  const hip=Number(vals.hip||0),hipRot=Number(vals.hipRot||0),knee=Number(vals.knee||0),ankle=Number(vals.ankle||0);
   const trunk=Number(vals.trunk||0),trunkRot=Number(vals.trunkRot||0);
-  set('motion-svg-arm-l','rotate('+(sh+abd*.7)+' 145 132)');
-  set('motion-svg-arm-r','rotate('+(-sh-abd*.7)+' 255 132)');
-  set('motion-svg-forearm-l','rotate('+elbow+' 105 215)');
-  set('motion-svg-forearm-r','rotate('+(-elbow)+' 295 215)');
-  set('motion-svg-leg-l','rotate('+hip+' 175 270)');
-  set('motion-svg-leg-r','rotate('+(-hip)+' 225 270)');
+  // Axial rotations are represented as a small visible twist in this 2D teaching schematic.
+  // This is a visual cue only; it is not a 3D anatomical rotation model.
+  set('motion-svg-arm-l','rotate('+(sh+abd*.7+shoulderRot*.35)+' 145 132)');
+  set('motion-svg-arm-r','rotate('+(-sh-abd*.7-shoulderRot*.35)+' 255 132)');
+  set('motion-svg-forearm-l','rotate('+(elbow+shoulderRot*.18)+' 105 215)');
+  set('motion-svg-forearm-r','rotate('+(-elbow-shoulderRot*.18)+' 295 215)');
+  set('motion-svg-leg-l','rotate('+(hip+hipRot*.3)+' 175 270)');
+  set('motion-svg-leg-r','rotate('+(-hip-hipRot*.3)+' 225 270)');
   set('motion-svg-shin-l','rotate('+(-knee)+' 160 380)');
   set('motion-svg-shin-r','rotate('+knee+' 240 380)');
   const footL=get('motion-svg-shin-l'),footR=get('motion-svg-shin-r');
