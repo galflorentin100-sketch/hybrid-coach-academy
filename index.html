@@ -1812,8 +1812,7 @@ if(host){
   legs.forEach(l=>{l.hip.attach(l.knee);l.knee.attach(l.ankle)});
   for(const mesh of meshes){
    const name=String(mesh.userData?.name||mesh.name||'').toLowerCase();
-   const meta=mesh.userData||{};
-   const sideName=meta.side==='left'?'left':meta.side==='right'?'right':name.startsWith('left ')?'left':name.startsWith('right ')?'right':null;
+   const sideName=mesh.userData?.side==='left'?'left':mesh.userData?.side==='right'?'right':name.startsWith('left ')?'left':name.startsWith('right ')?'right':null;
    const arm=arms.find(v=>v.label===sideName),leg=legs.find(v=>v.label===sideName);
    const bounds=new THREE.Box3().setFromObject(mesh),c=bounds.getCenter(new THREE.Vector3());
    const y=(c.y-box.min.y)/(size.y||1),dx=c.x-center.x,side=dx<0?-1:1,off=Math.abs(dx)/(size.x||1);
