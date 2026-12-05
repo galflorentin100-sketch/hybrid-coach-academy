@@ -158,6 +158,8 @@ if "mesh.userData?.side==='left'" not in html or "mesh.userData?.side==='right'"
     errors.append("Kinematic rig must anchor joints to named anatomical bone geometry and side metadata")
 if "const isSkeleton=mesh.userData?.layer==='skeleton'" not in html or "return isSkeleton&&" not in html or "arm&&isSkeleton" not in html or "leg&&isSkeleton" not in html:
     errors.append("Named bone pivot matching must exclude muscle meshes")
+if "isMidline=mesh.userData?.side==='midline'" not in html or "!isMidline&&y<.52" not in html:
+    errors.append("Midline anatomy must not be attached to unilateral limb pivots")
 if "CC BY-SA 4.0" not in html or "BodyParts3D" not in html or "Z-Anatomy" not in html:
     errors.append("Anatomy model attribution and license notice are missing")
 
