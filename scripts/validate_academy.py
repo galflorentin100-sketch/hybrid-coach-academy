@@ -86,6 +86,15 @@ for course_id, filename in course_files.items():
             for slide in deep_dive:
                 if not slide.get("title") or not slide.get("body") or not slide.get("application"):
                     errors.append(f"{filename}/{unit_id}: incomplete deepDive slide")
+        references = unit.get("references")
+        if not isinstance(references, list) or not references:
+            errors.append(f"{filename}/{unit_id}: missing learning references")
+        else:
+            for reference in references:
+                if not reference.get("title") or not reference.get("kind") or not reference.get("note"):
+                    errors.append(f"{filename}/{unit_id}: incomplete reference entry")
+                if not str(reference.get("url", "")).startswith("https://"):
+                    errors.append(f"{filename}/{unit_id}: reference URL must use HTTPS")
         question_ids = set()
         for question in unit.get("questions", []):
             question_id = question.get("id", "")
@@ -139,9 +148,13 @@ if 'id="anatomy-stage"' not in html or html.count('id="anatomy-stage"') != 1:
     errors.append("Anatomy Lab must contain exactly one interactive 3D stage")
 if "systems-core.json" not in html:
     errors.append("Human body systems course is not connected to the academy UI")
+if "state.lastPage=lessonSlideIndex" not in html or "Number(state.lastPage)" not in html:
+    errors.append("The lesson reader must persist and restore its last page")
+if "correct-answer" not in html or "btns.forEach((button,index)" not in html:
+    errors.append("Quiz answers must lock after selection and reveal the correct choice")
 if "mesh.userData?.side==='left'" not in html or "mesh.userData?.side==='right'" not in html or "namedBone" not in html or "endpoint(humerus,true)" not in html:
     errors.append("Kinematic rig must anchor joints to named anatomical bone geometry and side metadata")
-if "const isSkeleton=mesh.userData?.layer==='skeleton'" not in html or "arm&&isSkeleton" not in html or "leg&&isSkeleton" not in html:
+if "const isSkeleton=mesh.userData?.layer==='skeleton'" not in html or "return isSkeleton&&" not in html or "arm&&isSkeleton" not in html or "leg&&isSkeleton" not in html:
     errors.append("Named bone pivot matching must exclude muscle meshes")
 if "CC BY-SA 4.0" not in html or "BodyParts3D" not in html or "Z-Anatomy" not in html:
     errors.append("Anatomy model attribution and license notice are missing")
@@ -218,4 +231,13 @@ for filename in course_files.values():
     data = json.loads((CONTENT / filename).read_text(encoding="utf-8"))
     unit_count += len(data["units"])
     question_count += sum(len(u["questions"]) for u in data["units"])
+if unit_count < 110:
+    errors.append(f"Expected at least 110 authored learning units, found {unit_count}")
+if question_count < 376:
+    errors.append(f"Expected at least 376 retrieval questions, found {question_count}")
+if errors:
+    print("ACADEMY VALIDATION FAILED")
+    for error in errors:
+        print(" - " + error)
+    sys.exit(1)
 print(f"ACADEMY VALIDATION PASSED — {len(course_files)} courses, {unit_count} units, {question_count} questions, {checked} inline scripts.")
