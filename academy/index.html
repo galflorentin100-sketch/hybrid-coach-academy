@@ -427,6 +427,7 @@ async function loadModel(){
 }
 let pointerStart=null;
 canvas.addEventListener('pointerdown',e=>{pointerStart={x:e.clientX,y:e.clientY}});
+canvas.addEventListener('pointercancel',()=>{pointerStart=null});
 canvas.addEventListener('pointerup',e=>{if(!skin||!pointerStart)return;const moved=Math.hypot(e.clientX-pointerStart.x,e.clientY-pointerStart.y);pointerStart=null;if(moved>6)return;pointer.set((e.clientX/renderer.domElement.clientWidth)*2-1,-(e.clientY/renderer.domElement.clientHeight)*2+1);raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObject(skin,false)[0];if(hit)selectPartId(partIdFromHit(hit),hit.point)});
 if('ResizeObserver'in window)new ResizeObserver(resize).observe(stage);
 window.addEventListener('resize',resize,{passive:true});
