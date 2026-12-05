@@ -176,7 +176,7 @@ if "anatomy-stage-dock" not in html or "position:sticky" not in html:
 scripts = re.findall(r"<script\b([^>]*)>([\s\S]*?)</script\s*>", html, flags=re.I)
 checked = 0
 for attrs, source in scripts:
-    if re.search(r"\bsrc\s*=", attrs, flags=re.I) or not source.strip():
+    if re.search(r"\bsrc\s*=", attrs, flags=re.I) or re.search(r"""\btype\s*=\s*["']importmap["']""", attrs, flags=re.I) or not source.strip():
         continue
     is_module = re.search(r"""type\s*=\s*["']module["']""", attrs, flags=re.I)
     suffix = ".mjs" if is_module else ".js"
