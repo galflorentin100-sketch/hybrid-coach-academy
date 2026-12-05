@@ -416,9 +416,9 @@ function selectBone(item,approximate=false){stopDemo();selectedMuscleId=null;sel
 function nearestBone(point){let best=null,distance=Infinity;for(const [name,bone] of boneMap){if(!/^(pelvis|spine_|neck|head|clavicle|scapula|upperarm|forearm|thigh|shin|foot)/.test(name))continue;const p=new THREE.Vector3();bone.getWorldPosition(p);const d=p.distanceTo(point);if(d<distance){distance=d;best=name}}const side=best?.endsWith('.R')?'right':best?.endsWith('.L')?'left':'midline';const map={pelvis:'ilium',neck:'cervical vertebra',head:'mandible',spine_01:'lumbar vertebra',spine_02:'thoracic vertebra',spine_03:'thoracic vertebra',upperarm:'humerus',forearm:'radius',thigh:'femur',shin:'tibia',foot:'tarsal bones',clavicle:'clavicle',scapula:'scapula'};const key=best?.split('.')[0];return boneCatalog.find(x=>norm(x.name).includes(norm(map[key]||''))&&x.side===side)||boneCatalog.find(x=>norm(x.name).includes(norm(map[key]||'')))}
 function focusPoint(point,distance=2.25){if(!point)return;const dir=camera.position.clone().sub(controls.target).normalize();controls.target.copy(point);camera.position.copy(point.clone().add(dir.multiplyScalar(distance)));controls.update()}
 function selectPartId(pid,hitPoint){
- stopDemo();if(!pid){const nearest=hitPoint?nearestBone(hitPoint):null;if(nearest)selectBone(nearest,true);else{displayMuscle(null,null,null);paint(null)}return}
+ stopDemo();if(!pid){selectedMuscleId=null;selectedBoneName=null;const nearest=hitPoint?nearestBone(hitPoint):null;if(nearest)selectBone(nearest,true);else{displayMuscle(null,null,null);paint(null)}return}
  const pi=Math.floor((pid-1)/2),side=(pid-1)%2===0?'L':'R',part=parts[pi],muscle=part?muscleById.get(part.muscle):null;selectedMuscleId=muscle?.id||null;selectedBoneName=null;
- if(!muscle){displayMuscle(null,part,side);paint(null);return}
+ if(!muscle){selectedMuscleId=null;selectedBoneName=null;displayMuscle(null,part,side);paint(null);return}
  displayMuscle(muscle,part,side);paint(i=>parts[i]?.muscle===muscle.id);if(hitPoint)focusPoint(hitPoint);
 }
 function partIdFromHit(hit){const ids=[hit.face.a,hit.face.b,hit.face.c].map(v=>partAttribute.getX(v));const valid=ids.filter(v=>v>0);if(!valid.length)return 0;return valid.sort((a,b)=>valid.filter(x=>x===b).length-valid.filter(x=>x===a).length)[0]}
