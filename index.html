@@ -1905,6 +1905,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .quiz-result-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
 .quiz-result-actions button{min-height:43px}
 @media(max-width:560px){.quiz-result-actions{display:grid;grid-template-columns:1fr}.quiz-progress-track{margin:12px 0 20px}}
+
+/* Mobile stage must size to its single canvas, not inherit stale fixed dock heights */
+#anatomy .anatomy-stage-dock{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+#anatomy #anatomy-stage-slot{height:auto!important;min-height:0!important}
+@media(max-width:900px){#anatomy .anatomy-stage-dock{height:auto!important;min-height:0!important;max-height:none!important}#anatomy .anatomy-stage{height:min(48vh,440px)!important;min-height:280px!important;max-height:440px!important}}
+@media(max-width:520px){#anatomy .anatomy-stage-dock{height:auto!important;min-height:0!important;max-height:none!important}#anatomy .anatomy-stage{height:39vh!important;min-height:250px!important;max-height:350px!important}}
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand"><div class="mark">H</div><div>HYBRID COACH <span style="color:var(--cyan)">ACADEMY</span></div></div><nav class="quick-nav" aria-label="ניווט ראשי"><button type="button" onclick="show('study')">לימוד</button><button type="button" onclick="show('exam')">מבחן</button><button type="button" class="lab-link" onclick="show('anatomy')">מעבדה אנטומית</button></nav></header>
