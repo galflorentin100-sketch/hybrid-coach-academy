@@ -1764,9 +1764,127 @@ button:focus-visible,select:focus-visible,input:focus-visible,[role=button]:focu
  .panel.resume{align-items:stretch;flex-direction:column}
  .exam-actions{display:grid}
 }
+
+/* RELEASE MAKEOVER — academy-wide navigation, hierarchy and progress */
+:root{scroll-behavior:smooth}
+.shell{max-width:1320px!important}
+.top{position:sticky!important;top:0!important;z-index:40!important;background:rgba(249,248,250,.92)!important;backdrop-filter:blur(18px)!important;padding:12px 0 13px!important;margin:0 0 8px!important}
+.quick-nav{display:flex;gap:7px;align-items:center}
+.quick-nav button{border:1px solid #e5e0e9;background:#fff;color:#554a63;border-radius:999px;padding:9px 17px;font:inherit;font-size:13px;font-weight:750;transition:background .18s,border-color .18s,transform .18s}
+.quick-nav button:hover{background:#f5f1f8;border-color:#bba9d1;transform:translateY(-1px)}
+.quick-nav button.lab-link{background:#7353a5;color:#fff;border-color:#7353a5}
+.quick-nav button.lab-link:hover{background:#62458f}
+.hero-future{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr)!important;align-items:center!important;gap:34px!important;min-height:390px!important;padding:36px 0 26px!important}
+.hero-copy{max-width:690px}
+.hero h1{font-size:clamp(42px,6vw,72px)!important;line-height:1.02!important;letter-spacing:-.055em!important;margin:12px 0 18px!important}
+.hero-copy>p{font-size:clamp(15px,1.5vw,18px)!important;line-height:1.9!important;max-width:590px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.hero-tags span{font-size:10px;font-weight:800;letter-spacing:.12em;color:#725895;background:#f0ebf6;border:1px solid #e5dced;padding:7px 11px;border-radius:999px}
+.hero-visual{min-height:330px!important;border:1px solid #e7e0ed!important;border-radius:28px!important;background:radial-gradient(ellipse at 50% 40%,#fff 0%,#f6f2fa 56%,#eee9f4 100%)!important;box-shadow:inset 0 1px #fff,0 18px 50px #49345b0b!important;overflow:hidden}
+.hero-orbit{border-color:#9c82bf55!important}
+.hero-grid{opacity:.35!important}
+.hero-data,.hero-caption{color:#77648c!important}
+.hero-data b{color:#62478a!important}
+.holo-chip{background:#fff!important;color:#624b7b!important;border:1px solid #e3d9ec!important;box-shadow:0 6px 20px #49345b12!important}
+.modes-three{gap:12px!important;margin:18px 0 30px!important}
+.mode{min-height:145px!important;padding:20px 22px!important;border-radius:18px!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;text-align:right!important}
+.mode .glyph{font-size:23px!important;margin-bottom:5px}
+.mode h2{font-size:20px!important;margin:4px 0!important}
+.mode p{line-height:1.7!important}
+.mode:hover{transform:translateY(-3px)!important;box-shadow:0 12px 28px #3f2d5410!important}
+.quickstart{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:22px!important;padding:23px 26px!important;border:1px solid #e6e0eb!important;border-radius:18px!important;background:linear-gradient(115deg,#fff,#f8f5fa)!important;box-shadow:0 5px 22px #33204408!important}
+.quickstart h2{font-size:21px!important;margin:5px 0!important;color:#30283d!important}
+.quickstart p{margin:0!important;color:#777181!important;line-height:1.75!important}
+.quickstart .primary{white-space:nowrap!important}
+.section{margin:28px 0!important}
+.section-head{margin-bottom:13px!important}
+.section-head h2{font-size:18px!important}
+.resume{padding:22px 24px!important;border-radius:17px!important}
+.resume b{font-size:16px!important}
+.metric{border-radius:16px!important;padding:18px 20px!important}
+.metric b{font-size:28px!important;color:#7353a5!important}
+.footer{border-top:1px solid #e7e3eb!important;color:#8b8492!important;padding-top:18px!important;margin-top:32px!important;font-size:11px!important}
+.curriculum-summary{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;margin:18px 0 20px!important}
+.curriculum-summary>span{display:flex!important;flex-direction:column!important;gap:3px!important;padding:15px 17px!important;background:#fff!important;border:1px solid #e7e3eb!important;border-radius:14px!important;color:#777181!important;font-size:12px!important}
+.curriculum-summary b{font-size:23px!important;color:#7353a5!important;font-variant-numeric:tabular-nums}
+#study>h1,#exam>h1,#course>h1,#review>h1{font-size:clamp(28px,4vw,42px)!important;letter-spacing:-.04em!important;margin:5px 0!important;color:#30283d!important}
+#study>.muted,#exam>.muted{max-width:720px!important;line-height:1.8!important}
+#course-list{gap:10px!important}
+.course-item{padding:17px 19px!important;align-items:center!important;gap:18px!important;border-radius:15px!important}
+.course-item-copy{display:grid!important;gap:5px!important;min-width:0!important;flex:1!important}
+.course-title-line{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
+.course-title-line>b{font-size:15px!important;color:#30283d!important}
+.course-title-line .course-completion{font-size:11px!important;color:#7e7190!important;font-variant-numeric:tabular-nums!important;white-space:nowrap}
+.course-item-copy>small{font-size:12px!important;line-height:1.6!important;color:#777181!important}
+.course-progress{height:4px!important;display:block!important;width:100%!important;max-width:440px!important;border-radius:999px!important;background:#eeeaf2!important;overflow:hidden!important;margin-top:4px!important}
+.course-progress i{display:block!important;height:100%!important;background:linear-gradient(90deg,#8064a8,#6a9b7c)!important;border-radius:999px!important}
+.course-item-copy .course-progress-caption{font-size:10px!important;color:#8b8492!important}
+#course{max-width:1040px!important;margin:0 auto!important}
+#course-desc{line-height:1.8!important;margin-bottom:20px!important}
+#unit-list{gap:8px!important}
+.unit-item{padding:15px 18px!important;border-radius:13px!important}
+.unit-copy{display:grid!important;gap:4px!important}
+.unit-copy small{font-size:11px!important;color:#88818f!important}
+.unit-item.is-done{background:#f6faf7!important;border-color:#dcebe0!important}
+.unit-item.is-done .tag{background:#edf6ef!important;color:#4d8060!important;border-color:#dcebe0!important}
+#exam .exam-controls{max-width:760px!important;padding:22px!important;gap:14px!important;border-radius:17px!important}
+#exam .exam-controls>label{font-size:13px!important;font-weight:750!important;color:#554b61!important}
+#exam .exam-controls select{min-height:48px!important;border-radius:11px!important;padding:12px 14px!important}
+#exam .exam-controls>.primary{min-height:48px!important}
+.exam-actions{gap:8px!important}
+.exam-actions button{font-size:12px!important}
+#lesson .back,#quiz .back,#review .back,#course .back,#exam .back,#study .back{margin:14px 0 18px!important}
+#lesson .lesson>h1{color:#30283d!important}
+#lesson #lesson-level{font-size:13px!important;color:#82798b!important}
+#quiz .lesson{max-width:760px!important;padding:28px!important;background:#fff!important;border:1px solid #e7e3eb!important;border-radius:20px!important;box-shadow:0 12px 40px #3320440a!important}
+#quiz-counter{color:#8064a8!important;font-size:12px!important;font-weight:750!important}
+#question{font-size:clamp(22px,3vw,30px)!important;line-height:1.45!important;color:#30283d!important;margin:14px 0 20px!important}
+.quiz-options{gap:9px!important}
+.quiz-options button{padding:15px 17px!important;border-radius:12px!important;line-height:1.65!important}
+.quiz-options button:disabled{cursor:default!important;opacity:1!important}
+.quiz-options button.correct-answer{background:#edf7ef!important;border-color:#9bc9a7!important;color:#285c3c!important}
+.quiz-options button.selected:not(.correct-answer){background:#fff0f1!important;border-color:#d9a0a8!important;color:#843e4a!important}
+#review-list{max-width:850px!important;gap:8px!important;margin-top:18px!important}
+#review-list .item{padding:15px 17px!important}
+button:disabled{opacity:.5;cursor:not-allowed!important;transform:none!important}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #bba9d1!important;outline-offset:2px!important}
+@media(max-width:860px){
+ .hero-future{grid-template-columns:1fr!important;gap:18px!important;min-height:0!important}
+ .hero-visual{min-height:250px!important;max-height:300px!important}
+ .curriculum-summary{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:620px){
+ .shell{padding:10px 13px 44px!important}
+ .top{position:sticky!important;top:0!important;display:grid!important;grid-template-columns:1fr!important;gap:10px!important;padding:10px 0!important}
+ .brand{font-size:13px!important}
+ .quick-nav{display:grid!important;grid-template-columns:1fr 1fr 1.35fr!important;width:100%!important;gap:6px!important}
+ .quick-nav button{padding:9px 5px!important;font-size:11px!important}
+ .hero-future{padding:23px 0 15px!important}
+ .hero h1{font-size:clamp(38px,11vw,54px)!important}
+ .hero-copy>p{font-size:14px!important}
+ .hero-visual{min-height:220px!important;max-height:245px!important;border-radius:20px!important}
+ .modes-three{grid-template-columns:1fr!important;gap:8px!important;margin:13px 0 20px!important}
+ .mode{min-height:90px!important;padding:14px 17px!important;display:grid!important;grid-template-columns:34px 1fr!important;grid-template-rows:auto auto!important;column-gap:10px!important;align-items:center!important}
+ .mode .glyph{grid-row:1/3;grid-column:1;font-size:21px!important;margin:0!important}
+ .mode h2{grid-column:2;font-size:16px!important;margin:0!important}
+ .mode p{grid-column:2;font-size:11px!important;margin:0!important}
+ .quickstart{display:grid!important;padding:18px!important;gap:12px!important}
+ .quickstart .primary{width:100%!important}
+ .resume{display:grid!important;grid-template-columns:1fr!important;gap:14px!important;padding:17px!important}
+ .resume .primary{width:100%!important}
+ .curriculum-summary{gap:7px!important}
+ .curriculum-summary>span{padding:11px 12px!important;font-size:10px!important}
+ .curriculum-summary b{font-size:19px!important}
+ .course-item{padding:13px!important;gap:9px!important}
+ .course-title-line>b{font-size:13px!important}
+ .course-item-copy>small{font-size:11px!important}
+ #quiz .lesson{padding:19px!important}
+ #exam .exam-controls{padding:16px!important}
+ .exam-actions{display:grid!important;grid-template-columns:1fr!important}
+}
 </style></head>
 <body><main class="shell">
-<header class="top"><div class="brand"><div class="mark">H</div><div>HYBRID COACH <span style="color:var(--cyan)">ACADEMY</span></div></div></header>
+<header class="top"><div class="brand"><div class="mark">H</div><div>HYBRID COACH <span style="color:var(--cyan)">ACADEMY</span></div></div><nav class="quick-nav" aria-label="ניווט ראשי"><button type="button" onclick="show('study')">לימוד</button><button type="button" onclick="show('exam')">מבחן</button><button type="button" class="lab-link" onclick="show('anatomy')">מעבדה אנטומית</button></nav></header>
 <section id="home" class="view active">
 <div class="hero hero-future"><div class="hero-copy"><div class="eyebrow"><span class="pulse-dot"></span> HUMAN PERFORMANCE · KNOWLEDGE SYSTEM</div><h1>Become the<br><span class="neon-text">Hybrid Coach.</span></h1><p>האקדמיה למדעי הגוף, תנועה וביצועים. לומדים להבין את הגוף, לתכנן אימון ולפתח ספורטאים — מהיסודות ועד לרמת מומחה.</p><div class="hero-tags"><span>ANATOMY</span><span>BIOMECHANICS</span><span>PERFORMANCE</span></div></div><div class="hero-visual"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-grid"></div><div id="home-holo-slot"><div class="holo-chip holo-chip-a"><span></span> 3D ANATOMY</div><div class="holo-chip holo-chip-b">634 STRUCTURES</div></div><div class="hero-data data-top">KINETIC SYSTEM <b>01</b></div><div class="hero-data data-bottom">HUMAN PERFORMANCE <b>∞</b></div><div class="hero-caption">ANATOMY / MOVEMENT / PERFORMANCE</div></div></div>
 <div class="modes modes-three">
@@ -1829,8 +1947,33 @@ function show(id){if(id!=='lesson')lessonLoadToken++;document.querySelectorAll('
 requestAnimationFrame(()=>placeAnatomyStage('home'));
 function resumeLesson(){const course=courses.find(c=>c.id===state.last)||courses[0];const raw=Number(state.lastUnit);const index=Number.isFinite(raw)?Math.max(0,Math.min(course.units.length-1,Math.floor(raw))):0;loadLesson(course.id,index)}
 function updateHome(){document.getElementById('done-count').textContent=state.done.length;let due=Object.values(state.review).filter(x=>x.due<=Date.now()).length;document.getElementById('due-count').textContent=due;let total=courses.reduce((n,c)=>n+c.units.length,0);let p=Math.round(state.done.length/total*100);document.getElementById('progress-bar').style.width=Math.min(p,100)+'%';document.getElementById('progress-label').textContent=p+'% מהיחידות הזמינות הושלמו';let c=courses.find(x=>x.id===state.last)||courses[0];let resumeIndex=Number.isFinite(Number(state.lastUnit))?Math.max(0,Math.min(c.units.length-1,Math.floor(Number(state.lastUnit)))):0;document.getElementById('resume-title').textContent=c.name;document.getElementById('resume-sub').textContent=c.units[resumeIndex]||'המשך המסלול';}
-function renderCourses(){let el=document.getElementById('course-list');el.innerHTML='';const summary=document.getElementById('curriculum-summary');if(summary){const unitTotal=courses.reduce((n,c)=>n+c.units.length,0);summary.innerHTML='<span><b>'+courses.length+'</b> תחומי ידע</span><span><b>'+unitTotal+'</b> יחידות מקצועיות</span><span><b>376</b> שאלות תרגול</span><span><b>634</b> מבנים אנטומיים</span>';}courses.forEach(c=>{let d=document.createElement('button');d.className='item course-item';d.dataset.course=c.id;d.innerHTML='<span class="course-item-copy"><b>'+c.name+'</b><small>'+c.units.length+' יחידות · '+c.desc+'</small></span><span class="tag">פתיחה ←</span>';d.onclick=()=>openCourse(c.id);el.appendChild(d)})}
-function openCourse(id){let c=courses.find(x=>x.id===id);if(state.last!==id)state.lastPage=0;state.last=id;save();document.getElementById('course-title').textContent=c.name;document.getElementById('course-desc').textContent=c.desc;let el=document.getElementById('unit-list');el.innerHTML='';c.units.forEach((u,i)=>{let key=id+':'+i;let b=document.createElement('button');b.className='item';b.innerHTML='<span><b>'+String(i+1).padStart(2,'0')+'. '+u+'</b><small>'+(state.done.includes(key)?'הושלם':'יחידת לימוד')+'</small></span><span class="tag">ללמוד</span>';b.onclick=()=>loadLesson(id,i);el.appendChild(b)});show('course')}
+function renderCourses(){
+ let el=document.getElementById('course-list');if(!el)return;el.innerHTML='';
+ const summary=document.getElementById('curriculum-summary');
+ if(summary){const unitTotal=courses.reduce((n,c)=>n+c.units.length,0);summary.innerHTML='<span><b>'+courses.length+'</b> תחומי ידע</span><span><b>'+unitTotal+'</b> יחידות מקצועיות</span><span><b>388</b> שאלות תרגול</span><span><b>634</b> מבנים אנטומיים</span>';}
+ courses.forEach(c=>{
+  const done=c.units.reduce((n,_,i)=>n+(state.done.includes(c.id+':'+i)?1:0),0);
+  const percent=Math.round(done/c.units.length*100);
+  const d=document.createElement('button');d.className='item course-item';d.dataset.course=c.id;
+  d.innerHTML='<span class="course-item-copy"><span class="course-title-line"><b>'+c.name+'</b><span class="course-completion">'+done+'/'+c.units.length+'</span></span><small>'+c.desc+'</small><span class="course-progress" aria-label="'+percent+' אחוז הושלמו"><i style="width:'+percent+'%"></i></span><small class="course-progress-caption">'+(done===c.units.length?'התחום הושלם':percent+'% הושלמו')+'</small></span><span class="tag">פתיחה ←</span>';
+  d.onclick=()=>openCourse(c.id);el.appendChild(d);
+ });
+}
+function openCourse(id){
+ let c=courses.find(x=>x.id===id);if(!c)return;
+ if(state.last!==id)state.lastPage=0;state.last=id;save();
+ const completed=c.units.reduce((n,_,i)=>n+(state.done.includes(id+':'+i)?1:0),0);
+ document.getElementById('course-title').textContent=c.name;
+ document.getElementById('course-desc').textContent=c.desc+' · '+completed+' מתוך '+c.units.length+' יחידות הושלמו';
+ let el=document.getElementById('unit-list');el.innerHTML='';
+ c.units.forEach((u,i)=>{
+  let key=id+':'+i,done=state.done.includes(key);
+  let b=document.createElement('button');b.className='item unit-item'+(done?' is-done':'');
+  b.innerHTML='<span class="unit-copy"><span class="unit-title"><b>'+String(i+1).padStart(2,'0')+'. '+u+'</b></span><small>'+(done?'✓ הושלם':'יחידת לימוד')+'</small></span><span class="tag">'+(done?'חזרה':'ללמוד')+'</span>';
+  b.onclick=()=>loadLesson(id,i);el.appendChild(b)
+ });
+ show('course')
+}
 async function loadLesson(id,index){const requestToken=++lessonLoadToken;if(state.lastUnit!==index)state.lastPage=0;state.last=id;state.lastUnit=index;save();const c=courses.find(x=>x.id===id);currentUnit=null;document.getElementById('lesson-title').textContent=c.units[index];document.getElementById('lesson-course').textContent=c.name;document.getElementById('lesson-content').innerHTML='<div class="panel">טוען יחידת לימוד...</div>';show('lesson');if(id==='phys'||id==='strength'||id==='endurance'||id==='biomech'||id==='hybrid'||id==='coach'||id==='nutrition'||id==='research'||id==='found'||id==='special'||id==='systems'){try{if(id==='phys'&&!physiologyContent){const res=await fetch('./content/physiology-core.json');if(!res.ok)throw new Error('HTTP '+res.status);physiologyContent=await res.json()}if(id==='strength'&&!strengthContent){const res=await fetch('./content/strength-core.json');if(!res.ok)throw new Error('HTTP '+res.status);strengthContent=await res.json()}if(id==='endurance'&&!enduranceContent){const res=await fetch('./content/endurance-core.json');if(!res.ok)throw new Error('HTTP '+res.status);enduranceContent=await res.json()}if(id==='biomech'&&!biomechanicsContent){const res=await fetch('./content/biomechanics-core.json');if(!res.ok)throw new Error('HTTP '+res.status);biomechanicsContent=await res.json()}if(id==='hybrid'&&!hybridContent){const res=await fetch('./content/hybrid-core.json');if(!res.ok)throw new Error('HTTP '+res.status);hybridContent=await res.json()}if(id==='coach'&&!coachingContent){const res=await fetch('./content/coaching-core.json');if(!res.ok)throw new Error('HTTP '+res.status);coachingContent=await res.json()}if(id==='nutrition'&&!nutritionContent){const res=await fetch('./content/nutrition-core.json');if(!res.ok)throw new Error('HTTP '+res.status);nutritionContent=await res.json()}if(id==='research'&&!researchContent){const res=await fetch('./content/research-core.json');if(!res.ok)throw new Error('HTTP '+res.status);researchContent=await res.json()}if(id==='found'&&!trainingScienceContent){const res=await fetch('./content/training-science-core.json');if(!res.ok)throw new Error('HTTP '+res.status);trainingScienceContent=await res.json()}if(id==='special'&&!specialContent){const res=await fetch('./content/special-core.json');if(!res.ok)throw new Error('HTTP '+res.status);specialContent=await res.json()}if(id==='systems'&&!systemsContent){const res=await fetch('./content/systems-core.json');if(!res.ok)throw new Error('HTTP '+res.status);systemsContent=await res.json()}const bank=id==='phys'?physiologyContent:id==='strength'?strengthContent:id==='endurance'?enduranceContent:id==='biomech'?biomechanicsContent:id==='hybrid'?hybridContent:id==='coach'?coachingContent:id==='nutrition'?nutritionContent:id==='research'?researchContent:id==='special'?specialContent:id==='systems'?systemsContent:trainingScienceContent;if(requestToken!==lessonLoadToken)return;currentUnit=bank.units[index]||null;if(currentUnit)renderLesson(currentUnit);else renderOutlineLesson(c.units[index],c.name)}catch(e){if(requestToken!==lessonLoadToken)return;document.getElementById('lesson-content').innerHTML='<div class="panel">לא ניתן לטעון את תוכן היחידה כרגע. בדוק חיבור ונסה שוב.</div>';console.error(e)}}else renderOutlineLesson(c.units[index],c.name)}
 function escHTML(v){return String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
 function visualCards(text){const parts=String(text||'').split(/(?<=[.!?])\s+/).filter(Boolean);const labels=['רעיון מרכזי','מנגנון או קשר','נקודה ליישום'];const icons=['◈','⌁','✧'];const bits=(parts.length?parts:[String(text||'')]).slice(0,3);return '<div class="lesson-visual"><div class="visual-heading">מפת הבנה חזותית</div><div class="visual-cards">'+bits.map((v,i)=>'<div class="visual-card"><span class="visual-icon">'+icons[i]+'</span><b>'+labels[i]+'</b><p>'+escHTML(v)+'</p></div>').join('')+'</div></div>'}
