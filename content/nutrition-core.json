@@ -90,6 +90,26 @@
           "body": "משקל גוף הוא מדד פשוט אך אינו מפריד בין שומן, שריר, מים, גליקוגן ותוכן מערכת העיכול. שיטות הרכב גוף שונות כוללות קפלי עור, BIA, DXA ואולטרסאונד, ולכל אחת הנחות ושגיאות. השוואה לאורך זמן דורשת תנאים דומים, מפעיל מיומן והסכמה. נתון הרכב גוף אינו מדד יחיד לבריאות, ביצוע או ערך אישי.",
           "application": "השתמש במדידה רק אם יש שאלה מקצועית ברורה, שמור פרטיות והימנע ממדידות מיותרות או מלחץ על בני נוער."
         }
+      ],
+      "references": [
+        {
+          "title": "Nutrition and Athletic Performance — Academy of Nutrition and Dietetics, Dietitians of Canada & ACSM (2016)",
+          "url": "https://doi.org/10.1249/MSS.0000000000000852",
+          "kind": "נייר עמדה משותף",
+          "note": "המלצות תזונת ספורט, תדלוק, נוזלים, תוספים והתאוששות; יש להתעדכן מול קונצנזוסים חדשים יותר לפי נושא."
+        },
+        {
+          "title": "IOC Consensus Statement on Relative Energy Deficiency in Sport (REDs), 2023",
+          "url": "https://bjsm.bmj.com/content/57/17/1073",
+          "kind": "קונצנזוס מדעי",
+          "note": "זמינות אנרגטית נמוכה, השלכות בריאות וביצועים, הערכת סיכון וגבולות תפקיד המאמן."
+        },
+        {
+          "title": "Exercise Physiology: Nutrition, Energy, and Human Performance, 9th ed. — McArdle, Katch & Katch (2023)",
+          "url": "https://shop.lww.com/Exercise-Physiology/p/9781975217297",
+          "kind": "ספר לימוד",
+          "note": "מטבוליזם, אנרגיה, תזונה ופיזיולוגיה של המאמץ."
+        }
       ]
     },
     {
@@ -178,6 +198,26 @@
           "title": "תפקידים שונים למאקרונוטריינטים",
           "body": "פחמימות מספקות גלוקוז וגליקוגן לאימונים עצימים; שומן חיוני לממברנות, הורמונים ולספיגת ויטמינים מסיסי שומן; חלבון מספק חומצות אמינו לבנייה, תיקון ותהליכים מטבוליים. היחס ביניהם תלוי בנפח האימון, מטרות, העדפות, סבילות ובריאות. אין חלוקה אחת שמתאימה לכל ספורטאי.",
           "application": "בנה תזונה סביב זמינות אנרגיה מספקת וצרכים יומיים, ורק לאחר מכן כוון חלוקה מדויקת יותר."
+        }
+      ],
+      "references": [
+        {
+          "title": "Nutrition and Athletic Performance — Academy of Nutrition and Dietetics, Dietitians of Canada & ACSM (2016)",
+          "url": "https://doi.org/10.1249/MSS.0000000000000852",
+          "kind": "נייר עמדה משותף",
+          "note": "המלצות תזונת ספורט, תדלוק, נוזלים, תוספים והתאוששות; יש להתעדכן מול קונצנזוסים חדשים יותר לפי נושא."
+        },
+        {
+          "title": "IOC Consensus Statement on Relative Energy Deficiency in Sport (REDs), 2023",
+          "url": "https://bjsm.bmj.com/content/57/17/1073",
+          "kind": "קונצנזוס מדעי",
+          "note": "זמינות אנרגטית נמוכה, השלכות בריאות וביצועים, הערכת סיכון וגבולות תפקיד המאמן."
+        },
+        {
+          "title": "Exercise Physiology: Nutrition, Energy, and Human Performance, 9th ed. — McArdle, Katch & Katch (2023)",
+          "url": "https://shop.lww.com/Exercise-Physiology/p/9781975217297",
+          "kind": "ספר לימוד",
+          "note": "מטבוליזם, אנרגיה, תזונה ופיזיולוגיה של המאמץ."
         }
       ]
     },
@@ -269,6 +309,26 @@
           "body": "לאחר אימון התנגדות השריר רגיש יותר לחומצות אמינו, אך סינתזת חלבון מתרחשת לאורך שעות וימים ולא רק בחלון קצר של דקות. סך הצריכה היומית ופיזור ארוחות עם חלבון איכותי חשובים יותר מתזמון מושלם. פחמימות מסייעות בחידוש גליקוגן, ושינה מספקת תומכת בהתאוששות. תוספי חלבון הם נוחות, לא חובה כאשר התזונה מספקת.",
           "application": "בנה הרגל של מקור חלבון בארוחות מרכזיות והתאם את התוכנית להעדפות, נגישות וסבילות."
         }
+      ],
+      "references": [
+        {
+          "title": "Nutrition and Athletic Performance — Academy of Nutrition and Dietetics, Dietitians of Canada & ACSM (2016)",
+          "url": "https://doi.org/10.1249/MSS.0000000000000852",
+          "kind": "נייר עמדה משותף",
+          "note": "המלצות תזונת ספורט, תדלוק, נוזלים, תוספים והתאוששות; יש להתעדכן מול קונצנזוסים חדשים יותר לפי נושא."
+        },
+        {
+          "title": "IOC Consensus Statement on Relative Energy Deficiency in Sport (REDs), 2023",
+          "url": "https://bjsm.bmj.com/content/57/17/1073",
+          "kind": "קונצנזוס מדעי",
+          "note": "זמינות אנרגטית נמוכה, השלכות בריאות וביצועים, הערכת סיכון וגבולות תפקיד המאמן."
+        },
+        {
+          "title": "Exercise Physiology: Nutrition, Energy, and Human Performance, 9th ed. — McArdle, Katch & Katch (2023)",
+          "url": "https://shop.lww.com/Exercise-Physiology/p/9781975217297",
+          "kind": "ספר לימוד",
+          "note": "מטבוליזם, אנרגיה, תזונה ופיזיולוגיה של המאמץ."
+        }
       ]
     },
     {
@@ -358,6 +418,26 @@
           "title": "תדלוק לפני, במהלך ואחרי אימון",
           "body": "תדלוק תלוי במשך, בעצימות ובמטרה. לפני מאמץ ממושך ניתן לתכנן ארוחה עשירה יחסית בפחמימות ודלה ברכיבים שמכבידים על מערכת העיכול, לפי סבילות אישית. במהלך מאמצים ארוכים פחמימות ונוזלים עשויים לסייע בשמירת קצב; אחרי האימון משלבים פחמימות, חלבון ונוזלים בהתאם לעומס ולמועד האימון הבא. אין פרוטוקול אחיד לכל ענף.",
           "application": "תרגל תזמון, סוג מזון וכמות באימוני הכנה. אל תציג תדלוק תחרותי כטיפול רפואי או כהמלצה גורפת."
+        }
+      ],
+      "references": [
+        {
+          "title": "Nutrition and Athletic Performance — Academy of Nutrition and Dietetics, Dietitians of Canada & ACSM (2016)",
+          "url": "https://doi.org/10.1249/MSS.0000000000000852",
+          "kind": "נייר עמדה משותף",
+          "note": "המלצות תזונת ספורט, תדלוק, נוזלים, תוספים והתאוששות; יש להתעדכן מול קונצנזוסים חדשים יותר לפי נושא."
+        },
+        {
+          "title": "IOC Consensus Statement on Relative Energy Deficiency in Sport (REDs), 2023",
+          "url": "https://bjsm.bmj.com/content/57/17/1073",
+          "kind": "קונצנזוס מדעי",
+          "note": "זמינות אנרגטית נמוכה, השלכות בריאות וביצועים, הערכת סיכון וגבולות תפקיד המאמן."
+        },
+        {
+          "title": "Exercise Physiology: Nutrition, Energy, and Human Performance, 9th ed. — McArdle, Katch & Katch (2023)",
+          "url": "https://shop.lww.com/Exercise-Physiology/p/9781975217297",
+          "kind": "ספר לימוד",
+          "note": "מטבוליזם, אנרגיה, תזונה ופיזיולוגיה של המאמץ."
         }
       ]
     },
@@ -449,6 +529,26 @@
           "body": "צורכי נוזלים משתנים לפי קצב הזעה, חום, לחות, משך, גודל גוף, הסתגלות והעדפה. שתייה מועטה מדי עלולה לפגוע בוויסות חום ובביצוע; שתייה עודפת ביחס לאובדן עלולה לתרום להיפונתרמיה. נתרן חשוב במיוחד במאמצים ארוכים ובתנאי הזעה משמעותיים, אך אין להמליץ על כמות אחידה לכל אדם.",
           "application": "בנה אסטרטגיה לפי ניסיון אימון ותנאי סביבה, ואל תעודד שתייה כפויה או מרובה ללא צורך."
         }
+      ],
+      "references": [
+        {
+          "title": "Nutrition and Athletic Performance — Academy of Nutrition and Dietetics, Dietitians of Canada & ACSM (2016)",
+          "url": "https://doi.org/10.1249/MSS.0000000000000852",
+          "kind": "נייר עמדה משותף",
+          "note": "המלצות תזונת ספורט, תדלוק, נוזלים, תוספים והתאוששות; יש להתעדכן מול קונצנזוסים חדשים יותר לפי נושא."
+        },
+        {
+          "title": "IOC Consensus Statement on Relative Energy Deficiency in Sport (REDs), 2023",
+          "url": "https://bjsm.bmj.com/content/57/17/1073",
+          "kind": "קונצנזוס מדעי",
+          "note": "זמינות אנרגטית נמוכה, השלכות בריאות וביצועים, הערכת סיכון וגבולות תפקיד המאמן."
+        },
+        {
+          "title": "Exercise Physiology: Nutrition, Energy, and Human Performance, 9th ed. — McArdle, Katch & Katch (2023)",
+          "url": "https://shop.lww.com/Exercise-Physiology/p/9781975217297",
+          "kind": "ספר לימוד",
+          "note": "מטבוליזם, אנרגיה, תזונה ופיזיולוגיה של המאמץ."
+        }
       ]
     },
     {
@@ -538,6 +638,26 @@
           "title": "שינה היא חלק מתכנון העומס",
           "body": "שינה תומכת בתפקוד עצבי, ויסות רגשי, למידה, תהליכי התאוששות ומטבוליזם. חוסר שינה עשוי להשפיע על תחושת מאמץ, קבלת החלטות, ביצוע ומוטיבציה. שינה אינה מתקנת לבדה תוכנית עמוסה מדי, אך תכנון אימון שלא מתחשב בשינה עלול להיות לא מציאותי. איכות, משך וסדירות חשובים יחד.",
           "application": "עקוב אחר מגמות שינה ותחושת התאוששות. בתקופות שינה ירודה, התאם נפח/עצימות במקום לדרוש מהמתאמן 'לדחוף דרך'."
+        }
+      ],
+      "references": [
+        {
+          "title": "Nutrition and Athletic Performance — Academy of Nutrition and Dietetics, Dietitians of Canada & ACSM (2016)",
+          "url": "https://doi.org/10.1249/MSS.0000000000000852",
+          "kind": "נייר עמדה משותף",
+          "note": "המלצות תזונת ספורט, תדלוק, נוזלים, תוספים והתאוששות; יש להתעדכן מול קונצנזוסים חדשים יותר לפי נושא."
+        },
+        {
+          "title": "IOC Consensus Statement on Relative Energy Deficiency in Sport (REDs), 2023",
+          "url": "https://bjsm.bmj.com/content/57/17/1073",
+          "kind": "קונצנזוס מדעי",
+          "note": "זמינות אנרגטית נמוכה, השלכות בריאות וביצועים, הערכת סיכון וגבולות תפקיד המאמן."
+        },
+        {
+          "title": "Exercise Physiology: Nutrition, Energy, and Human Performance, 9th ed. — McArdle, Katch & Katch (2023)",
+          "url": "https://shop.lww.com/Exercise-Physiology/p/9781975217297",
+          "kind": "ספר לימוד",
+          "note": "מטבוליזם, אנרגיה, תזונה ופיזיולוגיה של המאמץ."
         }
       ]
     },
