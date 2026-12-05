@@ -1592,7 +1592,27 @@ body,.view{font-size:16px!important;line-height:1.72!important;font-weight:500!i
  .quickstart{align-items:stretch;flex-direction:column}
  .quickstart .primary{width:100%}
 }
-</style></head>
+</style><style id="academy-bidi-analysis-fix">
+/* Readability and Hebrew/Latin bidirectional text */
+#lesson .reader-paper-content{direction:rtl!important;text-align:right!important;unicode-bidi:plaintext!important;writing-mode:horizontal-tb!important;color:#20243a!important}
+#lesson .reader-paper-content p,#lesson .reader-paper-content li,#lesson .reader-paper-content h2,#lesson .reader-paper-content h3,#lesson .reader-paper-content h4,#lesson .reader-paper-content figcaption,#lesson .reader-paper-content .coach-card,#lesson .reader-paper-content .case-card{direction:rtl!important;text-align:right!important;unicode-bidi:plaintext!important;line-height:1.95!important}
+#lesson .reader-paper-content bdi,#lesson .reader-paper-content [dir="ltr"]{direction:ltr!important;unicode-bidi:isolate!important;display:inline-block}
+#lesson .reader-paper-content p,#lesson .reader-paper-content li{font-size:clamp(16px,var(--reader-font-size,17px),22px)!important;color:#343047!important;overflow-wrap:anywhere}
+#lesson .reader-paper-content .concept-copy{max-width:900px;line-height:2.05!important}
+#lesson .reader-paper-content .unit-figure svg{max-width:100%;height:auto}
+#anatomy .movement-analysis-table{display:grid;gap:0;border:1px solid #ded8e7;border-radius:13px;overflow:hidden;margin:14px 0 20px;background:#fff}
+#anatomy .movement-analysis-row{display:grid;grid-template-columns:minmax(115px,.30fr) minmax(0,1fr);border-bottom:1px solid #e9e5ed}
+#anatomy .movement-analysis-row:last-child{border-bottom:0}
+#anatomy .movement-analysis-key{padding:12px 14px;background:#f4f1f7;color:#493d5b!important;font-weight:750;line-height:1.6}
+#anatomy .movement-analysis-value{padding:12px 14px;color:#292638!important;line-height:1.8;min-width:0}
+#anatomy .length-tension-visual{border:1px solid #e1dce8;border-radius:14px;padding:16px;background:#fbfafd;margin:18px 0}
+#anatomy .length-tension-visual h4{margin:0 0 10px;color:#493d5b!important}
+#anatomy .length-tension-visual svg{display:block;width:100%;height:auto;color:#393247}
+#anatomy .length-tension-visual p{color:#514b5b!important;line-height:1.8}
+#anatomy .model-limit-note{padding:12px;background:#f5f1f8;border-right:3px solid #927bb3;border-radius:8px;color:#51475f!important}
+@media(max-width:600px){#anatomy .movement-analysis-row{grid-template-columns:1fr}#anatomy .movement-analysis-key{padding:9px 12px}#anatomy .movement-analysis-value{padding:10px 12px}}
+</style>
+</head>
 <body><main class="shell">
 <header class="top"><div class="brand"><div class="mark">H</div><div>HYBRID COACH <span style="color:var(--cyan)">ACADEMY</span></div></div></header>
 <section id="home" class="view active">
@@ -2097,14 +2117,16 @@ function showPick(m){
    const demo=movementDemoMap?.[id];
    const currentAngle=demo&&typeof vals!=='undefined'?vals[demo.joint]:null;
    const rows=[['מפרק',d.joint],['מישור',d.plane],['ציר',d.axis],['זווית נוכחית במודל',currentAngle===null?null:currentAngle+'°'],['הגדרת התנועה',d.action],['אגוניסטים',d.agonist],['סינרגיסטים / מסייעים',d.synergist],['אנטגוניסטים',d.antagonist],['מייצבים',d.stabilizer],['קונצנטרי',d.concentric],['אקסצנטרי',d.eccentric],['איזומטרי',d.isometric],['מומנט וזרוע מומנט',d.moment],['יחסי אורך–מתח',d.length],['אי־ספיקה אקטיבית',d.active],['אי־ספיקה פסיבית',d.passive],['יישום למאמן',d.cues],['דיוק והסתייגויות',d.caution]];
-   panel.innerHTML='<h3>'+d.title+'</h3>'+rows.filter(x=>x[1]!==undefined&&x[1]!==null&&x[1]!=='').map(x=>'<p><b>'+x[0]+':</b> '+x[1]+'</p>').join('')+'<div class="muscle-highlight-legend"><b>השרירים במודל:</b> <span><i class="agonist"></i>אגוניסט ('+highlightCounts.agonist+')</span><span><i class="synergist"></i>מסייע ('+highlightCounts.synergist+')</span><span><i class="antagonist"></i>אנטגוניסט ('+highlightCounts.antagonist+')</span><span><i class="stabilizer"></i>מייצב ('+highlightCounts.stabilizer+')</span></div><p class="note"><b>הערת מודל:</b> הצבעים ומספרי המבנים מסמנים התאמה בין שמות המקטעים במודל לבין תפקידי השרירים בטקסט הלימודי. אותו שריר עשוי להיות מיוצג בכמה מקטעים; אין כאן מדידת פעילות או עוצמת הפעלה. הזווית מוצגת מתוך בקרת המודל הגאומטרי; אין כאן מדידת EMG או חישוב כוח שריר.</p>';
+   const table='<div class="movement-analysis-table" role="table" aria-label="טבלת ניתוח תנועה">'+rows.filter(x=>x[1]!==undefined&&x[1]!==null&&x[1]!=='').map(x=>'<div class="movement-analysis-row" role="row"><div class="movement-analysis-key" role="rowheader">'+x[0]+'</div><div class="movement-analysis-value" role="cell">'+x[1]+'</div></div>').join('')+'</div>';
+   const curve='<section class="length-tension-visual"><h4>איך אורך השריר משנה את יכולת הפקת הכוח?</h4><svg viewBox="0 0 560 230" role="img" aria-label="עקומה סכמטית של קשר אורך שריר ומתח פעיל, פסיבי ומשולב"><path d="M55 18 V184 H530" fill="none" stroke="#7d8998" stroke-width="2"/><path d="M65 178 C130 168 170 70 270 48 C365 70 420 160 510 178" fill="none" stroke="#6e62b5" stroke-width="4"/><path d="M65 178 C300 178 355 170 405 138 C455 105 490 55 520 20" fill="none" stroke="#269b82" stroke-width="4"/><path d="M65 178 C130 168 170 72 270 50 C360 75 405 150 430 148 C470 140 495 65 520 20" fill="none" stroke="#d18a45" stroke-width="3" stroke-dasharray="7 5"/><path d="M270 48 V184" stroke="#a2aabb" stroke-dasharray="4 5"/><text x="270" y="205" text-anchor="middle" fill="currentColor" font-size="13">אורך מנוחה בקירוב</text><text x="18" y="110" transform="rotate(-90 18 110)" text-anchor="middle" fill="currentColor" font-size="13">כוח / מתח</text><text x="86" y="30" fill="#6e62b5" font-size="13">מתח פעיל</text><text x="410" y="32" fill="#269b82" font-size="13">מתח פסיבי</text><text x="405" y="180" fill="#d18a45" font-size="13">מתח כולל</text></svg><p>העקומה היא המחשה עקרונית ולא מדידה של שריר מסוים. במרכז הטווח חפיפת האקטין־מיוזין תומכת בכוח פעיל גבוה; במתיחה גדולה עולה תרומת הרכיבים הפסיביים.</p></section>';
+   panel.innerHTML='<h3>'+d.title+'</h3>'+table+curve+(demo?.proxy?'<p class="model-limit-note">ההדגמה כאן היא קירוב של תנועת הזרוע; המודל הנוכחי אינו מפריד קינמטית את השכמה או האגן למקטעים עצמאיים.</p>':'')+'<div class="muscle-highlight-legend"><b>השרירים במודל:</b> <span><i class="agonist"></i>אגוניסט ('+highlightCounts.agonist+')</span><span><i class="synergist"></i>מסייע ('+highlightCounts.synergist+')</span><span><i class="antagonist"></i>אנטגוניסט ('+highlightCounts.antagonist+')</span><span><i class="stabilizer"></i>מייצב ('+highlightCounts.stabilizer+')</span></div><p class="note"><b>הערת מודל:</b> הצבעים ומספרי המבנים מסמנים התאמה בין שמות המקטעים במודל לבין תפקידי השרירים בטקסט הלימודי. אותו שריר עשוי להיות מיוצג בכמה מקטעים; אין כאן מדידת פעילות או עוצמת הפעלה. הזווית מוצגת מתוך בקרת המודל הגאומטרי; אין כאן מדידת EMG או חישוב כוח שריר.</p>';
   }
   window.showMovementAnalysis=showMovementAnalysis;
   document.getElementById('movement-select').addEventListener('change',showMovementAnalysis);
 
   const movementDemoMap={
-   shoulderHorizontalAbduction:{joint:'shoulder',from:90,to:135,angle:'כתף'},
-   shoulderHorizontalAdduction:{joint:'shoulder',from:135,to:90,angle:'כתף'},
+   shoulderHorizontalAbduction:{joint:'shoulderRot',from:0,to:-40,base:{shoulderAbd:90},angle:'כתף · הרחקה אופקית'},
+   shoulderHorizontalAdduction:{joint:'shoulderRot',from:-40,to:0,base:{shoulderAbd:90},angle:'כתף · קירוב אופקי'},
    shoulderFlexion:{joint:'shoulder',from:0,to:150,angle:'כתף'},
    shoulderAbduction:{joint:'shoulderAbd',from:0,to:150,angle:'כתף'},
    shoulderExtension:{joint:'shoulder',from:90,to:-20,angle:'כתף'},
@@ -2127,11 +2149,11 @@ function showPick(m){
    wristFlexion:{joint:'wrist',from:0,to:70,angle:'שורש כף היד'},
    wristExtension:{joint:'wrist',from:0,to:-65,angle:'שורש כף היד'},
    trunkFlexionExtension:{joint:'trunk',from:0,to:45,angle:'גו'},
-   trunkRotation:{joint:'trunkRot',from:0,to:35,angle:'גו'},
-   pelvicTilt:{joint:'trunk',from:-15,to:15,angle:'אגן'},
-   scapularUpwardRotation:{joint:'shoulderAbd',from:0,to:110,angle:'כתף (קירוב סכמטי)'},
-   scapularProtraction:{joint:'shoulderRot',from:0,to:25,angle:'כתף (קירוב סכמטי)'},
-   scapularRetraction:{joint:'shoulderRot',from:25,to:0,angle:'כתף (קירוב סכמטי)'},
+   trunkRotation:{joint:'trunkRot',from:0,to:35,angle:'גו · סיבוב'},
+   pelvicTilt:{joint:'trunk',from:-15,to:15,angle:'גו · קירוב להטיית אגן'},
+   scapularUpwardRotation:{joint:'shoulderAbd',from:0,to:110,angle:'זרוע · קירוב לשכמה',proxy:true},
+   scapularProtraction:{joint:'shoulderRot',from:0,to:25,angle:'זרוע · קירוב לשכמה',proxy:true},
+   scapularRetraction:{joint:'shoulderRot',from:25,to:0,angle:'זרוע · קירוב לשכמה',proxy:true},
    ankleInversionEversion:{joint:'ankle',from:-15,to:15,angle:'קרסול (קירוב סכמטי)'},
    footPronationSupination:{joint:'ankle',from:-15,to:15,angle:'קרסול (קירוב סכמטי)'}
   };
@@ -2140,6 +2162,12 @@ function showPick(m){
   const movementAngle=document.getElementById('movement-demo-angle');
   const movementDemoButton=document.getElementById('movement-demo-play');
   function activeMovementDemo(){return movementDemoMap[document.getElementById('movement-select').value]||null}
+  function prepareMovementDemo(){
+   const demo=activeMovementDemo();if(!demo)return;
+   jointIds.forEach(id=>{vals[id]=0;const control=document.getElementById('joint-'+id);if(control)control.value=0});
+   Object.entries(demo.base||{}).forEach(([id,value])=>{vals[id]=value;const control=document.getElementById('joint-'+id);if(control)control.value=value});
+   applyMotion();
+  }
   function applyMovementDemo(phase){
    const demo=activeMovementDemo();if(!demo)return;
    movementDemoPhase=Math.max(0,Math.min(1,phase));
@@ -2161,7 +2189,8 @@ function showPick(m){
   function startMovementDemo(){
    const demo=activeMovementDemo();if(!demo)return;
    stopMovementDemo();window.motionStop?.();
-   if(movementDemoPhase>=.999){movementDemoPhase=0;applyMovementDemo(0)}
+   if(movementDemoPhase>=.999){movementDemoPhase=0;prepareMovementDemo();applyMovementDemo(0)}
+   else if(movementDemoPhase===0)prepareMovementDemo();
    movementDemoDuration=3200/Math.max(.25,Number(document.getElementById('motion-speed')?.value||1));
    movementDemoStart=performance.now()-movementDemoPhase*movementDemoDuration;
    if(movementDemoButton)movementDemoButton.textContent='Ⅱ עצור הדגמה';
@@ -2174,9 +2203,9 @@ function showPick(m){
    movementDemoFrame=requestAnimationFrame(tick);
   }
   movementDemoButton.addEventListener('click',()=>movementDemoFrame===null?startMovementDemo():stopMovementDemo());
-  movementScrub.addEventListener('input',()=>{stopMovementDemo();applyMovementDemo(Number(movementScrub.value)/100)});
+  movementScrub.addEventListener('input',()=>{stopMovementDemo();if(movementDemoPhase===0)prepareMovementDemo();applyMovementDemo(Number(movementScrub.value)/100)});
   document.getElementById('movement-select').addEventListener('change',()=>{
-   stopMovementDemo();window.motionStop?.();movementDemoPhase=0;applyMovementDemo(0);
+   stopMovementDemo();window.motionStop?.();movementDemoPhase=0;prepareMovementDemo();applyMovementDemo(0);
    if(movementScrub)movementScrub.value=0;
    const startAngle=activeMovementDemo()?.from??0;
    if(movementAngle)movementAngle.textContent=startAngle+'°';
