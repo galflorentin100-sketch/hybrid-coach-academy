@@ -1300,6 +1300,7 @@ body{background:#f5f4f7!important;color:#292638!important;font-family:Inter,-app
 .anatomy-load-overlay{position:absolute;inset:auto 14px 14px;z-index:4;pointer-events:none;display:flex;justify-content:center}
 .anatomy-load-overlay .note{margin:0;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.9);border:1px solid #e7e3eb;color:#6d6578!important;font-size:12px;box-shadow:0 3px 12px rgba(43,34,58,.06)}
 .anatomy-console{color:#292638!important}
+#anatomy-status{display:none!important}
 .anatomy-mode-switch button[aria-selected=true]{color:#503c70!important}
 .anatomy-info h3,.anatomy-profile h4{color:#503c70!important}
 .motion-readout p,.anatomy-info p{color:#6f6a79!important}
@@ -2285,11 +2286,10 @@ function showPick(m){
   function startMovementDemo(){
    const demo=activeMovementDemo();if(!demo)return;
    const rigReady=!!window.anatomyRigStatus&&window.anatomyRigStatus.attachedMeshes>=20;
+   if(!rigReady){const notice=document.getElementById('motion-demo-status');if(notice)notice.textContent='הנפשה מושבתת: חיבורי המודל אינם מספיקים לתנועה אמינה.';return}
    const notice=document.getElementById('motion-demo-status');
-   if(notice)notice.textContent=rigReady
-    ?'ההדגמה חוזרת ברצף עד לעצירה · האיור המפרקי מתעדכן בזמן אמת. תנועת מודל התלת־ממד סכמטית ואינה מאומתת אנטומית.'
-    :'ההדגמה חוזרת ברצף באיור המפרקי עד לעצירה. חיבורי המודל התלת־ממדי עדיין חלקיים.';
-   stopMovementDemo();window.motionStop?.();
+   if(notice)notice.textContent='התנועה פועלת על המודל האנטומי המשותף. החיבור הגאומטרי הוא קירוב לימודי.';
+   stopMovementDemo();   stopMovementDemo();window.motionStop?.();
    if(movementDemoPhase>=.999){movementDemoPhase=0;prepareMovementDemo();applyMovementDemo(0)}
    else if(movementDemoPhase===0)prepareMovementDemo();
    movementDemoDuration=3200/Math.max(.25,Number(document.getElementById('motion-speed')?.value||1));
@@ -2404,12 +2404,15 @@ function showPick(m){
    if(target){target.attach(mesh);rigAttachedCount++;}
   }
   window.anatomyRigStatus={attachedMeshes:rigAttachedCount,armPivots:arms.length,legPivots:legs.length};
-  const rigMessage=rigAttachedCount>=20
-   ? 'המחשת תנועה זמינה באיור המפרקי. חיבורי המודל התלת־ממדי הם קירוב גאומטרי בלבד.'
-   : 'המודל נטען, אך חיבור התנועה חלקי ('+rigAttachedCount+' חלקים). ההדגמה לא תסומן כפעילה.';
+  const rigReady=rigAttachedCount>=20;
+  const rigMessage=rigReady
+   ? 'המודל מחובר להדגמת תנועה בקירוב גאומטרי; אין כאן סימולציה של רקמות או כוחות.'
+   : 'המודל זמין לבחירת מבנים, אך חיבור התנועה לא הושלם. ההנפשה מושבתת.';
   const rigStatus=document.getElementById('motion-demo-status');
+  const playControl=document.getElementById('movement-demo-play');
   if(rigStatus)rigStatus.textContent=rigMessage;
-  if(status)status.textContent=rigMessage;
+  if(playControl)playControl.disabled=!rigReady;
+  if(status)status.textContent=rigMessage;  if(status)status.textContent=rigMessage;
  }
 function applyMotion(){
   // Model convention: Y is vertical, +Z is anterior. Sagittal motion rotates about X,
@@ -2429,7 +2432,7 @@ function applyMotion(){
   const read=document.getElementById('motion-readout');
   if(read)read.innerHTML='<b>הדגמת קינמטיקה:</b> כיפוף ופשיטה במישור הסגיטלי, הרחקה וקירוב במישור החזיתי וסיבוב סביב ציר האורך מוצגים בצירים נפרדים. ההנפשה עדיין סכמטית ואינה סימולציה של כוחות או דפורמציית רקמות.';
  }
- jointIds.forEach(id=>{const input=document.getElementById('joint-'+id);input.addEventListener('input',()=>{stopMovementDemo();window.motionStop?.();vals[id]=Number(input.value);applyMotion();showMovementAnalysis()})});
+ jointIds.forEach(id=>{const input=document.getElementById('joint-'+id);input.addEventListener('input',()=>{stopMovementDemo();vals[id]=Number(input.value);applyMotion()})});
  showMovementAnalysis();
  window.motionPreset=name=>{stopMovementDemo();window.motionStop();const p={neutral:{shoulder:20,elbow:20,hip:0,knee:0,ankle:0,trunk:0},squat:{shoulder:20,elbow:20,hip:85,knee:105,ankle:20,trunk:35},lunge:{shoulder:15,elbow:25,hip:55,knee:85,ankle:12,trunk:12},overhead:{shoulder:150,elbow:10,hip:0,knee:0,ankle:0,trunk:0}}[name]||{};jointIds.forEach(id=>{vals[id]=p[id]??0;const control=document.getElementById('joint-'+id);if(control)control.value=vals[id]});applyMotion();showMovementAnalysis()};
  const search=document.getElementById('anatomy-search');
@@ -2507,7 +2510,7 @@ function applyMotion(){
  if(!window.anatomyReset)window.anatomyReset=()=>{const el=$('anatomy-status');if(el)el.textContent='מודל התלת־ממד לא נטען; אפשר להמשיך בחיפוש ובניתוח התנועה.'};
 
  const movement=$('movement-select'),play=$('movement-demo-play'),scrub=$('movement-demo-scrub'),panel=$('biomech-panel'),status=$('motion-demo-status');
- const front=$('motion-svg-front'),side=$('motion-svg-side');
+ 
  const P={
  shoulderFlexion:['shoulder',0,150,'כיפוף כתף','כתף','סגיטלי','מדיו־לטרלי','Anterior deltoid, החלק הקלביקולרי של Pectoralis major, Coracobrachialis','Latissimus dorsi, Teres major, Posterior deltoid','Rotator cuff ושרירי השכמה','הפרד בין כפיפת הכתף לבין הקשתת הגב'],
  shoulderExtension:['shoulder',90,-20,'פשיטת כתף','כתף','סגיטלי','מדיו־לטרלי','Posterior deltoid, Latissimus dorsi, Teres major','Anterior deltoid, Pectoralis major','Rotator cuff ושרירי השכמה','שלוט בתנועה בלי להחליף אותה בסיבוב הגו'],
