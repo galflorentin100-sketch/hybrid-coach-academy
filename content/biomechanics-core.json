@@ -94,6 +94,20 @@
           "body": "מישורי תנועה הם כלי לתיאור תנועה יחסית לגוף, אך תרגילים מורכבים משלבים תנועות בכמה מישורים. סקוואט כולל בעיקר כפיפה ופשיטה במישור הסגיטלי, אך גם דרישות שליטה במישור החזיתי והרוחבי. ציר הסיבוב מאונך למישור התנועה. תיאור נכון מתחיל במפרק ובתנועה, ולא בשם התרגיל בלבד.",
           "application": "בניתוח תרגיל, תאר כל מפרק בנפרד: תנועה, מישור, ציר, שלב ביצוע ותפקיד השרירים."
         }
+      ],
+      "references": [
+        {
+          "title": "Kinesiology of the Musculoskeletal System, 3rd ed. — Donald A. Neumann (2017)",
+          "url": "https://shop.elsevier.com/books/kinesiology-of-the-musculoskeletal-system/neumann/978-0-323-28753-1",
+          "kind": "ספר לימוד",
+          "note": "קינזיולוגיה, מפרקים, פעולת שרירים, מומנטים וניתוח תנועה."
+        },
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "יישום ביומכני בבחירת תרגילים ובתכנון אימון כוח."
+        }
       ]
     },
     {
@@ -186,6 +200,20 @@
           "title": "אוסטאוקינמטיקה וארתרוקינמטיקה",
           "body": "אוסטאוקינמטיקה מתארת תנועת עצמות במרחב, כמו כפיפה, פשיטה או סיבוב. ארתרוקינמטיקה מתארת תנועות בין משטחי מפרק, כגון גלגול, החלקה וסיבוב. טווח תנועה מושפע מצורת המפרק, קפסולה, רצועות, שרירים, כאב ושליטה עצבית. טווח גדול אינו תמיד יתרון; נדרשת יציבות ושליטה בהתאם למשימה.",
           "application": "אל תייחס כל הגבלה לשריר. בדוק תנועה פעילה ופסיבית, כאב, שליטה והקשר לפני התאמת תרגיל."
+        }
+      ],
+      "references": [
+        {
+          "title": "Kinesiology of the Musculoskeletal System, 3rd ed. — Donald A. Neumann (2017)",
+          "url": "https://shop.elsevier.com/books/kinesiology-of-the-musculoskeletal-system/neumann/978-0-323-28753-1",
+          "kind": "ספר לימוד",
+          "note": "קינזיולוגיה, מפרקים, פעולת שרירים, מומנטים וניתוח תנועה."
+        },
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "יישום ביומכני בבחירת תרגילים ובתכנון אימון כוח."
         }
       ]
     },
@@ -281,6 +309,20 @@
           "body": "אגוניסט הוא שריר שתורם באופן מרכזי לתנועה הנבחנת; סינרגיסט מסייע; אנטגוניסט מייצר פעולה הפוכה או בולם; מייצב שומר על מנח או מאפשר תנועה יעילה. תפקיד השריר משתנה לפי זווית, עומס, מהירות, נקודת קיבוע ושרשרת פתוחה או סגורה. לכן אין רשימה אחת מוחלטת של תפקידי שרירים לכל תרגיל.",
           "application": "הגדר תחילה את התנועה ואת השלב. רק אז קבע מי השרירים התורמים, המסייעים והמייצבים."
         }
+      ],
+      "references": [
+        {
+          "title": "Kinesiology of the Musculoskeletal System, 3rd ed. — Donald A. Neumann (2017)",
+          "url": "https://shop.elsevier.com/books/kinesiology-of-the-musculoskeletal-system/neumann/978-0-323-28753-1",
+          "kind": "ספר לימוד",
+          "note": "קינזיולוגיה, מפרקים, פעולת שרירים, מומנטים וניתוח תנועה."
+        },
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "יישום ביומכני בבחירת תרגילים ובתכנון אימון כוח."
+        }
       ]
     },
     {
@@ -373,6 +415,20 @@
           "title": "מומנט תלוי בכוח ובזרוע",
           "body": "מומנט חיצוני שווה לכוח כפול זרוע המומנט המאונכת לקו הפעולה. שינוי במנח המפרק או במיקום העומס משנה את הזרוע ולכן גם את דרישת המומנט, אפילו אם המשקל נשאר זהה. זו אחת הסיבות שתרגיל יכול להיות קשה יותר בנקודה מסוימת בטווח. גם מומנט השריר תלוי בזווית וביכולת השריר לייצר כוח.",
           "application": "כאשר אתה משנה טווח, מיקום משקולת או זווית גו, שאל כיצד השתנתה זרוע המומנט — לא רק כמה קילוגרמים יש על המוט."
+        }
+      ],
+      "references": [
+        {
+          "title": "Kinesiology of the Musculoskeletal System, 3rd ed. — Donald A. Neumann (2017)",
+          "url": "https://shop.elsevier.com/books/kinesiology-of-the-musculoskeletal-system/neumann/978-0-323-28753-1",
+          "kind": "ספר לימוד",
+          "note": "קינזיולוגיה, מפרקים, פעולת שרירים, מומנטים וניתוח תנועה."
+        },
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "יישום ביומכני בבחירת תרגילים ובתכנון אימון כוח."
         }
       ]
     },
@@ -467,6 +523,20 @@
           "title": "אורך-מתח וכוח-מהירות",
           "body": "יכולת השריר לייצר כוח משתנה עם אורכו ועם מהירות הכיווץ. בקירוב, יש אורך שבו חפיפת האקטין-מיוזין מאפשרת כוח אקטיבי גבוה; קיצור או הארכה משמעותיים משנים את הכוח. ביחס כוח-מהירות, כיווץ קונצנטרי מהיר מאפשר בדרך כלל פחות כוח, בעוד פעולה אקסצנטרית יכולה לעמוד בעומסים גבוהים יותר. אלה קשרים פיזיולוגיים ולא נוסחאות שמנבאות כל תרגיל במדויק.",
           "application": "בחר טווח ומהירות לפי המטרה, אך התחשב בכאב, שליטה, ניסיון ודרישות הספורט."
+        }
+      ],
+      "references": [
+        {
+          "title": "Kinesiology of the Musculoskeletal System, 3rd ed. — Donald A. Neumann (2017)",
+          "url": "https://shop.elsevier.com/books/kinesiology-of-the-musculoskeletal-system/neumann/978-0-323-28753-1",
+          "kind": "ספר לימוד",
+          "note": "קינזיולוגיה, מפרקים, פעולת שרירים, מומנטים וניתוח תנועה."
+        },
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "יישום ביומכני בבחירת תרגילים ובתכנון אימון כוח."
         }
       ]
     },
@@ -568,6 +638,20 @@
           "body": "ניתוח תרגיל מתחיל בהגדרת מטרה ובתצפית בכמה זוויות ובכמה חזרות. מפרקים, מישורים, מרכז מסה, קו פעולה, זרועות מומנט ושלבי התנועה עוזרים להסביר דרישות מכניות. עם זאת, וידאו דו-ממדי אינו מדידת כוח או אבחון. הבדלים בטכניקה עשויים להיות התאמות אישיות ולא בהכרח טעות.",
           "application": "תן תיקון אחד שמשרת מטרה ברורה, בדוק את השפעתו על ביצוע ותחושה, ואל תנסה לכפות צורה אחידה לכל מתאמן."
         }
+      ],
+      "references": [
+        {
+          "title": "Kinesiology of the Musculoskeletal System, 3rd ed. — Donald A. Neumann (2017)",
+          "url": "https://shop.elsevier.com/books/kinesiology-of-the-musculoskeletal-system/neumann/978-0-323-28753-1",
+          "kind": "ספר לימוד",
+          "note": "קינזיולוגיה, מפרקים, פעולת שרירים, מומנטים וניתוח תנועה."
+        },
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "יישום ביומכני בבחירת תרגילים ובתכנון אימון כוח."
+        }
       ]
     },
     {
@@ -637,6 +721,20 @@
           ],
           "c": 0,
           "e": "בשרשרת סגורה המקטע המרוחק מקובע או נושא עומס."
+        }
+      ],
+      "references": [
+        {
+          "title": "Kinesiology of the Musculoskeletal System, 3rd ed. — Donald A. Neumann (2017)",
+          "url": "https://shop.elsevier.com/books/kinesiology-of-the-musculoskeletal-system/neumann/978-0-323-28753-1",
+          "kind": "ספר לימוד",
+          "note": "קינזיולוגיה, מפרקים, פעולת שרירים, מומנטים וניתוח תנועה."
+        },
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "יישום ביומכני בבחירת תרגילים ובתכנון אימון כוח."
         }
       ]
     },
@@ -708,6 +806,20 @@
           "c": 0,
           "e": "קיצור על פני שני מפרקים עשוי להפחית כוח אקטיבי."
         }
+      ],
+      "references": [
+        {
+          "title": "Kinesiology of the Musculoskeletal System, 3rd ed. — Donald A. Neumann (2017)",
+          "url": "https://shop.elsevier.com/books/kinesiology-of-the-musculoskeletal-system/neumann/978-0-323-28753-1",
+          "kind": "ספר לימוד",
+          "note": "קינזיולוגיה, מפרקים, פעולת שרירים, מומנטים וניתוח תנועה."
+        },
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "יישום ביומכני בבחירת תרגילים ובתכנון אימון כוח."
+        }
       ]
     },
     {
@@ -777,6 +889,20 @@
           ],
           "c": 1,
           "e": "כוח הגומייה תלוי במידת המתיחה."
+        }
+      ],
+      "references": [
+        {
+          "title": "Kinesiology of the Musculoskeletal System, 3rd ed. — Donald A. Neumann (2017)",
+          "url": "https://shop.elsevier.com/books/kinesiology-of-the-musculoskeletal-system/neumann/978-0-323-28753-1",
+          "kind": "ספר לימוד",
+          "note": "קינזיולוגיה, מפרקים, פעולת שרירים, מומנטים וניתוח תנועה."
+        },
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "יישום ביומכני בבחירת תרגילים ובתכנון אימון כוח."
         }
       ]
     },
@@ -855,6 +981,20 @@
           ],
           "c": 1,
           "e": "כוח שריר פנימי אינו נמדד ישירות מסרטון רגיל."
+        }
+      ],
+      "references": [
+        {
+          "title": "Kinesiology of the Musculoskeletal System, 3rd ed. — Donald A. Neumann (2017)",
+          "url": "https://shop.elsevier.com/books/kinesiology-of-the-musculoskeletal-system/neumann/978-0-323-28753-1",
+          "kind": "ספר לימוד",
+          "note": "קינזיולוגיה, מפרקים, פעולת שרירים, מומנטים וניתוח תנועה."
+        },
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "יישום ביומכני בבחירת תרגילים ובתכנון אימון כוח."
         }
       ]
     },
@@ -940,6 +1080,20 @@
           "title": "יישום מעשי",
           "body": "הגדר את המשימה ואת תנאי הביצוע, תאר מה אתה רואה, נסח השערה שניתנת לבדיקה, שנה משתנה אחד ובדוק שוב. תעד גם מה לא השתנה. אל תציג אומדן חזותי כמדידה מדויקת.",
           "application": "השווה שתי וריאציות של אותו תרגיל בתנאים דומים, תוך שינוי משתנה אחד בלבד."
+        }
+      ],
+      "references": [
+        {
+          "title": "Kinesiology of the Musculoskeletal System, 3rd ed. — Donald A. Neumann (2017)",
+          "url": "https://shop.elsevier.com/books/kinesiology-of-the-musculoskeletal-system/neumann/978-0-323-28753-1",
+          "kind": "ספר לימוד",
+          "note": "קינזיולוגיה, מפרקים, פעולת שרירים, מומנטים וניתוח תנועה."
+        },
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "יישום ביומכני בבחירת תרגילים ובתכנון אימון כוח."
         }
       ]
     },
@@ -1033,6 +1187,20 @@
           "title": "יישום מעשי",
           "body": "הגדר את המשימה ואת תנאי הביצוע, תאר מה אתה רואה, נסח השערה שניתנת לבדיקה, שנה משתנה אחד ובדוק שוב. תעד גם מה לא השתנה. אל תציג אומדן חזותי כמדידה מדויקת.",
           "application": "השווה שתי וריאציות של אותו תרגיל בתנאים דומים, תוך שינוי משתנה אחד בלבד."
+        }
+      ],
+      "references": [
+        {
+          "title": "Kinesiology of the Musculoskeletal System, 3rd ed. — Donald A. Neumann (2017)",
+          "url": "https://shop.elsevier.com/books/kinesiology-of-the-musculoskeletal-system/neumann/978-0-323-28753-1",
+          "kind": "ספר לימוד",
+          "note": "קינזיולוגיה, מפרקים, פעולת שרירים, מומנטים וניתוח תנועה."
+        },
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "יישום ביומכני בבחירת תרגילים ובתכנון אימון כוח."
         }
       ]
     },
@@ -1135,6 +1303,20 @@
           "body": "כדי להבין השפעת אורך שריר, שמור על עומס, טווח, קצב והוראות דומים ככל האפשר ושנה רק את מנח המפרק הסמוך. תעד ביצוע, תחושה וטווח. ההשוואה מלמדת על העיקרון אך אינה מודדת ישירות פעילות עצבית או כוח שריר פנימי.",
           "application": "השווה כפיפת ברך בישיבה ובשכיבה, או כפיפת מרפק במנחי כתף שונים. נסח מראש מה משתנה ומה אתה מצפה לראות."
         }
+      ],
+      "references": [
+        {
+          "title": "Kinesiology of the Musculoskeletal System, 3rd ed. — Donald A. Neumann (2017)",
+          "url": "https://shop.elsevier.com/books/kinesiology-of-the-musculoskeletal-system/neumann/978-0-323-28753-1",
+          "kind": "ספר לימוד",
+          "note": "קינזיולוגיה, מפרקים, פעולת שרירים, מומנטים וניתוח תנועה."
+        },
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "יישום ביומכני בבחירת תרגילים ובתכנון אימון כוח."
+        }
       ]
     },
     {
@@ -1236,6 +1418,20 @@
           "title": "מפת תפקידים לפי שלב",
           "body": "בנה טבלה שבה שורות הן מפרקים ועמודות הן שלבי התרגיל. בכל תא ציין תנועה, מומנט חיצוני משוער, שרירים תורמים אפשריים ותפקידם. הוסף רמת ודאות והימנע מקביעות שאינן ניתנות למדידה בתצפית.",
           "application": "השתמש בסקוואט, שכיבת סמיכה ודחיקת כתפיים כדי לתרגל שינוי תפקידים בין שלבים ובין מפרקים."
+        }
+      ],
+      "references": [
+        {
+          "title": "Kinesiology of the Musculoskeletal System, 3rd ed. — Donald A. Neumann (2017)",
+          "url": "https://shop.elsevier.com/books/kinesiology-of-the-musculoskeletal-system/neumann/978-0-323-28753-1",
+          "kind": "ספר לימוד",
+          "note": "קינזיולוגיה, מפרקים, פעולת שרירים, מומנטים וניתוח תנועה."
+        },
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "יישום ביומכני בבחירת תרגילים ובתכנון אימון כוח."
         }
       ]
     }
