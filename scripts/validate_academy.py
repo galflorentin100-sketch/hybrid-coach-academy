@@ -152,6 +152,8 @@ if "state.lastPage=lessonSlideIndex" not in html or "Number(state.lastPage)" not
     errors.append("The lesson reader must persist and restore its last page")
 if "correct-answer" not in html or "btns.forEach((button,index)" not in html:
     errors.append("Quiz answers must lock after selection and reveal the correct choice")
+if "answerOrder=q.a.map" not in html or "answerOrder[i]===q.c" not in html:
+    errors.append("Quiz answer choices must be shuffled without corrupting the answer key")
 if "mesh.userData?.side==='left'" not in html or "mesh.userData?.side==='right'" not in html or "namedBone" not in html or "endpoint(humerus,true)" not in html:
     errors.append("Kinematic rig must anchor joints to named anatomical bone geometry and side metadata")
 if "const isSkeleton=mesh.userData?.layer==='skeleton'" not in html or "return isSkeleton&&" not in html or "arm&&isSkeleton" not in html or "leg&&isSkeleton" not in html:
