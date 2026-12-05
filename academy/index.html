@@ -271,7 +271,7 @@ window.showExerciseAnalysis=showExerciseAnalysis;
 document.getElementById('exercise-select')?.addEventListener('change',showExerciseAnalysis);
 document.getElementById('exercise-analyze')?.addEventListener('click',showExerciseAnalysis);
 function resetPose(){for(const [n,b] of boneMap){const q=baseQuaternions.get(n);if(q)b.quaternion.copy(q)}}
-function rotateBone(n,axis,angle){const b=boneMap.get(n),base=baseQuaternions.get(n);if(!b||!base)return;const v=axis==='z'?new THREE.Vector3(0,0,1):new THREE.Vector3(1,0,0);b.quaternion.copy(base).multiply(new THREE.Quaternion().setFromAxisAngle(v,THREE.MathUtils.degToRad(angle)))}
+function rotateBone(n,axis,angle){const b=boneMap.get(n),base=baseQuaternions.get(n);if(!b||!base)return;const v=axis==='z'?new THREE.Vector3(0,0,1):axis==='y'?new THREE.Vector3(0,1,0):new THREE.Vector3(1,0,0);b.quaternion.copy(base).multiply(new THREE.Quaternion().setFromAxisAngle(v,THREE.MathUtils.degToRad(angle)))}
 function applyPose(preset,t){resetPose();const e=.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,t)));for(const [n,axis,angle] of preset)rotateBone(n,axis,angle*e)}
 function movementPreset(id){
  const both=(bone,axis,angle)=>[[bone+'.L',axis,angle],[bone+'.R',axis,angle]];
@@ -280,15 +280,24 @@ function movementPreset(id){
  if(id==='shoulderAbduction')return [...both('upperarm','z',-85)];
  if(id==='shoulderHorizontalAbduction')return both('upperarm','x',35);
  if(id==='shoulderHorizontalAdduction')return both('upperarm','x',-35);
+ if(id==='shoulderExternalRotation')return both('upperarm','y',70);
+ if(id==='shoulderInternalRotation')return both('upperarm','y',-70);
  if(id==='elbowFlexion')return both('forearm','x',115);
  if(id==='elbowExtension')return both('forearm','x',-15);
  if(id==='hipFlexion')return both('thigh','x',-95);
  if(id==='hipExtension')return both('thigh','x',45);
  if(id==='hipAbduction')return both('thigh','z',-30);
+ if(id==='hipAdduction')return both('thigh','z',25);
+ if(id==='hipExternalRotation')return both('thigh','y',35);
+ if(id==='hipInternalRotation')return both('thigh','y',-35);
  if(id==='kneeFlexion')return both('shin','x',105);
  if(id==='kneeExtension')return both('shin','x',-10);
  if(id==='ankleDorsiflexion')return both('foot','x',-18);
  if(id==='anklePlantarflexion')return both('foot','x',28);
+ if(id==='forearmSupination')return both('forearm_twist','y',75);
+ if(id==='forearmPronation')return both('forearm_twist','y',-75);
+ if(id==='wristFlexion')return both('hand','x',45);
+ if(id==='wristExtension')return both('hand','x',-45);
  if(id==='squat'||id==='backSquat')return [...both('thigh','x',-70),...both('shin','x',95),['spine_02','x',-12],['spine_03','x',-12]];
  if(id==='hinge'||id==='deadlift')return [...both('thigh','x',-65),['spine_01','x',20],['spine_02','x',20],['spine_03','x',12]];
  if(id.toLowerCase().includes('shoulder'))return both('upperarm','x',-60);
