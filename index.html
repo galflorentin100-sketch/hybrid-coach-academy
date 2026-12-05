@@ -1704,8 +1704,8 @@ body,.view{font-size:16px!important;line-height:1.72!important;font-weight:500!i
 <path d="M200 92 L200 260"/><path d="M145 132 Q200 105 255 132"/><path d="M170 258 Q200 278 230 258"/>
 <path d="M200 92 L200 55" stroke-width="10"/><circle cx="200" cy="38" r="24" fill="#e9e4f1" stroke="#8d7eb4" stroke-width="5"/>
 </g>
-<g id="motion-svg-arm-l" fill="none" stroke="#78659f" stroke-width="13" stroke-linecap="round"><path d="M145 132 L105 215"/><circle cx="105" cy="215" r="8" fill="#d8d0e8" stroke-width="4"/><g id="motion-svg-forearm-l"><path d="M105 215 L82 292"/><path d="M82 292 l-10 15" stroke-width="8"/></g></g>
-<g id="motion-svg-arm-r" fill="none" stroke="#78659f" stroke-width="13" stroke-linecap="round"><path d="M255 132 L295 215"/><circle cx="295" cy="215" r="8" fill="#d8d0e8" stroke-width="4"/><g id="motion-svg-forearm-r"><path d="M295 215 L318 292"/><path d="M318 292 l10 15" stroke-width="8"/></g></g>
+<g id="motion-svg-arm-l" fill="none" stroke="#78659f" stroke-width="13" stroke-linecap="round"><path d="M145 132 L105 215"/><circle cx="105" cy="215" r="8" fill="#d8d0e8" stroke-width="4"/><g id="motion-svg-forearm-l"><path d="M105 215 L82 292"/><g id="motion-svg-hand-l"><path d="M82 292 l-10 15" stroke-width="8"/></g></g></g>
+<g id="motion-svg-arm-r" fill="none" stroke="#78659f" stroke-width="13" stroke-linecap="round"><path d="M255 132 L295 215"/><circle cx="295" cy="215" r="8" fill="#d8d0e8" stroke-width="4"/><g id="motion-svg-forearm-r"><path d="M295 215 L318 292"/><g id="motion-svg-hand-r"><path d="M318 292 l10 15" stroke-width="8"/></g></g></g>
 <g id="motion-svg-leg-l" fill="none" stroke="#78659f" stroke-width="16" stroke-linecap="round"><path d="M175 270 L160 380"/><circle cx="160" cy="380" r="9" fill="#d8d0e8" stroke-width="4"/><g id="motion-svg-shin-l"><path d="M160 380 L150 470"/><path d="M150 470 l-22 4" stroke-width="10"/></g></g>
 <g id="motion-svg-leg-r" fill="none" stroke="#78659f" stroke-width="16" stroke-linecap="round"><path d="M225 270 L240 380"/><circle cx="240" cy="380" r="9" fill="#d8d0e8" stroke-width="4"/><g id="motion-svg-shin-r"><path d="M240 380 L250 470"/><path d="M250 470 l22 4" stroke-width="10"/></g></g>
 <g fill="#78659f"><circle cx="145" cy="132" r="9"/><circle cx="255" cy="132" r="9"/><circle cx="175" cy="270" r="10"/><circle cx="225" cy="270" r="10"/></g></g>
@@ -1714,7 +1714,7 @@ body,.view{font-size:16px!important;line-height:1.72!important;font-weight:500!i
  <g id="motion-side-upper-arm" stroke="#78659f" stroke-width="15"><path d="M200 132 L240 210"/><circle cx="240" cy="210" r="8" fill="#d8d0e8" stroke-width="4"/></g>
  <g id="motion-side-forearm" stroke="#78659f" stroke-width="13"><path d="M240 210 L270 292"/><path d="M270 292 l14 12" stroke-width="9"/></g>
  <g id="motion-side-thigh" stroke="#78659f" stroke-width="18"><path d="M200 270 L215 380"/><circle cx="215" cy="380" r="9" fill="#d8d0e8" stroke-width="4"/></g>
- <g id="motion-side-shin" stroke="#78659f" stroke-width="15"><path d="M215 380 L230 470"/><path d="M230 470 l30 3" stroke-width="10"/></g>
+ <g id="motion-side-shin" stroke="#78659f" stroke-width="15"><path d="M215 380 L230 470"/><g id="motion-side-foot"><path d="M230 470 l30 3" stroke-width="10"/></g></g>
  <circle cx="200" cy="132" r="9" fill="#78659f" stroke="none"/><circle cx="200" cy="270" r="10" fill="#78659f" stroke="none"/>
 </g>
 </svg><div class="motion-visual-caption"><b id="motion-visual-title">הדגמת תנועה</b><span id="motion-visual-angle">0°</span></div>
@@ -2451,8 +2451,10 @@ function updateMotionIllustration(){
   // Front view: abduction/adduction and visible joint position changes.
   set('motion-svg-arm-l','rotate('+(sh+abd*.7+shoulderRot*.35)+' 145 132)');
   set('motion-svg-arm-r','rotate('+(-sh-abd*.7-shoulderRot*.35)+' 255 132)');
-  set('motion-svg-forearm-l','rotate('+(elbow+shoulderRot*.18)+' 105 215)');
-  set('motion-svg-forearm-r','rotate('+(-elbow-shoulderRot*.18)+' 295 215)');
+  set('motion-svg-forearm-l','rotate('+(elbow+Number(vals.forearm||0)*.6+' 105 215)');
+  set('motion-svg-hand-l','rotate('+Number(vals.wrist||0)+' 82 292)');
+  set('motion-svg-forearm-r','rotate('+(-elbow-Number(vals.forearm||0)*.6)+' 295 215)');
+  set('motion-svg-hand-r','rotate('+(-Number(vals.wrist||0))+' 318 292)');
   set('motion-svg-leg-l','rotate('+(hip+hipRot*.3)+' 175 270)');
   set('motion-svg-leg-r','rotate('+(-hip-hipRot*.3)+' 225 270)');
   set('motion-svg-shin-l','rotate('+(-knee)+' 160 380)');
@@ -2467,6 +2469,7 @@ function updateMotionIllustration(){
   set('motion-side-forearm','rotate('+(-elbow)+' 240 210)');
   set('motion-side-thigh','rotate('+(-hip)+' 200 270)');
   set('motion-side-shin','rotate('+knee+' 215 380)');
+  set('motion-side-foot','rotate('+(-ankle)+' 230 470)');
   set('motion-side-torso','rotate('+(-trunk)+' 200 270)');
   const title=get('motion-visual-title');if(title)title.textContent=active?.angle||'הדגמת תנועה';
   const angle=get('motion-visual-angle');if(angle){const value=active?vals[active.joint]:0;angle.textContent=Math.round(Number(value)||0)+'°'}
@@ -2616,7 +2619,9 @@ function applyMotion(){
   set('motion-svg-arm-l','rotate('+(values.shoulder+values.shoulderAbd*.7+values.shoulderRot)+' 145 132)');
   set('motion-svg-arm-r','rotate('+(-values.shoulder-values.shoulderAbd*.7-values.shoulderRot)+' 255 132)');
   set('motion-svg-forearm-l','rotate('+(values.elbow+values.forearm*.6)+' 105 215)');
+  set('motion-svg-hand-l','rotate('+values.wrist+' 82 292)');
   set('motion-svg-forearm-r','rotate('+(-values.elbow-values.forearm*.6)+' 295 215)');
+  set('motion-svg-hand-r','rotate('+(-values.wrist)+' 318 292)');
   set('motion-svg-leg-l','rotate('+(values.hip+values.hipRot*.7)+' 175 270)');
   set('motion-svg-leg-r','rotate('+(-values.hip-values.hipRot*.7)+' 225 270)');
   set('motion-svg-shin-l','rotate('+(-values.knee)+' 160 380)');
@@ -2625,6 +2630,7 @@ function applyMotion(){
   set('motion-side-forearm','rotate('+(-values.elbow)+' 240 210)');
   set('motion-side-thigh','rotate('+(-values.hip)+' 200 270)');
   set('motion-side-shin','rotate('+values.knee+' 215 380)');
+  set('motion-side-foot','rotate('+(-values.ankle)+' 230 470)');
   set('motion-side-torso','rotate('+(-values.trunk)+' 200 270)');
   const title=$('motion-visual-title'),angle=$('motion-visual-angle');
   if(title)title.textContent=p?.[3]||'הדגמת תנועה';
