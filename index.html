@@ -1087,6 +1087,24 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .curriculum-summary b{color:var(--text);font-size:16px;margin-left:5px}
 @media(max-width:520px){.curriculum-summary{gap:8px 14px;font-size:12px}.curriculum-summary b{font-size:15px}}
 .reference-method-note{margin-top:16px!important;padding:13px 16px!important;border-right:3px solid #8b75bd!important;background:#f5f2fa!important;border-radius:9px!important;color:#514965!important;font-size:13px!important;line-height:1.8!important}
+
+/* Editorial learning pages: replace the old blue tiles with a calm, readable book layout */
+#lesson .reader-paper-content .lesson-visual{margin:26px 0 30px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important}
+#lesson .reader-paper-content .visual-heading{color:#65547e!important;font-size:12px!important;letter-spacing:.04em!important;margin-bottom:14px!important}
+#lesson .reader-paper-content .visual-cards{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important;border-top:1px solid #e3deea!important;border-bottom:1px solid #e3deea!important}
+#lesson .reader-paper-content .visual-card{padding:16px 17px!important;border:0!important;border-left:1px solid #e3deea!important;border-radius:0!important;background:transparent!important;min-width:0!important}
+#lesson .reader-paper-content .visual-card:last-child{border-left:0!important}
+#lesson .reader-paper-content .visual-icon{font-size:18px!important;color:#846ba7!important;margin-bottom:8px!important}
+#lesson .reader-paper-content .visual-card b{color:#30283e!important;font-size:14px!important}
+#lesson .reader-paper-content .visual-card p{color:#494257!important;font-size:14px!important;line-height:1.8!important}
+#lesson .reader-paper-content .objective-list{grid-template-columns:1fr!important;gap:0!important;border-top:1px solid #e6e1eb!important}
+#lesson .reader-paper-content .objective-list li{padding:13px 16px!important;border:0!important;border-bottom:1px solid #e6e1eb!important;border-right:3px solid #9a85b5!important;border-radius:0!important;background:#faf9fc!important;color:#302b3b!important}
+#lesson .reader-paper-content .unit-figure svg rect{fill:#f4f1f7!important;stroke:#cfc5dc!important}
+#lesson .reader-paper-content .unit-figure svg text{fill:#302b3b!important}
+#lesson .reader-paper-content .unit-figure svg path{stroke:#8b78a9!important}
+#lesson .reader-paper-content .deep-dive-application{background:#f0f6f3!important;border-right-color:#79a58c!important;color:#31463a!important}
+#lesson .reader-paper-content .callout,#lesson .reader-paper-content .prereq{background:#f5f2f8!important;border-color:#e2dce9!important;color:#40384d!important}
+@media(max-width:600px){#lesson .reader-paper-content .visual-cards{grid-template-columns:1fr!important}#lesson .reader-paper-content .visual-card{border-left:0!important;border-bottom:1px solid #e3deea!important;padding:13px 8px!important}#lesson .reader-paper-content .visual-card:last-child{border-bottom:0!important}}
 </style>
 <script>
 (function(){
@@ -1280,7 +1298,7 @@ function renderUnitFigure(unit){
  };
  const d=diagrams[id]||{title:'מפת מושגים — '+(unit.title||'הנושא'),nodes:[unit.objectives?.[0]||'מטרת הלמידה',unit.sections?.[0]?.[0]||'מנגנון מרכזי',(unit.coach||'יישום באימון').slice(0,90)]};
  const nodes=d.nodes,boxW=nodes.length===3?280:220,gap=nodes.length===3?34:18,total=nodes.length*boxW+(nodes.length-1)*gap,height=150;
- const rects=nodes.map((n,i)=>{const x=i*(boxW+gap),lines=n.split('\\n');return '<g><rect x="'+x+'" y="26" width="'+boxW+'" height="94" rx="16" fill="'+(['#123e57','#27244f','#17483f','#3c2b4b'][i%4])+'" stroke="'+(['#5eddf1','#a69cff','#7be1b3','#d59be7'][i%4])+'" stroke-width="2"/><text x="'+(x+boxW/2)+'" y="'+(lines.length>1?62:79)+'" text-anchor="middle" fill="#effaff" font-size="17" font-weight="700">'+lines.map((line,j)=>'<tspan x="'+(x+boxW/2)+'" dy="'+(j===0?0:22)+'">'+escHTML(line)+'</tspan>').join('')+'</text></g>'+ (i<nodes.length-1?'<path d="M '+(x+boxW+3)+' 73 h '+(gap-10)+' m -9 -7 l 9 7 -9 7" fill="none" stroke="#7cecff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>':'')}).join('');
+ const rects=nodes.map((n,i)=>{const x=i*(boxW+gap),lines=n.split('\\n');return '<g><rect x="'+x+'" y="26" width="'+boxW+'" height="94" rx="16" fill="'+(['#f1edf7','#edf3f5','#edf5ef','#f6eef3'][i%4])+'" stroke="'+(['#c5b7d8','#bdcbd1','#bfd1c1','#d8c0d0'][i%4])+'" stroke-width="2"/><text x="'+(x+boxW/2)+'" y="'+(lines.length>1?62:79)+'" text-anchor="middle" fill="#302b3b" font-size="17" font-weight="700">'+lines.map((line,j)=>'<tspan x="'+(x+boxW/2)+'" dy="'+(j===0?0:22)+'">'+escHTML(line)+'</tspan>').join('')+'</text></g>'+ (i<nodes.length-1?'<path d="M '+(x+boxW+3)+' 73 h '+(gap-10)+' m -9 -7 l 9 7 -9 7" fill="none" stroke="#8b78a9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>':'')}).join('');
  return '<figure class="unit-figure"><figcaption>'+escHTML(d.title)+'</figcaption><div class="figure-scroll"><svg viewBox="0 0 '+total+' '+height+'" role="img" aria-label="'+escHTML(d.title)+'">'+rects+'</svg></div><small>תרשים לימודי סכמטי — אינו מוצג כנתון מדידה</small></figure>';
 }
 
