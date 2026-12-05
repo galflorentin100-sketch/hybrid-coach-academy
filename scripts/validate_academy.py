@@ -248,7 +248,7 @@ else:
         anatomy_start = html.find("const anatomyProfiles=[")
         anatomy_end = html.find("function renderAnatomyProfile", anatomy_start)
         anatomy_region = html[anatomy_start:anatomy_end]
-        anatomy_names = set(re.findall(r"(?:\"name\"|name)\s*:\s*[\"']([^\"']+)[\"']", anatomy_region))
+        anatomy_names = set(re.findall(r"""(?:["']name["']|name)\s*:\s*["']([^"']+)["']""", anatomy_region))
         linked_muscles = set()
         for muscle_list in re.findall(r"muscles:\[([^\]]+)\]", related_region):
             linked_muscles.update(re.findall(r"'([^']+)'", muscle_list))
