@@ -2451,7 +2451,7 @@ function updateMotionIllustration(){
   // Front view: abduction/adduction and visible joint position changes.
   set('motion-svg-arm-l','rotate('+(sh+abd*.7+shoulderRot*.35)+' 145 132)');
   set('motion-svg-arm-r','rotate('+(-sh-abd*.7-shoulderRot*.35)+' 255 132)');
-  set('motion-svg-forearm-l','rotate('+(elbow+Number(vals.forearm||0)*.6+' 105 215)');
+  set('motion-svg-forearm-l','rotate('+(elbow+Number(vals.forearm||0)*.6)+' 105 215)');
   set('motion-svg-hand-l','rotate('+Number(vals.wrist||0)+' 82 292)');
   set('motion-svg-forearm-r','rotate('+(-elbow-Number(vals.forearm||0)*.6)+' 295 215)');
   set('motion-svg-hand-r','rotate('+(-Number(vals.wrist||0))+' 318 292)');
