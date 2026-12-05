@@ -975,6 +975,57 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  #anatomy-motion-panel .motion-actions select{width:100%}
 }
 
+
+
+/* FINAL READABILITY + LEARNING + LAB USABILITY PASS */
+:root{color-scheme:light}
+#lesson .lesson-slide{background:#fff!important;color:#20243a!important;border:1px solid #dfe3ef!important;box-shadow:0 12px 36px rgba(33,42,74,.08)!important}
+#lesson .lesson-slide h2,#lesson .lesson-slide h3,#lesson .lesson-slide b{color:#20243a!important}
+#lesson .lesson-slide p,#lesson .lesson-slide li,#lesson .lesson-slide .concept-copy{color:#39445d!important}
+#lesson .concept-kicker{color:#6845a8!important}
+.reader-paper-content{color:#20243a!important}
+.reader-paper-content *{text-shadow:none!important}
+.reader-paper-content h1,#lesson .reader-paper-content h2,#lesson .reader-paper-content h3,#lesson .reader-paper-content h4{color:#20243a!important}
+.reader-paper-content p,.reader-paper-content li,.reader-paper-content td,.reader-paper-content th,.reader-paper-content small{color:#39445d!important}
+.reader-paper-content a{color:#4b45a5!important;text-decoration:underline;text-underline-offset:3px}
+.reader-paper-content .deep-dive-card,.reader-paper-content .coach-card,.reader-paper-content .case-card{background:#f4f1fb!important;border:1px solid #e1d9ef!important;color:#30304a!important}
+.reader-paper-content .deep-dive-card p,.reader-paper-content .coach-card p,.reader-paper-content .case-card p{color:#39445d!important}
+.reader-paper-content .callout,.reader-paper-content .prereq{background:#f2f5fb!important;border:1px solid #dce3ef!important;color:#303d56!important}
+.reader-sidebar{background:#fff!important;border:1px solid #e1e5ef!important;box-shadow:0 8px 24px rgba(33,42,74,.06)!important}
+.reader-sidebar-title,.reader-sidebar-foot{color:#35405a!important}
+.reader-toc-item{color:#39445d!important}
+.reader-toc-item:hover,.reader-toc-item.active{background:#f0ecfa!important;color:#35245c!important;border-color:#d8ccec!important;box-shadow:inset -3px 0 #8761bd!important}
+.reader-toc-number,.reader-book-label{color:#6845a8!important}
+.reader-toolbar,.reader-page-count{color:#48536d!important}
+#anatomy-motion-panel{color:#20243a}
+#anatomy-motion-panel .motion-head h2,#anatomy-motion-panel h3{color:#24213a!important}
+#anatomy-motion-panel .muted,#anatomy-motion-panel .note,#anatomy-motion-panel label{color:#4a4560!important}
+#anatomy-motion-panel select,#anatomy-motion-panel input,#anatomy-motion-panel button{font-size:14px}
+#anatomy-motion-panel select{background:#fff!important;color:#28243d!important;border:1px solid #d8d3e5!important;min-height:42px}
+#anatomy-motion-panel button{min-height:42px}
+#anatomy-motion-panel .motion-actions{gap:10px;align-items:center;flex-wrap:wrap}
+#anatomy-motion-panel .motion-readout{background:#fff!important;border:1px solid #ded9e9!important;color:#302b45!important;padding:16px!important;border-radius:14px;line-height:1.8}
+#anatomy-motion-panel .motion-readout p{color:#45405c!important}
+#anatomy-motion-panel .motion-readout b{color:#563a8e!important}
+#anatomy-motion-panel .lab-advanced{background:#f7f5fb!important;border:1px solid #e0dbea!important;border-radius:14px;padding:12px}
+#anatomy-motion-panel .lab-advanced summary{color:#39314e!important;font-weight:750;cursor:pointer;padding:8px}
+#anatomy-motion-panel .joint-control{background:#fff!important;border:1px solid #e1dce9!important;color:#302b45!important}
+#anatomy-motion-panel .joint-control label{color:#302b45!important}
+#anatomy-motion-panel .joint-control small{color:#625b73!important}
+#anatomy-motion-panel .movement-scrub-label{color:#403a56!important}
+#anatomy-motion-panel .movement-scrub-label b{color:#6444a0!important}
+#anatomy-motion-panel .motion-stage{background:#f2effa!important;border-color:#ddd5ec!important}
+@media(max-width:700px){
+ #lesson .reader-shell{display:flex!important;flex-direction:column!important;gap:12px!important}
+ #lesson .reader-sidebar{position:relative!important;top:auto!important;width:100%!important;max-height:none!important;overflow:visible!important}
+ #lesson .reader-toc{grid-template-columns:1fr 1fr;max-height:190px;overflow:auto}
+ #lesson .reader-paper{min-height:0!important}
+ #lesson .reader-paper-content{padding:24px 20px 32px!important;font-size:16px!important;line-height:1.85!important}
+ #anatomy-motion-panel .motion-actions:has(#movement-select){display:grid!important;grid-template-columns:1fr!important;align-items:stretch!important}
+ #anatomy-motion-panel .motion-actions:has(#movement-select) label,#anatomy-motion-panel .motion-actions:has(#movement-select) select,#anatomy-motion-panel .motion-actions:has(#movement-select) button,#anatomy-motion-panel .motion-actions:has(#movement-select) .movement-scrub-label,#anatomy-motion-panel .motion-actions:has(#movement-select) .movement-scrub{grid-column:1!important;grid-row:auto!important;width:100%!important;min-width:0!important}
+ #anatomy-motion-panel .motion-head{display:block}
+ #anatomy-motion-panel .motion-head .tag{display:inline-flex;margin-top:8px}
+}
 </style>
 <script>
 (function(){
@@ -1534,7 +1585,8 @@ if(host){
   function applyMovementDemo(phase){
    const demo=activeMovementDemo();if(!demo)return;
    movementDemoPhase=Math.max(0,Math.min(1,phase));
-   const eased=(1-Math.cos(movementDemoPhase*Math.PI*2))/2;
+   // The scrubber is a single repetition: 0% is the start position and 100% is the end position.
+   const eased=.5-.5*Math.cos(movementDemoPhase*Math.PI);
    const value=demo.from+(demo.to-demo.from)*eased;
    vals[demo.joint]=Math.round(value);
    const control=document.getElementById('joint-'+demo.joint);if(control)control.value=vals[demo.joint];
@@ -1544,23 +1596,31 @@ if(host){
   }
   function stopMovementDemo(){
    if(movementDemoFrame!==null)cancelAnimationFrame(movementDemoFrame);
-   movementDemoFrame=null;if(movementDemoButton)movementDemoButton.textContent='▶ הדגם תנועה';
+   movementDemoFrame=null;
+   if(movementDemoButton)movementDemoButton.textContent=movementDemoPhase>=.999?'↺ הדגם שוב':'▶ הדגם תנועה';
   }
   function startMovementDemo(){
    const demo=activeMovementDemo();if(!demo)return;
-   stopMovementDemo();
+   stopMovementDemo();window.motionStop?.();
+   if(movementDemoPhase>=.999){movementDemoPhase=0;applyMovementDemo(0)}
    movementDemoDuration=3200/Math.max(.25,Number(document.getElementById('motion-speed')?.value||1));
    movementDemoStart=performance.now()-movementDemoPhase*movementDemoDuration;
    if(movementDemoButton)movementDemoButton.textContent='Ⅱ עצור הדגמה';
-   const tick=now=>{movementDemoPhase=((now-movementDemoStart)%movementDemoDuration)/movementDemoDuration;applyMovementDemo(movementDemoPhase);movementDemoFrame=requestAnimationFrame(tick)};
+   const tick=now=>{
+    movementDemoPhase=Math.min(1,(now-movementDemoStart)/movementDemoDuration);
+    applyMovementDemo(movementDemoPhase);
+    if(movementDemoPhase>=1){stopMovementDemo();return}
+    movementDemoFrame=requestAnimationFrame(tick);
+   };
    movementDemoFrame=requestAnimationFrame(tick);
   }
   movementDemoButton.addEventListener('click',()=>movementDemoFrame===null?startMovementDemo():stopMovementDemo());
   movementScrub.addEventListener('input',()=>{stopMovementDemo();applyMovementDemo(Number(movementScrub.value)/100)});
   document.getElementById('movement-select').addEventListener('change',()=>{
-   stopMovementDemo();movementDemoPhase=0;applyMovementDemo(0);
+   stopMovementDemo();window.motionStop?.();movementDemoPhase=0;applyMovementDemo(0);
    if(movementScrub)movementScrub.value=0;
-   if(movementAngle)movementAngle.textContent=(activeMovementDemo()?.from??0)+'°';
+   const startAngle=activeMovementDemo()?.from??0;
+   if(movementAngle)movementAngle.textContent=startAngle+'°';
   });
 
 
@@ -1569,7 +1629,7 @@ if(host){
  const vals={shoulder:20,elbow:20,shoulderAbd:0,shoulderRot:0,forearm:0,wrist:0,hip:0,hipAbd:0,hipRot:0,knee:0,ankle:0,trunk:0};
  const deg=x=>x*Math.PI/180,arms=[],legs=[];let trunkPivot=null;
  function buildKinematicGroups(){
-  if(!allModel||!meshes.length)return;
+  if(!allModel||!meshes.length||arms.length||legs.length)return;
   allModel.updateMatrixWorld(true);
   const box=new THREE.Box3().setFromObject(allModel),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
   const pivot=(x,y,z)=>{const p=new THREE.Group();p.position.set(x,y,z);allModel.add(p);return p};
@@ -1596,12 +1656,12 @@ if(host){
   const read=document.getElementById('motion-readout');
   if(read)read.innerHTML='<b>ניתוח תנועה:</b> המקטעים במודל האנטומי המשותף מסתובבים לפי הזוויות שנבחרו. ההנפשה גאומטרית ומשוערת, לא ריג אנטומי מאומת.';
  }
- jointIds.forEach(id=>{const input=document.getElementById('joint-'+id);input.addEventListener('input',()=>{vals[id]=Number(input.value);applyMotion()})});
+ jointIds.forEach(id=>{const input=document.getElementById('joint-'+id);input.addEventListener('input',()=>{stopMovementDemo();window.motionStop?.();vals[id]=Number(input.value);applyMotion()})});
  window.motionPreset=name=>{window.motionStop();const p={neutral:{shoulder:20,elbow:20,hip:0,knee:0,ankle:0,trunk:0},squat:{shoulder:20,elbow:20,hip:85,knee:105,ankle:20,trunk:35},lunge:{shoulder:15,elbow:25,hip:55,knee:85,ankle:12,trunk:12},overhead:{shoulder:150,elbow:10,hip:0,knee:0,ankle:0,trunk:0}}[name]||{};jointIds.forEach(id=>{vals[id]=p[id]??0;document.getElementById('joint-'+id).value=vals[id]});applyMotion()};
  let playbackFrame=null,playbackStart=0,playbackDuration=4200,playbackPhase=0;
  function applySquatPhase(phase){const depth=(1-Math.cos(phase*Math.PI*2))/2;vals.hip=depth*85;vals.knee=depth*105;vals.ankle=depth*20;vals.trunk=depth*35;vals.shoulder=20;vals.elbow=20;jointIds.forEach(id=>{const el=document.getElementById('joint-'+id);if(el)el.value=vals[id]});applyMotion()}
  window.motionStop=()=>{if(playbackFrame!==null)cancelAnimationFrame(playbackFrame);playbackFrame=null;const b=document.getElementById('motion-play');if(b)b.textContent='▶ הפעל מחזור סקוואט'};
- window.motionPlay=()=>{window.motionStop();const speed=Number(document.getElementById('motion-speed')?.value||1);playbackDuration=4200/Math.max(.25,speed);playbackStart=performance.now()-playbackPhase*playbackDuration;const b=document.getElementById('motion-play');if(b)b.textContent='⏸ עצור הנפשה';const tick=now=>{playbackPhase=((now-playbackStart)%playbackDuration)/playbackDuration;applySquatPhase(playbackPhase);playbackFrame=requestAnimationFrame(tick)};playbackFrame=requestAnimationFrame(tick)};
+ window.motionPlay=()=>{window.motionStop();stopMovementDemo();const speed=Number(document.getElementById('motion-speed')?.value||1);playbackDuration=4200/Math.max(.25,speed);playbackStart=performance.now()-playbackPhase*playbackDuration;const b=document.getElementById('motion-play');if(b)b.textContent='⏸ עצור הנפשה';const tick=now=>{playbackPhase=((now-playbackStart)%playbackDuration)/playbackDuration;applySquatPhase(playbackPhase);playbackFrame=requestAnimationFrame(tick)};playbackFrame=requestAnimationFrame(tick)};
  window.motionTogglePlay=()=>{if(playbackFrame!==null)window.motionStop();else window.motionPlay()};
  window.motionStep=direction=>{window.motionStop();playbackPhase=(playbackPhase+(direction/8)+1)%1;applySquatPhase(playbackPhase)};
  document.getElementById('motion-speed')?.addEventListener('change',()=>{if(playbackFrame!==null)window.motionPlay()});
