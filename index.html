@@ -1636,7 +1636,7 @@ body,.view{font-size:16px!important;line-height:1.72!important;font-weight:500!i
  #lesson .reader-paper-content p,#lesson .reader-paper-content li{font-size:18.5px!important;line-height:1.9!important}
  #lesson .reader-paper-content .concept-copy{font-size:20px!important}
 }
-</style><style id="academy-motion-visual-final">
+</style><style id="academy-motion-lab-refinements">
 #anatomy .motion-actions label{color:#353044!important;font-weight:700}
 #anatomy #motion-demo-status{color:#51485f!important;font-size:14px;line-height:1.65}
 #anatomy .motion-readout{display:none!important}
@@ -1646,7 +1646,6 @@ body,.view{font-size:16px!important;line-height:1.72!important;font-weight:500!i
 #anatomy .movement-analysis-value[aria-expanded="false"] span{display:none}
 #anatomy .movement-analysis-value[aria-expanded="false"] em{margin-inline-start:auto}
 #anatomy .movement-analysis-value:focus-visible{outline:3px solid #8c73b7;outline-offset:-3px}
-@media(max-width:600px){#anatomy #motion-visual{width:min(100%,280px);max-height:340px}#anatomy .motion-visual-wrap{margin-inline:0}}
 </style><style id="academy-biomech-interaction">
 #anatomy .lt-slider-label{display:flex;justify-content:space-between;gap:10px;margin:10px 0 4px;color:#493d5b!important;font-weight:750}
 #anatomy #length-tension-slider{width:100%;accent-color:#78659f}
@@ -2060,7 +2059,7 @@ function showPick(m){
     allModel.traverse(o=>{if(o.isMesh){meshes.push(o);o.material=Array.isArray(o.material)?o.material.map(m=>m.clone()):o.material.clone();(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m&&m.emissive){m.emissive.set(0x30243d);m.emissiveIntensity=.055;m.needsUpdate=true}});const meta=o.userData||{};const n=String(meta.name||o.name||'').toLowerCase();const sourceLayer=String(meta.layer||'').toLowerCase();meta.name=meta.name||o.name||'מבנה אנטומי';meta.originalLayer=meta.originalLayer||meta.layer||'';meta.layer=/skeleton|bone/i.test(sourceLayer)?'skeleton':/muscle/i.test(sourceLayer)?'muscles':/(bone|skeleton|femur|tibia|fibula|humer|ulna|radius|patella|vertebra|pelvis|sacrum|clavicle|scapula|sternum|rib|skull)/i.test(n)?'skeleton':'muscles';if(meta.side!=='left'&&meta.side!=='right'){if(/\\bleft\\b/i.test(n))meta.side='left';else if(/\\bright\\b/i.test(n))meta.side='right';else{const meshCenter=new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3());meta.side=meshCenter.x<modelMidX?'right':'left'}}}});
     const badge=document.getElementById('anatomy-status');
     if(badge)badge.textContent='המודל מוצג · '+meshes.length+' מבנים';
-    status.textContent='המודל נטען ומוצג · אפשר לסובב ולבחור מבנים';
+    status.textContent='המודל נטען ומוצג · אפשר לסובב ולבחור מבנים';const loadOverlay=document.querySelector('.anatomy-load-overlay');if(loadOverlay)loadOverlay.hidden=true;
     try{buildKinematicGroups();applyMotion();showMovementAnalysis();window.anatomyLayer('both');}
     catch(setupError){status.textContent='המודל מוצג. חלק מכלי ניתוח התנועה לא הופעלו.';console.error('Anatomy model setup failed:',setupError)}
     resize();
