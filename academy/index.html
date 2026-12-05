@@ -422,7 +422,7 @@ async function loadModel(){
  if(label)label.textContent='מודל אנטומי מוכן';
  setStatus('המודל מוכן · הקש על שריר לבחירה');
  if(window.renderMovementOptions)window.renderMovementOptions();if(window.renderExerciseOptions)window.renderExerciseOptions();
- const movement=document.getElementById('movement-select');if(movement&&movement.options.length)currentPreset=movementPreset(movement.value)||movementPreset('squat');
+ const playButton=document.getElementById('movement-demo-play'),tuning=document.getElementById('movement-demo-controls');if(playButton)playButton.disabled=!currentPreset;if(tuning)tuning.hidden=!currentPreset;
  showMovementAnalysis();showExerciseAnalysis();resize();
 }
 let pointerStart=null;
