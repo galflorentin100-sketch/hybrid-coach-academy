@@ -102,6 +102,9 @@
 #answers button.selected-wrong{border-color:#e78b8b;background:#3a2027}
 #answers button.selected-correct{border-color:#58d6a5;background:#10342e}
 .quiz-result-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+
+.biomech-deep{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.biomech-deep summary{cursor:pointer;color:var(--aqua);font-weight:700}
 </style></head>
 <body><div class="wrap">
 <header class="header"><button class="logo" type="button" onclick="go('home')"><i>H</i> HYBRID COACH ACADEMY</button><nav class="nav"><button data-screen="learn">לימוד</button><button data-screen="test">מבחן</button><button data-screen="lab">מעבדה</button></nav></header>
@@ -423,8 +426,13 @@ function highlightMovement(id){
 function showMovementAnalysis(){
  const id=document.getElementById('movement-select')?.value,d=window.academyMovementData?.[id],panel=document.getElementById('biomech-panel');if(!d||!panel)return;
  const rows=[['מפרק',d.joint],['מישור',d.plane],['ציר',d.axis],['תיאור התנועה',d.action],['אגוניסטים',d.agonist],['סינרגיסטים',d.synergist],['אנטגוניסטים',d.antagonist],['מייצבים',d.stabilizer],['כיווץ קונצנטרי',d.concentric],['כיווץ אקסצנטרי',d.eccentric],['כיווץ איזומטרי',d.isometric],['מומנט וזרוע מומנט',d.moment],['אורך–מתח',d.length],['אי־ספיקה אקטיבית',d.active],['אי־ספיקה פסיבית',d.passive],['יישום באימון',d.cues]].filter(x=>x[1]);
- panel.innerHTML='<div class="callout"><b>'+escapeHtml(d.title)+'</b>'+rows.map(x=>'<p><b>'+x[0]+':</b> '+escapeHtml(x[1])+'</p>').join('')+'<div class="movement-legend"><span><i class="legend-agonist"></i>אגוניסט</span><span><i class="legend-synergist"></i>סינרגיסט</span><span><i class="legend-antagonist"></i>אנטגוניסט</span><span><i class="legend-stabilizer"></i>מייצב</span></div></div>';highlightMovement(id);
+ const renderRows=items=>items.map(x=>'<p><b>'+x[0]+':</b> '+escapeHtml(x[1])+'</p>').join('');
+ const advancedTable=renderRows(rows.slice(7,14));
+ const recallText='אגוניסטים: '+(d.agonist||'')+' · סינרגיסטים: '+(d.synergist||'')+' · אנטגוניסטים: '+(d.antagonist||'')+' · מייצבים: '+(d.stabilizer||'');
+ panel.innerHTML='<div class="callout"><b>'+escapeHtml(d.title)+'</b>'+renderRows(rows.slice(0,7))+'<button class="recall-reveal" data-table-reveal aria-expanded="false" onclick="toggleTableReveal(this)"><span hidden>'+escapeHtml(recallText)+'</span>נסה לנתח את התפקידים לפני חשיפת התשובה</button><details class="biomech-deep"><summary>העמקה ביומכנית</summary>'+advancedTable+renderRows(rows.slice(14))+'</details><div class="movement-legend"><span><i class="legend-agonist"></i>אגוניסט</span><span><i class="legend-synergist"></i>סינרגיסט</span><span><i class="legend-antagonist"></i>אנטגוניסט</span><span><i class="legend-stabilizer"></i>מייצב</span></div></div>';highlightMovement(id);
 }
+function toggleTableReveal(button){const answer=button.querySelector('span[hidden]');if(!answer)return;answer.hidden=false;button.setAttribute('aria-expanded','true');button.firstChild.textContent='התשובה: ';}
+
 window.showMovementAnalysis=showMovementAnalysis;
 document.getElementById('movement-select')?.addEventListener('change',()=>{stopDemo();showMovementAnalysis()});
 function showExerciseAnalysis(){
