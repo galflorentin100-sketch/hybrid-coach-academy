@@ -1538,8 +1538,10 @@ if(host){
    if(!select||!panel){console.warn('Movement analysis UI is not available');return}
    const id=select.value,d=movementData[id];
    if(!d){panel.innerHTML='<b>לא נמצאו נתוני ניתוח לתנועה שנבחרה.</b>';return}
-   const rows=[['מפרק',d.joint],['מישור',d.plane],['ציר',d.axis],['הגדרת התנועה',d.action],['אגוניסטים',d.agonist],['סינרגיסטים / מסייעים',d.synergist],['אנטגוניסטים',d.antagonist],['מייצבים',d.stabilizer],['קונצנטרי',d.concentric],['אקסצנטרי',d.eccentric],['איזומטרי',d.isometric],['מומנט וזרוע מומנט',d.moment],['יחסי אורך–מתח',d.length],['אי־ספיקה אקטיבית',d.active],['אי־ספיקה פסיבית',d.passive],['יישום למאמן',d.cues],['דיוק והסתייגויות',d.caution]];
-   panel.innerHTML='<h3>'+d.title+'</h3>'+rows.filter(x=>x[1]).map(x=>'<p><b>'+x[0]+':</b> '+x[1]+'</p>').join('');
+   const demo=movementDemoMap?.[id];
+   const currentAngle=demo&&typeof vals!=='undefined'?vals[demo.joint]:null;
+   const rows=[['מפרק',d.joint],['מישור',d.plane],['ציר',d.axis],['זווית נוכחית במודל',currentAngle===null?null:currentAngle+'°'],['הגדרת התנועה',d.action],['אגוניסטים',d.agonist],['סינרגיסטים / מסייעים',d.synergist],['אנטגוניסטים',d.antagonist],['מייצבים',d.stabilizer],['קונצנטרי',d.concentric],['אקסצנטרי',d.eccentric],['איזומטרי',d.isometric],['מומנט וזרוע מומנט',d.moment],['יחסי אורך–מתח',d.length],['אי־ספיקה אקטיבית',d.active],['אי־ספיקה פסיבית',d.passive],['יישום למאמן',d.cues],['דיוק והסתייגויות',d.caution]];
+   panel.innerHTML='<h3>'+d.title+'</h3>'+rows.filter(x=>x[1]!==undefined&&x[1]!==null&&x[1]!=='').map(x=>'<p><b>'+x[0]+':</b> '+x[1]+'</p>').join('')+'<p class="note"><b>הערת מודל:</b> הזווית מוצגת מתוך בקרת המודל הגאומטרי. תפקידי השרירים וההסברים הם תוכן לימודי; אין כאן מדידת EMG או חישוב כוח שריר.</p>';
   }
   window.showMovementAnalysis=showMovementAnalysis;
   document.getElementById('movement-select').addEventListener('change',showMovementAnalysis);
@@ -1591,6 +1593,7 @@ if(host){
    vals[demo.joint]=Math.round(value);
    const control=document.getElementById('joint-'+demo.joint);if(control)control.value=vals[demo.joint];
    applyMotion();
+   showMovementAnalysis();
    if(movementScrub)movementScrub.value=Math.round(movementDemoPhase*100);
    if(movementAngle)movementAngle.textContent=Math.round(value)+'°';
   }
@@ -1656,7 +1659,8 @@ if(host){
   const read=document.getElementById('motion-readout');
   if(read)read.innerHTML='<b>ניתוח תנועה:</b> המקטעים במודל האנטומי המשותף מסתובבים לפי הזוויות שנבחרו. ההנפשה גאומטרית ומשוערת, לא ריג אנטומי מאומת.';
  }
- jointIds.forEach(id=>{const input=document.getElementById('joint-'+id);input.addEventListener('input',()=>{stopMovementDemo();window.motionStop?.();vals[id]=Number(input.value);applyMotion()})});
+ jointIds.forEach(id=>{const input=document.getElementById('joint-'+id);input.addEventListener('input',()=>{stopMovementDemo();window.motionStop?.();vals[id]=Number(input.value);applyMotion();showMovementAnalysis()})});
+ showMovementAnalysis();
  window.motionPreset=name=>{window.motionStop();const p={neutral:{shoulder:20,elbow:20,hip:0,knee:0,ankle:0,trunk:0},squat:{shoulder:20,elbow:20,hip:85,knee:105,ankle:20,trunk:35},lunge:{shoulder:15,elbow:25,hip:55,knee:85,ankle:12,trunk:12},overhead:{shoulder:150,elbow:10,hip:0,knee:0,ankle:0,trunk:0}}[name]||{};jointIds.forEach(id=>{vals[id]=p[id]??0;document.getElementById('joint-'+id).value=vals[id]});applyMotion()};
  let playbackFrame=null,playbackStart=0,playbackDuration=4200,playbackPhase=0;
  function applySquatPhase(phase){const depth=(1-Math.cos(phase*Math.PI*2))/2;vals.hip=depth*85;vals.knee=depth*105;vals.ankle=depth*20;vals.trunk=depth*35;vals.shoulder=20;vals.elbow=20;jointIds.forEach(id=>{const el=document.getElementById('joint-'+id);if(el)el.value=vals[id]});applyMotion()}
