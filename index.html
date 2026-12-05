@@ -2417,14 +2417,14 @@ function showPick(m){
  window.anatomyIsolateSelected=()=>{if(!selected){const el=document.getElementById('anatomy-meta');if(el)el.textContent='בחר תחילה שריר או עצם במודל.';return}meshes.forEach(o=>{o.visible=o===selected})};
  window.anatomyShowAll=()=>{meshes.forEach(o=>{const l=o.userData.layer;o.visible=mode==='both'||(mode==='bones'?l==='skeleton':l!=='skeleton')});showPick(null)};
  const loader=new GLTFLoader();if(MeshoptDecoder)loader.setMeshoptDecoder(MeshoptDecoder);
- const modelUrls=['https://cdn.jsdelivr.net/gh/Charleeh/ecorche@320805e06aee51e2e6f6b22533eb2a59d43f2d4d/model/ecorche.glb','https://raw.githubusercontent.com/Charleeh/ecorche/320805e06aee51e2e6f6b22533eb2a59d43f2d4d/model/ecorche.glb'];if(MeshoptDecoder)modelUrls.push('https://cdn.jsdelivr.net/gh/Charleeh/ecorche@320805e06aee51e2e6f6b22533eb2a59d43f2d4d/model/ecorche.meshopt.glb','https://raw.githubusercontent.com/Charleeh/ecorche/320805e06aee51e2e6f6b22533eb2a59d43f2d4d/model/ecorche.meshopt.glb');
+ const modelUrls=[];if(MeshoptDecoder)modelUrls.push('https://cdn.jsdelivr.net/gh/Charleeh/ecorche@320805e06aee51e2e6f6b22533eb2a59d43f2d4d/model/ecorche.meshopt.glb','https://raw.githubusercontent.com/Charleeh/ecorche/320805e06aee51e2e6f6b22533eb2a59d43f2d4d/model/ecorche.meshopt.glb');modelUrls.push('https://cdn.jsdelivr.net/gh/Charleeh/ecorche@320805e06aee51e2e6f6b22533eb2a59d43f2d4d/model/ecorche.glb','https://raw.githubusercontent.com/Charleeh/ecorche/320805e06aee51e2e6f6b22533eb2a59d43f2d4d/model/ecorche.glb');
  let modelLoaded=false,modelAttempt=0;
  const failModel=(message,err)=>{status.textContent=message;const badge=document.getElementById('anatomy-status');if(badge)badge.textContent='שגיאת טעינת מודל';const motionButton=document.getElementById('movement-demo-play');if(motionButton){motionButton.disabled=true;motionButton.textContent='הנפשה לא זמינה'}const motionStatus=document.getElementById('motion-demo-status');if(motionStatus)motionStatus.textContent='ניתוח ביומכני זמין; הנפשה מושבתת כי המודל הראשי לא נטען.';if(err)console.error('Anatomy model load failed:',err);if(window.drawAnatomyFallback)window.drawAnatomyFallback(message)};
  const loadAnatomyModel=(attempt=0)=>{
   if(modelLoaded||attempt>=modelUrls.length)return;
   modelAttempt=attempt;let settled=false;
   status.textContent=attempt===0?'מתחבר למאגר המודל...':'מנסה מקור חלופי למודל...';
-  const timeout=setTimeout(()=>{if(settled||modelLoaded)return;settled=true;if(attempt+1<modelUrls.length){status.textContent='המקור הראשון לא הגיב. עובר למקור חלופי...';loadAnatomyModel(attempt+1)}else failModel('כל מקורות המודל לא הגיבו בזמן. בדוק חיבור אינטרנט והרשאות טעינה.')},12000);
+  const timeout=setTimeout(()=>{if(settled||modelLoaded)return;settled=true;if(attempt+1<modelUrls.length){status.textContent='המקור הראשון לא הגיב. עובר למקור חלופי...';loadAnatomyModel(attempt+1)}else failModel('כל מקורות המודל לא הגיבו בזמן. בדוק חיבור אינטרנט והרשאות טעינה.')},45000);
   loader.load(modelUrls[attempt],gltf=>{
    if(modelLoaded)return;settled=true;clearTimeout(timeout);modelLoaded=true;
    try{
