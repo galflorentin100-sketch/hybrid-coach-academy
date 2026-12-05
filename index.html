@@ -1654,7 +1654,7 @@ if(host){
     materials.forEach(mat=>{
      if(!mat?.emissive)return;
      mat.emissive.setHex(role?colors[role]:0x123e5a);
-     mat.emissiveIntensity=role?.72:.24;
+     mat.emissiveIntensity=role ? 0.72 : 0.24;
     });
    }
    if(selected){
@@ -1673,7 +1673,7 @@ if(host){
    const demo=movementDemoMap?.[id];
    const currentAngle=demo&&typeof vals!=='undefined'?vals[demo.joint]:null;
    const rows=[['מפרק',d.joint],['מישור',d.plane],['ציר',d.axis],['זווית נוכחית במודל',currentAngle===null?null:currentAngle+'°'],['הגדרת התנועה',d.action],['אגוניסטים',d.agonist],['סינרגיסטים / מסייעים',d.synergist],['אנטגוניסטים',d.antagonist],['מייצבים',d.stabilizer],['קונצנטרי',d.concentric],['אקסצנטרי',d.eccentric],['איזומטרי',d.isometric],['מומנט וזרוע מומנט',d.moment],['יחסי אורך–מתח',d.length],['אי־ספיקה אקטיבית',d.active],['אי־ספיקה פסיבית',d.passive],['יישום למאמן',d.cues],['דיוק והסתייגויות',d.caution]];
-   panel.innerHTML='<h3>'+d.title+'</h3>'+rows.filter(x=>x[1]!==undefined&&x[1]!==null&&x[1]!=='').map(x=>'<p><b>'+x[0]+':</b> '+x[1]+'</p>').join('')+'<div class="muscle-highlight-legend"><b>השרירים במודל:</b> <span><i class="agonist"></i>אגוניסט ('+highlightCounts.agonist+')</span><span><i class="synergist"></i>מסייע ('+highlightCounts.synergist+')</span><span><i class="antagonist"></i>אנטגוניסט ('+highlightCounts.antagonist+')</span><span><i class="stabilizer"></i>מייצב ('+highlightCounts.stabilizer+')</span></div><p class="note"><b>הערת מודל:</b> הצבעים מסמנים התאמה בין שמות השרירים במאגר לבין תפקידי השרירים בטקסט הלימודי. הם אינם מדידת פעילות או עוצמת הפעלה. הזווית מוצגת מתוך בקרת המודל הגאומטרי; אין כאן מדידת EMG או חישוב כוח שריר.</p>';
+   panel.innerHTML='<h3>'+d.title+'</h3>'+rows.filter(x=>x[1]!==undefined&&x[1]!==null&&x[1]!=='').map(x=>'<p><b>'+x[0]+':</b> '+x[1]+'</p>').join('')+'<div class="muscle-highlight-legend"><b>השרירים במודל:</b> <span><i class="agonist"></i>אגוניסט ('+highlightCounts.agonist+')</span><span><i class="synergist"></i>מסייע ('+highlightCounts.synergist+')</span><span><i class="antagonist"></i>אנטגוניסט ('+highlightCounts.antagonist+')</span><span><i class="stabilizer"></i>מייצב ('+highlightCounts.stabilizer+')</span></div><p class="note"><b>הערת מודל:</b> הצבעים ומספרי המבנים מסמנים התאמה בין שמות המקטעים במודל לבין תפקידי השרירים בטקסט הלימודי. אותו שריר עשוי להיות מיוצג בכמה מקטעים; אין כאן מדידת פעילות או עוצמת הפעלה. הזווית מוצגת מתוך בקרת המודל הגאומטרי; אין כאן מדידת EMG או חישוב כוח שריר.</p>';
   }
   window.showMovementAnalysis=showMovementAnalysis;
   document.getElementById('movement-select').addEventListener('change',showMovementAnalysis);
