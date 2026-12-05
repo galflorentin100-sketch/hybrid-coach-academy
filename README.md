@@ -19,7 +19,9 @@ The app has three main modes:
 The 11 course files currently contain:
 
 - 112 learning units
-- 388 knowledge-check questions
+- 388 course knowledge-check questions
+- 164 generated anatomy recall questions (muscle actions, origins, insertions and innervation)
+- 552 total questions available in Test mode
 - 120 deep-dive sections
 - 242 references
 - 22 movement analyses
