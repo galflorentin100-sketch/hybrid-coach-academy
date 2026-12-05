@@ -2034,6 +2034,7 @@ if(host){
    const name=String(mesh.userData?.name||mesh.name||'').toLowerCase().replace(/[_-]/g,' ');
    const sideName=mesh.userData?.side==='left'?'left':mesh.userData?.side==='right'?'right':name.startsWith('left ')?'left':name.startsWith('right ')?'right':null;
    const isSkeleton=mesh.userData?.layer==='skeleton';
+   const isMidline=mesh.userData?.side==='midline';
    const arm=arms.find(v=>v.label===sideName),leg=legs.find(v=>v.label===sideName);
    const bounds=new THREE.Box3().setFromObject(mesh),c=bounds.getCenter(new THREE.Vector3());
    const y=(c.y-box.min.y)/(size.y||1),dx=c.x-center.x,side=dx<0?-1:1;
@@ -2052,8 +2053,8 @@ if(host){
    else if(leg&&!isSkeleton&&hipMuscles.test(name))target=leg.hip;
    else if(trunkStructures.test(name))target=trunkPivot;
    else if(!isSkeleton&&y>.59&&y<.86)target=trunkPivot;
-   else if(arm&&isSkeleton&&y>.47){target=y>.69?arm.shoulder:y>.55?arm.elbow:arm.wrist}
-   else if(leg&&isSkeleton&&y<.52){target=y>.36?leg.hip:y>.17?leg.knee:leg.ankle}
+   else if(!isMidline&&y>.47&&arm&&isSkeleton){target=y>.69?arm.shoulder:y>.55?arm.elbow:arm.wrist}
+   else if(!isMidline&&y<.52&&leg&&isSkeleton){target=y>.36?leg.hip:y>.17?leg.knee:leg.ankle}
    if(target)target.attach(mesh);
   }
  }
