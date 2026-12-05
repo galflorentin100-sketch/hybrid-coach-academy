@@ -107,7 +107,7 @@ function renderLessonPage(){
  document.getElementById('reader-content').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function moveLessonPage(step){lessonPageIndex=Math.max(0,Math.min(lessonPages.length-1,lessonPageIndex+step));renderLessonPage()}
-function finishLesson(){if(!lessonUnit||!currentCourse)return;done.add(currentCourse.id+':'+lessonUnit.id);localStorage.setItem('hca_done',JSON.stringify([...done]));updateProgress();go('learn')}
+function finishLesson(){if(!lessonUnit||!currentCourse)return;done.add(currentCourse.id+':'+lessonUnit.id);localStorage.setItem('hca_done',JSON.stringify([...done]));updateProgress();go('learn');openCourse(currentCourse.id)}
 function openUnit(id,index){
  const c=courses.find(x=>x.id===id),u=c?.units[index];if(!u)return;
  currentCourse=c;lessonUnit=u;
