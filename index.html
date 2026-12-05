@@ -1600,9 +1600,9 @@ const host=document.getElementById('anatomy-stage');
 try{
  let THREE=null,OrbitControls=null,GLTFLoader=null,MeshoptDecoder=null,activeProvider=null;
  const providers=[
-  {name:'esm.sh',three:'https://esm.sh/three@0.170.0',controls:'https://esm.sh/three@0.170.0/examples/jsm/controls/OrbitControls.js',loader:'https://esm.sh/three@0.170.0/examples/jsm/loaders/GLTFLoader.js',meshopt:'https://esm.sh/three@0.170.0/examples/jsm/libs/meshopt_decoder.module.js'},
-  {name:'Skypack',three:'https://cdn.skypack.dev/three@0.170.0',controls:'https://cdn.skypack.dev/three@0.170.0/examples/jsm/controls/OrbitControls.js',loader:'https://cdn.skypack.dev/three@0.170.0/examples/jsm/loaders/GLTFLoader.js',meshopt:'https://cdn.skypack.dev/three@0.170.0/examples/jsm/libs/meshopt_decoder.module.js'},
-  {name:'jsDelivr ESM',three:'https://cdn.jsdelivr.net/npm/three@0.170.0/+esm',controls:'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js/+esm',loader:'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js/+esm',meshopt:'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/meshopt_decoder.module.js/+esm'}
+  {name:'jsDelivr import map',three:'three',controls:'three/addons/controls/OrbitControls.js',loader:'three/addons/loaders/GLTFLoader.js',meshopt:'three/addons/libs/meshopt_decoder.module.js'},
+  {name:'esm.sh fallback',three:'https://esm.sh/three@0.170.0',controls:'https://esm.sh/three@0.170.0/examples/jsm/controls/OrbitControls.js',loader:'https://esm.sh/three@0.170.0/examples/jsm/loaders/GLTFLoader.js',meshopt:'https://esm.sh/three@0.170.0/examples/jsm/libs/meshopt_decoder.module.js'},
+  {name:'Skypack fallback',three:'https://cdn.skypack.dev/three@0.170.0',controls:'https://cdn.skypack.dev/three@0.170.0/examples/jsm/controls/OrbitControls.js',loader:'https://cdn.skypack.dev/three@0.170.0/examples/jsm/loaders/GLTFLoader.js',meshopt:'https://cdn.skypack.dev/three@0.170.0/examples/jsm/libs/meshopt_decoder.module.js'}
  ];
  for(const provider of providers){
   let importTimer=null;
@@ -1726,7 +1726,7 @@ if(host){
  window.anatomyView=(view)=>{const target=new THREE.Vector3(0,.9,0),distance=4.2;const positions={front:new THREE.Vector3(0,1.2,distance),side:new THREE.Vector3(distance,1.2,0),back:new THREE.Vector3(0,1.2,-distance)};camera.position.copy(positions[view]||positions.front);controls.target.copy(target);camera.lookAt(target);controls.update()};
  window.anatomyLayer=(m)=>{mode=m;meshes.forEach(o=>{const l=o.userData.layer;o.visible=m==='both'||(m==='bones'?l==='skeleton':l!=='skeleton')});showPick(null)};
  const loader=new GLTFLoader();if(MeshoptDecoder)loader.setMeshoptDecoder(MeshoptDecoder);
- const modelUrls=['https://raw.githubusercontent.com/Charleeh/ecorche/320805e06aee51e2e6f6b22533eb2a59d43f2d4d/model/ecorche.meshopt.glb','https://cdn.jsdelivr.net/gh/Charleeh/ecorche@320805e06aee51e2e6f6b22533eb2a59d43f2d4d/model/ecorche.meshopt.glb','https://raw.githubusercontent.com/Charleeh/ecorche/320805e06aee51e2e6f6b22533eb2a59d43f2d4d/model/ecorche.glb','https://cdn.jsdelivr.net/gh/Charleeh/ecorche@320805e06aee51e2e6f6b22533eb2a59d43f2d4d/model/ecorche.glb'];
+ const modelUrls=['https://cdn.jsdelivr.net/gh/Charleeh/ecorche@320805e06aee51e2e6f6b22533eb2a59d43f2d4d/model/ecorche.glb','https://raw.githubusercontent.com/Charleeh/ecorche/320805e06aee51e2e6f6b22533eb2a59d43f2d4d/model/ecorche.glb'];if(MeshoptDecoder)modelUrls.push('https://cdn.jsdelivr.net/gh/Charleeh/ecorche@320805e06aee51e2e6f6b22533eb2a59d43f2d4d/model/ecorche.meshopt.glb','https://raw.githubusercontent.com/Charleeh/ecorche/320805e06aee51e2e6f6b22533eb2a59d43f2d4d/model/ecorche.meshopt.glb');
  let modelLoaded=false,modelAttempt=0;
  const failModel=(message,err)=>{status.textContent=message;const badge=document.getElementById('anatomy-status');if(badge)badge.textContent='שגיאת טעינת מודל';if(err)console.error('Anatomy model load failed:',err);if(window.drawAnatomyFallback)window.drawAnatomyFallback(message)};
  const loadAnatomyModel=(attempt=0)=>{
