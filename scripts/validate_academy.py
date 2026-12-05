@@ -176,8 +176,8 @@ if data_start < 0 or data_end < 0:
     errors.append("Movement analysis data registry is missing")
 else:
     data_region = html[data_start:data_end]
-    profile_ids = set(re.findall(r"^\s*([A-Za-z][A-Za-z0-9]*):\s*\\{", data_region, flags=re.M))
-    profile_ids.update(re.findall(r'"([A-Za-z][A-Za-z0-9]*)":\s*\\{', data_region))
+    profile_ids = set(re.findall(r"^\s*([A-Za-z][A-Za-z0-9]*):\s*\{", data_region, flags=re.M))
+    profile_ids.update(re.findall(r'"([A-Za-z][A-Za-z0-9]*)":\s*\{', data_region))
     missing_profiles = sorted(movement_ids - profile_ids)
     if missing_profiles:
         errors.append("Movement analysis profiles missing: " + ", ".join(missing_profiles))
@@ -187,7 +187,7 @@ if demo_start < 0 or demo_end < 0:
     errors.append("Movement demonstration map is missing")
 else:
     demo_region = html[demo_start:demo_end]
-    demo_ids = set(re.findall(r"^\s*([A-Za-z][A-Za-z0-9]*):\s*\\{", demo_region, flags=re.M))
+    demo_ids = set(re.findall(r"^\s*([A-Za-z][A-Za-z0-9]*):\s*\{", demo_region, flags=re.M))
     missing_demos = sorted(movement_ids - demo_ids)
     if missing_demos:
         errors.append("Movement demonstrations missing: " + ", ".join(missing_demos))
