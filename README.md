@@ -4,7 +4,7 @@ A Hebrew-first, mobile-first learning and coaching academy for strength, enduran
 
 ## Live app
 
-https://galflorentin100-sketch.github.io/hybrid-coach-academy/academy/
+https://galflorentin100-sketch.github.io/hybrid-coach-academy/
 
 ## Product structure
 
@@ -26,7 +26,7 @@ The 11 course files currently contain:
 - 242 references
 - 22 movement analyses
 - 29 exercise analyses
-- 49 curated anatomy profiles
+- 67 curated anatomy profiles
 
 Topics include training science, physiology, biomechanics, strength, endurance, hybrid performance, special populations, coaching, sports nutrition, research literacy and body systems.
 
