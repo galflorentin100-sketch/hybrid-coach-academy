@@ -1372,7 +1372,7 @@ input,textarea{color:#292638}
   viewer.setAttribute('camera-orbit','0deg 75deg 2.7m');
   viewer.setAttribute('min-camera-orbit','auto 10deg auto');
   viewer.setAttribute('max-camera-orbit','auto 170deg auto');
-  viewer.style.cssText='display:block;width:100%;height:100%;min-height:390px;background:radial-gradient(ellipse,#fff 0,#f4f1f7 75%);';
+  viewer.style.cssText='display:block;width:100%;height:100%;min-height:0;background:radial-gradient(ellipse,#fff 0,#f4f1f7 75%);';
   host.appendChild(viewer);
   const sources=[
    'https://cdn.jsdelivr.net/gh/Charleeh/ecorche@320805e06aee51e2e6f6b22533eb2a59d43f2d4d/model/ecorche.glb',
@@ -1673,7 +1673,7 @@ if(host){
  const meshes=[]; let selected=null, mode='both', allModel=null;
  const ray=new THREE.Raycaster(), pointer=new THREE.Vector2();
  const resize=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)};window.anatomyResize=resize;
- new ResizeObserver(resize).observe(host);
+ if('ResizeObserver' in window)new ResizeObserver(resize).observe(host);window.addEventListener('resize',resize,{passive:true});
  function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)} animate();
  const anatomyProfiles=[
  {keys:['pectoralis major'],name:'Pectoralis major',type:'שריר',origin:'חלק קלביקולרי: החצי המדיאלי של עצם הבריח; חלק סטרנוקוסטלי: עצם החזה וסחוסי הצלעות העליונות; סיבים תחתונים עשויים לכלול גם אפונורוזה של האלכסוני החיצוני.',insertion:'השפה הלטרלית של החריץ הבין־גבשושי בעצם הזרוע (lateral lip of intertubercular sulcus).',nerve:'Lateral ו־medial pectoral nerves (שורשים אופייניים C5–T1, עם שונות בין חלקי השריר).',action:'קירוב אופקי וכפיפה בכתף; קירוב וסיבוב פנימי. החלק הקלביקולרי מסייע בכפיפה, והסטרנוקוסטלי יכול לסייע בפשיטה מכפיפה.',coach:'לחיצת חזה, שכיבות סמיכה ו־cable fly. התפקיד היחסי משתנה לפי זווית הזרוע וקו המשיכה.',caution:'אין להתייחס לכל סיבי השריר כיחידה תפקודית זהה; זווית הזרוע משנה את התרומה היחסית.'},
