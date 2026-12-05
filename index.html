@@ -1911,6 +1911,43 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 #anatomy #anatomy-stage-slot{height:auto!important;min-height:0!important}
 @media(max-width:900px){#anatomy .anatomy-stage-dock{height:auto!important;min-height:0!important;max-height:none!important}#anatomy .anatomy-stage{height:min(48vh,440px)!important;min-height:280px!important;max-height:440px!important}}
 @media(max-width:520px){#anatomy .anatomy-stage-dock{height:auto!important;min-height:0!important;max-height:none!important}#anatomy .anatomy-stage{height:39vh!important;min-height:250px!important;max-height:350px!important}}
+
+/* Compact, collapsible lesson contents on touch screens */
+#lesson details.reader-sidebar{min-width:0}
+#lesson .reader-sidebar-title{list-style:none;cursor:pointer;gap:10px}
+#lesson .reader-sidebar-title::-webkit-details-marker{display:none}
+#lesson .reader-sidebar-title::after{content:"⌄";margin-inline-start:auto;color:#8e80aa;font-size:17px;transition:transform .18s}
+#lesson .reader-sidebar[open]>.reader-sidebar-title::after{transform:rotate(180deg)}
+#lesson .reader-sidebar-current{margin-inline-start:auto;color:#b5a7cb;font-size:11px;font-weight:600}
+#lesson .reader-sidebar[open] .reader-sidebar-current{display:none}
+@media(max-width:900px){
+ #lesson .reader-shell{display:flex!important;flex-direction:column!important;gap:12px!important}
+ #lesson details.reader-sidebar{position:relative!important;top:auto!important;width:100%!important;max-height:none!important;overflow:visible!important;padding:0!important}
+ #lesson details.reader-sidebar:not([open]){padding:0 13px!important}
+ #lesson details.reader-sidebar:not([open])>.reader-sidebar-title{padding:12px 3px!important;border:0!important}
+ #lesson details.reader-sidebar[open]{padding:12px!important}
+ #lesson .reader-toc{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-height:240px;overflow:auto}
+ #lesson .reader-main{width:100%!important}
+}
+@media(max-width:560px){
+ #lesson .reader-toc{grid-template-columns:1fr!important;max-height:210px}
+ #lesson .reader-toc-item{padding:9px 8px!important}
+ #lesson .reader-sidebar-foot{padding-top:10px;margin-top:8px}
+ #lesson .reader-paper{min-height:0!important}
+ #lesson .reader-paper-content{padding:24px 18px 30px!important}
+ #lesson .reader-navigation{display:grid!important;grid-template-columns:1fr 1fr!important;gap:9px!important}
+ #lesson .reader-nav-center{grid-column:1/-1;grid-row:1}
+ #lesson .reader-navigation button{min-height:45px!important}
+ #lesson .reader-bottom-actions{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+ #lesson .reader-bottom-actions button{flex:1 1 150px!important}
+}
+@media print{
+ #lesson .reader-sidebar,#lesson .reader-ribbon,#lesson .reader-navigation,#lesson .reader-bottom-actions{display:none!important}
+ #lesson .reader-print-document{display:block!important}
+ #lesson .reader-print-page{break-after:page;page-break-after:always;padding:12mm;color:#111}
+ #lesson .reader-print-page:last-child{break-after:auto;page-break-after:auto}
+ #lesson .reader-paper{display:none!important}
+}
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand"><div class="mark">H</div><div>HYBRID COACH <span style="color:var(--cyan)">ACADEMY</span></div></div><nav class="quick-nav" aria-label="ניווט ראשי"><button type="button" onclick="show('study')">לימוד</button><button type="button" onclick="show('exam')">מבחן</button><button type="button" class="lab-link" onclick="show('anatomy')">מעבדה אנטומית</button></nav></header>
@@ -2060,7 +2097,7 @@ function renderLessonSlide(){
  const toc=lessonSlides.map((item,i)=>'<button class="reader-toc-item '+(i===lessonSlideIndex?'active':'')+'" data-page="'+i+'" aria-current="'+(i===lessonSlideIndex?'page':'false')+'"><span class="reader-toc-number">'+String(i+1).padStart(2,'0')+'</span><span>'+escHTML(item.title)+'</span></button>').join('');
  document.getElementById('lesson-content').innerHTML=
  '<div class="reader-shell">'+
-  '<aside class="reader-sidebar"><div class="reader-sidebar-title"><span class="reader-live-dot"></span> תוכן העניינים</div><div class="reader-toc">'+toc+'</div><div class="reader-sidebar-foot"><span>'+total+' עמודים</span><span>'+pct+'% הושלמו</span></div></aside>'+
+  '<details class="reader-sidebar" '+(window.matchMedia('(min-width: 901px)').matches?'open':'')+'><summary class="reader-sidebar-title"><span class="reader-live-dot"></span><span>תוכן העניינים</span><span class="reader-sidebar-current">'+(lessonSlideIndex+1)+' / '+total+'</span></summary><div class="reader-toc">'+toc+'</div><div class="reader-sidebar-foot"><span>'+total+' עמודים</span><span>'+pct+'% הושלמו</span></div></details>'+
   '<div class="reader-main">'+
    '<div class="reader-ribbon"><div class="reader-ribbon-brand"><span class="reader-word-mark">W</span><span><b>מסמך לימוד</b><small>HYBRID COACH ACADEMY</small></span></div><div class="reader-ribbon-tools"><button type="button" id="reader-font-down" title="הקטנת גופן">A−</button><button type="button" id="reader-font-up" title="הגדלת גופן">A+</button><button type="button" id="reader-print" title="הדפסה או שמירה כ־PDF">⎙ הדפסה</button></div><div class="reader-ribbon-status"><span>עמוד '+(lessonSlideIndex+1)+' / '+total+'</span><span class="reader-progress"><span style="width:'+pct+'%"></span></span></div></div>'+
    '<article class="reader-paper kind-'+slide.kind+'"><div class="reader-paper-top"><span>'+escHTML(slide.title)+'</span><span>'+String(lessonSlideIndex+1).padStart(2,'0')+'</span></div><div class="reader-paper-content" style="--reader-font-size:'+readerFontSize+'px">'+slide.html+'</div><div class="reader-paper-footer"><span>HYBRID COACH ACADEMY · ספריית הלימוד המקצועית</span><b>'+String(lessonSlideIndex+1).padStart(2,'0')+'</b></div></article>'+
