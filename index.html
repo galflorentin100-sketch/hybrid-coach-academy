@@ -1518,7 +1518,35 @@ input,textarea{color:#292638}
 }
 </style>
 
-</head>
+<style id="academy-readability-and-motion-fix">
+:root{--muted:#bdc9d9}
+body{font-size:16px;line-height:1.72;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.view{font-size:16px;line-height:1.72}
+.view p,.view li{line-height:1.78}
+.view .muted,.view .note,.view small,.view .subtle,.view .description{color:#bdc9d9}
+.view small{font-size:14px;line-height:1.65}
+.view label,.view input,.view select,.view textarea,.view button{font-size:15px}
+.view input,.view select,.view textarea{color:#f4f7fc}
+.view input::placeholder,.view textarea::placeholder{color:#aebbd0;opacity:1}
+.view select option{background:#111c2b;color:#f4f7fc}
+.view h1{line-height:1.18}
+.view h2{line-height:1.28}
+.view h3,.view h4{line-height:1.38}
+#anatomy .anatomy-info,#anatomy .motion-lab,#anatomy .motion-readout,#anatomy .anatomy-profile{font-size:15.5px;line-height:1.8}
+#anatomy .motion-readout p,#anatomy .anatomy-profile p{line-height:1.85}
+#anatomy .motion-readout b,#anatomy .anatomy-profile b{color:#fff}
+#anatomy .joint-control label{font-size:15px;font-weight:650}
+#anatomy .joint-control small{font-size:13.5px;color:#bdc9d9}
+#anatomy .anatomy-mode-switch button{font-size:15px;font-weight:700}
+#anatomy .anatomy-tools input,#anatomy .anatomy-tools select{min-height:46px}
+@media(max-width:600px){
+ body{font-size:16px}
+ .shell{padding-inline:14px}
+ .view p,.view li{font-size:15.5px}
+ .view small{font-size:14px}
+ #anatomy .motion-readout,#anatomy .anatomy-profile{font-size:15px}
+}
+</style></head>
 <body><main class="shell">
 <header class="top"><div class="brand"><div class="mark">H</div><div>HYBRID COACH <span style="color:var(--cyan)">ACADEMY</span></div></div></header>
 <section id="home" class="view active">
@@ -2194,12 +2222,22 @@ function showPick(m){
   }
  }
 function applyMotion(){
-  arms.forEach(a=>{a.shoulder.rotation.z=deg(-vals.shoulder);a.shoulder.rotation.x=deg(a.side*vals.shoulderAbd);a.shoulder.rotation.y=deg(vals.shoulderRot);a.elbow.rotation.z=deg(vals.elbow);a.elbow.rotation.y=deg(vals.forearm);a.wrist.rotation.z=deg(vals.wrist)});
-  legs.forEach(l=>{l.hip.rotation.z=deg(vals.hip);l.hip.rotation.x=deg(l.side*vals.hipAbd);l.hip.rotation.y=deg(vals.hipRot);l.knee.rotation.z=deg(-vals.knee);l.ankle.rotation.z=deg(vals.ankle)});
-  if(trunkPivot)trunkPivot.rotation.z=deg(-vals.trunk);
+  // Model convention: Y is vertical, +Z is anterior. Sagittal motion rotates about X,
+  // frontal ab/adduction about Z, and axial rotation about Y.
+  arms.forEach(a=>{
+   a.shoulder.rotation.set(deg(-vals.shoulder),deg(vals.shoulderRot),deg(a.side*vals.shoulderAbd),'XYZ');
+   a.elbow.rotation.set(deg(vals.elbow),deg(vals.forearm),0,'XYZ');
+   a.wrist.rotation.set(deg(vals.wrist),0,0,'XYZ');
+  });
+  legs.forEach(l=>{
+   l.hip.rotation.set(deg(vals.hip),deg(vals.hipRot),deg(l.side*vals.hipAbd),'XYZ');
+   l.knee.rotation.set(deg(-vals.knee),0,0,'XYZ');
+   l.ankle.rotation.set(deg(vals.ankle),0,0,'XYZ');
+  });
+  if(trunkPivot)trunkPivot.rotation.set(deg(-vals.trunk),0,0,'XYZ');
   jointIds.forEach(id=>{const v=document.getElementById('val-'+id);if(v)v.textContent=vals[id]+'°'});
   const read=document.getElementById('motion-readout');
-  if(read)read.innerHTML='<b>ניתוח תנועה:</b> המקטעים במודל האנטומי המשותף מסתובבים לפי הזוויות שנבחרו. ההנפשה גאומטרית ומשוערת, לא ריג אנטומי מאומת.';
+  if(read)read.innerHTML='<b>הדגמת קינמטיקה:</b> כיפוף ופשיטה במישור הסגיטלי, הרחקה וקירוב במישור החזיתי וסיבוב סביב ציר האורך מוצגים בצירים נפרדים. ההנפשה עדיין סכמטית ואינה סימולציה של כוחות או דפורמציית רקמות.';
  }
  jointIds.forEach(id=>{const input=document.getElementById('joint-'+id);input.addEventListener('input',()=>{stopMovementDemo();window.motionStop?.();vals[id]=Number(input.value);applyMotion();showMovementAnalysis()})});
  showMovementAnalysis();
