@@ -1884,7 +1884,7 @@ try{
  if(!THREE||!OrbitControls||!GLTFLoader)throw new Error('All Three.js module providers failed');
 if(host){
  const status=document.getElementById('anatomy-load'), label=document.getElementById('anatomy-name'), meta=document.getElementById('anatomy-meta');
- const scene=new THREE.Scene(); scene.background=new THREE.Color(host.closest('#home-holo-slot')?0x0b1426:0xf7f6fa);let sceneActive=true;
+ const scene=new THREE.Scene(); scene.background=new THREE.Color(host.closest('#home-holo-slot')?0x0b1426:0xf7f6fa);let sceneActive=!!host.closest('.view.active');
  window.anatomySetSceneMode=mode=>{sceneActive=mode!=='hidden';if(mode!=='hidden')scene.background=new THREE.Color(mode==='home'?0x0b1426:0xf7f6fa);if(sceneActive){resize();controls.update();renderer.render(scene,camera)}};
  const camera=new THREE.PerspectiveCamera(32,1,.05,40); camera.position.set(1.35,1.2,4.2);
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false}); renderer.setPixelRatio(Math.min(devicePixelRatio,1.7)); renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.08; renderer.setSize(host.clientWidth,host.clientHeight); host.replaceChildren(renderer.domElement);
