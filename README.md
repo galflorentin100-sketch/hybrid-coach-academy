@@ -22,6 +22,9 @@ The 11 course files currently contain:
 - 388 knowledge-check questions
 - 120 deep-dive sections
 - 242 references
+- 22 movement analyses
+- 29 exercise analyses
+- 34 curated anatomy profiles
 
 Topics include training science, physiology, biomechanics, strength, endurance, hybrid performance, special populations, coaching, sports nutrition, research literacy and body systems.
 
@@ -29,14 +32,14 @@ Topics include training science, physiology, biomechanics, strength, endurance, 
 
 The lab uses the **Heatsy Body Model** (body_superficial.app5m.glb) from [heatsy-app/heatsy-body-model](https://github.com/heatsy-app/heatsy-body-model), pinned to commit 6cf6a0ae7c63bcffca1137ddcec14a31b7254a6d.
 
-The model is a skinned mesh with a 56-bone rig. The app drives joint-pose demonstrations on that rig; these are educational kinematic demonstrations, not force calculations, tissue simulation, EMG, or clinical measurements. Muscle part IDs are decoded with the accompanying academy/data/muscles.json vocabulary.
+The model is a skinned mesh with a 56-bone rig and 54 selectable muscle surface parts. The app drives joint-pose demonstrations on that rig; these are educational kinematic demonstrations, not force calculations, tissue simulation, EMG, or clinical measurements. Muscle part IDs are decoded with the accompanying academy/data/muscles.json vocabulary.
 
 The model and derived data are licensed under **CC BY-SA 4.0**. Required source notices and the licence text are included in academy/assets/:
 
 - [Attribution and provenance](academy/assets/HEATSY-NOTICE.md)
 - [CC BY-SA 4.0 licence](academy/assets/CC-BY-SA-4.0.txt)
 
-Important model limits: the published rigged file is a superficial-muscle body model, not a complete deep-anatomy atlas. Bone picking uses nearby rig landmarks because the model does not expose each bone as an independent selectable mesh. The app supplements this with the project's wider anatomy catalogue and curated muscle profiles.
+Important model limits: the published rigged file exposes superficial muscle geometry, not every intermediate/deep muscle surface. The broader catalogue contains additional structures and profiles; when a muscle has no mesh in the current rig, its profile is shown without a 3D highlight. Bone picking uses nearby rig landmarks because the model does not expose each bone as an independent selectable mesh. The app supplements this with the project's wider anatomy catalogue and curated muscle profiles.
 
 ## Repository layout
 
