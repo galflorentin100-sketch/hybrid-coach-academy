@@ -308,6 +308,13 @@ if "course-progress-caption" not in html or "course-completion" not in html:
     errors.append("Curriculum list must display per-course completion progress")
 if 'id="quiz-progress-fill"' not in html or "function retryCurrentQuiz()" not in html or "quiz-result-actions" not in html:
     errors.append("Quiz sessions must show progress and actionable end-of-test results")
+
+if '<details class="reader-sidebar"' not in html or "window.matchMedia('(min-width: 901px)')" not in html:
+    errors.append("Lesson reader must keep its contents collapsible on mobile and open on desktop")
+if "if(play){play.disabled=true;play.textContent='הנפשה לא זמינה'}" not in html or "if(scrub)scrub.disabled=true" not in html:
+    errors.append("Fallback mode must disable motion controls when no 3D rig is active")
+if "הניתוח מציג את פעולת המפרקים והשרירים לפי הידע המקצועי" not in html:
+    errors.append("Fallback motion panel must explain its non-animated analytical mode honestly")
 if "#anatomy .anatomy-stage-dock{height:auto!important;min-height:0!important;max-height:none!important" not in html:
     errors.append("Mobile anatomy stage must not inherit a fixed-height dock that clips the model")
 
@@ -327,6 +334,9 @@ if unit_count < 110:
     errors.append(f"Expected at least 110 authored learning units, found {unit_count}")
 if question_count < 376:
     errors.append(f"Expected at least 376 retrieval questions, found {question_count}")
+summary_match = re.search(r'<b>(\d+)</b> שאלות תרגול', html)
+if summary_match and int(summary_match.group(1)) != question_count:
+    errors.append(f"Curriculum question count says {summary_match.group(1)}, but content contains {question_count}")
 if errors:
     print("ACADEMY VALIDATION FAILED")
     for error in errors:
