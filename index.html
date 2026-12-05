@@ -2033,7 +2033,7 @@ function showPick(m){
  const loader=new GLTFLoader();if(MeshoptDecoder)loader.setMeshoptDecoder(MeshoptDecoder);
  const modelUrls=['https://cdn.jsdelivr.net/gh/Charleeh/ecorche@320805e06aee51e2e6f6b22533eb2a59d43f2d4d/model/ecorche.glb','https://raw.githubusercontent.com/Charleeh/ecorche/320805e06aee51e2e6f6b22533eb2a59d43f2d4d/model/ecorche.glb'];if(MeshoptDecoder)modelUrls.push('https://cdn.jsdelivr.net/gh/Charleeh/ecorche@320805e06aee51e2e6f6b22533eb2a59d43f2d4d/model/ecorche.meshopt.glb','https://raw.githubusercontent.com/Charleeh/ecorche/320805e06aee51e2e6f6b22533eb2a59d43f2d4d/model/ecorche.meshopt.glb');
  let modelLoaded=false,modelAttempt=0;
- const failModel=(message,err)=>{status.textContent=message;const badge=document.getElementById('anatomy-status');if(badge)badge.textContent='שגיאת טעינת מודל';if(err)console.error('Anatomy model load failed:',err);if(window.drawAnatomyFallback)window.drawAnatomyFallback(message)};
+ const failModel=(message,err)=>{status.textContent=message;const badge=document.getElementById('anatomy-status');if(badge)badge.textContent='שגיאת טעינת מודל';const motionButton=document.getElementById('movement-demo-play');if(motionButton){motionButton.disabled=true;motionButton.textContent='הנפשה לא זמינה'}const motionStatus=document.getElementById('motion-demo-status');if(motionStatus)motionStatus.textContent='ניתוח ביומכני זמין; הנפשה מושבתת כי המודל הראשי לא נטען.';if(err)console.error('Anatomy model load failed:',err);if(window.drawAnatomyFallback)window.drawAnatomyFallback(message)};
  const loadAnatomyModel=(attempt=0)=>{
   if(modelLoaded||attempt>=modelUrls.length)return;
   modelAttempt=attempt;let settled=false;
