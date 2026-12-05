@@ -1,0 +1,20 @@
+{
+  "name": "Hybrid Coach Academy",
+  "short_name": "Hybrid Academy",
+  "description": "אקדמיה מקצועית לאימון היברידי, אנטומיה, פיזיולוגיה וביומכניקה",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07111b",
+  "theme_color": "#07111b",
+  "icons": [
+    {
+      "src": "./academy/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
