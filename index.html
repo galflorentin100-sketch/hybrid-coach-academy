@@ -1071,6 +1071,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .reader-print-page:last-child{break-after:auto;page-break-after:auto}
  .reader-print-page .concept-copy,.reader-print-page p,.reader-print-page li{color:#222!important}
 }
+
+/* BOOK-FIRST READER: remove generated blue cards and restore continuous textbook flow */
+#lesson .reader-paper-content .objective-list{display:block!important;list-style:disc!important;padding:0 24px 0 0!important;margin:18px 0!important}
+#lesson .reader-paper-content .objective-list li{display:list-item!important;padding:5px 0!important;margin:6px 0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#343047!important}
+#lesson .reader-paper-content .prereq{background:#f5f2f8!important;border:0!important;border-right:3px solid #8b73b5!important;border-radius:0!important;color:#40384e!important;padding:12px 16px!important}
+#lesson .reader-paper-content .coach-card,#lesson .reader-paper-content .case-card{background:#f7f5f9!important;border:0!important;border-right:4px solid #8b73b5!important;border-radius:0!important;padding:18px 22px!important;color:#302b40!important}
+#lesson .reader-paper-content .misconception-list{display:block!important}
+#lesson .reader-paper-content .misconception{display:flex!important;gap:14px!important;align-items:flex-start!important;padding:13px 0!important;border:0!important;border-bottom:1px solid #e5e0eb!important;border-radius:0!important;background:transparent!important}
+#lesson .reader-paper-content .misconception span{width:26px!important;height:26px!important;border-radius:50%!important;background:#eee8f5!important;color:#574271!important}
+#lesson .reader-paper-content .misconception p{margin:0!important;color:#343047!important}
 </style>
 <script>
 (function(){
@@ -1272,7 +1282,7 @@ function renderLesson(u){
  document.getElementById('lesson-title').textContent=u.title;
  document.getElementById('lesson-level').textContent='רמת עומק: '+(u.level||'ליבה')+' · שיעור בעמודים אינטראקטיביים';
  lessonSlides=[{title:'מטרות וידע מקדים',kind:'objectives',html:renderUnitFigure(u)+'<h2>בסוף השיעור תדע</h2><ul class="objective-list">'+(u.objectives||[]).map(x=>'<li>'+escHTML(x)+'</li>').join('')+'</ul>'+(u.prerequisites?.length?'<div class="prereq">ידע מקדים: '+u.prerequisites.map(escHTML).join(' · ')+'</div>':'')+(u.courseSource?'<div class="callout"><b>חומר הקורס</b><br>'+escHTML(u.courseSource.name)+' · '+escHTML(u.courseSource.pages)+'<p>'+escHTML(u.courseSource.note)+'</p></div>':'')}];
- (u.sections||[]).forEach((x,i)=>lessonSlides.push({title:x[0],kind:'concept',html:'<div class="concept-kicker">פרק '+(i+1)+' מתוך '+u.sections.length+'</div><h2>'+escHTML(x[0])+'</h2><p class="concept-copy">'+escHTML(x[1])+'</p>'+visualCards(x[1])}));
+ (u.sections||[]).forEach((x,i)=>lessonSlides.push({title:x[0],kind:'concept',html:'<div class="concept-kicker">פרק '+(i+1)+' מתוך '+u.sections.length+'</div><h2>'+escHTML(x[0])+'</h2><p class="concept-copy">'+escHTML(x[1])+'</p>'}));
  (u.deepDive||[]).forEach((x,i)=>lessonSlides.push({title:x.title||('העמקה '+(i+1)),kind:'deep-dive',html:'<div class="concept-kicker">העמקה מקצועית · '+(i+1)+' מתוך '+u.deepDive.length+'</div><h2>'+escHTML(x.title||'העמקה')+'</h2><div class="deep-dive-card"><p>'+escHTML(x.body||'')+'</p>'+(x.application?'<div class="deep-dive-application"><b>יישום למאמן</b><p>'+escHTML(x.application)+'</p></div>':'')+'</div>'}));
  lessonSlides.push({title:'יישום באימון',kind:'coach',html:'<div class="concept-kicker">מתיאוריה לפרקטיקה</div><h2>מה המאמן עושה עם הידע הזה?</h2><div class="coach-card">'+escHTML(u.coach||'')+'</div>'});
  if(u.misconceptions?.length)lessonSlides.push({title:'טעויות נפוצות',kind:'errors',html:'<div class="concept-kicker">דיוק מקצועי</div><h2>מה לא נכון לחשוב?</h2><div class="misconception-list">'+u.misconceptions.map((x,i)=>'<div class="misconception"><span>'+(i+1)+'</span><p>'+escHTML(x)+'</p></div>').join('')+'</div>'});
