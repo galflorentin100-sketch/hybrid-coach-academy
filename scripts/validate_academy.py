@@ -162,6 +162,10 @@ if "scrubControl.disabled=!rigReady" not in html:
     errors.append("Movement scrubber must be disabled when the 3D rig is unavailable")
 if "focused anatomy lab redesign" not in html or "Product-wide visual system" not in html:
     errors.append("The academy-wide visual refresh is missing")
+if "const advancedTable=renderRows(rows.slice(7,14)" not in html or "class=\"biomech-deep\"" not in html:
+    errors.append("Advanced biomechanics must be progressively disclosed instead of cluttering every movement view")
+if 'data-table-reveal aria-expanded="false"><span hidden>' not in html:
+    errors.append("Movement analysis should support active recall with answers hidden by default")
 if "if(status)status.textContent=rigMessage;  if(status)status.textContent=rigMessage;" in html:
     errors.append("Duplicate anatomy status assignment remains")
 if "state.lastPage=lessonSlideIndex" not in html or "Number(state.lastPage)" not in html:
