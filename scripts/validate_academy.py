@@ -144,6 +144,7 @@ else:
     except Exception as exc:
         errors.append(f"Invalid anatomy catalogue: {exc}")
 
+profile_count = 0
 profile_start = html.find("const anatomyProfiles=[")
 profile_end = html.find("function renderAnatomyProfile", profile_start)
 if profile_start < 0 or profile_end < 0:
@@ -151,8 +152,9 @@ if profile_start < 0 or profile_end < 0:
 else:
     region = html[profile_start:profile_end]
     names = re.findall(r"""(?:\"name\"|name)\s*:\s*[\"']([^\"']+)[\"']""", region)
-    if len(set(names)) < 67:
-        errors.append(f"Expected at least 67 unique anatomy profiles, found {len(set(names))}")
+    profile_count = len(set(names))
+    if profile_count < 67:
+        errors.append(f"Expected at least 67 unique anatomy profiles, found {profile_count}")
     if "seenProfileNames" not in region:
         errors.append("Anatomy profile registry must deduplicate repeated names")
 if "function buildAnatomyQuestions()" not in html or ".concat(buildAnatomyQuestions())" not in html:
@@ -278,4 +280,4 @@ if errors:
     for error in errors:
         print(" - " + error)
     sys.exit(1)
-print(f"ACADEMY VALIDATION PASSED — {len(course_files)} courses, {unit_count} units, {question_count} authored questions, {len(names) if 'names' in locals() else 0} anatomy profiles, {checked} inline scripts.")
+print(f"ACADEMY VALIDATION PASSED — {len(course_files)} courses, {unit_count} units, {question_count} authored questions, {profile_count} anatomy profiles, {checked} inline scripts.")
