@@ -78,6 +78,20 @@
           "body": "בסיס אירובי נבנה מחשיפות חוזרות שמפתחות יכולת חמצונית, נפח פלזמה, נימים, מיטוכונדריות ויעילות תנועה. רוב העבודה הבסיסית מתבצעת בעצימות שניתן להתמיד בה בלי הצטברות עייפות גבוהה, אך ההגדרה המדויקת תלויה במתאמן ובמטרה. הגדלת נפח צריכה להיות הדרגתית, עם שבועות התאוששות לפי הצורך. בסיס אירובי אינו רק ריצה איטית; הוא גם היכולת להתאושש מאימונים קשים ולשאת עומס לאורך זמן.",
           "application": "התחל מנפח שהמתאמן מסוגל לשאת בעקביות. הגדל משך או תדירות לפני הוספת עוד אימוני איכות."
         }
+      ],
+      "references": [
+        {
+          "title": "Exercise Physiology: Nutrition, Energy, and Human Performance, 9th ed. — McArdle, Katch & Katch (2023)",
+          "url": "https://shop.lww.com/Exercise-Physiology/p/9781975217297",
+          "kind": "ספר לימוד",
+          "note": "פיזיולוגיית סבולת, צריכת חמצן, מטבוליזם והסתגלות לאימון."
+        },
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "הערכה, בדיקות מאמץ, מרשם פעילות וניטור."
+        }
       ]
     },
     {
@@ -156,6 +170,20 @@
           "title": "אזורי עצימות הם מודל עבודה",
           "body": "אזורי אימון מחלקים רצף פיזיולוגי לקטגוריות נוחות לתכנון. דופק מושפע מחום, עייפות, התייבשות, שינה ותרופות; קצב מושפע משיפוע ורוח; RPE מושפע גם ממצב נפשי. לכן אזור שנקבע לפי בדיקה אחת אינו אמת מוחלטת. שילוב דופק, קצב/הספק ותחושת מאמץ נותן תמונה טובה יותר, במיוחד כאשר אחד המדדים אינו אמין באותו יום.",
           "application": "קבע אזורים לפי פרוטוקול ידוע, תעד את שיטת הקביעה ובדוק מחדש כאשר הכושר או תנאי האימון משתנים."
+        }
+      ],
+      "references": [
+        {
+          "title": "Exercise Physiology: Nutrition, Energy, and Human Performance, 9th ed. — McArdle, Katch & Katch (2023)",
+          "url": "https://shop.lww.com/Exercise-Physiology/p/9781975217297",
+          "kind": "ספר לימוד",
+          "note": "פיזיולוגיית סבולת, צריכת חמצן, מטבוליזם והסתגלות לאימון."
+        },
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "הערכה, בדיקות מאמץ, מרשם פעילות וניטור."
         }
       ]
     },
@@ -236,6 +264,20 @@
           "body": "כלכלת ריצה מתארת את צריכת החמצן או האנרגיה בקצב נתון. היא מושפעת ממבנה גוף, טכניקה, קשיחות שריר-גיד, כוח, ניסיון, נעליים ומשטח. אין סגנון ריצה יחיד שמתאים לכולם; שינוי טכניקה צריך להיעשות לפי צורך, ולא לפי אידיאל אסתטי. אימוני כוח, חשיפה הדרגתית לקצב, וחזרות טכניות עשויים לשפר יעילות אצל חלק מהמתאמנים.",
           "application": "אם אתה משנה טכניקת ריצה, שנה רכיב אחד ובדוק נוחות, קצב, תחושת מאמץ וכאב לאורך זמן."
         }
+      ],
+      "references": [
+        {
+          "title": "Exercise Physiology: Nutrition, Energy, and Human Performance, 9th ed. — McArdle, Katch & Katch (2023)",
+          "url": "https://shop.lww.com/Exercise-Physiology/p/9781975217297",
+          "kind": "ספר לימוד",
+          "note": "פיזיולוגיית סבולת, צריכת חמצן, מטבוליזם והסתגלות לאימון."
+        },
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "הערכה, בדיקות מאמץ, מרשם פעילות וניטור."
+        }
       ]
     },
     {
@@ -314,6 +356,20 @@
           "title": "בחירת סוג האינטרוול לפי המטרה",
           "body": "אינטרוולים יכולים לכוון לשיפור VO₂max, סף, מהירות, כלכלת תנועה או יכולת לחזור על מאמצים. אורך המקטע, עצימות, מנוחה, מספר חזרות והנפח הכולל קובעים את הגירוי. אימון סף אינו זהה לאינטרוול קצר ומהיר; גם מנוחה אקטיבית לעומת פסיבית משנה את התגובה. יותר עצימות אינה בהכרח יותר תועלת אם היא פוגעת בהתאוששות ובאיכות השבוע.",
           "application": "הגדר מטרה אחת לאימון איכות, תכנן את המנוחה בהתאם, ואל תערבב כמה מטרות קשות באותו אימון ללא סיבה."
+        }
+      ],
+      "references": [
+        {
+          "title": "Exercise Physiology: Nutrition, Energy, and Human Performance, 9th ed. — McArdle, Katch & Katch (2023)",
+          "url": "https://shop.lww.com/Exercise-Physiology/p/9781975217297",
+          "kind": "ספר לימוד",
+          "note": "פיזיולוגיית סבולת, צריכת חמצן, מטבוליזם והסתגלות לאימון."
+        },
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "הערכה, בדיקות מאמץ, מרשם פעילות וניטור."
         }
       ]
     },
@@ -404,6 +460,20 @@
           "title": "ריצה ארוכה: לא רק מרחק",
           "body": "הריצה הארוכה מפתחת סבולת מקומית, יכולת חמצונית, סבילות לעומס מכני ותרגול תדלוק. אורכה צריך להתאים לניסיון, לנפח השבועי ולמרחק המטרה. עלייה חדה בזמן על הרגליים מגדילה עומס על גידים, עצמות ושרירים. באימונים ארוכים יש לתרגל שתייה ופחמימות לפי סבילות, תנאי מזג אוויר וקצב.",
           "application": "העלה משך בהדרגה וודא שהריצה הארוכה אינה פוגעת באימוני המפתח או בהתאוששות השבועית."
+        }
+      ],
+      "references": [
+        {
+          "title": "Exercise Physiology: Nutrition, Energy, and Human Performance, 9th ed. — McArdle, Katch & Katch (2023)",
+          "url": "https://shop.lww.com/Exercise-Physiology/p/9781975217297",
+          "kind": "ספר לימוד",
+          "note": "פיזיולוגיית סבולת, צריכת חמצן, מטבוליזם והסתגלות לאימון."
+        },
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "הערכה, בדיקות מאמץ, מרשם פעילות וניטור."
         }
       ]
     },
@@ -496,6 +566,20 @@
           "body": "תכנון תחרות כולל מטרה ריאלית, קצב פתיחה, ניהול מאמץ, מסלול, מזג אוויר, תדלוק, שתייה וחלוקת עומס. פתיחה מהירה מדי עלולה ליצור עייפות מוקדמת ולפגוע ביכולת לשמור על הקצב. טייפר מפחית נפח לקראת תחרות תוך שמירה מסוימת על עצימות ותדירות כדי לאפשר התאוששות בלי לאבד חדות. יש להתאים אותו להיסטוריית האימונים ולתגובה האישית.",
           "application": "תרגל אסטרטגיית קצב ותדלוק באימוני הכנה. ביום התחרות אל תנסה מוצר חדש או תוכנית שלא נוסתה."
         }
+      ],
+      "references": [
+        {
+          "title": "Exercise Physiology: Nutrition, Energy, and Human Performance, 9th ed. — McArdle, Katch & Katch (2023)",
+          "url": "https://shop.lww.com/Exercise-Physiology/p/9781975217297",
+          "kind": "ספר לימוד",
+          "note": "פיזיולוגיית סבולת, צריכת חמצן, מטבוליזם והסתגלות לאימון."
+        },
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "הערכה, בדיקות מאמץ, מרשם פעילות וניטור."
+        }
       ]
     },
     {
@@ -585,6 +669,20 @@
           "title": "בדיקה טובה מתחילה בשאלה",
           "body": "בדיקת סבולת צריכה להתאים למטרה, לרמת המתאמן ולמשאבים. בדיקה מעבדתית עשויה למדוד VO₂, ספים וחילוף גזים; בדיקות שדה יכולות להעריך קצב, מרחק או תגובה בפרוטוקול סטנדרטי. מהימנות מתארת עקביות, תוקף מתאר אם הבדיקה מודדת את מה שהתכוונו למדוד, ורגישות לשינוי קובעת אם ניתן לזהות התקדמות אמיתית.",
           "application": "לפני מבחן, קבע פרוטוקול, תנאי ביצוע, חימום, ציוד, הוראות וקריטריון הצלחה. חזור על אותם תנאים בבדיקה חוזרת."
+        }
+      ],
+      "references": [
+        {
+          "title": "Exercise Physiology: Nutrition, Energy, and Human Performance, 9th ed. — McArdle, Katch & Katch (2023)",
+          "url": "https://shop.lww.com/Exercise-Physiology/p/9781975217297",
+          "kind": "ספר לימוד",
+          "note": "פיזיולוגיית סבולת, צריכת חמצן, מטבוליזם והסתגלות לאימון."
+        },
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "הערכה, בדיקות מאמץ, מרשם פעילות וניטור."
         }
       ]
     },
@@ -676,6 +774,20 @@
           "title": "עומס פנימי וחיצוני בסבולת",
           "body": "עומס חיצוני כולל מרחק, זמן, קצב, הספק, עליות ומספר חזרות; עומס פנימי כולל דופק, RPE, תחושת עייפות ותגובה פיזיולוגית. אותו אימון חיצוני עשוי לייצר עומס פנימי שונה ביום אחר. ניטור שימושי כאשר הוא פשוט, עקבי ומוביל להחלטה; מדדים כמו HRV אינם תחליף לשיחה, ביצוע והקשר.",
           "application": "בחר 2–4 מדדים קבועים, עקוב אחר מגמה, והגדר מראש מה תעשה אם יש ירידה בביצוע או סימני עומס."
+        }
+      ],
+      "references": [
+        {
+          "title": "Exercise Physiology: Nutrition, Energy, and Human Performance, 9th ed. — McArdle, Katch & Katch (2023)",
+          "url": "https://shop.lww.com/Exercise-Physiology/p/9781975217297",
+          "kind": "ספר לימוד",
+          "note": "פיזיולוגיית סבולת, צריכת חמצן, מטבוליזם והסתגלות לאימון."
+        },
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "הערכה, בדיקות מאמץ, מרשם פעילות וניטור."
         }
       ]
     }
