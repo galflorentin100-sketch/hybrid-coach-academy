@@ -13,7 +13,7 @@ https://galflorentin100-sketch.github.io/hybrid-coach-academy/
 - 376 practice questions
 - Spaced-review scheduling and progress tracking
 - A 634-structure anatomical catalogue
-- 65 detailed anatomy profiles
+- 67 detailed anatomy profiles
 - 31 selectable movement-analysis scenarios with matching motion-demo mappings
 - Interactive exercise analysis for common strength and hybrid exercises
 
