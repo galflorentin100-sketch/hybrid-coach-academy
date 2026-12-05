@@ -90,6 +90,26 @@
           "body": "תשאול ראשוני כולל מטרות, ניסיון, מצב רפואי ידוע, תרופות, כאב, פציעות, פעילות קודמת ומגבלות. כלי סינון כמו PAR-Q+ מסייעים לזהות צורך בבירור נוסף אך אינם אבחנה רפואית. מאמן חייב לקבל הסכמה מדעת, לשמור פרטיות, לתעד מידע רלוונטי ולהכיר מתי להפנות לאיש מקצוע.",
           "application": "בנה תהליך קליטה אחיד: שאלון, שיחה, מטרות, בדיקת מוכנות ותיעוד. אל תתחיל אימון עצים כאשר קיימים סימני אזהרה לא פתורים."
         }
+      ],
+      "references": [
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "תשאול, הערכת מוכנות, בדיקות, מרשם פעילות והתאמות בטיחות."
+        },
+        {
+          "title": "WHO Guidelines on Physical Activity and Sedentary Behaviour (2020)",
+          "url": "https://www.who.int/publications/i/item/9789240015128",
+          "kind": "הנחיה בינלאומית",
+          "note": "המלצות אוכלוסייה והקשר לאימון ילדים, מבוגרים, הריון ומוגבלות."
+        },
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "יישום עקרונות אימון, הדרכה ותכנון תוכניות."
+        }
       ]
     },
     {
@@ -179,6 +199,26 @@
           "title": "מהימנות, תוקף ושגיאת מדידה",
           "body": "בדיקה שימושית צריכה להיות מהימנה, תקפה, ישימה ובטוחה. יש להבחין בין שינוי אמיתי לבין שגיאת מדידה או תנודות יומיות. פרוטוקול קבוע, הוראות ברורות, חימום, ציוד ותנאי סביבה משפרים השוואתיות. נורמות אוכלוסייה מספקות הקשר אך אינן מחליפות השוואה של המתאמן לעצמו ולמטרותיו.",
           "application": "בחר בדיקה שמובילה להחלטת אימון, תעד תנאים, וחזור עליה באותו פרוטוקול."
+        }
+      ],
+      "references": [
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "תשאול, הערכת מוכנות, בדיקות, מרשם פעילות והתאמות בטיחות."
+        },
+        {
+          "title": "WHO Guidelines on Physical Activity and Sedentary Behaviour (2020)",
+          "url": "https://www.who.int/publications/i/item/9789240015128",
+          "kind": "הנחיה בינלאומית",
+          "note": "המלצות אוכלוסייה והקשר לאימון ילדים, מבוגרים, הריון ומוגבלות."
+        },
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "יישום עקרונות אימון, הדרכה ותכנון תוכניות."
         }
       ]
     },
@@ -270,6 +310,26 @@
           "body": "תכנון מתחיל בניתוח צרכים: מה דורש היעד, מהי נקודת הפתיחה ומהם אילוצי הזמן והציוד. לאחר מכן מגדירים מטרות מדידות, בוחרים יכולות עיקריות, מחלקים עומס לאורך השבוע ומייצרים קריטריוני התקדמות. תוכנית טובה כוללת גם חלופות לימים עמוסים, כאב או ציוד חסר, ולא רק את התרחיש האידיאלי.",
           "application": "כתוב מהו האימון החשוב ביותר בשבוע, מה עלול להפריע לו, ואיך תתאים את השבוע אם ההתאוששות לקויה."
         }
+      ],
+      "references": [
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "תשאול, הערכת מוכנות, בדיקות, מרשם פעילות והתאמות בטיחות."
+        },
+        {
+          "title": "WHO Guidelines on Physical Activity and Sedentary Behaviour (2020)",
+          "url": "https://www.who.int/publications/i/item/9789240015128",
+          "kind": "הנחיה בינלאומית",
+          "note": "המלצות אוכלוסייה והקשר לאימון ילדים, מבוגרים, הריון ומוגבלות."
+        },
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "יישום עקרונות אימון, הדרכה ותכנון תוכניות."
+        }
       ]
     },
     {
@@ -360,6 +420,26 @@
           "body": "משוב פנימי מכוון לתחושת הגוף או לחלקי התנועה; משוב חיצוני מתמקד בתוצאה או בהשפעה על הסביבה. לעיתים רמז חיצוני כמו 'דחוף את הרצפה' יעיל יותר מהוראה אנטומית ארוכה. תדירות משוב גבוהה מדי עלולה ליצור תלות; כדאי להפחיתו בהדרגה ולאפשר למתאמן לזהות ולתקן בעצמו.",
           "application": "בחר רמז קצר אחד, בדוק אם הביצוע השתפר, ואז אפשר כמה חזרות ללא משוב כדי לבדוק למידה."
         }
+      ],
+      "references": [
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "תשאול, הערכת מוכנות, בדיקות, מרשם פעילות והתאמות בטיחות."
+        },
+        {
+          "title": "WHO Guidelines on Physical Activity and Sedentary Behaviour (2020)",
+          "url": "https://www.who.int/publications/i/item/9789240015128",
+          "kind": "הנחיה בינלאומית",
+          "note": "המלצות אוכלוסייה והקשר לאימון ילדים, מבוגרים, הריון ומוגבלות."
+        },
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "יישום עקרונות אימון, הדרכה ותכנון תוכניות."
+        }
       ]
     },
     {
@@ -448,6 +528,26 @@
           "title": "מוטיבציה והתמדה לאורך זמן",
           "body": "התמדה מושפעת מתחושת מסוגלות, אוטונומיה, קשר חברתי, הנאה, זהות, הרגלים וחסמים סביבתיים. מטרות גדולות חשובות, אך התנהגות יומית קטנה ועקבית בונה רצף. מעקב צריך לעזור למתאמן ללמוד ולא להעניש אותו. כישלון בשבוע אחד הוא מידע על התוכנית וההקשר, לא הוכחה לחוסר אופי.",
           "application": "שאל מהו הצעד הקטן ביותר שאפשר לבצע גם בשבוע עמוס, ובנה הצלחה מוקדמת שמחזקת מסוגלות."
+        }
+      ],
+      "references": [
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "תשאול, הערכת מוכנות, בדיקות, מרשם פעילות והתאמות בטיחות."
+        },
+        {
+          "title": "WHO Guidelines on Physical Activity and Sedentary Behaviour (2020)",
+          "url": "https://www.who.int/publications/i/item/9789240015128",
+          "kind": "הנחיה בינלאומית",
+          "note": "המלצות אוכלוסייה והקשר לאימון ילדים, מבוגרים, הריון ומוגבלות."
+        },
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "יישום עקרונות אימון, הדרכה ותכנון תוכניות."
         }
       ]
     },
@@ -539,6 +639,26 @@
           "body": "אוכלוסיות שונות נבדלות בגיל, ניסיון, מצב בריאותי, יכולת, תרבות, ציוד ומטרות. התאמה אינה בהכרח אימון קל יותר; היא בחירה נכונה של מינון, תרגיל, קצב למידה, תקשורת וסביבה. יש להבחין בין שינוי תרגיל לצורך נגישות לבין הפחתת אתגר שאינה נדרשת.",
           "application": "שאל את המתאמן מה חשוב לו ומה מגביל אותו. התאם את המשימה בלי להניח יכולת או מגבלה על סמך תווית."
         }
+      ],
+      "references": [
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "תשאול, הערכת מוכנות, בדיקות, מרשם פעילות והתאמות בטיחות."
+        },
+        {
+          "title": "WHO Guidelines on Physical Activity and Sedentary Behaviour (2020)",
+          "url": "https://www.who.int/publications/i/item/9789240015128",
+          "kind": "הנחיה בינלאומית",
+          "note": "המלצות אוכלוסייה והקשר לאימון ילדים, מבוגרים, הריון ומוגבלות."
+        },
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "יישום עקרונות אימון, הדרכה ותכנון תוכניות."
+        }
       ]
     },
     {
@@ -628,6 +748,26 @@
           "title": "גדילה, הבשלה ואימון נוער",
           "body": "ילדים ובני נוער שונים זה מזה בקצב גדילה והבשלה, גם באותו גיל כרונולוגי. אימון כוח מותאם ומפוקח יכול להיות חלק מתוכנית בריאה, אך הדגש צריך להיות על מיומנות, הנאה, הדרגתיות וטכניקה. בתקופות גדילה מהירה עשויים להופיע שינויים זמניים בקואורדינציה ובסבילות לעומס. יש להימנע מלחץ משקל ודימוי גוף.",
           "application": "תכנן לפי בשלות, ניסיון ותגובה אישית; שתף הורים ואנשי מקצוע לפי הצורך ושמור על סביבה בטוחה ומכבדת."
+        }
+      ],
+      "references": [
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "תשאול, הערכת מוכנות, בדיקות, מרשם פעילות והתאמות בטיחות."
+        },
+        {
+          "title": "WHO Guidelines on Physical Activity and Sedentary Behaviour (2020)",
+          "url": "https://www.who.int/publications/i/item/9789240015128",
+          "kind": "הנחיה בינלאומית",
+          "note": "המלצות אוכלוסייה והקשר לאימון ילדים, מבוגרים, הריון ומוגבלות."
+        },
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "יישום עקרונות אימון, הדרכה ותכנון תוכניות."
         }
       ]
     },
@@ -720,6 +860,26 @@
           "body": "עם הגיל עלולים להופיע ירידה במסת שריר, כוח, מהירות תגובה, צפיפות עצם ושיווי משקל, אך השונות בין אנשים גדולה. אימון התנגדות, שיווי משקל, הליכה וכוח מתפרץ מותאם יכולים לתמוך בעצמאות ובתפקוד. יש להתחשב במחלות, תרופות, כאב, ראייה, שמיעה וניסיון, אך לא להניח שכל אדם מבוגר שברירי.",
           "application": "מדוד תפקוד רלוונטי כמו קימה מכיסא, הליכה ושיווי משקל, והתאם את רמת התמיכה והאתגר."
         }
+      ],
+      "references": [
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "תשאול, הערכת מוכנות, בדיקות, מרשם פעילות והתאמות בטיחות."
+        },
+        {
+          "title": "WHO Guidelines on Physical Activity and Sedentary Behaviour (2020)",
+          "url": "https://www.who.int/publications/i/item/9789240015128",
+          "kind": "הנחיה בינלאומית",
+          "note": "המלצות אוכלוסייה והקשר לאימון ילדים, מבוגרים, הריון ומוגבלות."
+        },
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "יישום עקרונות אימון, הדרכה ותכנון תוכניות."
+        }
       ]
     },
     {
@@ -811,6 +971,26 @@
           "body": "המלצות פעילות בהריון ולאחר לידה תלויות במצב רפואי, היסטוריה, תסמינים והנחיות צוות רפואי. יש להתאים עומס, חום, נוזלים, שיווי משקל, רצפת אגן וסוג הפעילות. סימני אזהרה כגון דימום, כאב חריג, סחרחורת או קוצר נשימה לא פרופורציונלי מחייבים הפסקה והערכה. מאמן אינו נותן אישור רפואי או טיפול ברצפת האגן.",
           "application": "בקש אישור או הנחיות רפואיות כשנדרש, הפנה לפיזיותרפיסטית רצפת אגן במקרה הצורך, ושמור על תקשורת לא שיפוטית."
         }
+      ],
+      "references": [
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "תשאול, הערכת מוכנות, בדיקות, מרשם פעילות והתאמות בטיחות."
+        },
+        {
+          "title": "WHO Guidelines on Physical Activity and Sedentary Behaviour (2020)",
+          "url": "https://www.who.int/publications/i/item/9789240015128",
+          "kind": "הנחיה בינלאומית",
+          "note": "המלצות אוכלוסייה והקשר לאימון ילדים, מבוגרים, הריון ומוגבלות."
+        },
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "יישום עקרונות אימון, הדרכה ותכנון תוכניות."
+        }
       ]
     },
     {
@@ -900,6 +1080,26 @@
           "title": "התאמות ונגישות באימון",
           "body": "אימון מכליל מתחיל בזיהוי מטרות האדם, יכולותיו, העדפותיו והסביבה. ניתן להתאים אחיזה, טווח, תמיכה, ציוד, תקשורת, זמן מנוחה או דרך מדידת הצלחה. מוגבלות אינה אחידה, ואנשים עם אותה אבחנה עשויים להזדקק להתאמות שונות. יש להיוועץ במתאמן ובצוות המטפל כאשר נדרש.",
           "application": "שאל לפני שאתה עוזר, הצע אפשרויות, שמור על פרטיות והימנע מהנחות לגבי מה האדם מסוגל או רוצה לעשות."
+        }
+      ],
+      "references": [
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "תשאול, הערכת מוכנות, בדיקות, מרשם פעילות והתאמות בטיחות."
+        },
+        {
+          "title": "WHO Guidelines on Physical Activity and Sedentary Behaviour (2020)",
+          "url": "https://www.who.int/publications/i/item/9789240015128",
+          "kind": "הנחיה בינלאומית",
+          "note": "המלצות אוכלוסייה והקשר לאימון ילדים, מבוגרים, הריון ומוגבלות."
+        },
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "יישום עקרונות אימון, הדרכה ותכנון תוכניות."
         }
       ]
     },
@@ -1001,6 +1201,26 @@
           "body": "למידה יעילה דורשת איזון בין הדרכה לבין פתרון בעיות עצמאי. בתחילת הדרך יש ערך להדגמה ולרמזים פשוטים, אך בהמשך כדאי להפחית את המשוב, לשאול שאלות ולשנות מעט את התנאים. מבחן שימור לאחר הפסקה ומבחן העברה למשימה דומה אך לא זהה מסייעים להבין אם נבנתה יכולת יציבה.",
           "application": "בחר מיומנות, הגדר מדד ביצוע, תרגל עם משוב מדורג, ואז בדוק ביצוע ללא רמזים ובתנאי משתנה."
         }
+      ],
+      "references": [
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "תשאול, הערכת מוכנות, בדיקות, מרשם פעילות והתאמות בטיחות."
+        },
+        {
+          "title": "WHO Guidelines on Physical Activity and Sedentary Behaviour (2020)",
+          "url": "https://www.who.int/publications/i/item/9789240015128",
+          "kind": "הנחיה בינלאומית",
+          "note": "המלצות אוכלוסייה והקשר לאימון ילדים, מבוגרים, הריון ומוגבלות."
+        },
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "יישום עקרונות אימון, הדרכה ותכנון תוכניות."
+        }
       ]
     },
     {
@@ -1100,6 +1320,26 @@
           "title": "התמדה מתוכננת, לא נבחנת בכוח רצון",
           "body": "בנה עם המתאמן תוכנית בסיס ותוכנית מינימום. למשל, בשבוע רגיל שלושה אימונים מלאים; בשבוע עמוס שני אימונים קצרים או הליכה מתוכננת. המטרה אינה להוריד סטנדרטים ללא גבול, אלא למנוע חשיבה של הכול או כלום ולשמר רצף התנהגותי. עקוב אחרי חסמים, לא רק אחרי ציות לתוכנית.",
           "application": "בסוף כל שבוע בדוק מה עבד, מה הפריע, ומהו שינוי סביבתי אחד שיקל על ביצוע בשבוע הבא."
+        }
+      ],
+      "references": [
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "תשאול, הערכת מוכנות, בדיקות, מרשם פעילות והתאמות בטיחות."
+        },
+        {
+          "title": "WHO Guidelines on Physical Activity and Sedentary Behaviour (2020)",
+          "url": "https://www.who.int/publications/i/item/9789240015128",
+          "kind": "הנחיה בינלאומית",
+          "note": "המלצות אוכלוסייה והקשר לאימון ילדים, מבוגרים, הריון ומוגבלות."
+        },
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "יישום עקרונות אימון, הדרכה ותכנון תוכניות."
         }
       ]
     },
@@ -1202,6 +1442,26 @@
           "title": "לוח ניטור פשוט שמוביל להחלטה",
           "body": "לוח יעיל יכול לכלול: משך אימון, session RPE, ביצוע מרכזי אחד, שעות/איכות שינה ותחושת מוכנות. איסוף עקבי חשוב יותר ממספר גדול של מדדים. הגדירו מראש מה ייחשב שינוי שמצדיק שיחה, בדיקה חוזרת או התאמת עומס. שמרו את הנתונים בפרטיות והימנעו מהסקת מסקנות רפואיות.",
           "application": "התחל בשבועיים של קו בסיס, בדוק מגמות שבועיות, ותעד החלטה אחת ואת תגובת המתאמן אליה."
+        }
+      ],
+      "references": [
+        {
+          "title": "ACSM's Guidelines for Exercise Testing and Prescription, 11th ed. (2021)",
+          "url": "https://www.wolterskluwer.com/en/know/acsm/guidelines-for-exercise-testing-and-prescription",
+          "kind": "הנחיה מקצועית",
+          "note": "תשאול, הערכת מוכנות, בדיקות, מרשם פעילות והתאמות בטיחות."
+        },
+        {
+          "title": "WHO Guidelines on Physical Activity and Sedentary Behaviour (2020)",
+          "url": "https://www.who.int/publications/i/item/9789240015128",
+          "kind": "הנחיה בינלאומית",
+          "note": "המלצות אוכלוסייה והקשר לאימון ילדים, מבוגרים, הריון ומוגבלות."
+        },
+        {
+          "title": "Essentials of Strength Training and Conditioning, 5th ed. — NSCA (2026)",
+          "url": "https://www.human-kinetics.co.uk/9781718216273/essentials-of-strength-training-and-conditioning/",
+          "kind": "ספר לימוד מקצועי",
+          "note": "יישום עקרונות אימון, הדרכה ותכנון תוכניות."
         }
       ]
     }
