@@ -1,7 +1,7 @@
 # Hybrid Coach Academy — Product Blueprint
 
 ## Product promise
-A rigorous, Hebrew-first professional learning system for developing a high-level hybrid coach. The learner should never feel lost: the academy exposes only two top-level modes, **Study** and **Exam**. Navigation inside either mode is linear and contextual. Do not add dashboards full of shortcuts, tool grids, or a separate button for every feature.
+A rigorous, Hebrew-first professional learning system for developing a high-level hybrid coach. The learner should never feel lost: the academy exposes exactly three top-level modes: **Study**, **Exam**, and **Anatomy Lab**. Navigation inside either mode is linear and contextual. Do not add dashboards full of shortcuts, tool grids, or a separate button for every feature.
 
 ## Product boundaries
 - Product 1: Hybrid Coach Academy (first build).

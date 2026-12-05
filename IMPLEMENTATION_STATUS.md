@@ -1,4 +1,4 @@
-# Implementation status — 3 December 2026
+# Implementation status — 5 December 2026
 
 ## Implemented on this branch
 - Exactly three primary user modes: Study, Exam, and Anatomy Lab; the Study course list no longer repeats the anatomy-lab shortcut.
@@ -8,11 +8,11 @@
 - Ten authored strength-science units covering neuromuscular adaptation, hypertrophy, programming variables, power/plyometrics, exercise selection, maximal/relative strength, rep ranges/RIR, strength program design, load/recovery and hybrid application.
 - Eight authored endurance/running units covering aerobic base, intensity zones, running economy, intervals/tempo, long runs, 5K-to-marathon planning, field/lab testing and load monitoring.
 - Dynamic lesson and exam loading for eleven authored courses: physiology, training science, biomechanics, strength, endurance, hybrid sport, coaching, sports nutrition, research literacy and functional/field/combat conditioning.
-- Current authored content inventory after the 4 December 2026 metabolism addition: 98 learning units, 341 retrieval questions and 601+ explanatory sections across eleven courses. The internal body-systems course adds seven units and 61 questions; six units map to the uploaded Campus Shiyalim internal-systems slides and one renal/fluid-balance unit is labeled as a professional extension. The training-science course now includes four applied units on sprint speed, reactive agility/change of direction, mobility and plyometrics. Sports nutrition adds micronutrients, supplements and REDs.
+- Current authored content inventory: 110 learning units, 376 retrieval questions, 679 explanatory sections and 116 deep-dive teaching slides across eleven course areas. All 110 units include reference anchors. The internal body-systems course contains seven units and 61 questions; six units map to the uploaded Campus Shiyalim internal-systems slides and one renal/fluid-balance unit is labeled as a professional extension. The training-science course includes applied units on sprint speed, reactive agility/change of direction, mobility and plyometrics. Sports nutrition covers micronutrients, supplements and REDs.
 - Dynamic lesson renderer for authored units; remaining curriculum entries are explicitly shown as outlines rather than falsely presented as complete lessons.
 - Subject-specific exams draw from authored course question banks; the mixed exam combines all authored banks. Unit practice is optional from the lesson flow; completing a lesson does not force a quiz. Unit mastery can still be assessed through the optional retrieval quiz.
 - Local browser progress and an active spaced-retrieval review notebook: answered questions are stored with their prompt/options/answer/explanation, scheduled at 1/3/7/14/30-day intervals after successful recall, and wrong answers return the next day. Due questions can be launched as a dedicated review session.
-- Interactive 3D anatomy and kinematics use the same single Écorché GLB model and shared Three.js scene; heuristic pivots articulate the selected mesh for schematic movement teaching.
+- Interactive 3D anatomy and kinematics use the same single Écorché GLB model and shared Three.js scene. Major limb pivot centers are estimated from named bone endpoints when available, with geometric fallbacks; muscle grouping and the overall articulation remain schematic.
 - Simplified the anatomy lab controls: camera view and visible anatomical layers are selected from two dropdowns; movement preset is one dropdown with one playback toggle.
 - Expanded the anatomy profile catalog with the four rotator cuff muscles, Teres major, Pectoralis minor, Vastus medialis/intermedius, Adductor magnus, Tibialis posterior, Fibularis brevis and Popliteus. Linked rotator-cuff profiles to overhead-press analysis.
 - Interactive 3D anatomy viewer integration using the Écorché GLB model:
@@ -110,3 +110,11 @@
 
 - Added a pinned, attributed 634-entry Écorché structure catalog (names, layers, sides and FMA IDs where supplied) with Hebrew/English search suggestions. The curated anatomical database now contains 67 profiles with origin, insertion, innervation, action and coaching notes; the remaining catalog structures show metadata only rather than guessed anatomy.
 - The same GLB is used for anatomy selection and kinematic controls. Articulation still uses heuristic pivot placement, not a validated skeletal rig or muscle deformation simulation; the UI now states this limitation explicitly.
+
+
+## 5 December 2026 — learning and rig refinement
+- The reader remembers the last page within a unit and resumes there; changing course or unit resets the page bookmark appropriately.
+- Mixed-exam spaced-review keys include the course ID fallback, preventing question records from different courses from colliding.
+- Quiz answers lock after selection and visually reveal the correct choice after an incorrect response.
+- Major limb pivot centers are now anchored to named skeleton mesh endpoints when available; lookup excludes muscle meshes and uses source left/right metadata.
+- Release validation checks the authored content, all 31 movement profiles and demo mappings, anatomy catalog, model attribution, and inline JavaScript syntax before deployment.
