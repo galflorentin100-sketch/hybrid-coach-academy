@@ -2257,6 +2257,15 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
  .anatomy-stage-dock{position:sticky!important;top:14px!important;height:calc(100vh - 28px)!important;min-height:550px!important}
 }
 
+
+/* Keep static anatomy intact when the source asset has no skinning rig */
+.anatomy-static-model #movement-demo-play,
+.anatomy-static-model #movement-demo-scrub,
+.anatomy-static-model .movement-scrub-label,
+.anatomy-static-model #anatomy-motion-panel .lab-advanced{display:none!important}
+.anatomy-static-model #motion-demo-status{padding:10px 12px;border-radius:12px;background:#f5f2f8;color:#62576f!important;font-size:12px!important}
+.anatomy-static-model #anatomy-stage canvas{touch-action:pan-y}
+
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand"><div class="mark">H</div><div>HYBRID COACH <span style="color:var(--cyan)">ACADEMY</span></div></div><nav class="quick-nav" aria-label="ניווט ראשי"><button type="button" onclick="show('study')">לימוד</button><button type="button" onclick="show('exam')">מבחן</button><button type="button" class="lab-link" onclick="show('anatomy')">מעבדה אנטומית</button></nav></header>
@@ -2579,7 +2588,7 @@ if(host){
  const status=document.getElementById('anatomy-load'), label=document.getElementById('anatomy-name'), meta=document.getElementById('anatomy-meta');
  const scene=new THREE.Scene(); scene.background=new THREE.Color(host.closest('#home-holo-slot')?0x0b1426:0xf7f6fa);let sceneActive=!!host.closest('.view.active');
  window.anatomySetSceneMode=mode=>{sceneActive=mode!=='hidden';if(mode!=='hidden')scene.background=new THREE.Color(mode==='home'?0x0b1426:0xf7f6fa);if(sceneActive){resize();controls.update();renderer.render(scene,camera)}};
- const camera=new THREE.PerspectiveCamera(32,1,.05,40); camera.position.set(1.35,1.2,4.2);
+ const camera=new THREE.PerspectiveCamera(32,1,.05,40); camera.position.set(.18,1.12,3.25);
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false}); renderer.setPixelRatio(Math.min(devicePixelRatio,1.7)); renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.08; renderer.setSize(host.clientWidth,host.clientHeight); host.replaceChildren(renderer.domElement);
  scene.add(new THREE.HemisphereLight(0xdceeff,0x263244,2.0));
  const key=new THREE.DirectionalLight(0xffffff,2.3); key.position.set(3,4,3); scene.add(key);
@@ -3063,6 +3072,20 @@ function showPick(m){
  const deg=x=>x*Math.PI/180,arms=[],legs=[];let trunkPivot=null;
  function buildKinematicGroups(){
   if(!allModel||!meshes.length||arms.length||legs.length)return;
+  // The Écorché source is a collection of separate static meshes, not a skinned rig.
+  // Do not parent its anatomical parts to guessed pivots: that visibly tears the body apart.
+  const asset=window.anatomyAssetReport||{};
+  if(!(asset.skinnedMeshCount>0&&asset.skeletonCount>0)){
+   window.anatomyRigStatus={ready:false,attachedMeshes:0,skeletonMeshes:0,muscleMeshes:0,leftMeshes:0,rightMeshes:0,armPivots:0,legPivots:0};
+   host.classList.add('anatomy-static-model');
+   const message='המודל האנטומי מוכן לבחירה ולניתוח. הנפשת מפרקים אינה זמינה במודל המקור.';
+   const notice=document.getElementById('motion-demo-status');if(notice)notice.textContent=message;
+   const play=document.getElementById('movement-demo-play');if(play)play.hidden=true;
+   const scrub=document.getElementById('movement-demo-scrub');if(scrub)scrub.hidden=true;
+   const scrubLabel=document.querySelector('.movement-scrub-label');if(scrubLabel)scrubLabel.hidden=true;
+   document.querySelectorAll('#anatomy-motion-panel .joint-control input').forEach(control=>control.disabled=true);
+   return;
+  }
   allModel.updateMatrixWorld(true);
   const box=new THREE.Box3().setFromObject(allModel),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
   const pivot=(point)=>{const p=new THREE.Group();p.position.copy(allModel.worldToLocal(point.clone()));allModel.add(p);return p};
