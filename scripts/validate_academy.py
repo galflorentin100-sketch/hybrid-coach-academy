@@ -193,6 +193,8 @@ else:
         errors.append("Movement demonstrations missing: " + ", ".join(missing_demos))
 if "visualCards(x[1])" in html:
     errors.append("Learning reader still injects generated blue visual cards")
+if "lessonLoadToken" not in html or "requestToken!==lessonLoadToken" not in html:
+    errors.append("Lesson navigation must ignore stale asynchronous content loads")
 if "reader-print-document" not in html or "reader-print-page" not in html:
     errors.append("Complete chapter print/PDF view is missing")
 if ".anatomy-console{height:auto!important" not in html or "overflow:visible!important" not in html:
