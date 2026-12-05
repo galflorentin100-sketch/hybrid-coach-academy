@@ -49,6 +49,24 @@
 .layer-switch{display:flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:10px;background:#0b1824}
 .layer-switch button{border:0;background:transparent;color:var(--muted);padding:5px 10px;border-radius:7px;font-size:12px}
 .layer-switch button.selected{background:#173b4a;color:var(--aqua)}
+
+.reader{max-width:940px;margin:20px auto}
+.reader-top{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:12px}
+.reader-top h1{font-size:clamp(26px,4vw,38px);margin:6px 0 0}
+.reader-count{white-space:nowrap;color:var(--muted);font-size:12px}
+.reader-progress{height:5px;background:#1b3040;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.reader-progress span{display:block;height:100%;background:var(--aqua);transition:width .2s}
+.reader-sheet{min-height:430px;padding:clamp(20px,4vw,42px);border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#102131,#0b1824);box-shadow:0 18px 45px #0003}
+.reader-page-kicker{color:var(--aqua);font-size:10px;letter-spacing:.16em;margin-bottom:18px}
+.reader-sheet h2{font-size:clamp(23px,3.4vw,32px);line-height:1.3;margin:0 0 20px}
+.reader-page-content{font-size:16px;line-height:1.95;color:#d6e1e8}
+.reader-page-content h3{color:var(--aqua);font-size:17px}
+.reader-page-content p{margin:0 0 16px}
+.reader-page-content li{margin:8px 0}
+.reader-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 28px}
+.reader-nav span{font-size:12px;color:var(--muted)}
+.reader-nav button:disabled{opacity:.35;cursor:not-allowed}
+@media(max-width:600px){.reader-top{align-items:start;flex-direction:column;gap:4px}.reader-sheet{min-height:380px;padding:20px}.reader-nav .btn{padding:9px 11px;font-size:13px}}
 </style></head>
 <body><div class="wrap">
 <header class="header"><button class="logo" type="button" onclick="go('home')"><i>H</i> HYBRID COACH ACADEMY</button><nav class="nav"><button data-screen="learn">לימוד</button><button data-screen="test">מבחן</button><button data-screen="lab">מעבדה</button></nav></header>
@@ -63,14 +81,40 @@
 </main><footer class="notice">Hybrid Coach Academy · סביבת לימוד מקצועית. המידע חינוכי ואינו תחליף לאבחון רפואי או להכשרה מעשית.</footer></div>
 <script>
 const courseFiles=[['found','training-science-core.json','מדעי האימון'],['phys','physiology-core.json','פיזיולוגיה של המאמץ'],['biomech','biomechanics-core.json','ביומכניקה וקינזיולוגיה'],['strength','strength-core.json','אימון כוח'],['endurance','endurance-core.json','אימון סבולת וריצה'],['hybrid','hybrid-core.json','ביצועים היברידיים'],['special','special-core.json','אוכלוסיות ושיטות אימון'],['coach','coaching-core.json','תכנון ואימון אישי'],['nutrition','nutrition-core.json','תזונת ספורט'],['research','research-core.json','מחקר וחשיבה ביקורתית'],['systems','systems-core.json','מערכות הגוף']];
-let courses=[],allQuestions=[],quiz=[],qIndex=0,score=0,answered=false,currentCourse=null,anatomyCatalog=[],reviewState=JSON.parse(localStorage.getItem('hca_review')||'{}');
+let courses=[],allQuestions=[],quiz=[],qIndex=0,score=0,answered=false,currentCourse=null,lessonPages=[],lessonPageIndex=0,lessonUnit=null,anatomyCatalog=[],reviewState=JSON.parse(localStorage.getItem('hca_review')||'{}');
 const done=new Set(JSON.parse(localStorage.getItem('hca_done')||'[]'));
 function go(id){const stage=document.getElementById('anatomy-stage-slot');const target=document.getElementById(id==='lab'?'lab-model-slot':'hero-model-slot');if(stage&&target&&stage.parentElement!==target&&(id==='home'||id==='lab'))target.appendChild(stage);document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.screen===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='test'&&!quiz.length)startQuiz();if(id==='lab'){renderMovementOptions();renderExerciseOptions();requestAnimationFrame(()=>window.resizeAnatomy3D?.());window.showMovementAnalysis?.();window.showExerciseAnalysis?.()}else if(id==='home')requestAnimationFrame(()=>window.resizeAnatomy3D?.());window.setAnatomyActive?.(id==='home'||id==='lab')}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.screen)));
 async function init(){const catalogPromise=fetch('../content/anatomy-structures.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(x=>anatomyCatalog=x).catch(()=>anatomyCatalog=[]);const loaded=await Promise.all(courseFiles.map(async([id,file,name])=>{try{const r=await fetch('../content/'+file);if(!r.ok)throw Error(r.status);const data=await r.json();return {...data,id,name,units:data.units||[]}}catch(e){return {id,name,units:[],error:true}}}));await catalogPromise;window.academyAnatomyCatalog=anatomyCatalog;courses=loaded;allQuestions=courses.flatMap(c=>c.units.flatMap(u=>(u.questions||[]).map(q=>({...q,unit:u.title,course:c.name}))));document.getElementById('course-count').textContent=courses.filter(c=>c.units.length).length+' תחומי ידע';document.getElementById('question-count').textContent=allQuestions.length+' שאלות במאגר';renderCourses();updateProgress();if(!courses.some(c=>c.units.length))document.getElementById('home-courses').innerHTML='<p class="muted">לא הצלחנו לטעון את ספריית הידע. פתח את האפליקציה דרך GitHub Pages.</p>'}
 function renderCourses(){const q=(document.getElementById('course-search')?.value||'').toLowerCase();const html=courses.filter(c=>(c.name+' '+c.units.map(u=>u.title).join(' ')).toLowerCase().includes(q)).map(c=>'<button class="course" onclick="openCourse(\''+c.id+'\')"><strong>'+c.name+'</strong><small>'+c.units.length+' יחידות לימוד</small></button>').join('');document.getElementById('home-courses').innerHTML=courses.slice(0,6).map(c=>'<button class="course" onclick="go(\'learn\');openCourse(\''+c.id+'\')"><strong>'+c.name+'</strong><small>'+c.units.length+' יחידות</small></button>').join('');const list=document.getElementById('course-list');if(list)list.innerHTML=html}
 function openCourse(id){currentCourse=courses.find(c=>c.id===id);if(!currentCourse)return;const area=document.getElementById('unit-area');area.innerHTML='<div class="section-title"><h2>'+currentCourse.name+'</h2><span class="muted">'+currentCourse.units.length+' יחידות</span></div><div class="unit-list">'+currentCourse.units.map((u,i)=>'<button class="unit" onclick="openUnit(\''+id+'\','+i+')"><strong>'+u.title+'</strong><small>'+u.level+'</small></button>').join('')+'</div>';area.scrollIntoView({behavior:'smooth',block:'start'})}
-function openUnit(id,index){const c=courses.find(x=>x.id===id),u=c.units[index];if(!u)return;done.add(id+':'+u.id);localStorage.setItem('hca_done',JSON.stringify([...done]));updateProgress();const el=document.getElementById('reader-content');el.innerHTML='<div class="kicker">'+c.name+'</div><h1>'+u.title+'</h1><p class="muted">'+(u.level||'')+'</p><div class="callout"><b>מטרות היחידה</b><ul>'+((u.objectives||[]).map(x=>'<li>'+x+'</li>').join(''))+'</ul></div>'+((u.sections||[]).map(([h,p])=>'<h2>'+h+'</h2><p>'+p+'</p>').join(''))+(u.deepDive||[]).map(s=>'<h2>'+s.title+'</h2><p>'+s.body+'</p><div class="callout"><b>יישום מקצועי</b><p>'+s.application+'</p></div>').join('')+'<h2>יישום כמאמן</h2><p>'+u.coach+'</p><h2>מקרה ליישום</h2><p>'+u.case+'</p><h2>מה חשוב לזכור</h2><p>'+((u.misconceptions||[]).join('<br>'))+'</p><h2>בדיקת ידע</h2>'+((u.questions||[]).map(q=>'<div class="callout"><b>'+q.q+'</b><p>'+q.a[q.c]+'</p><small>'+q.e+'</small></div>').join(''))+'<h2>רמת ראיות והקשר</h2><p>'+((u.evidence||'') )+'</p>'+((u.references||[]).length?'<h2>מקורות להעמקה</h2>'+u.references.map(r=>'<p><a style="color:var(--aqua)" target="_blank" rel="noopener" href="'+r.url+'">'+r.title+'</a> · '+(r.kind||'')+' — '+(r.note||'')+'</p>').join(''):'');go('reader')}
+
+function lessonEscape(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderLessonPage(){
+ const el=document.getElementById('reader-content'),page=lessonPages[lessonPageIndex];if(!el||!page||!lessonUnit)return;
+ const percent=Math.round((lessonPageIndex+1)/lessonPages.length*100);
+ el.innerHTML='<div class="reader-top"><div><div class="kicker">'+lessonEscape(currentCourse?.name||'')+'</div><h1>'+lessonEscape(lessonUnit.title)+'</h1></div><span class="reader-count">עמוד '+(lessonPageIndex+1)+' / '+lessonPages.length+'</span></div><div class="reader-progress"><span style="width:'+percent+'%"></span></div><div class="reader-sheet"><div class="reader-page-kicker">HYBRID COACH ACADEMY · '+lessonEscape(lessonUnit.level||'')+'</div><h2>'+lessonEscape(page.title)+'</h2><div class="reader-page-content">'+page.html+'</div></div><div class="reader-nav"><button class="btn" onclick="moveLessonPage(-1)" '+(lessonPageIndex===0?'disabled':'')+'>העמוד הקודם</button><span>'+percent+'% מהשיעור</span><button class="btn primary" onclick="moveLessonPage(1)" '+(lessonPageIndex===lessonPages.length-1?'disabled':'')+'>העמוד הבא</button></div>';
+ document.getElementById('reader-content').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function moveLessonPage(step){lessonPageIndex=Math.max(0,Math.min(lessonPages.length-1,lessonPageIndex+step));renderLessonPage()}
+function openUnit(id,index){
+ const c=courses.find(x=>x.id===id),u=c?.units[index];if(!u)return;
+ currentCourse=c;lessonUnit=u;done.add(id+':'+u.id);localStorage.setItem('hca_done',JSON.stringify([...done]));updateProgress();
+ const pages=[];const add=(title,html)=>pages.push({title,html});
+ const objectives=(u.objectives||[]).map(x=>'<li>'+lessonEscape(x)+'</li>').join('');
+ const prerequisites=(u.prerequisites||[]).length?'<h3>ידע מקדים</h3><ul>'+u.prerequisites.map(x=>'<li>'+lessonEscape(x)+'</li>').join('')+'</ul>':'';
+ const source=u.courseSource?'<div class="callout"><b>מקור בחומר הקורס</b><p>'+lessonEscape(u.courseSource.name)+' · '+lessonEscape(u.courseSource.pages||'')+'</p><p>'+lessonEscape(u.courseSource.note||'')+'</p></div>':'';
+ add('מפת השיעור','<div class="callout"><b>מטרות הלמידה</b><ul>'+objectives+'</ul></div>'+prerequisites+source);
+ (u.sections||[]).forEach(([heading,body])=>add(heading,'<p>'+lessonEscape(body)+'</p>'));
+ (u.deepDive||[]).forEach(d=>add(d.title,'<p>'+lessonEscape(d.body)+'</p><div class="callout"><b>יישום מקצועי</b><p>'+lessonEscape(d.application)+'</p></div>'));
+ if(u.coach)add('יישום כמאמן','<p>'+lessonEscape(u.coach)+'</p>');
+ if(u.case)add('מקרה ליישום','<div class="callout">'+lessonEscape(u.case)+'</div>');
+ if((u.misconceptions||[]).length)add('טעויות ותפיסות שגויות','<ul>'+u.misconceptions.map(x=>'<li>'+lessonEscape(x)+'</li>').join('')+'</ul>');
+ if((u.questions||[]).length)add('בדיקת ידע',''+u.questions.map(q=>'<div class="callout"><b>'+lessonEscape(q.q)+'</b><p>'+lessonEscape(q.a[q.c])+'</p><small>'+lessonEscape(q.e)+'</small></div>').join(''));
+ const refs=(u.references||[]).map(r=>'<p><a style="color:var(--aqua)" target="_blank" rel="noopener" href="'+lessonEscape(r.url)+'">'+lessonEscape(r.title)+'</a> · '+lessonEscape(r.kind||'')+' — '+lessonEscape(r.note||'')+'</p>').join('');
+ add('ראיות ומקורות','<div class="callout"><b>רמת ראיות והקשר</b><p>'+lessonEscape(u.evidence||'')+'</p></div>'+refs);
+ lessonPages=pages;lessonPageIndex=0;renderLessonPage();go('reader');
+}
 function updateProgress(){const total=courses.reduce((a,c)=>a+c.units.length,0),n=done.size;document.getElementById('progress-text').textContent=n+' מתוך '+total+' יחידות הושלמו';document.getElementById('progress-bar').style.width=(total?100*n/total:0)+'%'}
 function startQuiz(){const due=Object.entries(reviewState).filter(([k,v])=>v.due<=Date.now()&&v.question).map(([k,v])=>({...v.question,reviewKey:k}));const pool=due.length?due.concat(allQuestions.filter(q=>!due.some(d=>d.id===q.id))):allQuestions;quiz=[...pool].sort(()=>Math.random()-.5).slice(0,20);qIndex=0;score=0;answered=false;renderQuestion()}
 function renderQuestion(){const q=quiz[qIndex];if(!q){document.getElementById('question').textContent='סיימת את המבחן!';document.getElementById('answers').innerHTML='';document.getElementById('feedback').innerHTML='<div class="feedback ok">ציון: '+score+' מתוך '+quiz.length+'</div>';document.getElementById('next-question').disabled=true;return}answered=false;document.getElementById('quiz-progress').textContent='שאלה '+(qIndex+1)+' מתוך '+quiz.length+' · '+q.course;document.getElementById('quiz-score').textContent='ניקוד: '+score;document.getElementById('question').textContent=q.q;document.getElementById('feedback').innerHTML='';document.getElementById('next-question').disabled=true;document.getElementById('answers').innerHTML=q.a.map((a,i)=>'<button onclick="answer('+i+')">'+a+'</button>').join('')}
