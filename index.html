@@ -1981,24 +1981,37 @@ if(host){
   trunkPivot=pivot(new THREE.Vector3(center.x,box.min.y+size.y*.70,center.z));
   arms.forEach(a=>{a.shoulder.attach(a.elbow);a.elbow.attach(a.wrist)});
   legs.forEach(l=>{l.hip.attach(l.knee);l.knee.attach(l.ankle)});
+  const armMuscles=/(deltoid|supraspinatus|infraspinatus|teres minor|teres major|subscapularis|biceps brachii|triceps brachii|brachialis|coracobrachialis|anconeus)/;
+  const forearmMuscles=/(brachioradialis|pronator|supinator|palmaris|flexor.*(carpi|digitorum|pollicis)|extensor.*(carpi|digitorum|pollicis)|lumbrical|thenar|hypothenar)/;
+  const handStructures=/(carpal|metacarpal|hand|finger|phalanx)/;
+  const hipMuscles=/(gluteus|iliopsoas|iliacus|psoas|adductor|gracilis|pectineus|tensor fasciae latae|rectus femoris|vastus|sartorius|biceps femoris|semitendinosus|semimembranosus)/;
+  const calfMuscles=/(gastrocnemius|soleus|popliteus|plantaris|tibialis|fibularis|peroneus|flexor.*hallucis|extensor.*hallucis|flexor.*digitorum|extensor.*digitorum)/;
+  const footStructures=/(tarsal|metatarsal|foot|toe|plantar|lumbrical.*foot)/;
+  const trunkStructures=/(vertebra|rib|sternum|clavicle|scapula|trapezius|latissimus|pectoralis|serratus|rhomboid|rectus abdominis|oblique|transversus abdominis|multifidus|erector spinae|quadratus lumborum|diaphragm)/;
   for(const mesh of meshes){
-   const name=String(mesh.userData?.name||mesh.name||'').toLowerCase();
+   const name=String(mesh.userData?.name||mesh.name||'').toLowerCase().replace(/[_-]/g,' ');
    const sideName=mesh.userData?.side==='left'?'left':mesh.userData?.side==='right'?'right':name.startsWith('left ')?'left':name.startsWith('right ')?'right':null;
-   const isSkeleton=mesh.userData?.layer==='skeleton',isMidline=mesh.userData?.side==='midline';
+   const isSkeleton=mesh.userData?.layer==='skeleton';
    const arm=arms.find(v=>v.label===sideName),leg=legs.find(v=>v.label===sideName);
    const bounds=new THREE.Box3().setFromObject(mesh),c=bounds.getCenter(new THREE.Vector3());
-   const y=(c.y-box.min.y)/(size.y||1),dx=c.x-center.x,side=sideName==='left'?-1:sideName==='right'?1:dx<0?-1:1,off=Math.abs(dx)/(size.x||1);
+   const y=(c.y-box.min.y)/(size.y||1),dx=c.x-center.x,side=dx<0?-1:1;
    let target=null;
    if(arm&&isSkeleton&&name.includes('humerus'))target=arm.shoulder;
    else if(arm&&isSkeleton&&(name.includes('radius')||name.includes('ulna')))target=arm.elbow;
-   else if(arm&&isSkeleton&&(name.includes('carpal')||name.includes('metacarpal')||name.includes('hand')||name.includes('finger')))target=arm.wrist;
+   else if(arm&&isSkeleton&&handStructures.test(name))target=arm.wrist;
    else if(leg&&isSkeleton&&name.includes('femur'))target=leg.hip;
    else if(leg&&isSkeleton&&(name.includes('patella')||name.includes('tibia')||name.includes('fibula')))target=leg.knee;
-   else if(leg&&isSkeleton&&(name.includes('tarsal')||name.includes('metatarsal')||name.includes('foot')||name.includes('toe')))target=leg.ankle;
-   else if(name.includes('vertebra')||name.includes('rib')||name.includes('sternum')||name.includes('clavicle')||name.includes('scapula'))target=trunkPivot;
-   else if(!isMidline&&y>.47&&off>.13){const upper=arms.find(v=>v.side===side);if(upper)target=y>.69?upper.shoulder:y>.55?upper.elbow:upper.wrist}
-   else if(!isMidline&&y<.52&&off<.27){const lower=legs.find(v=>v.side===side);if(lower)target=y>.36?lower.hip:y>.17?lower.knee:lower.ankle}
-   else if(y>.59&&y<.86)target=trunkPivot;
+   else if(leg&&isSkeleton&&footStructures.test(name))target=leg.ankle;
+   else if(arm&&!isSkeleton&&handStructures.test(name))target=arm.wrist;
+   else if(arm&&!isSkeleton&&forearmMuscles.test(name))target=arm.elbow;
+   else if(arm&&!isSkeleton&&armMuscles.test(name))target=arm.shoulder;
+   else if(leg&&!isSkeleton&&footStructures.test(name))target=leg.ankle;
+   else if(leg&&!isSkeleton&&calfMuscles.test(name))target=leg.knee;
+   else if(leg&&!isSkeleton&&hipMuscles.test(name))target=leg.hip;
+   else if(trunkStructures.test(name))target=trunkPivot;
+   else if(!isSkeleton&&y>.59&&y<.86)target=trunkPivot;
+   else if(arm&&isSkeleton&&y>.47){target=y>.69?arm.shoulder:y>.55?arm.elbow:arm.wrist}
+   else if(leg&&isSkeleton&&y<.52){target=y>.36?leg.hip:y>.17?leg.knee:leg.ankle}
    if(target)target.attach(mesh);
   }
  }
