@@ -1,46 +1,47 @@
 # Hybrid Coach Academy
 
-A Hebrew-language learning and coaching workspace for strength, endurance, hybrid performance, anatomy, biomechanics, sports nutrition, coaching practice, and evidence-based decision-making.
+A Hebrew-first, mobile-first learning and coaching academy for strength, endurance, anatomy, biomechanics, nutrition and hybrid performance.
 
 ## Live app
 
 https://galflorentin100-sketch.github.io/hybrid-coach-academy/academy/
 
-## New app experience\n\nThe rebuilt interface is available at `/academy/`. It uses a single shared anatomy viewer between the home screen and the lab, and loads the existing structured course library from `content/`. The legacy interface remains at the repository root while the new experience is validated.\n\n## Current learning library
+## Product structure
 
-- 11 subject areas
-- 112 structured learning units (counted from the current JSON library)
-- 388 practice questions (counted from the current JSON library)
-- Spaced-review scheduling and progress tracking
-- A 634-structure anatomical catalogue
-- 67 detailed anatomy profiles
-- 31 selectable movement-analysis scenarios with matching motion-demo mappings
-- Interactive exercise analysis for common strength and hybrid exercises
+The app has three main modes:
 
-The course reference lists provide foundational reading and professional guidance. They are learning anchors, not a claim that every sentence is a direct quotation or page-specific citation. Check the current edition of any changing rulebook or guideline.
+- **Learning** — structured digital textbook with page-by-page lessons, practical coaching applications, cases, evidence notes and references.
+- **Test** — questions across the academy, explanations, saved mistakes and spaced review.
+- **Anatomy Lab** — one shared, touch-controlled 3D model used on the home screen and in the lab; muscle selection/search, skeletal landmarks, movement analysis and exercise analysis.
 
-## Anatomy model attribution
+## Current learning library
 
-The interactive Écorché model is loaded from the upstream project:
+The 11 course files currently contain:
 
-- **Écorché**, by Charleeh — **CC BY-SA 4.0**: https://github.com/Charleeh/ecorche
-- Based on **BodyParts3D**, © The Database Center for Life Science (DBCLS), CC BY 4.0.
-- Based on **Z-Anatomy**, by Gauthier Kervyn, CC BY-SA 4.0.
+- 112 learning units
+- 388 knowledge-check questions
+- 120 deep-dive sections
+- 242 references
 
-Required credit:
+Topics include training science, physiology, biomechanics, strength, endurance, hybrid performance, special populations, coaching, sports nutrition, research literacy and body systems.
 
-> Écorché (github.com/Charleeh/ecorche), CC BY-SA 4.0. Based on BodyParts3D, © The Database Center for Life Science, CC BY 4.0, and Z-Anatomy by Gauthier Kervyn, CC BY-SA 4.0.
+## Anatomy model and attribution
 
-The upstream model's share-alike terms apply to the model and derivatives of its mesh. The rebuilt academy currently uses the model for viewing and rotation only; it does not claim to provide rigged joint animation, muscle deformation, force simulation, EMG, or clinical measurement.
+The lab uses the **Heatsy Body Model** (body_superficial.app5m.glb) from [heatsy-app/heatsy-body-model](https://github.com/heatsy-app/heatsy-body-model), pinned to commit 6cf6a0ae7c63bcffca1137ddcec14a31b7254a6d.
 
-## Model limitations
+The model is a skinned mesh with a 56-bone rig. The app drives joint-pose demonstrations on that rig; these are educational kinematic demonstrations, not force calculations, tissue simulation, EMG, or clinical measurements. Muscle part IDs are decoded with the accompanying academy/data/muscles.json vocabulary.
 
-The upstream model depicts one adult male in anatomical position. It contains named bone and muscle meshes, but does not include internal organs, vessels, nerves, ligaments, joint capsules, or skin. Its geometry is simplified for real-time rendering. It is an educational visualization, not a medical device or a diagnostic tool.
+The model and derived data are licensed under **CC BY-SA 4.0**. Required source notices and the licence text are included in academy/assets/:
 
-## Technical notes
+- [Attribution and provenance](academy/assets/HEATSY-NOTICE.md)
+- [CC BY-SA 4.0 licence](academy/assets/CC-BY-SA-4.0.txt)
 
-- Single-page app in `index.html`
-- Learning content stored as JSON under `content/`
-- The rebuilt `/academy/` experience uses one shared `<model-viewer>` instance; the legacy root experience retains its Three.js / GLTFLoader viewer
-- GitHub Pages deployment from `main`
-- Learning progress and review scheduling are stored locally in the browser
+Important model limits: the published rigged file is a superficial-muscle body model, not a complete deep-anatomy atlas. Bone picking uses nearby rig landmarks because the model does not expose each bone as an independent selectable mesh. The app supplements this with the project's wider anatomy catalogue and curated muscle profiles.
+
+## Repository layout
+
+- academy/index.html — rebuilt mobile-first app
+- academy/data/muscles.json — muscle-part vocabulary for the rigged model
+- academy/assets/ — model attribution and licence
+- content/ — structured learning content and the wider anatomy catalogue
+- index.html — previous app version retained as a reference
