@@ -2530,6 +2530,8 @@ function applyMotion(){
    if(status)status.textContent='פרטי המבנה נטענו מהקטלוג. בחירת המבנה בתלת־ממד זמינה כאשר מנוע התצוגה פעיל.';
   }else if(status){status.textContent=structureCatalog.length?'לא נמצאה התאמה. נסה שם בעברית או באנגלית.':'קטלוג המבנים עדיין נטען. נסה שוב בעוד רגע.'}
  });
+ window.anatomySearchModuleReady=true;
+ window.anatomyMotionModuleReady=true;
 }
 
 }catch(moduleError){
@@ -2542,4 +2544,123 @@ function applyMotion(){
 }
 })();
 </script>
-</body></html>
+<script>
+/* Independent fallbacks: learning tools remain usable when WebGL or a CDN is blocked. */
+(function(){
+ const $=id=>document.getElementById(id);
+ const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ let catalogPromise;
+ const aliases=[['חזה גדול','pectoralis major'],['חזה קטן','pectoralis minor'],['רחב גבי','latissimus dorsi'],['דלתא','deltoid'],['בייספס','biceps brachii'],['טרייספס','triceps brachii'],['ארבע ראשי','vastus'],['ישר ירכי','rectus femoris'],['עכוז גדול','gluteus maximus'],['עכוז תיכון','gluteus medius'],['תאומים','gastrocnemius'],['סולאוס','soleus'],['טרפז','trapezius'],['מעוינים','rhomboid'],['מסור קדמי','serratus anterior'],['שכמה','scapula'],['עצם הזרוע','humerus'],['ירך','femur'],['שוקה','tibia'],['שוקית','fibula'],['אגן','pelvis'],['חישור','radius'],['גומד','ulna']];
+ const search=$('anatomy-search');
+ if(search)search.addEventListener('input',async()=>{
+  if(window.anatomySearchModuleReady)return;
+  const q=search.value.trim().toLowerCase();if(q.length<2)return;
+  try{
+   catalogPromise ||= fetch('./content/anatomy-structures.json').then(r=>{if(!r.ok)throw new Error('catalog '+r.status);return r.json()});
+   const catalog=await catalogPromise,alias=aliases.find(([he])=>he===q||he.includes(q)||q.includes(he)),terms=[q,...(alias?[alias[1]]:[])];
+   const match=catalog.find(item=>terms.some(term=>String(item.name||'').toLowerCase().includes(term)));
+   const status=$('anatomy-status'),name=$('anatomy-name'),meta=$('anatomy-meta'),profile=$('anatomy-profile');
+   if(!match){if(status)status.textContent='לא נמצאה התאמה בקטלוג. נסה שם אנטומי באנגלית או בעברית.';return}
+   if(name)name.textContent=match.name;
+   if(meta)meta.textContent=[match.layer,match.side,match.tissue].filter(Boolean).join(' · ');
+   if(profile){
+    profile.replaceChildren();const h=document.createElement('h4');h.textContent='פרטי המבנה';profile.appendChild(h);
+    [['סוג',match.tissue||match.layer],['שכבה',match.layer],['צד',match.side],['מזהה אנטומי',match.fma],['מקור',match.source]].forEach(([key,value])=>{if(!value)return;const row=document.createElement('div');row.className='profile-row';const b=document.createElement('b');b.textContent=key;const span=document.createElement('span');span.textContent=value;row.append(b,span);profile.appendChild(row)});
+    const note=document.createElement('p');note.className='note';note.textContent='הקטלוג זמין גם ללא מציג תלת־ממדי. פרטי מוצא, אחז ועצבוב מוצגים רק כאשר קיימים בכרטיס אנטומי מאומת.';profile.appendChild(note);
+   }
+   if(status)status.textContent='נמצא בקטלוג · חיפוש מבנים פעיל. מציג התלת־ממד אינו זמין כרגע.';
+  }catch(error){const status=$('anatomy-status');if(status)status.textContent='לא ניתן לטעון את קטלוג המבנים. בדוק חיבור ונסה שוב.'}
+ });
+ if(!window.anatomyLayer)window.anatomyLayer=mode=>{const el=$('anatomy-status');if(el)el.textContent='בחירת שכבה: '+(mode==='bones'?'שלד':mode==='muscles'?'שרירים':'שרירים ושלד')+'. תצוגת 3D אינה זמינה.'};
+ if(!window.anatomyView)window.anatomyView=()=>{const el=$('anatomy-status');if(el)el.textContent='שינוי זווית דורש מודל תלת־ממדי פעיל.'};
+ if(!window.anatomyReset)window.anatomyReset=()=>{const el=$('anatomy-status');if(el)el.textContent='מודל התלת־ממד לא נטען; אפשר להמשיך בחיפוש ובניתוח התנועה.'};
+
+ const movement=$('movement-select'),play=$('movement-demo-play'),scrub=$('movement-demo-scrub'),panel=$('biomech-panel'),status=$('motion-demo-status');
+ const front=$('motion-svg-front'),side=$('motion-svg-side');
+ const P={
+ shoulderFlexion:['shoulder',0,150,'כיפוף כתף','כתף','סגיטלי','מדיו־לטרלי','Anterior deltoid, החלק הקלביקולרי של Pectoralis major, Coracobrachialis','Latissimus dorsi, Teres major, Posterior deltoid','Rotator cuff ושרירי השכמה','הפרד בין כפיפת הכתף לבין הקשתת הגב'],
+ shoulderExtension:['shoulder',90,-20,'פשיטת כתף','כתף','סגיטלי','מדיו־לטרלי','Posterior deltoid, Latissimus dorsi, Teres major','Anterior deltoid, Pectoralis major','Rotator cuff ושרירי השכמה','שלוט בתנועה בלי להחליף אותה בסיבוב הגו'],
+ shoulderAbduction:['shoulderAbd',0,150,'הרחקת כתף','כתף','חזיתי','קדמי־אחורי','Middle deltoid, Supraspinatus','Latissimus dorsi, Pectoralis major, Teres major','Rotator cuff, Serratus anterior, Trapezius','עקוב אחרי תיאום תנועת השכמה עם הזרוע'],
+ shoulderHorizontalAbduction:['shoulderRot',0,-40,'הרחקה אופקית בכתף','כתף','רוחבי','אנכי','Posterior deltoid','Pectoralis major, Anterior deltoid','Rotator cuff, Middle trapezius','החזק את הזרוע בגובה הכתף ואל תסובב את הגו', {shoulderAbd:90}],
+ shoulderHorizontalAdduction:['shoulderRot',-40,0,'קירוב אופקי בכתף','כתף','רוחבי','אנכי','Pectoralis major, Anterior deltoid','Posterior deltoid','Rotator cuff ושרירי השכמה','הגדר את מישור הזרוע לפני ניתוח התנועה',{shoulderAbd:90}],
+ shoulderExternalRotation:['shoulderRot',0,80,'סיבוב חיצוני בכתף','כתף','רוחבי','אורכי','Infraspinatus, Teres minor','Subscapularis, Pectoralis major, Latissimus dorsi','Rotator cuff ושכמה','אל תחליף סיבוב זרוע בסיבוב הגו'],
+ shoulderInternalRotation:['shoulderRot',0,-70,'סיבוב פנימי בכתף','כתף','רוחבי','אורכי','Subscapularis, Pectoralis major, Latissimus dorsi, Teres major','Infraspinatus, Teres minor','Rotator cuff ושכמה','הבדל בין סיבוב הזרוע לפרוטרקציה של השכמה'],
+ elbowFlexion:['elbow',0,130,'כיפוף מרפק','מרפק','סגיטלי','מדיו־לטרלי','Brachialis, Biceps brachii, Brachioradialis','Triceps brachii','שרירי כתף ושורש כף היד','צמצם תנופה של הכתף והגו'],
+ elbowExtension:['elbow',130,0,'יישור מרפק','מרפק','סגיטלי','מדיו־לטרלי','Triceps brachii, Anconeus','Biceps brachii, Brachialis','שרירי כתף ושורש כף היד','שמור על הזרוע יציבה כשמבודדים פשיטת מרפק'],
+ hipFlexion:['hip',0,110,'כיפוף ירך','ירך','סגיטלי','מדיו־לטרלי','Iliopsoas','Rectus femoris, Sartorius, TFL','שרירי בטן ומייצבי אגן','הפרד בין כפיפת ירך לכפיפת גו'],
+ hipExtension:['hip',90,-15,'פשיטת ירך','ירך','סגיטלי','מדיו־לטרלי','Gluteus maximus','Hamstrings, Adductor magnus','שרירי ליבה ומייצבי אגן','ב־Hip hinge התנועה העיקרית בירך'],
+ hipAbduction:['hipAbd',0,40,'הרחקת ירך','ירך','חזיתי','קדמי־אחורי','Gluteus medius, Gluteus minimus','Adductors','מייצבי אגן וגו','שמור על אגן מאוזן'],
+ hipAdduction:['hipAbd',35,0,'קירוב ירך','ירך','חזיתי','קדמי־אחורי','Adductor magnus, longus, brevis, Gracilis','Gluteus medius, Gluteus minimus','שרירי ליבה ומייצבי אגן','מנע סיבוב אגן במקום תנועה בירך'],
+ hipExternalRotation:['hipRot',0,40,'סיבוב חיצוני בירך','ירך','רוחבי','אורכי','Gluteus maximus והמסובבים העמוקים','מסובבי הירך פנימה','מייצבי אגן','מנע סיבוב של כל האגן'],
+ hipInternalRotation:['hipRot',0,-40,'סיבוב פנימי בירך','ירך','רוחבי','אורכי','סיבים קדמיים של Gluteus medius/minimus, TFL','מסובבי הירך החוצה','מייצבי אגן','הבדל בין סיבוב הירך לתנועת כף הרגל'],
+ kneeFlexion:['knee',0,130,'כיפוף ברך','ברך','סגיטלי','מדיו־לטרלי','Hamstrings','Quadriceps','שרירי ירך ושוק','מנח הירך משנה את אורך ההמסטרינגס'],
+ kneeExtension:['knee',110,0,'יישור ברך','ברך','סגיטלי','מדיו־לטרלי','Quadriceps','Hamstrings','שרירי ירך ואגן','הארבע־ראשי שולט גם אקסצנטרית בירידה'],
+ ankleDorsiflexion:['ankle',0,25,'כפיפה גבית בקרסול','Talocrural','סגיטלי','מדיו־לטרלי','Tibialis anterior','Soleus, Gastrocnemius','שרירי כף הרגל והשוק','בדוק טווח קרסול בלי להניח שכל מגבלה היא שרירית'],
+ anklePlantarflexion:['ankle',0,-35,'כפיפה כפית בקרסול','Talocrural','סגיטלי','מדיו־לטרלי','Soleus, Gastrocnemius','Tibialis anterior','שרירי כף הרגל והשוק','השווה בין calf raise בברך ישרה לכפופה'],
+ forearmSupination:['forearm',0,80,'סופינציה','Radioulnar','רוחבי','אורכי','Supinator, Biceps brachii','Pronator teres, Pronator quadratus','מייצבי המרפק','התנועה מתרחשת בין Radius ל־Ulna'],
+ forearmPronation:['forearm',0,-80,'פרונציה','Radioulnar','רוחבי','אורכי','Pronator teres, Pronator quadratus','Supinator, Biceps brachii','מייצבי המרפק','אל תבלבל בין פרונציה לסיבוב פנימי בכתף'],
+ wristFlexion:['wrist',0,70,'כיפוף שורש כף היד','Radiocarpal','סגיטלי','מדיו־לטרלי','Flexor carpi radialis, Flexor carpi ulnaris','מיישרי שורש כף היד','מייצבי האמה והאצבעות','התאם מנח שורש כף היד למשימה'],
+ wristExtension:['wrist',0,-65,'פשיטת שורש כף היד','Radiocarpal','סגיטלי','מדיו־לטרלי','Extensor carpi radialis, Extensor carpi ulnaris','כופפי שורש כף היד','מייצבי האמה והאצבעות','שמור על שורש כף יד יציב בלחיצות ומשיכות'],
+ trunkFlexionExtension:['trunk',0,45,'כפיפת גו','עמוד השדרה והגו','סגיטלי','מדיו־לטרלי','Rectus abdominis, Obliques','Erector spinae','מערכת דופן הבטן והגב','הבדל בין כפיפת גו לבין Hip hinge'],
+ trunkRotation:['trunkRot',0,45,'סיבוב גו','עמוד השדרה והגו','רוחבי','אורכי','Obliques בצדדים מנוגדים','אלכסונים בכיוון הנגדי','Multifidus, Transversus abdominis','הפרד בין סיבוב גו, אגן וירך']
+ };
+ const keys={shoulder:0,elbow:0,shoulderAbd:0,shoulderRot:0,forearm:0,wrist:0,hip:0,hipAbd:0,hipRot:0,knee:0,ankle:0,trunk:0,trunkRot:0};
+ let values={...keys},phase=0,frame=null,start=0,duration=3200;
+ const sideIds=new Set(['shoulderFlexion','shoulderExtension','elbowFlexion','elbowExtension','hipFlexion','hipExtension','kneeFlexion','kneeExtension','ankleDorsiflexion','anklePlantarflexion','trunkFlexionExtension']);
+ const current=()=>P[movement?.value];
+ const set=(id,value)=>{const node=$(id);if(node)node.setAttribute('transform',value)};
+ function draw(){
+  const id=movement?.value||'',p=current(),isSide=sideIds.has(id);
+  if(front)front.style.display=isSide?'none':'';
+  if(side)side.style.display=isSide?'':'none';
+  set('motion-svg-arm-l','rotate('+(values.shoulder+values.shoulderAbd*.7+values.shoulderRot)+' 145 132)');
+  set('motion-svg-arm-r','rotate('+(-values.shoulder-values.shoulderAbd*.7-values.shoulderRot)+' 255 132)');
+  set('motion-svg-forearm-l','rotate('+(values.elbow+values.forearm*.6)+' 105 215)');
+  set('motion-svg-forearm-r','rotate('+(-values.elbow-values.forearm*.6)+' 295 215)');
+  set('motion-svg-leg-l','rotate('+(values.hip+values.hipRot*.7)+' 175 270)');
+  set('motion-svg-leg-r','rotate('+(-values.hip-values.hipRot*.7)+' 225 270)');
+  set('motion-svg-shin-l','rotate('+(-values.knee)+' 160 380)');
+  set('motion-svg-shin-r','rotate('+values.knee+' 240 380)');
+  set('motion-side-upper-arm','rotate('+(-values.shoulder)+' 200 132)');
+  set('motion-side-forearm','rotate('+(-values.elbow)+' 240 210)');
+  set('motion-side-thigh','rotate('+(-values.hip)+' 200 270)');
+  set('motion-side-shin','rotate('+values.knee+' 215 380)');
+  set('motion-side-torso','rotate('+(-values.trunk)+' 200 270)');
+  const title=$('motion-visual-title'),angle=$('motion-visual-angle');
+  if(title)title.textContent=p?.[3]||'הדגמת תנועה';
+  if(angle)angle.textContent=Math.round(values[p?.[0]]||0)+'°';
+ }
+ function table(){
+  const p=current();if(!p||!panel)return;
+  const rows=[['מפרק',p[4]],['מישור',p[5]],['ציר',p[6]],['אגוניסטים',p[7]],['אנטגוניסטים',p[8]],['מייצבים',p[9]],['יישום למאמן',p[10]]];
+  panel.innerHTML='<div class="movement-analysis-table">'+rows.map(([k,v])=>'<div class="movement-analysis-row"><div class="movement-analysis-key">'+esc(k)+'</div><button type="button" class="movement-analysis-value" data-fallback-reveal aria-expanded="true"><span>'+esc(v)+'</span><em>הסתר לתרגול</em></button></div>').join('')+'</div><p class="note">המחשה סכמטית דו־ממדית של כיוון התנועה. היא אינה מודל 3D, מדידת כוח או אבחון.</p>';
+  panel.querySelectorAll('[data-fallback-reveal]').forEach(btn=>btn.addEventListener('click',()=>{const hidden=btn.getAttribute('aria-expanded')==='true';btn.setAttribute('aria-expanded',hidden?'false':'true');btn.querySelector('span').hidden=hidden;btn.querySelector('em').textContent=hidden?'חשוף תשובה':'הסתר לתרגול'}));
+ }
+ function apply(t){
+  phase=Math.max(0,Math.min(1,t));const p=current();if(!p)return;
+  const eased=.5-.5*Math.cos(phase*Math.PI),value=p[1]+(p[2]-p[1])*eased;
+  values[p[0]]=Math.round(value);if(p[11])Object.entries(p[11]).forEach(([k,v])=>values[k]=v);
+  draw();if(scrub)scrub.value=Math.round(phase*100);
+ }
+ function stop(){if(frame!==null)cancelAnimationFrame(frame);frame=null;if(play)play.textContent=phase>=.999?'↺ הדגם שוב':'▶ הדגם תנועה'}
+ function choose(){
+  if(window.anatomyMotionModuleReady)return;
+  stop();phase=0;values={...keys};const p=current();if(!p)return;
+  if(p[11])Object.entries(p[11]).forEach(([k,v])=>values[k]=v);
+  apply(0);table();draw();
+  if(status)status.textContent='הדגמת התנועה והטבלה פועלות במצב עצמאי. האיור הוא המחשה סכמטית; מודל ה־3D אינו מחובר לתנועה זו.';
+ }
+ function toggle(){
+  if(window.anatomyMotionModuleReady)return;
+  if(frame!==null){stop();return}
+  if(phase>=.999){phase=0;apply(0)}
+  start=performance.now()-phase*duration;if(play)play.textContent='Ⅱ עצור הדגמה';
+  const tick=now=>{phase=Math.min(1,(now-start)/duration);apply(phase);if(phase>=1){stop();return}frame=requestAnimationFrame(tick)};
+  frame=requestAnimationFrame(tick);
+ }
+ if(movement){movement.addEventListener('change',choose);choose()}
+ if(play)play.addEventListener('click',toggle);
+ if(scrub)scrub.addEventListener('input',()=>{if(window.anatomyMotionModuleReady)return;stop();apply(Number(scrub.value)/100)});
+ if(status&&!window.anatomyMotionModuleReady)status.textContent='מפעיל כלי תנועה עצמאיים...';
+})();
+</script></body></html>
