@@ -1948,6 +1948,97 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
  #lesson .reader-print-page:last-child{break-after:auto;page-break-after:auto}
  #lesson .reader-paper{display:none!important}
 }
+
+
+/* LAB VIEWPORT LOCK — keep the anatomy model visible while the detail pane scrolls */
+.anatomy-workspace{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr)!important;
+  align-items:start!important;
+  gap:16px!important;
+}
+.anatomy-stage-dock{
+  position:sticky!important;
+  top:12px!important;
+  height:min(78dvh,820px)!important;
+  min-height:420px!important;
+  max-height:820px!important;
+  align-self:start!important;
+  z-index:6!important;
+}
+.anatomy-console{
+  height:min(78dvh,820px)!important;
+  min-height:420px!important;
+  max-height:820px!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+  scrollbar-gutter:stable;
+}
+@media(max-width:900px){
+  .anatomy-workspace{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:10px!important;
+    align-items:start!important;
+  }
+  .anatomy-stage-dock{
+    position:sticky!important;
+    top:5px!important;
+    width:100%!important;
+    height:34svh!important;
+    min-height:210px!important;
+    max-height:310px!important;
+    padding:0!important;
+    z-index:12!important;
+  }
+  .anatomy-console{
+    width:100%!important;
+    height:calc(100svh - 34svh - 112px)!important;
+    min-height:210px!important;
+    max-height:460px!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain!important;
+    padding:8px!important;
+    border:1px solid #e7e3eb!important;
+    border-radius:16px!important;
+    background:#fff!important;
+  }
+  .anatomy-console .anatomy-tools{
+    position:sticky!important;
+    top:0!important;
+    z-index:10!important;
+    background:rgba(255,255,255,.97)!important;
+    backdrop-filter:blur(12px)!important;
+    padding:7px!important;
+    margin:0 0 9px!important;
+  }
+  .anatomy-mode-switch{
+    position:sticky!important;
+    top:58px!important;
+    z-index:9!important;
+    background:rgba(255,255,255,.97)!important;
+    padding:4px!important;
+    margin-bottom:10px!important;
+  }
+}
+@media(max-width:560px){
+  .anatomy-stage-dock{
+    height:32svh!important;
+    min-height:205px!important;
+    max-height:275px!important;
+  }
+  .anatomy-console{
+    height:calc(100svh - 32svh - 104px)!important;
+    min-height:205px!important;
+    max-height:440px!important;
+  }
+  .anatomy-console .anatomy-tools{
+    grid-template-columns:minmax(0,1fr) 104px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .anatomy-stage-dock{scroll-behavior:auto!important}
+}
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand"><div class="mark">H</div><div>HYBRID COACH <span style="color:var(--cyan)">ACADEMY</span></div></div><nav class="quick-nav" aria-label="ניווט ראשי"><button type="button" onclick="show('study')">לימוד</button><button type="button" onclick="show('exam')">מבחן</button><button type="button" class="lab-link" onclick="show('anatomy')">מעבדה אנטומית</button></nav></header>
