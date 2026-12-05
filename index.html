@@ -1806,7 +1806,7 @@ function renderLesson(u){
  lessonSlides.push({title:'יישום באימון',kind:'coach',html:'<div class="concept-kicker">מתיאוריה לפרקטיקה</div><h2>מה המאמן עושה עם הידע הזה?</h2><div class="coach-card">'+escHTML(u.coach||'')+'</div>'});
  if(u.misconceptions?.length)lessonSlides.push({title:'טעויות נפוצות',kind:'errors',html:'<div class="concept-kicker">דיוק מקצועי</div><h2>מה לא נכון לחשוב?</h2><div class="misconception-list">'+u.misconceptions.map((x,i)=>'<div class="misconception"><span>'+(i+1)+'</span><p>'+escHTML(x)+'</p></div>').join('')+'</div>'});
  if(u.case)lessonSlides.push({title:'מקרה יישומי',kind:'case',html:'<div class="concept-kicker">חשיבה של מאמן</div><h2>מקרה מהשטח</h2><div class="case-card">'+escHTML(u.case)+'</div><p class="muted">נסה לנסח תשובה לפני שתמשיך. התמקד במה שאתה יודע, מה חסר לך ואיזו החלטה מקצועית נדרשת.</p>'});
- if(u.questions?.length){const q=u.questions[0];lessonSlides.push({title:'בדיקת הבנה',kind:'knowledge-check',question:q,html:'<div class="concept-kicker">שליפה מהזיכרון · בלי להציץ אחורה</div><h2>בדוק שהבנת</h2><div class="learning-check-question">'+escHTML(q.q)+'</div><div class="learning-check-options">'+q.a.map((answer,i)=>'<button type="button" class="learning-check-option" data-learning-choice="'+i+'">'+escHTML(answer)+'</button>').join('')+'</div><div class="learning-check-feedback" id="learning-check-feedback" aria-live="polite">בחר תשובה כדי לקבל הסבר ולשמור את התוצאה לחזרה.</div>'})}
+ if(u.questions?.length){const q=u.questions[0];lessonSlides.push({title:'בדיקת הבנה',kind:'knowledge-check',question:q,html:'<div class="concept-kicker">שליפה מהזיכרון · בלי להציץ אחורה</div><h2>בדוק שהבנת</h2><div class="learning-check-question">'+escHTML(q.q)+'</div><div class="learning-check-options">'+q.a.map((answer,i)=>'<button type="button" class="learning-check-option" data-learning-choice="'+i+'">'+escHTML(answer)+'</button>').join('')+'</div><div class="learning-check-feedback" aria-live="polite">בחר תשובה כדי לקבל הסבר ולשמור את התוצאה לחזרה.</div>'})}
  let refs='<div class="concept-kicker">העמקה ואמינות</div><h2>הערת ראיות ודיוק</h2><p>'+escHTML(u.evidence||'הערת ראיות טרם נוספה.')+'</p><p class="reference-method-note">המקורות הבאים הם עוגני קריאה מקצועיים לנושא, ולא טענה שכל משפט בשיעור מצוטט מהם ישירות. יש לעיין בפרק או בהנחיה הרלוונטיים ולבדוק גרסה עדכנית, במיוחד בתקנונים ובהנחיות משתנות.</p>';
  if(u.references?.length)refs+='<div class="reference-list"><h3>מקורות להעמקה</h3><ul>'+u.references.map(r=>'<li><a href="'+escHTML(r.url)+'" target="_blank" rel="noopener noreferrer">'+escHTML(r.title)+'</a><small class="muted"> · '+escHTML(r.kind)+' — '+escHTML(r.note)+'</small></li>').join('')+'</ul></div>';
  lessonSlides.push({title:'מקורות ודיוק',kind:'references',html:refs});lessonSlideIndex=Math.max(0,Math.min(lessonSlides.length-1,Number(state.lastPage)||0));renderLessonSlide();
@@ -1836,7 +1836,8 @@ function renderLessonSlide(){
  document.getElementById('slide-quiz')?.addEventListener('click',startLessonQuiz);
  const activeSlide=lessonSlides[lessonSlideIndex],quickQuestion=activeSlide?.question;
  if(quickQuestion){
-  const choices=[...document.querySelectorAll('[data-learning-choice]')],feedback=document.getElementById('learning-check-feedback');
+  const paper=document.querySelector('.reader-paper-content');
+  const choices=[...(paper?.querySelectorAll('[data-learning-choice]')||[])],feedback=paper?.querySelector('.learning-check-feedback');
   choices.forEach(button=>button.addEventListener('click',()=>{
    if(choices.some(item=>item.disabled))return;
    const selected=Number(button.dataset.learningChoice),correct=selected===quickQuestion.c;
