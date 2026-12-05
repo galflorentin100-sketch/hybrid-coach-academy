@@ -2449,14 +2449,14 @@ function updateMotionIllustration(){
   if(front)front.style.display=sagittal?'none':'';
   if(side)side.style.display=sagittal?'':'none';
   // Front view: abduction/adduction and visible joint position changes.
-  set('motion-svg-arm-l','rotate('+(sh+abd*.7+shoulderRot*.35)+' 145 132)');
-  set('motion-svg-arm-r','rotate('+(-sh-abd*.7-shoulderRot*.35)+' 255 132)');
+  set('motion-svg-arm-l','rotate('+(sh+abd*.7+shoulderRot)+' 145 132)');
+  set('motion-svg-arm-r','rotate('+(-sh-abd*.7-shoulderRot)+' 255 132)');
   set('motion-svg-forearm-l','rotate('+(elbow+Number(vals.forearm||0)*.6)+' 105 215)');
   set('motion-svg-hand-l','rotate('+Number(vals.wrist||0)+' 82 292)');
   set('motion-svg-forearm-r','rotate('+(-elbow-Number(vals.forearm||0)*.6)+' 295 215)');
   set('motion-svg-hand-r','rotate('+(-Number(vals.wrist||0))+' 318 292)');
-  set('motion-svg-leg-l','rotate('+(hip+hipRot*.3)+' 175 270)');
-  set('motion-svg-leg-r','rotate('+(-hip-hipRot*.3)+' 225 270)');
+  set('motion-svg-leg-l','rotate('+(hip+hipRot*.7)+' 175 270)');
+  set('motion-svg-leg-r','rotate('+(-hip-hipRot*.7)+' 225 270)');
   set('motion-svg-shin-l','rotate('+(-knee)+' 160 380)');
   set('motion-svg-shin-r','rotate('+knee+' 240 380)');
   const footL=get('motion-svg-shin-l'),footR=get('motion-svg-shin-r');
@@ -2632,6 +2632,7 @@ function applyMotion(){
   set('motion-side-shin','rotate('+values.knee+' 215 380)');
   set('motion-side-foot','rotate('+(-values.ankle)+' 230 470)');
   set('motion-side-torso','rotate('+(-values.trunk)+' 200 270)');
+  set('motion-svg-torso','translate(200 260) rotate('+(-values.trunkRot)+') scale('+Math.max(.72,1-Math.abs(values.trunkRot)/220)+' 1) translate(-200 -260)');
   const title=$('motion-visual-title'),angle=$('motion-visual-angle');
   if(title)title.textContent=p?.[3]||'הדגמת תנועה';
   if(angle)angle.textContent=Math.round(values[p?.[0]]||0)+'°';
@@ -2646,7 +2647,7 @@ function applyMotion(){
   phase=Math.max(0,Math.min(1,t));const p=current();if(!p)return;
   const eased=.5-.5*Math.cos(phase*Math.PI),value=p[1]+(p[2]-p[1])*eased;
   values[p[0]]=Math.round(value);if(p[11])Object.entries(p[11]).forEach(([k,v])=>values[k]=v);
-  draw();if(scrub)scrub.value=Math.round(phase*100);
+  draw();if(scrub)scrub.value=Math.round(phase*100);const demoAngle=$('movement-demo-angle');if(demoAngle)demoAngle.textContent=Math.round(value)+'°';
  }
  function stop(){if(frame!==null)cancelAnimationFrame(frame);frame=null;if(play)play.textContent=phase>=.999?'↺ הדגם שוב':'▶ הדגם תנועה'}
  function choose(){
