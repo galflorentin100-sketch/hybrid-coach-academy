@@ -1656,6 +1656,55 @@ body,.view{font-size:16px!important;line-height:1.72!important;font-weight:500!i
 .learning-check-feedback{margin-top:14px;padding:15px;border:1px solid #31536b;border-radius:13px;background:#0c2032;color:#dcecf5;line-height:1.8}
 .learning-check-feedback.is-correct{border-color:#42c58a;background:#123b32}
 .learning-check-feedback.is-wrong{border-color:#e17a86;background:#45232d}
+
+/* HYBRID ACADEMY — focused anatomy lab redesign */
+#anatomy.view{max-width:1500px;margin:0 auto;padding:18px clamp(12px,2vw,30px) 48px}
+#anatomy>.back{margin-bottom:10px}#anatomy>.eyebrow{display:none}
+#anatomy>h1{font-size:clamp(25px,3vw,38px);letter-spacing:-.035em;margin:4px 0}
+#anatomy>p.muted{font-size:14px;margin:0 0 18px;color:#aab8ca}
+#anatomy .anatomy-workspace{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr);gap:clamp(14px,2vw,26px);align-items:start}
+#anatomy .anatomy-stage-dock{position:sticky;top:12px;z-index:3;min-width:0}
+#anatomy .anatomy-stage{height:min(70vh,720px);min-height:460px;border:1px solid rgba(130,170,210,.2);border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#182b40 0%,#0b1523 62%,#080f19 100%);box-shadow:0 22px 60px #0005}
+#anatomy .anatomy-stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#anatomy .anatomy-console{min-width:0;padding:0;border:0;background:transparent;box-shadow:none;display:grid;gap:13px}
+#anatomy .anatomy-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,.42fr);gap:9px}
+#anatomy .anatomy-tools input,#anatomy .anatomy-tools select,#anatomy #movement-select,#anatomy #motion-speed{min-width:0;width:100%;min-height:46px;border-radius:12px;border:1px solid #34475c;background:#111e2d;color:#eef5fb;padding:10px 13px;font:inherit}
+#anatomy .anatomy-mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;border:1px solid #26384a;background:#0d1724;border-radius:14px}
+#anatomy .anatomy-mode-switch button{border:0;border-radius:10px;background:transparent;color:#9fb0c2;padding:12px 10px;font:inherit;font-weight:700;cursor:pointer}
+#anatomy .anatomy-mode-switch button[aria-selected=true]{background:#20364b;color:#fff;box-shadow:inset 0 0 0 1px #3b627d}
+#anatomy .anatomy-info,#anatomy .motion-lab,#anatomy .anatomy-profile{border:1px solid #26394c;border-radius:16px;background:#101c2a;padding:16px;min-width:0}
+#anatomy .anatomy-info h3,#anatomy .motion-lab h2{font-size:19px;margin:0 0 8px;color:#f0f5fa}
+#anatomy #anatomy-meta{font-size:13px;line-height:1.65;color:#a9b9c9;margin:0 0 8px}
+#anatomy #anatomy-status{font-size:12px;color:#8ea3b8;min-height:0;margin:4px 0}
+#anatomy .model-attribution{font-size:12px;color:#8297aa;margin:8px 0}#anatomy .model-attribution summary{cursor:pointer}
+#anatomy .anatomy-profile{margin-top:12px;padding:13px}#anatomy .anatomy-profile h4{margin:0 0 8px}
+#anatomy .motion-lab{display:grid;gap:12px}#anatomy .motion-head{margin:0}
+#anatomy .motion-head p{font-size:13px;margin:0;color:#9fb0c2}
+#anatomy .motion-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center;margin:0}
+#anatomy .motion-actions>label:first-child{grid-column:1/-1;color:#aebdca;font-size:12px}
+#anatomy #movement-demo-play{min-height:46px;padding:10px 18px;border-radius:12px;white-space:nowrap}
+#anatomy #movement-demo-play:disabled,#anatomy .joint-control input:disabled,#anatomy #movement-demo-scrub:disabled{opacity:.4;cursor:not-allowed}
+#anatomy .movement-scrub-label{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;color:#b8c8d7;font-size:12px}
+#anatomy .movement-scrub-label b{font-variant-numeric:tabular-nums;color:#d7e9f5}
+#anatomy .movement-scrub{grid-column:1/-1;width:100%;accent-color:#79c7d8}
+#anatomy #motion-demo-status{margin:0;color:#91a6b9;font-size:12px;line-height:1.5}
+#anatomy #biomech-panel{margin:0;padding:0;border:0;background:transparent}
+#anatomy .movement-analysis-table{display:grid;gap:0;border-top:1px solid #2a3d50}
+#anatomy .movement-analysis-row{display:grid;grid-template-columns:minmax(100px,.34fr) minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid #26384a;align-items:start}
+#anatomy .movement-analysis-key{font-size:12px;color:#9fb3c6;font-weight:700}
+#anatomy .movement-analysis-value{background:transparent;border:0;padding:0;color:#e2eaf1;text-align:right;font:inherit;font-size:13px;line-height:1.65;cursor:pointer}
+#anatomy .movement-analysis-value em{display:block;color:#83bac8;font-size:11px;font-style:normal;margin-top:4px}
+#anatomy .lab-advanced{border:1px solid #26394c;border-radius:14px;background:#0e1926;padding:12px 14px}
+#anatomy .lab-advanced>summary{cursor:pointer;color:#b8c8d7;font-weight:700;font-size:13px}
+#anatomy .motion-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+#anatomy .joint-control{min-width:0;padding:11px;border:1px solid #25384b;border-radius:12px;background:#111f2e}
+#anatomy .joint-control label{font-size:12px;color:#dce7ef;display:flex;justify-content:space-between;gap:8px}
+#anatomy .joint-control input{width:100%;accent-color:#77c4d7}
+#anatomy .joint-control small{display:block;color:#8297aa;font-size:10px;line-height:1.4}
+#anatomy #motion-readout{display:none}#anatomy .exercise-advanced{margin-top:4px}
+#anatomy .anatomy-load-overlay{pointer-events:none}#anatomy .anatomy-stage-dock #anatomy-stage-slot{width:100%}
+@media(max-width:900px){#anatomy .anatomy-workspace{grid-template-columns:1fr}#anatomy .anatomy-stage-dock{position:sticky;top:6px}#anatomy .anatomy-stage{height:min(48vh,440px);min-height:280px;border-radius:16px}#anatomy .anatomy-console{gap:10px}}
+@media(max-width:520px){#anatomy.view{padding:10px 10px 34px}#anatomy .anatomy-stage{height:39vh;min-height:250px;max-height:350px}#anatomy .anatomy-tools{grid-template-columns:1fr}#anatomy .motion-controls{grid-template-columns:1fr}#anatomy .movement-analysis-row{grid-template-columns:90px minmax(0,1fr);gap:8px}#anatomy .motion-actions:has(#movement-select){grid-template-columns:minmax(0,1fr) auto}#anatomy #movement-select,#anatomy .movement-scrub-label{grid-column:1/-1}#anatomy #movement-demo-play{grid-column:1/-1}}
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand"><div class="mark">H</div><div>HYBRID COACH <span style="color:var(--cyan)">ACADEMY</span></div></div></header>
@@ -2272,20 +2321,20 @@ function showPick(m){
   function stopMovementDemo(){
    if(movementDemoFrame!==null)cancelAnimationFrame(movementDemoFrame);
    movementDemoFrame=null;
-   if(movementDemoButton)movementDemoButton.textContent=movementDemoPhase>=.999?'↺ הדגם שוב':'▶ הדגם תנועה';
+   if(movementDemoButton){movementDemoButton.textContent=movementDemoPhase>=.999?'↺ הדגם שוב':'▶ הדגם תנועה';movementDemoButton.setAttribute('aria-pressed','false')}
   }
   function startMovementDemo(){
    const demo=activeMovementDemo();if(!demo)return;
    const rigReady=!!window.anatomyRigStatus&&window.anatomyRigStatus.attachedMeshes>=20;
    if(!rigReady){const notice=document.getElementById('motion-demo-status');if(notice)notice.textContent='הנפשה מושבתת: חיבורי המודל אינם מספיקים לתנועה אמינה.';return}
    const notice=document.getElementById('motion-demo-status');
-   if(notice)notice.textContent='התנועה פועלת על המודל האנטומי המשותף. החיבור הגאומטרי הוא קירוב לימודי.';
-   stopMovementDemo();   stopMovementDemo();window.motionStop?.();
+   if(notice)notice.textContent='התנועה פועלת על המודל המשותף · המחשה קינמטית בקירוב';
+   stopMovementDemo();window.motionStop?.();
    if(movementDemoPhase>=.999){movementDemoPhase=0;prepareMovementDemo();applyMovementDemo(0)}
    else if(movementDemoPhase===0)prepareMovementDemo();
    movementDemoDuration=3200/Math.max(.25,Number(document.getElementById('motion-speed')?.value||1));
    movementDemoStart=performance.now()-movementDemoPhase*movementDemoDuration;
-   if(movementDemoButton)movementDemoButton.textContent='Ⅱ עצור הדגמה';
+   if(movementDemoButton){movementDemoButton.textContent='Ⅱ עצור';movementDemoButton.setAttribute('aria-pressed','true')}
    const tick=now=>{
     // Keep the selected movement visibly cycling until the user stops it.
     // The forward and return phases form one smooth repetition.
@@ -2317,9 +2366,11 @@ function showPick(m){
   const pivot=(point)=>{const p=new THREE.Group();p.position.copy(allModel.worldToLocal(point.clone()));allModel.add(p);return p};
   const namedBone=(side,bone)=>meshes.find(mesh=>{
    const isSkeleton=mesh.userData?.layer==='skeleton';
-   const sideMatches=mesh.userData?.side==='left'&&side==='left'||mesh.userData?.side==='right'&&side==='right';
    const name=String(mesh.userData?.name||mesh.name||'').toLowerCase().replace(/[_-]/g,' ');
-   return isSkeleton&&sideMatches&&(name.includes(side+' '+bone)||name.includes(bone+' '+side)||name.includes(bone));
+   const bounds=new THREE.Box3().setFromObject(mesh),meshCenter=bounds.getCenter(new THREE.Vector3());
+   const metadataSide=mesh.userData?.side;
+   const inferredSide=metadataSide==='left'||metadataSide==='right'?metadataSide:(meshCenter.x<center.x?'left':'right');
+   return isSkeleton&&inferredSide===side&&name.includes(bone);
   });
   const endpoint=(mesh,proximal)=>{
    if(!mesh)return null;
@@ -2369,12 +2420,13 @@ function showPick(m){
   const trunkStructures=/(vertebra|rib|sternum|clavicle|scapula|trapezius|latissimus|pectoralis|serratus|rhomboid|rectus abdominis|oblique|transversus abdominis|multifidus|erector spinae|quadratus lumborum|diaphragm)/;
   for(const mesh of meshes){
    const name=String(mesh.userData?.name||mesh.name||'').toLowerCase().replace(/[_-]/g,' ');
-   const sideName=mesh.userData?.side==='left'?'left':mesh.userData?.side==='right'?'right':name.startsWith('left ')?'left':name.startsWith('right ')?'right':null;
-   const isSkeleton=mesh.userData?.layer==='skeleton';
-   const isMidline=mesh.userData?.side==='midline';
-   const arm=arms.find(v=>v.label===sideName),leg=legs.find(v=>v.label===sideName);
    const bounds=new THREE.Box3().setFromObject(mesh),c=bounds.getCenter(new THREE.Vector3());
-   const y=(c.y-box.min.y)/(size.y||1),dx=c.x-center.x,side=dx<0?-1:1;
+   const dx=c.x-center.x,y=(c.y-box.min.y)/(size.y||1),side=dx<0?-1:1;
+   const isMidline=mesh.userData?.side==='midline'||Math.abs(dx)<size.x*.025;
+   const explicitSide=mesh.userData?.side==='left'||mesh.userData?.side==='right'?mesh.userData.side:name.startsWith('left ')?'left':name.startsWith('right ')?'right':null;
+   const sideName=explicitSide||(isMidline?null:(dx<0?'left':'right'));
+   const isSkeleton=mesh.userData?.layer==='skeleton';
+   const arm=arms.find(v=>v.label===sideName),leg=legs.find(v=>v.label===sideName);
    let target=null;
    if(arm&&isSkeleton&&name.includes('humerus'))target=arm.shoulder;
    else if(arm&&isSkeleton&&(name.includes('radius')||name.includes('ulna')))target=arm.elbow;
@@ -2403,7 +2455,10 @@ function showPick(m){
   const playControl=document.getElementById('movement-demo-play');
   if(rigStatus)rigStatus.textContent=rigMessage;
   if(playControl)playControl.disabled=!rigReady;
-  if(status)status.textContent=rigMessage;  if(status)status.textContent=rigMessage;
+  const scrubControl=document.getElementById('movement-demo-scrub');
+  if(scrubControl)scrubControl.disabled=!rigReady;
+  document.querySelectorAll('#anatomy-motion-panel .joint-control input').forEach(control=>control.disabled=!rigReady);
+  if(status)status.textContent=rigMessage;
  }
 function applyMotion(){
   // Model convention: Y is vertical, +Z is anterior. Sagittal motion rotates about X,
@@ -2423,7 +2478,7 @@ function applyMotion(){
   if(trunkPivot)trunkPivot.rotation.set(deg(vals.trunk),deg(vals.trunkRot),0,'XYZ');
   jointIds.forEach(id=>{const v=document.getElementById('val-'+id);if(v)v.textContent=vals[id]+'°'});
   const read=document.getElementById('motion-readout');
-  if(read)read.innerHTML='<b>הדגמת קינמטיקה:</b> כיפוף ופשיטה במישור הסגיטלי, הרחקה וקירוב במישור החזיתי וסיבוב סביב ציר האורך מוצגים בצירים נפרדים. ההנפשה עדיין סכמטית ואינה סימולציה של כוחות או דפורמציית רקמות.';
+  if(read)read.textContent='המודל מציג שינויי מנח מפרקיים בקירוב. אין כאן חישוב כוחות או הדמיית רקמות.';
  }
  jointIds.forEach(id=>{const input=document.getElementById('joint-'+id);input.addEventListener('input',()=>{stopMovementDemo();vals[id]=Number(input.value);applyMotion()})});
  showMovementAnalysis();
@@ -2495,7 +2550,7 @@ function applyMotion(){
     [['סוג',match.tissue||match.layer],['שכבה',match.layer],['צד',match.side],['מזהה אנטומי',match.fma],['מקור',match.source]].forEach(([key,value])=>{if(!value)return;const row=document.createElement('div');row.className='profile-row';const b=document.createElement('b');b.textContent=key;const span=document.createElement('span');span.textContent=value;row.append(b,span);profile.appendChild(row)});
     const note=document.createElement('p');note.className='note';note.textContent='הקטלוג זמין גם ללא מציג תלת־ממדי. פרטי מוצא, אחז ועצבוב מוצגים רק כאשר קיימים בכרטיס אנטומי מאומת.';profile.appendChild(note);
    }
-   if(status)status.textContent='נמצא בקטלוג · חיפוש מבנים פעיל. מציג התלת־ממד אינו זמין כרגע.';
+   if(status)status.textContent='נמצא בקטלוג';
   }catch(error){const status=$('anatomy-status');if(status)status.textContent='לא ניתן לטעון את קטלוג המבנים. בדוק חיבור ונסה שוב.'}
  });
  if(!window.anatomyLayer)window.anatomyLayer=mode=>{const el=$('anatomy-status');if(el)el.textContent='בחירת שכבה: '+(mode==='bones'?'שלד':mode==='muscles'?'שרירים':'שרירים ושלד')+'. תצוגת 3D אינה זמינה.'};
