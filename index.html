@@ -2315,8 +2315,8 @@ function showPick(m){
    const rigReady=!!window.anatomyRigStatus&&window.anatomyRigStatus.attachedMeshes>=20;
    const notice=document.getElementById('motion-demo-status');
    if(notice)notice.textContent=rigReady
-    ?'ההדגמה פעילה · האיור המפרקי מתעדכן בזמן אמת. תנועת מודל התלת־ממד היא סכמטית ואינה מאומתת אנטומית.'
-    :'ההדגמה פעילה באיור המפרקי. חיבורי המודל התלת־ממדי עדיין חלקיים.';
+    ?'ההדגמה חוזרת ברצף עד לעצירה · האיור המפרקי מתעדכן בזמן אמת. תנועת מודל התלת־ממד סכמטית ואינה מאומתת אנטומית.'
+    :'ההדגמה חוזרת ברצף באיור המפרקי עד לעצירה. חיבורי המודל התלת־ממדי עדיין חלקיים.';
    stopMovementDemo();window.motionStop?.();
    if(movementDemoPhase>=.999){movementDemoPhase=0;prepareMovementDemo();applyMovementDemo(0)}
    else if(movementDemoPhase===0)prepareMovementDemo();
@@ -2324,9 +2324,11 @@ function showPick(m){
    movementDemoStart=performance.now()-movementDemoPhase*movementDemoDuration;
    if(movementDemoButton)movementDemoButton.textContent='Ⅱ עצור הדגמה';
    const tick=now=>{
-    movementDemoPhase=Math.min(1,(now-movementDemoStart)/movementDemoDuration);
+    // Keep the selected movement visibly cycling until the user stops it.
+    // The forward and return phases form one smooth repetition.
+    const cycle=((now-movementDemoStart)/movementDemoDuration)%2;
+    movementDemoPhase=cycle<=1?cycle:2-cycle;
     applyMovementDemo(movementDemoPhase);
-    if(movementDemoPhase>=1){stopMovementDemo();return}
     movementDemoFrame=requestAnimationFrame(tick);
    };
    movementDemoFrame=requestAnimationFrame(tick);
