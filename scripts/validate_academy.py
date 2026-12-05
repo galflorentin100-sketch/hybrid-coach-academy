@@ -169,6 +169,18 @@ if "function setAnatomyMode(mode)" not in html or 'data-anatomy-mode="structure"
     errors.append("Anatomy Lab structure/motion modes are not fully wired")
 if 'id="movement-demo-play"' not in html or 'id="movement-demo-scrub"' not in html:
     errors.append("Interactive movement demonstration controls are missing")
+if 'id="motion-svg-side"' not in html or 'id="motion-side-upper-arm"' not in html or 'id="motion-side-shin"' not in html:
+    errors.append("Sagittal movement illustration is missing its articulated side view")
+if 'transform-origin:center' in html:
+    errors.append("Global SVG transform origin overrides joint pivots and breaks articulated movement")
+if 'window.anatomyMotionModuleReady=true' not in html or 'Independent fallbacks: learning tools remain usable' not in html:
+    errors.append("Movement lab must remain operational when WebGL or the 3D CDN fails")
+if 'anatomySearchModuleReady=true' not in html or "catalogPromise ||= fetch('./content/anatomy-structures.json')" not in html:
+    errors.append("Anatomy structure search must remain available without the 3D engine")
+if 'moved>7' not in html:
+    errors.append("Anatomy selection must distinguish a tap from a drag gesture")
+if 'data-learning-choice' not in html or 'scheduleReview(\'unit:\'+currentUnit.id' not in html:
+    errors.append("Lessons must include an active-recall check connected to spaced review")
 if "anatomy-stage-dock" not in html or "position:sticky" not in html:
     errors.append("Persistent anatomy stage layout is missing")
 
