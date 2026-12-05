@@ -2537,19 +2537,22 @@ function showPick(m){
     const movementNames={hipFlexion:'כיפוף ירך',hipExtension:'פשיטת ירך',kneeFlexion:'כיפוף ברך',kneeExtension:'יישור ברך',ankleDorsiflexion:'כפיפה גבית בקרסול',anklePlantarflexion:'כפיפה כפית בקרסול',shoulderAbduction:'הרחקת כתף',shoulderHorizontalAdduction:'קירוב אופקי בכתף',elbowFlexion:'כיפוף מרפק',elbowExtension:'יישור מרפק',shoulderFlexion:'כיפוף כתף',shoulderExtension:'פשיטת כתף',scapularUpwardRotation:'סיבוב מעלה של השכמה',scapularProtraction:'הרחקת שכמה',scapularRetraction:'קירוב שכמה',trunkFlexionExtension:'כפיפה/פשיטת גו',trunkRotation:'סיבוב גו',pelvicTilt:'הטיית אגן',ankleInversionEversion:'אינוורסיה/אברסיה',footPronationSupination:'פרונציה/סופינציה בכף הרגל'};
     const moveButtons=related.moves.filter(key=>document.querySelector('#movement-select option[value="'+key+'"]'));
     const muscleButtons=related.muscles.filter(name=>Array.isArray(anatomyProfiles)&&anatomyProfiles.some(p=>p.name===name));
+    const mainMovement=moveButtons[0]||null,mainMuscle=muscleButtons[0]||null;
     panel.innerHTML='<h3>'+d.title+'</h3>'+rows.map(r=>'<p><b>'+r[0]+':</b> '+(r[1]||'מידע לא הוזן')+'</p>').join('')+
-     '<div class="profile-row"><b>מעבר לניתוח תנועות</b><div class="motion-actions">'+(moveButtons.length?moveButtons.map(key=>'<button type="button" data-exercise-movement="'+key+'">'+(movementNames[key]||key)+'</button>').join(''):'<span class="note">אין תנועות מקושרות לתרגיל זה עדיין.</span>')+'</div></div>'+
-     '<div class="profile-row"><b>פתיחת כרטיסי שריר קשורים</b><div class="motion-actions">'+(muscleButtons.length?muscleButtons.map(name=>'<button type="button" data-exercise-muscle="'+name+'">'+name+'</button>').join(''):'<span class="note">כרטיסי השרירים הקשורים אינם זמינים כרגע.</span>')+'</div></div>';
+     '<div class="profile-row"><b>המשך עבודה</b><div class="motion-actions">'+
+     (mainMovement?'<button type="button" data-exercise-movement="'+mainMovement+'">פתח ניתוח תנועה: '+(movementNames[mainMovement]||mainMovement)+'</button>':'')+
+     (mainMuscle?'<button type="button" data-exercise-muscle="'+mainMuscle+'">פתח כרטיס שריר: '+mainMuscle+'</button>':'')+
+     (!mainMovement&&!mainMuscle?'<span class="note">קישורים למעבדה אינם זמינים לתרגיל זה.</span>':'')+'</div></div>';
     panel.setAttribute('aria-live','polite');
-    panel.querySelectorAll('[data-exercise-movement]').forEach(btn=>btn.addEventListener('click',()=>{
+    panel.querySelector('[data-exercise-movement]')?.addEventListener('click',btn=>{
      const sel=document.getElementById('movement-select');if(!sel)return;
-     sel.value=btn.dataset.exerciseMovement;showMovementAnalysis();
+     sel.value=btn.currentTarget.dataset.exerciseMovement;showMovementAnalysis();
      document.getElementById('biomech-panel')?.scrollIntoView({behavior:'smooth',block:'nearest'});
-    }));
-    panel.querySelectorAll('[data-exercise-muscle]').forEach(btn=>btn.addEventListener('click',()=>{
-     window.setAnatomyMode?.('structure');renderAnatomyProfile(btn.dataset.exerciseMuscle);
+    });
+    panel.querySelector('[data-exercise-muscle]')?.addEventListener('click',btn=>{
+     window.setAnatomyMode?.('structure');renderAnatomyProfile(btn.currentTarget.dataset.exerciseMuscle);
      document.getElementById('anatomy-profile')?.scrollIntoView({behavior:'smooth',block:'nearest'});
-    }));
+    });
    }catch(error){
     console.error('Exercise analysis failed:',error);
     panel.innerHTML='<p role="alert">לא הצלחנו להציג את הניתוח. נסה לבחור שוב את התרגיל.</p>';
