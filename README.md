@@ -51,3 +51,7 @@ Important model limits: the published rigged file exposes superficial muscle geo
 - academy/assets/ — model attribution and licence
 - content/ — structured learning content and the wider anatomy catalogue
 - legacy.html — previous app version retained as a fallback
+
+## iPhone installation
+
+Open the live app in Safari, tap **Share**, then choose **Add to Home Screen**. The app manifest and icon are included.
