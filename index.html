@@ -1086,6 +1086,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .curriculum-summary span{white-space:nowrap}
 .curriculum-summary b{color:var(--text);font-size:16px;margin-left:5px}
 @media(max-width:520px){.curriculum-summary{gap:8px 14px;font-size:12px}.curriculum-summary b{font-size:15px}}
+.reference-method-note{margin-top:16px!important;padding:13px 16px!important;border-right:3px solid #8b75bd!important;background:#f5f2fa!important;border-radius:9px!important;color:#514965!important;font-size:13px!important;line-height:1.8!important}
 </style>
 <script>
 (function(){
@@ -1292,7 +1293,7 @@ function renderLesson(u){
  lessonSlides.push({title:'יישום באימון',kind:'coach',html:'<div class="concept-kicker">מתיאוריה לפרקטיקה</div><h2>מה המאמן עושה עם הידע הזה?</h2><div class="coach-card">'+escHTML(u.coach||'')+'</div>'});
  if(u.misconceptions?.length)lessonSlides.push({title:'טעויות נפוצות',kind:'errors',html:'<div class="concept-kicker">דיוק מקצועי</div><h2>מה לא נכון לחשוב?</h2><div class="misconception-list">'+u.misconceptions.map((x,i)=>'<div class="misconception"><span>'+(i+1)+'</span><p>'+escHTML(x)+'</p></div>').join('')+'</div>'});
  if(u.case)lessonSlides.push({title:'מקרה יישומי',kind:'case',html:'<div class="concept-kicker">חשיבה של מאמן</div><h2>מקרה מהשטח</h2><div class="case-card">'+escHTML(u.case)+'</div><p class="muted">נסה לנסח תשובה לפני שתמשיך. אפשר להתקדם גם בלי מבחן.</p>'});
- let refs='<div class="concept-kicker">העמקה ואמינות</div><h2>הערת ראיות ודיוק</h2><p>'+escHTML(u.evidence||'הערת ראיות טרם נוספה.')+'</p>';
+ let refs='<div class="concept-kicker">העמקה ואמינות</div><h2>הערת ראיות ודיוק</h2><p>'+escHTML(u.evidence||'הערת ראיות טרם נוספה.')+'</p><p class="reference-method-note">המקורות הבאים הם עוגני קריאה מקצועיים לנושא, ולא טענה שכל משפט בשיעור מצוטט מהם ישירות. יש לעיין בפרק או בהנחיה הרלוונטיים ולבדוק גרסה עדכנית, במיוחד בתקנונים ובהנחיות משתנות.</p>';
  if(u.references?.length)refs+='<div class="reference-list"><h3>מקורות להעמקה</h3><ul>'+u.references.map(r=>'<li><a href="'+escHTML(r.url)+'" target="_blank" rel="noopener noreferrer">'+escHTML(r.title)+'</a><small class="muted"> · '+escHTML(r.kind)+' — '+escHTML(r.note)+'</small></li>').join('')+'</ul></div>';
  lessonSlides.push({title:'מקורות ודיוק',kind:'references',html:refs});lessonSlideIndex=0;renderLessonSlide();
 }
