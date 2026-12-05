@@ -141,6 +141,8 @@ if "systems-core.json" not in html:
     errors.append("Human body systems course is not connected to the academy UI")
 if "mesh.userData?.side==='left'" not in html or "mesh.userData?.side==='right'" not in html or "namedBone" not in html or "endpoint(humerus,true)" not in html:
     errors.append("Kinematic rig must anchor joints to named anatomical bone geometry and side metadata")
+if "const isSkeleton=mesh.userData?.layer==='skeleton'" not in html or "arm&&isSkeleton" not in html or "leg&&isSkeleton" not in html:
+    errors.append("Named bone pivot matching must exclude muscle meshes")
 if "CC BY-SA 4.0" not in html or "BodyParts3D" not in html or "Z-Anatomy" not in html:
     errors.append("Anatomy model attribution and license notice are missing")
 
