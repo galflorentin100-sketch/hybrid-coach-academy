@@ -1705,6 +1705,65 @@ body,.view{font-size:16px!important;line-height:1.72!important;font-weight:500!i
 #anatomy .anatomy-load-overlay{pointer-events:none}#anatomy .anatomy-stage-dock #anatomy-stage-slot{width:100%}
 @media(max-width:900px){#anatomy .anatomy-workspace{grid-template-columns:1fr}#anatomy .anatomy-stage-dock{position:sticky;top:6px}#anatomy .anatomy-stage{height:min(48vh,440px);min-height:280px;border-radius:16px}#anatomy .anatomy-console{gap:10px}}
 @media(max-width:520px){#anatomy.view{padding:10px 10px 34px}#anatomy .anatomy-stage{height:39vh;min-height:250px;max-height:350px}#anatomy .anatomy-tools{grid-template-columns:1fr}#anatomy .motion-controls{grid-template-columns:1fr}#anatomy .movement-analysis-row{grid-template-columns:90px minmax(0,1fr);gap:8px}#anatomy .motion-actions:has(#movement-select){grid-template-columns:minmax(0,1fr) auto}#anatomy #movement-select,#anatomy .movement-scrub-label{grid-column:1/-1}#anatomy #movement-demo-play{grid-column:1/-1}}
+
+/* Product-wide visual system: consistent surfaces, readable type and deliberate spacing */
+:root{color-scheme:dark;--app-bg:#080f18;--app-surface:#101c29;--app-surface-2:#142334;--app-line:#26394b;--app-text:#edf3f7;--app-muted:#9aabbb}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 50% -18%,#172a3c 0%,#0a1420 42%,#070d15 100%);color:var(--app-text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:0}
+button,select,input{font:inherit}
+button:focus-visible,select:focus-visible,input:focus-visible,[role=button]:focus-visible{outline:2px solid #8ed9e8;outline-offset:3px}
+.view:not(#home){max-width:1240px;margin:0 auto;padding:24px clamp(14px,2.6vw,34px) 54px}
+.view:not(#home)>h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.04em;line-height:1.12;margin:8px 0 9px}
+.view:not(#home)>.muted{max-width:760px;color:#a6b5c3;line-height:1.7}
+.view .back{margin-bottom:16px}
+.view .back button{border-radius:10px}
+.hero.hero-future{min-height:420px;border:1px solid #24394c;border-radius:26px;background:linear-gradient(115deg,#0e1b29 0%,#102338 52%,#111a2c 100%);box-shadow:0 26px 70px #0005;overflow:hidden}
+.hero-copy h1{letter-spacing:-.055em;line-height:.98}
+.hero-copy>p{max-width:560px;line-height:1.8;color:#b2c1cf}
+.hero-tags span{border:1px solid #314b61;background:#0c1926;color:#a9c7d5;border-radius:999px;padding:7px 11px;font-size:10px;letter-spacing:.1em}
+.modes.modes-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 34px}
+.modes.modes-three .mode{min-width:0;text-align:right;padding:22px;border:1px solid #263a4c;border-radius:17px;background:linear-gradient(150deg,#142436,#0d1926);transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.modes.modes-three .mode:hover{transform:translateY(-2px);border-color:#52758c;background:linear-gradient(150deg,#192e42,#102131)}
+.modes.modes-three .mode h2{font-size:20px;margin:12px 0 5px}
+.modes.modes-three .mode p{font-size:13px;line-height:1.6;color:#9fb0c0;margin:0}
+.modes.modes-three .glyph{color:#8ad1df;font-size:25px}
+.section{margin:30px 0}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.section-head h2{font-size:19px;letter-spacing:-.02em}
+.quickstart,.panel,.metric,.item,.curriculum-summary,.exam-controls{border-color:#26394b!important;background:linear-gradient(145deg,#122131,#0d1824)!important;box-shadow:0 12px 32px #0002}
+.quickstart{border-radius:18px;padding:22px}
+.quickstart-copy p{color:#a7b8c7;line-height:1.7}
+.panel.resume{border-radius:17px;padding:20px;gap:18px}
+.progress{height:7px;border-radius:20px;background:#243649;overflow:hidden}
+.progress span{background:linear-gradient(90deg,#69c5d8,#9a9fe8);border-radius:20px}
+.metric{border-radius:16px;padding:18px}
+.metric b{font-size:28px;color:#e7f4fa}
+.list{gap:10px}
+.list .item{border-radius:14px;padding:16px 18px;transition:border-color .15s ease,transform .15s ease}
+.list .item:hover{border-color:#4a6b82!important;transform:translateY(-1px)}
+.exam-controls{max-width:760px;border-radius:18px;padding:22px;display:grid;gap:14px}
+.exam-controls select{width:100%;min-height:48px;background:#0c1824;color:#eaf2f7;border:1px solid #344a5d;border-radius:11px;padding:10px 13px}
+.exam-actions{display:flex;flex-wrap:wrap;gap:10px}
+.quiz-options{display:grid;gap:10px;margin:22px 0}
+.quiz-options button{border:1px solid #30465a;background:#122131;color:#eaf2f7;border-radius:13px;padding:15px 17px;text-align:right;line-height:1.6}
+.quiz-options button:hover{border-color:#6b9bb0;background:#172b3e}
+#quiz .lesson{max-width:850px;margin:28px auto}
+#quiz #question{font-size:clamp(22px,3vw,32px);line-height:1.45}
+#quiz #quiz-counter{color:#91aabd;font-size:13px}
+#review-list{margin-top:18px}
+.footer{color:#73879a}
+@media(max-width:700px){
+ .view:not(#home){padding:16px 12px 38px}
+ .hero.hero-future{min-height:unset;border-radius:18px}
+ .modes.modes-three{grid-template-columns:1fr;gap:9px;margin:14px 0 26px}
+ .modes.modes-three .mode{display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-items:center;padding:14px 16px}
+ .modes.modes-three .mode .glyph{grid-row:1/3}
+ .modes.modes-three .mode h2{margin:0;font-size:17px}
+ .modes.modes-three .mode p{font-size:12px}
+ .quickstart{padding:17px}
+ .panel.resume{align-items:stretch;flex-direction:column}
+ .exam-actions{display:grid}
+}
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand"><div class="mark">H</div><div>HYBRID COACH <span style="color:var(--cyan)">ACADEMY</span></div></div></header>
