@@ -24,7 +24,7 @@ The 11 course files currently contain:
 - 242 references
 - 22 movement analyses
 - 29 exercise analyses
-- 34 curated anatomy profiles
+- 49 curated anatomy profiles
 
 Topics include training science, physiology, biomechanics, strength, endurance, hybrid performance, special populations, coaching, sports nutrition, research literacy and body systems.
 
