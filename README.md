@@ -4,9 +4,9 @@ A Hebrew-language learning and coaching workspace for strength, endurance, hybri
 
 ## Live app
 
-https://galflorentin100-sketch.github.io/hybrid-coach-academy/
+https://galflorentin100-sketch.github.io/hybrid-coach-academy/academy/
 
-## Current learning library
+## New app experience\n\nThe rebuilt interface is available at `/academy/`. It uses a single shared anatomy viewer between the home screen and the lab, and loads the existing structured course library from `content/`. The legacy interface remains at the repository root while the new experience is validated.\n\n## Current learning library
 
 - 11 subject areas
 - 110 structured learning units
