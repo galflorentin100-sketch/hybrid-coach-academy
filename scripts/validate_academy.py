@@ -139,8 +139,8 @@ if 'id="anatomy-stage"' not in html or html.count('id="anatomy-stage"') != 1:
     errors.append("Anatomy Lab must contain exactly one interactive 3D stage")
 if "systems-core.json" not in html:
     errors.append("Human body systems course is not connected to the academy UI")
-if "meta.side==='left'" not in html or "meta.side==='right'" not in html:
-    errors.append("Kinematic rig must use the anatomy model left/right metadata")
+if "mesh.userData?.side" not in html or "namedBone" not in html or "endpoint(humerus,true)" not in html:
+    errors.append("Kinematic rig must anchor joints to named anatomical bone geometry and side metadata")
 if "CC BY-SA 4.0" not in html or "BodyParts3D" not in html or "Z-Anatomy" not in html:
     errors.append("Anatomy model attribution and license notice are missing")
 
