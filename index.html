@@ -1662,6 +1662,17 @@ body,.view{font-size:16px!important;line-height:1.72!important;font-weight:500!i
 #anatomy .insufficiency-visuals svg{width:100%;height:auto;display:block;margin:6px 0}
 #anatomy .insufficiency-visuals p{font-size:13.5px;color:#514b5b!important;line-height:1.65}
 @media(max-width:600px){#anatomy .insufficiency-visuals{grid-template-columns:1fr}}
+</style><style id="academy-learning-check">
+.learning-check-question{font-size:clamp(19px,2vw,25px);font-weight:800;line-height:1.65;margin:18px 0;color:#effaff}
+.learning-check-options{display:grid;gap:10px;margin:18px 0}
+.learning-check-option{width:100%;text-align:right;padding:15px 17px;border:1px solid #31536b;border-radius:13px;background:#0c2032;color:#eaf7ff;line-height:1.6}
+.learning-check-option:hover:not(:disabled){border-color:#70eaff;background:#12314a}
+.learning-check-option:disabled{cursor:default;opacity:.82}
+.learning-check-option.is-correct{border-color:#42c58a;background:#123b32;color:#d6ffeb}
+.learning-check-option.is-wrong{border-color:#e17a86;background:#45232d;color:#ffe3e6}
+.learning-check-feedback{margin-top:14px;padding:15px;border:1px solid #31536b;border-radius:13px;background:#0c2032;color:#dcecf5;line-height:1.8}
+.learning-check-feedback.is-correct{border-color:#42c58a;background:#123b32}
+.learning-check-feedback.is-wrong{border-color:#e17a86;background:#45232d}
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand"><div class="mark">H</div><div>HYBRID COACH <span style="color:var(--cyan)">ACADEMY</span></div></div></header>
@@ -1794,7 +1805,8 @@ function renderLesson(u){
  (u.deepDive||[]).forEach((x,i)=>lessonSlides.push({title:x.title||('העמקה '+(i+1)),kind:'deep-dive',html:'<div class="concept-kicker">העמקה מקצועית · '+(i+1)+' מתוך '+u.deepDive.length+'</div><h2>'+escHTML(x.title||'העמקה')+'</h2><div class="deep-dive-card"><p>'+escHTML(x.body||'')+'</p>'+(x.application?'<div class="deep-dive-application"><b>יישום למאמן</b><p>'+escHTML(x.application)+'</p></div>':'')+'</div>'}));
  lessonSlides.push({title:'יישום באימון',kind:'coach',html:'<div class="concept-kicker">מתיאוריה לפרקטיקה</div><h2>מה המאמן עושה עם הידע הזה?</h2><div class="coach-card">'+escHTML(u.coach||'')+'</div>'});
  if(u.misconceptions?.length)lessonSlides.push({title:'טעויות נפוצות',kind:'errors',html:'<div class="concept-kicker">דיוק מקצועי</div><h2>מה לא נכון לחשוב?</h2><div class="misconception-list">'+u.misconceptions.map((x,i)=>'<div class="misconception"><span>'+(i+1)+'</span><p>'+escHTML(x)+'</p></div>').join('')+'</div>'});
- if(u.case)lessonSlides.push({title:'מקרה יישומי',kind:'case',html:'<div class="concept-kicker">חשיבה של מאמן</div><h2>מקרה מהשטח</h2><div class="case-card">'+escHTML(u.case)+'</div><p class="muted">נסה לנסח תשובה לפני שתמשיך. אפשר להתקדם גם בלי מבחן.</p>'});
+ if(u.case)lessonSlides.push({title:'מקרה יישומי',kind:'case',html:'<div class="concept-kicker">חשיבה של מאמן</div><h2>מקרה מהשטח</h2><div class="case-card">'+escHTML(u.case)+'</div><p class="muted">נסה לנסח תשובה לפני שתמשיך. התמקד במה שאתה יודע, מה חסר לך ואיזו החלטה מקצועית נדרשת.</p>'});
+ if(u.questions?.length){const q=u.questions[0];lessonSlides.push({title:'בדיקת הבנה',kind:'knowledge-check',question:q,html:'<div class="concept-kicker">שליפה מהזיכרון · בלי להציץ אחורה</div><h2>בדוק שהבנת</h2><div class="learning-check-question">'+escHTML(q.q)+'</div><div class="learning-check-options">'+q.a.map((answer,i)=>'<button type="button" class="learning-check-option" data-learning-choice="'+i+'">'+escHTML(answer)+'</button>').join('')+'</div><div class="learning-check-feedback" id="learning-check-feedback" aria-live="polite">בחר תשובה כדי לקבל הסבר ולשמור את התוצאה לחזרה.</div>'})}
  let refs='<div class="concept-kicker">העמקה ואמינות</div><h2>הערת ראיות ודיוק</h2><p>'+escHTML(u.evidence||'הערת ראיות טרם נוספה.')+'</p><p class="reference-method-note">המקורות הבאים הם עוגני קריאה מקצועיים לנושא, ולא טענה שכל משפט בשיעור מצוטט מהם ישירות. יש לעיין בפרק או בהנחיה הרלוונטיים ולבדוק גרסה עדכנית, במיוחד בתקנונים ובהנחיות משתנות.</p>';
  if(u.references?.length)refs+='<div class="reference-list"><h3>מקורות להעמקה</h3><ul>'+u.references.map(r=>'<li><a href="'+escHTML(r.url)+'" target="_blank" rel="noopener noreferrer">'+escHTML(r.title)+'</a><small class="muted"> · '+escHTML(r.kind)+' — '+escHTML(r.note)+'</small></li>').join('')+'</ul></div>';
  lessonSlides.push({title:'מקורות ודיוק',kind:'references',html:refs});lessonSlideIndex=Math.max(0,Math.min(lessonSlides.length-1,Number(state.lastPage)||0));renderLessonSlide();
@@ -1822,6 +1834,21 @@ function renderLessonSlide(){
  document.getElementById('slide-next')?.addEventListener('click',()=>{if(!last){lessonSlideIndex++;renderLessonSlide();window.scrollTo({top:0,behavior:'smooth'})}else if(hasNext)loadLesson(state.last,state.lastUnit+1);else openCourse(state.last)});
  document.getElementById('slide-back')?.addEventListener('click',()=>openCourse(state.last));
  document.getElementById('slide-quiz')?.addEventListener('click',startLessonQuiz);
+ const activeSlide=lessonSlides[lessonSlideIndex],quickQuestion=activeSlide?.question;
+ if(quickQuestion){
+  const choices=[...document.querySelectorAll('[data-learning-choice]')],feedback=document.getElementById('learning-check-feedback');
+  choices.forEach(button=>button.addEventListener('click',()=>{
+   if(choices.some(item=>item.disabled))return;
+   const selected=Number(button.dataset.learningChoice),correct=selected===quickQuestion.c;
+   choices.forEach((item,index)=>{
+    item.disabled=true;
+    if(index===quickQuestion.c)item.classList.add('is-correct');
+    else if(index===selected)item.classList.add('is-wrong');
+   });
+   if(feedback){feedback.classList.add(correct?'is-correct':'is-wrong');feedback.textContent=(correct?'נכון. ':'עדיין לא. ')+quickQuestion.e}
+   if(currentUnit)scheduleReview('unit:'+currentUnit.id+':'+quickQuestion.id,currentUnit.title,correct,quickQuestion);
+  }));
+ }
 }
 function renderOutlineLesson(title,course){document.getElementById('lesson-level').textContent='מפת נושא – תוכן מלא עדיין בתהליך כתיבה';document.getElementById('lesson-content').innerHTML='<section class="lesson-slide"><div class="concept-kicker">תוכן בפיתוח</div><h2>'+escHTML(title)+'</h2><p>הנושא שייך ליחידה: '+escHTML(title)+' במסגרת '+escHTML(course)+'.</p><div class="callout"><b>שקיפות תוכן</b><br>זהו כרגע שלד לימודי ולא שיעור מקצועי מלא. לא נציג אותו כשיעור שהושלם.</div><button class="primary" onclick="openCourse(state.last)">חזרה לרשימת הנושאים</button></section>'}
 function scheduleReview(key,label,correct,question){let r=state.review[key]||{label,level:0,attempts:0,correct:0};r.label=label;r.attempts=(r.attempts||0)+1;r.lastReviewed=Date.now();if(question)r.question={q:question.q,a:[...question.a],c:question.c,e:question.e,reviewKey:key};if(correct){r.correct=(r.correct||0)+1;r.level=Math.min(5,(r.level||0)+1);const days=[1,3,7,14,30][r.level-1];r.due=Date.now()+days*86400000;r.lastResult='correct'}else{r.level=0;r.due=Date.now()+86400000;r.lastResult='wrong'}state.review[key]=r;save()}
