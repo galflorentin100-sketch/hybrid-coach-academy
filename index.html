@@ -1026,6 +1026,51 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  #anatomy-motion-panel .motion-head{display:block}
  #anatomy-motion-panel .motion-head .tag{display:inline-flex;margin-top:8px}
 }
+
+/* FINAL POLISH: natural mobile scrolling, readable reader, complete chapter print */
+.reader-print-document{display:none}
+#lesson .reader-paper-content{font-size:var(--reader-font-size,17px)!important;color:#252238!important;line-height:1.95!important}
+#lesson .reader-paper-content p,#lesson .reader-paper-content li{color:#343047!important}
+#lesson .reader-paper-content h2,#lesson .reader-paper-content h3{color:#201b32!important}
+#lesson .reader-paper-content a{color:#5b3da1!important;text-decoration:underline;text-underline-offset:3px}
+#lesson .reader-paper-content .deep-dive-card,#lesson .reader-paper-content .coach-card,#lesson .reader-paper-content .case-card{background:#f4f1fa!important;border:1px solid #ded7eb!important;color:#302b40!important}
+#lesson .reader-paper-content .deep-dive-card p,#lesson .reader-paper-content .coach-card p,#lesson .reader-paper-content .case-card p{color:#302b40!important}
+#lesson .reader-paper-content .unit-figure{background:#f6f4fa!important;border-color:#e1dbea!important}
+#lesson .reader-paper-content .unit-figure figcaption{color:#302943!important}
+.reader-print-page{break-after:page;page-break-after:always;padding:18mm;background:#fff;color:#171525;font-family:Arial,sans-serif;font-size:12pt;line-height:1.8}
+.reader-print-page h1{font-size:25pt;line-height:1.25;color:#171525;border-bottom:1px solid #ddd;padding-bottom:8mm;margin:0 0 10mm}
+.reader-print-page h2,.reader-print-page h3{color:#201b32}
+.reader-print-page p,.reader-print-page li{color:#282536}
+.reader-print-kicker{font-size:9pt;color:#777;margin-bottom:8mm}
+.reader-print-page .unit-figure,.reader-print-page .deep-dive-card,.reader-print-page .coach-card,.reader-print-page .case-card{break-inside:avoid}
+@media(max-width:820px){
+ .anatomy-workspace{display:flex!important;flex-direction:column!important;gap:12px!important}
+ .anatomy-stage-dock{position:sticky!important;top:58px!important;width:100%!important;height:34svh!important;min-height:220px!important;max-height:330px!important;z-index:6!important;flex:0 0 auto!important}
+ .anatomy-console{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;overscroll-behavior:auto!important;width:100%!important;padding:0 2px 28px!important}
+ .anatomy-console .anatomy-tools{position:relative!important;top:auto!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:7px!important}
+ .anatomy-console .anatomy-tools input{width:100%!important;min-width:0!important;grid-column:1/-1!important}
+ .anatomy-console .anatomy-tools select,.anatomy-console .anatomy-tools button{width:100%!important;min-width:0!important}
+ .anatomy-mode-switch{position:relative!important;top:auto!important}
+ #anatomy-motion-panel .motion-controls{grid-template-columns:1fr!important}
+ #anatomy-motion-panel .joint-control{min-width:0!important}
+ #anatomy-motion-panel .motion-lab{padding:13px!important}
+ #anatomy-motion-panel #biomech-panel{overflow-wrap:anywhere}
+}
+@media(max-width:480px){
+ .anatomy-stage-dock{height:32svh!important;min-height:210px!important;max-height:285px!important;top:54px!important}
+ .anatomy-console .anatomy-tools{grid-template-columns:1fr 1fr!important}
+ .anatomy-console .anatomy-tools input{grid-column:1/-1!important}
+ .anatomy-console .anatomy-info{padding:13px!important}
+ #anatomy-motion-panel .motion-head h2{font-size:18px!important}
+ #anatomy-motion-panel .motion-actions button,#anatomy-motion-panel .motion-actions select{min-height:44px}
+}
+@media print{
+ body{background:#fff!important;color:#111!important}
+ .reader-shell{display:none!important}
+ .reader-print-document{display:block!important;background:#fff!important;color:#111!important}
+ .reader-print-page:last-child{break-after:auto;page-break-after:auto}
+ .reader-print-page .concept-copy,.reader-print-page p,.reader-print-page li{color:#222!important}
+}
 </style>
 <script>
 (function(){
@@ -1165,7 +1210,7 @@ const questions={
 phys:[{q:'איזו אמירה מתארת נכון את מערכות האנרגיה?',a:['כל מערכת פועלת בנפרד לפי משך המאמץ','שלוש המערכות פועלות יחד והתרומה היחסית משתנה','המערכת החמצונית פועלת רק אחרי 3 דקות'],c:1,e:'כל המערכות פעילות במקביל; משך ועצימות משנים את התרומה היחסית.'},{q:'מהו התפקיד הישיר של ATP בשריר?',a:['אגירת חמצן','אספקת אנרגיה לתהליכים תאיים וכיווץ','סילוק לקטט'],c:1,e:'ATP הוא מקור האנרגיה הישיר לתהליכים תאיים, לרבות מחזור הגשרים הצולבים.'},{q:'מה נכון לגבי לקטט?',a:['הוא פסולת מטבולית בלבד','הוא נוצר רק כשאין חמצן כלל','הוא תוצר מטבולי שיכול לשמש כדלק'],c:2,e:'לקטט יכול לעבור חמצון ולשמש מצע אנרגטי ברקמות שונות.'},{q:'מהו VO₂max?',a:['קצב הלב המרבי','הקצב המרבי של צריכת חמצן במהלך מאמץ מדורג','ריכוז הלקטט במנוחה'],c:1,e:'VO₂max מתאר את היכולת המרבית לצרוך, להעביר ולהשתמש בחמצן.'},{q:'מהו steady state במאמץ תת-מרבי קבוע?',a:['מצב שבו אין צריכת ATP','התייצבות יחסית של משתנים פיזיולוגיים לאחר שלב המעבר','הפסקה של ייצור לקטט'],c:1,e:'במאמץ תת-מרבי מתאים משתנים כמו VO₂ וקצב לב מתקרבים לרמה יציבה יחסית.'}],
 found:[{q:'מה מתאר עקרון הספציפיות?',a:['הסתגלות תלויה בסוג הגירוי שהגוף מקבל','כל אימון משפר כל יכולת באותה מידה','רק עצימות קובעת את ההסתגלות'],c:0,e:'ההסתגלות ספציפית למאפייני הגירוי, התנועה והמערכת המאומנת.'},{q:'מהו עומס מתקדם?',a:['העלאת עומס באופן מתוכנן בהתאם ליכולת ולהסתגלות','העלאת משקל בכל אימון ללא קשר לטכניקה','אימון עד כשל בכל סט'],c:0,e:'העומס מתקדם באופן הדרגתי ומבוקר בהתאם לתגובה וליכולת.'},{q:'מה ההבדל בין עומס חיצוני לפנימי?',a:['אין הבדל','חיצוני הוא העבודה שבוצעה; פנימי הוא תגובת הגוף לעבודה','חיצוני הוא דופק ופנימי הוא מרחק'],c:1,e:'עומס חיצוני מתאר את דרישת האימון; עומס פנימי את תגובת המתאמן.'}]
 };
-let state;try{state=JSON.parse(localStorage.getItem('hca-state')||'{"done":[],"review":{},"last":"phys","lastUnit":0,"attempts":{}}')}catch(e){state={done:[],review:{},last:'phys',lastUnit:0,attempts:{}}}if(!state||typeof state!=='object')state={done:[],review:{},last:'phys',lastUnit:0,attempts:{}};state.done=Array.isArray(state.done)?state.done:[];state.review=state.review&&typeof state.review==='object'?state.review:{};let activeQuiz=[],qi=0,score=0,selected=-1,answered=false,currentUnit=null,lessonSlides=[],lessonSlideIndex=0,physiologyContent=null,strengthContent=null,enduranceContent=null,biomechanicsContent=null,hybridContent=null,coachingContent=null,nutritionContent=null,researchContent=null,trainingScienceContent=null,specialContent=null,systemsContent=null;
+let state;try{state=JSON.parse(localStorage.getItem('hca-state')||'{"done":[],"review":{},"last":"phys","lastUnit":0,"attempts":{}}')}catch(e){state={done:[],review:{},last:'phys',lastUnit:0,attempts:{}}}if(!state||typeof state!=='object')state={done:[],review:{},last:'phys',lastUnit:0,attempts:{}};state.done=Array.isArray(state.done)?state.done:[];state.review=state.review&&typeof state.review==='object'?state.review:{};let activeQuiz=[],qi=0,score=0,selected=-1,answered=false,currentUnit=null,lessonSlides=[],lessonSlideIndex=0,readerFontSize=17,physiologyContent=null,strengthContent=null,enduranceContent=null,biomechanicsContent=null,hybridContent=null,coachingContent=null,nutritionContent=null,researchContent=null,trainingScienceContent=null,specialContent=null,systemsContent=null;
 function save(){localStorage.setItem('hca-state',JSON.stringify(state));updateHome()}
 
 function setAnatomyMode(mode){
@@ -1174,6 +1219,7 @@ function setAnatomyMode(mode){
  const motionPanel=document.getElementById('anatomy-motion-panel');
  if(structurePanel)structurePanel.hidden=motion;
  if(motionPanel)motionPanel.hidden=!motion;
+ if(motion)window.showMovementAnalysis?.();
  document.querySelectorAll('[data-anatomy-mode]').forEach(button=>{
   const active=button.dataset.anatomyMode===(motion?'motion':'structure');
   button.setAttribute('aria-selected',active?'true':'false');
@@ -1243,14 +1289,15 @@ function renderLessonSlide(){
   '<aside class="reader-sidebar"><div class="reader-sidebar-title"><span class="reader-live-dot"></span> תוכן העניינים</div><div class="reader-toc">'+toc+'</div><div class="reader-sidebar-foot"><span>'+total+' עמודים</span><span>'+pct+'% הושלמו</span></div></aside>'+
   '<div class="reader-main">'+
    '<div class="reader-ribbon"><div class="reader-ribbon-brand"><span class="reader-word-mark">W</span><span><b>מסמך לימוד</b><small>HYBRID COACH ACADEMY</small></span></div><div class="reader-ribbon-tools"><button type="button" id="reader-font-down" title="הקטנת גופן">A−</button><button type="button" id="reader-font-up" title="הגדלת גופן">A+</button><button type="button" id="reader-print" title="הדפסה או שמירה כ־PDF">⎙ הדפסה</button></div><div class="reader-ribbon-status"><span>עמוד '+(lessonSlideIndex+1)+' / '+total+'</span><span class="reader-progress"><span style="width:'+pct+'%"></span></span></div></div>'+
-   '<article class="reader-paper kind-'+slide.kind+'"><div class="reader-paper-top"><span>'+escHTML(slide.title)+'</span><span>'+String(lessonSlideIndex+1).padStart(2,'0')+'</span></div><div class="reader-paper-content">'+slide.html+'</div><div class="reader-paper-footer"><span>HYBRID COACH ACADEMY · ספריית הלימוד המקצועית</span><b>'+String(lessonSlideIndex+1).padStart(2,'0')+'</b></div></article>'+
+   '<article class="reader-paper kind-'+slide.kind+'"><div class="reader-paper-top"><span>'+escHTML(slide.title)+'</span><span>'+String(lessonSlideIndex+1).padStart(2,'0')+'</span></div><div class="reader-paper-content" style="--reader-font-size:'+readerFontSize+'px">'+slide.html+'</div><div class="reader-paper-footer"><span>HYBRID COACH ACADEMY · ספריית הלימוד המקצועית</span><b>'+String(lessonSlideIndex+1).padStart(2,'0')+'</b></div></article>'+
    '<div class="reader-navigation"><button class="secondary" id="slide-prev" '+(lessonSlideIndex===0?'disabled':'')+'>→ העמוד הקודם</button><div class="reader-nav-center"><span>'+pct+'% מהפרק</span><span class="reader-nav-track"><i style="width:'+pct+'%"></i></span></div><button class="primary" id="slide-next">'+(last?(hasNext?'המשך לנושא הבא ←':'סיום היחידה'):'העמוד הבא ←')+'</button></div>'+
    '<div class="reader-bottom-actions"><button class="quiet" id="slide-back">חזרה לתוכן הקורס</button>'+(last&&currentUnit?.questions?.length?'<button class="secondary" id="slide-quiz">תרגול ידע קצר (רשות)</button>':'')+'</div>'+
   '</div>'+
  '</div>';
+ document.getElementById('lesson-content').insertAdjacentHTML('beforeend','<div class="reader-print-document">'+lessonSlides.map((item,i)=>'<article class="reader-print-page"><div class="reader-print-kicker">HYBRID COACH ACADEMY · '+String(i+1).padStart(2,'0')+' / '+lessonSlides.length+'</div><h1>'+escHTML(item.title)+'</h1>'+item.html+'</article>').join('')+'</div>');
  document.querySelectorAll('.reader-toc-item').forEach(btn=>btn.addEventListener('click',()=>{lessonSlideIndex=Number(btn.dataset.page);renderLessonSlide();}));
- document.getElementById('reader-font-down')?.addEventListener('click',()=>{const el=document.querySelector('.reader-paper-content');if(el)el.style.fontSize=Math.max(14,parseFloat(getComputedStyle(el).fontSize)-1)+'px'});
- document.getElementById('reader-font-up')?.addEventListener('click',()=>{const el=document.querySelector('.reader-paper-content');if(el)el.style.fontSize=Math.min(22,parseFloat(getComputedStyle(el).fontSize)+1)+'px'});
+ document.getElementById('reader-font-down')?.addEventListener('click',()=>{readerFontSize=Math.max(14,readerFontSize-1);const el=document.querySelector('.reader-paper-content');if(el)el.style.setProperty('--reader-font-size',readerFontSize+'px')});
+ document.getElementById('reader-font-up')?.addEventListener('click',()=>{readerFontSize=Math.min(22,readerFontSize+1);const el=document.querySelector('.reader-paper-content');if(el)el.style.setProperty('--reader-font-size',readerFontSize+'px')});
  document.getElementById('reader-print')?.addEventListener('click',()=>window.print());
  document.getElementById('slide-prev')?.addEventListener('click',()=>{if(lessonSlideIndex>0){lessonSlideIndex--;renderLessonSlide();window.scrollTo({top:0,behavior:'smooth'})}});
  document.getElementById('slide-next')?.addEventListener('click',()=>{if(!last){lessonSlideIndex++;renderLessonSlide();window.scrollTo({top:0,behavior:'smooth'})}else if(hasNext)loadLesson(state.last,state.lastUnit+1);else openCourse(state.last)});
@@ -1670,13 +1717,13 @@ if(host){
  }
  jointIds.forEach(id=>{const input=document.getElementById('joint-'+id);input.addEventListener('input',()=>{stopMovementDemo();window.motionStop?.();vals[id]=Number(input.value);applyMotion();showMovementAnalysis()})});
  showMovementAnalysis();
- window.motionPreset=name=>{window.motionStop();const p={neutral:{shoulder:20,elbow:20,hip:0,knee:0,ankle:0,trunk:0},squat:{shoulder:20,elbow:20,hip:85,knee:105,ankle:20,trunk:35},lunge:{shoulder:15,elbow:25,hip:55,knee:85,ankle:12,trunk:12},overhead:{shoulder:150,elbow:10,hip:0,knee:0,ankle:0,trunk:0}}[name]||{};jointIds.forEach(id=>{vals[id]=p[id]??0;document.getElementById('joint-'+id).value=vals[id]});applyMotion()};
+ window.motionPreset=name=>{stopMovementDemo();window.motionStop();const p={neutral:{shoulder:20,elbow:20,hip:0,knee:0,ankle:0,trunk:0},squat:{shoulder:20,elbow:20,hip:85,knee:105,ankle:20,trunk:35},lunge:{shoulder:15,elbow:25,hip:55,knee:85,ankle:12,trunk:12},overhead:{shoulder:150,elbow:10,hip:0,knee:0,ankle:0,trunk:0}}[name]||{};jointIds.forEach(id=>{vals[id]=p[id]??0;const control=document.getElementById('joint-'+id);if(control)control.value=vals[id]});applyMotion();showMovementAnalysis()};
  let playbackFrame=null,playbackStart=0,playbackDuration=4200,playbackPhase=0;
  function applySquatPhase(phase){const depth=(1-Math.cos(phase*Math.PI*2))/2;vals.hip=depth*85;vals.knee=depth*105;vals.ankle=depth*20;vals.trunk=depth*35;vals.shoulder=20;vals.elbow=20;jointIds.forEach(id=>{const el=document.getElementById('joint-'+id);if(el)el.value=vals[id]});applyMotion()}
  window.motionStop=()=>{if(playbackFrame!==null)cancelAnimationFrame(playbackFrame);playbackFrame=null;const b=document.getElementById('motion-play');if(b)b.textContent='▶ הפעל מחזור סקוואט'};
  window.motionPlay=()=>{window.motionStop();stopMovementDemo();const speed=Number(document.getElementById('motion-speed')?.value||1);playbackDuration=4200/Math.max(.25,speed);playbackStart=performance.now()-playbackPhase*playbackDuration;const b=document.getElementById('motion-play');if(b)b.textContent='⏸ עצור הנפשה';const tick=now=>{playbackPhase=((now-playbackStart)%playbackDuration)/playbackDuration;applySquatPhase(playbackPhase);playbackFrame=requestAnimationFrame(tick)};playbackFrame=requestAnimationFrame(tick)};
  window.motionTogglePlay=()=>{if(playbackFrame!==null)window.motionStop();else window.motionPlay()};
- window.motionStep=direction=>{window.motionStop();playbackPhase=(playbackPhase+(direction/8)+1)%1;applySquatPhase(playbackPhase)};
+ window.motionStep=direction=>{stopMovementDemo();window.motionStop();playbackPhase=(playbackPhase+(direction/8)+1)%1;applySquatPhase(playbackPhase);showMovementAnalysis()};
  document.getElementById('motion-speed')?.addEventListener('change',()=>{if(playbackFrame!==null)window.motionPlay()});
  window.motionReset=()=>{playbackPhase=0;window.motionPreset('neutral')};
  const search=document.getElementById('anatomy-search');
