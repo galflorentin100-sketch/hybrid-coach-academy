@@ -346,7 +346,7 @@ document.getElementById('exercise-select')?.addEventListener('change',showExerci
 document.getElementById('exercise-analyze')?.addEventListener('click',showExerciseAnalysis);
 function resetPose(){for(const [n,b] of boneMap){const q=baseQuaternions.get(n);if(q)b.quaternion.copy(q)}}
 function rotateBone(n,axis,angle){const b=boneMap.get(n),base=baseQuaternions.get(n);if(!b||!base)return;const v=axis==='z'?new THREE.Vector3(0,0,1):axis==='y'?new THREE.Vector3(0,1,0):new THREE.Vector3(1,0,0);b.quaternion.copy(base).multiply(new THREE.Quaternion().setFromAxisAngle(v,THREE.MathUtils.degToRad(angle)))}
-function applyPose(preset,t){resetPose();const e=.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,t)));for(const [n,axis,angle] of preset)rotateBone(n,axis,angle*e)}
+function applyPose(preset,t){resetPose();const e=.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,t))),deltas=new Map();for(const [n,axis,angle] of preset){if(!deltas.has(n))deltas.set(n,{x:0,y:0,z:0});deltas.get(n)[axis]+=angle*e}for(const [n,r] of deltas){const b=boneMap.get(n),base=baseQuaternions.get(n);if(!b||!base)continue;const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(THREE.MathUtils.degToRad(r.x),THREE.MathUtils.degToRad(r.y),THREE.MathUtils.degToRad(r.z),'XYZ'));b.quaternion.copy(base).multiply(q)}}
 function movementPreset(id){
  const both=(bone,axis,angle)=>[[bone+'.L',axis,angle],[bone+'.R',axis,angle]];
  if(id==='shoulderFlexion')return both('upperarm','x',-115);
