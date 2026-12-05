@@ -1381,6 +1381,7 @@ input,textarea{color:#292638}
   ];
   let sourceIndex=0;
   viewer.addEventListener('load',()=>{
+   const overlay=document.querySelector('.anatomy-load-overlay');if(overlay)overlay.hidden=true;
    if(status)status.textContent='מציג אנטומי חלופי פעיל · סיבוב והגדלה זמינים; בחירת מבנים והנפשת מפרקים אינן זמינות במצב גיבוי.';
    if(badge)badge.textContent='Écorché · מציג תלת־ממדי חלופי';
   });
@@ -1428,6 +1429,8 @@ input,textarea{color:#292638}
   const badge=document.getElementById('anatomy-status');
   if(status)status.textContent='מנוע התלת־ממד הראשי לא עלה. מנסה להפעיל מציג חלופי.';
   if(badge)badge.textContent='מעבר למציג חלופי';
+  const motionButton=document.getElementById('movement-demo-play');if(motionButton){motionButton.disabled=true;motionButton.textContent='הנפשה לא זמינה'}
+  const motionStatus=document.getElementById('motion-demo-status');if(motionStatus)motionStatus.textContent='הניתוח זמין, אך מנוע התלת־ממד לא עלה ולכן ההנפשה מושבתת.';
   drawAnatomyFallback('מנוע Three.js לא עלה');
  }
  window.addEventListener('error',event=>{
@@ -1445,21 +1448,6 @@ input,textarea{color:#292638}
  },35000);
 })();
 </script>
-<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
-<script>
-(function(){
- const urls=['https://unpkg.com/@google/model-viewer@4.0.0/dist/model-viewer.min.js','https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js'];
- function fallback(i){
-  if(i>=urls.length)return;
-  const sc=document.createElement('script');sc.type='module';sc.src=urls[i];
-  sc.onerror=()=>fallback(i+1);document.head.appendChild(sc);
- }
- const primary=document.querySelector('script[src*="cdn.jsdelivr.net/npm/@google/model-viewer"]');
- if(primary)primary.addEventListener('error',()=>fallback(0));
-})();
-</script>
-
-
 <style id="academy-mobile-lab-fix">
 /* Mobile anatomy: one natural page scroll, no nested scroll trap. */
 @media (max-width:820px){
