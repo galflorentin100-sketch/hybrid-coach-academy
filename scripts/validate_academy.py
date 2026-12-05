@@ -146,6 +146,10 @@ if 'class="anatomy-workspace"' not in html or 'class="anatomy-stage-dock"' not i
     errors.append("Anatomy Lab must use the persistent 3D workspace and independent information console")
 if 'id="anatomy-stage"' not in html or html.count('id="anatomy-stage"') != 1:
     errors.append("Anatomy Lab must contain exactly one interactive 3D stage")
+if 'id="home-anatomy-preview"' in html or '<model-viewer' in html:
+    errors.append("Home and anatomy lab must reuse the single shared 3D scene, not load a second model viewer")
+if 'function placeAnatomyStage(destination)' not in html or "placeAnatomyStage('home')" not in html:
+    errors.append("The shared anatomy scene must move between the home preview and anatomy lab")
 if "systems-core.json" not in html:
     errors.append("Human body systems course is not connected to the academy UI")
 if "state.lastPage=lessonSlideIndex" not in html or "Number(state.lastPage)" not in html:
