@@ -285,7 +285,7 @@ function muscleMatches(m,q){const n=norm(q);return [m.id,m.latin,m.names?.en?.pr
 function chooseMuscle(m){if(!m)return;const i=parts.findIndex(p=>p.muscle===m.id);if(i<0)return;selectPartId(1+i*2);const input=document.getElementById('anatomy-search');if(input)input.value=m.names?.en?.primary||m.id}
 const hebrewAnatomyAliases=[['חזה גדול','pectoralis major'],['שריר החזה הגדול','pectoralis major'],['חזה קטן','pectoralis minor'],['רחב גבי','latissimus dorsi'],['דלתא','deltoid'],['דו ראשי','biceps brachii'],['בייספס','biceps brachii'],['תלת ראשי','triceps brachii'],['טרייספס','triceps brachii'],['ארבע ראשי','quadriceps'],['ישר ירכי','rectus femoris'],['עכוז גדול','gluteus maximus'],['עכוז תיכון','gluteus medius'],['תאומים','gastrocnemius'],['סולאוס','soleus'],['טיביאליס קדמי','tibialis anterior'],['המסטרינג','hamstring'],['מקרבים','adductor'],['טרפז','trapezius'],['מעוינים','rhomboid'],['מסור קדמי','serratus anterior'],['זוקפי גב','erector spinae'],['ישר בטני','rectus abdominis'],['שכמה','scapula'],['עצם הבריח','clavicle'],['עצם הזרוע','humerus'],['עצם הירך','femur'],['שוקה','tibia'],['שוקית','fibula'],['פיקת הברך','patella'],['גולגולת','skull'],['אגן','pelvis'],['צלע','rib'],['חוליה','vertebra'],['חישור','radius'],['גומד','ulna'],['עצם החזה','sternum']];
 function searchMuscle(q){
- const list=document.getElementById('anatomy-search-list'),query=String(q||'').trim(),nq=norm(query),alias=hebrewAnatomyAliases.find(([he])=>nq===norm(he)||norm(he).includes(nq)),term=alias?alias[1]:query;
+ const list=document.getElementById('anatomy-search-list'),query=String(q||'').trim(),hebrew=query.toLowerCase(),alias=query.length>=3?hebrewAnatomyAliases.find(([he])=>he===hebrew||he.includes(hebrew)||hebrew.includes(he)):null,term=alias?alias[1]:query;
  if(list){list.innerHTML='';if(query.length>=2){muscles.filter(m=>muscleMatches(m,term)).slice(0,10).forEach(m=>{const o=document.createElement('option');o.value=m.names?.en?.primary||m.id;list.appendChild(o)});boneCatalog.filter(x=>norm(x.name).includes(norm(term))).slice(0,8).forEach(x=>{const o=document.createElement('option');o.value=x.name;list.appendChild(o)})}}
  if(query.length<2)return;const match=muscles.find(m=>muscleMatches(m,term));if(match){chooseMuscle(match);return}const bone=boneCatalog.find(x=>norm(x.name)===norm(term))||boneCatalog.find(x=>norm(x.name).includes(norm(term)));if(bone)selectBone(bone,false);
 }
@@ -356,6 +356,7 @@ function movementPreset(id){
  return null;
 }
 function exercisePreset(id){
+ const both=(bone,axis,angle)=>[[bone+'.L',axis,angle],[bone+'.R',axis,angle]];
  if(id==='squat')return movementPreset('squat');if(id==='deadlift')return movementPreset('deadlift');
  if(id==='bench')return [...movementPreset('shoulderHorizontalAbduction'),...movementPreset('elbowFlexion')];
  if(id==='pullup')return [...movementPreset('shoulderExtension'),...movementPreset('elbowFlexion')];
