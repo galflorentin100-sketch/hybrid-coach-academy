@@ -2039,6 +2039,31 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 @media(prefers-reduced-motion:reduce){
   .anatomy-stage-dock{scroll-behavior:auto!important}
 }
+
+
+/* RELEASE UX — one clean home screen, no duplicate onboarding or controls around the hero model */
+#home .quickstart{display:none!important}
+#home .hero-data,#home .hero-caption{display:none!important}
+#home .hero-visual{overflow:hidden!important}
+#home-holo-slot #anatomy-stage-slot{min-height:0!important;height:100%!important}
+#home-holo-slot #anatomy-stage{min-height:0!important;height:100%!important}
+#home-holo-slot .anatomy-load-overlay{display:none!important}
+@media(max-width:900px){
+  .anatomy-workspace{display:flex!important;flex-direction:column!important;gap:12px!important}
+  .anatomy-stage-dock{
+    position:sticky!important;top:4px!important;z-index:15!important;
+    width:100%!important;height:33svh!important;min-height:220px!important;max-height:300px!important;
+    flex:none!important;overflow:hidden!important;border-radius:18px!important;
+  }
+  #anatomy-stage-slot{height:100%!important;min-height:0!important}
+  #anatomy-stage-slot .anatomy-stage{height:100%!important;min-height:0!important}
+  .anatomy-console{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+}
+@media(max-width:560px){
+  #home .hero-visual{height:300px!important;min-height:300px!important}
+  #home-holo-slot #anatomy-stage-slot{min-height:0!important}
+  .anatomy-stage-dock{height:31svh!important;min-height:210px!important;max-height:270px!important}
+}
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand"><div class="mark">H</div><div>HYBRID COACH <span style="color:var(--cyan)">ACADEMY</span></div></div><nav class="quick-nav" aria-label="ניווט ראשי"><button type="button" onclick="show('study')">לימוד</button><button type="button" onclick="show('exam')">מבחן</button><button type="button" class="lab-link" onclick="show('anatomy')">מעבדה אנטומית</button></nav></header>
