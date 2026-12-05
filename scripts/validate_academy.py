@@ -166,6 +166,38 @@ for attrs, source in scripts:
     if result.returncode:
         errors.append(f"Inline {'module' if is_module else 'classic'} script syntax error:\n{result.stderr.strip()}")
 
+
+# Movement analysis must have a profile and an animation mapping for every selectable motion.
+movement_select = re.search(r'<select[^>]*id="movement-select"[^>]*>([\\s\\S]*?)</select>', html)
+movement_ids = set(re.findall(r'<option[^>]*value="([^"]+)"', movement_select.group(1))) if movement_select else set()
+data_start = html.find("const movementData={")
+data_end = html.find("function showMovementAnalysis", data_start)
+if data_start < 0 or data_end < 0:
+    errors.append("Movement analysis data registry is missing")
+else:
+    data_region = html[data_start:data_end]
+    profile_ids = set(re.findall(r"^\\s*([A-Za-z][A-Za-z0-9]*):\\s*\\{", data_region, flags=re.M))
+    profile_ids.update(re.findall(r'"([A-Za-z][A-Za-z0-9]*)":\\s*\\{', data_region))
+    missing_profiles = sorted(movement_ids - profile_ids)
+    if missing_profiles:
+        errors.append("Movement analysis profiles missing: " + ", ".join(missing_profiles))
+demo_start = html.find("const movementDemoMap={")
+demo_end = html.find("let movementDemoFrame", demo_start)
+if demo_start < 0 or demo_end < 0:
+    errors.append("Movement demonstration map is missing")
+else:
+    demo_region = html[demo_start:demo_end]
+    demo_ids = set(re.findall(r"^\\s*([A-Za-z][A-Za-z0-9]*):\\s*\\{", demo_region, flags=re.M))
+    missing_demos = sorted(movement_ids - demo_ids)
+    if missing_demos:
+        errors.append("Movement demonstrations missing: " + ", ".join(missing_demos))
+if "visualCards(x[1])" in html:
+    errors.append("Learning reader still injects generated blue visual cards")
+if "reader-print-document" not in html or "reader-print-page" not in html:
+    errors.append("Complete chapter print/PDF view is missing")
+if ".anatomy-console{height:auto!important" not in html or "overflow:visible!important" not in html:
+    errors.append("Mobile anatomy console must use natural page scrolling")
+
 if errors:
     print("ACADEMY VALIDATION FAILED")
     for error in errors:
