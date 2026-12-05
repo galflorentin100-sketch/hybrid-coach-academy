@@ -2189,6 +2189,74 @@ body{background:#f6f5f8!important;color:#27243a!important}
  .anatomy-console{height:auto!important;max-height:none!important;overflow:visible!important}
 }
 
+
+/* CLEAN REBUILD — minimal academy interface */
+:root{--bg:#f7f7fa;--panel:#fff;--panel2:#f2f1f6;--line:#e6e3eb;--text:#262536;--muted:#716f7c;--cyan:#7453b5;--blue:#7453b5;--violet:#7453b5;color-scheme:light}
+html,body{background:#f7f7fa!important;color:#262536!important;max-width:100%;overflow-x:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.shell{max-width:1180px!important;width:100%!important;padding:14px clamp(12px,3vw,28px) 48px!important}
+.top{position:relative!important;top:auto!important;z-index:5!important;display:flex!important;justify-content:center!important;padding:8px 0 14px!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.top .brand{font-size:13px!important;letter-spacing:.1em!important;color:#302b40!important}
+.top .mark{background:#f0eafa!important;border:0!important;color:#7654b5!important;box-shadow:none!important}
+.quick-nav{display:none!important}
+#home .hero-future{display:grid!important;grid-template-columns:1fr!important;gap:12px!important;padding:0!important;margin:8px 0 14px!important;background:transparent!important;box-shadow:none!important}
+#home .hero-visual{order:-1!important;height:clamp(330px,56svh,500px)!important;min-height:330px!important;width:100%!important;padding:0!important;border:0!important;border-radius:22px!important;overflow:hidden!important;background:#101a2b!important;box-shadow:none!important}
+#home-holo-slot,#home-holo-slot #anatomy-stage-slot,#home-holo-slot #anatomy-stage{width:100%!important;height:100%!important;min-height:0!important;border:0!important;border-radius:0!important;background:#101a2b!important}
+#home .hero-orbit,#home .hero-grid,#home .hero-data,#home .hero-caption,#home .hero-tags{display:none!important}
+#home .hero-copy{padding:8px 4px!important;text-align:center!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#home .hero-copy .eyebrow{display:none!important}
+#home .hero-copy h1{font-size:clamp(30px,7vw,48px)!important;line-height:1.1!important;color:#28243a!important;margin:8px 0!important}
+#home .hero-copy p{max-width:600px!important;margin:0 auto!important;font-size:14px!important;line-height:1.7!important;color:#716d7c!important}
+#home .modes{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:12px 0 24px!important}
+#home .mode{min-width:0!important;min-height:82px!important;padding:12px 6px!important;border:1px solid #e5e1eb!important;border-radius:15px!important;background:#fff!important;color:#302b40!important;box-shadow:none!important}
+#home .mode .glyph{font-size:19px!important;color:#7654b5!important}
+#home .mode h2{font-size:14px!important;margin:4px 0 0!important;color:#40384d!important}
+#home .mode p{display:none!important}
+#home .quickstart{display:none!important}
+#home .resume,#home .panel{background:#fff!important;color:#302b40!important;border:1px solid #e8e4ed!important;box-shadow:none!important}
+#anatomy .back{display:none!important}
+#anatomy>.eyebrow,#anatomy>h1,#anatomy>p.muted{display:none!important}
+.anatomy-workspace{display:flex!important;flex-direction:column!important;gap:12px!important;margin:0!important}
+.anatomy-stage-dock{position:relative!important;top:auto!important;z-index:1!important;width:100%!important;height:clamp(350px,57svh,520px)!important;min-height:350px!important;max-height:520px!important;padding:0!important;margin:0!important;border:0!important;border-radius:22px!important;overflow:hidden!important;background:#101a2b!important;box-shadow:none!important}
+#anatomy-stage-slot,#anatomy-stage-slot .anatomy-stage{width:100%!important;height:100%!important;min-height:0!important;border:0!important;border-radius:22px!important;background:#101a2b!important}
+.anatomy-console{display:flex!important;flex-direction:column!important;gap:10px!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.anatomy-console .anatomy-tools,#anatomy-structure-panel{display:none!important}
+.anatomy-mode-switch{position:relative!important;top:auto!important;z-index:1!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;margin:0!important;padding:5px!important;border:1px solid #e7e2ed!important;border-radius:14px!important;background:#eeecf2!important;backdrop-filter:none!important}
+.anatomy-mode-switch button{display:none!important;min-width:0!important;padding:12px 6px!important;border:0!important;border-radius:10px!important;background:transparent!important;color:#625d6b!important;font-size:13px!important}
+.anatomy-mode-switch button[data-anatomy-mode="motion"],.anatomy-mode-switch button[data-anatomy-mode="exercise"]{display:block!important}
+.anatomy-mode-switch button[aria-selected=true]{background:#fff!important;color:#6545a3!important;box-shadow:0 1px 5px #21183212!important}
+#anatomy-motion-panel,#anatomy-exercise-panel{width:100%!important;min-width:0!important}
+#anatomy-motion-panel .motion-lab,#anatomy-exercise-panel .motion-lab{margin:0!important;padding:16px!important;border:1px solid #e7e2ed!important;border-radius:17px!important;background:#fff!important;color:#302b40!important;box-shadow:none!important}
+.motion-lab h2,.motion-lab h3{font-size:18px!important;color:#4d3b6d!important}
+.motion-lab p,.motion-readout p,.motion-demo-status{color:#716d7c!important;font-size:13px!important;line-height:1.65!important}
+.motion-actions{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+.motion-actions select,.motion-actions input,.motion-actions button,#exercise-select{min-width:0!important;max-width:100%!important;background:#f7f6f9!important;color:#393445!important;border:1px solid #e6e1eb!important;border-radius:11px!important;padding:10px!important}
+.motion-actions .primary,.motion-lab .primary{background:#7654b5!important;color:#fff!important;border:0!important}
+.motion-readout{padding:13px!important;border:1px solid #e9e5ed!important;border-radius:13px!important;background:#f8f7fa!important;color:#393445!important}
+.motion-readout b{color:#6748a6!important}
+.joint-control{background:#faf9fb!important;border:1px solid #e9e5ed!important;border-radius:12px!important;color:#393445!important}
+.joint-control label{color:#393445!important}
+.joint-control small{color:#77717f!important}
+.lab-advanced{display:none!important}
+#anatomy-status{display:none!important}
+.anatomy-load-overlay .note{background:#fff!important;color:#554b64!important;border:1px solid #e6e1eb!important}
+@media(max-width:620px){
+ .shell{padding:8px 12px 38px!important}
+ .top{padding:6px 0 10px!important}
+ #home .hero-visual{height:clamp(320px,50svh,430px)!important;min-height:320px!important}
+ #home .modes{gap:6px!important}
+ #home .mode{min-height:72px!important;padding:10px 3px!important}
+ #home .mode h2{font-size:12px!important}
+ .anatomy-stage-dock{height:clamp(330px,50svh,440px)!important;min-height:330px!important}
+ .motion-controls{grid-template-columns:1fr!important}
+ .motion-head{display:block!important}
+ .motion-lab{padding:13px!important}
+}
+@media(min-width:900px){
+ .anatomy-workspace{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr)!important;align-items:start!important;gap:18px!important}
+ .anatomy-stage-dock{position:sticky!important;top:14px!important;height:calc(100vh - 28px)!important;min-height:550px!important}
+}
+
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand"><div class="mark">H</div><div>HYBRID COACH <span style="color:var(--cyan)">ACADEMY</span></div></div><nav class="quick-nav" aria-label="ניווט ראשי"><button type="button" onclick="show('study')">לימוד</button><button type="button" onclick="show('exam')">מבחן</button><button type="button" class="lab-link" onclick="show('anatomy')">מעבדה אנטומית</button></nav></header>
@@ -2253,7 +2321,7 @@ function setAnatomyMode(mode){
 }
 
 function placeAnatomyStage(destination){const slot=document.getElementById('anatomy-stage-slot'),home=document.getElementById('home-holo-slot'),lab=document.querySelector('.anatomy-stage-dock'),target=destination==='home'?home:lab;if(!slot||!target)return;if(slot.parentElement!==target)target.appendChild(slot);requestAnimationFrame(()=>{window.anatomySetSceneMode?.(destination==='home'?'home':'lab');window.anatomyResize?.()})}
-function show(id){if(id!=='lesson')lessonLoadToken++;document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));const view=document.getElementById(id);if(!view)return;view.classList.add('active');if(id==='home'||id==='anatomy')placeAnatomyStage(id);else window.anatomySetSceneMode?.('hidden');if(id==='anatomy')requestAnimationFrame(()=>window.anatomyResize?.());window.scrollTo({top:0,behavior:'smooth'});if(id==='study')renderCourses();if(id==='review')renderReview()}
+function show(id){if(id!=='lesson')lessonLoadToken++;document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));const view=document.getElementById(id);if(!view)return;view.classList.add('active');if(id==='home'||id==='anatomy')placeAnatomyStage(id);else window.anatomySetSceneMode?.('hidden');if(id==='anatomy'){setAnatomyMode('motion');requestAnimationFrame(()=>window.anatomyResize?.())}window.scrollTo({top:0,behavior:'smooth'});if(id==='study')renderCourses();if(id==='review')renderReview()}
 requestAnimationFrame(()=>placeAnatomyStage('home'));
 function resumeLesson(){const course=courses.find(c=>c.id===state.last)||courses[0];const raw=Number(state.lastUnit);const index=Number.isFinite(raw)?Math.max(0,Math.min(course.units.length-1,Math.floor(raw))):0;loadLesson(course.id,index)}
 function updateHome(){document.getElementById('done-count').textContent=state.done.length;let due=Object.values(state.review).filter(x=>x.due<=Date.now()).length;document.getElementById('due-count').textContent=due;let total=courses.reduce((n,c)=>n+c.units.length,0);let p=Math.round(state.done.length/total*100);document.getElementById('progress-bar').style.width=Math.min(p,100)+'%';document.getElementById('progress-label').textContent=p+'% מהיחידות הזמינות הושלמו';let c=courses.find(x=>x.id===state.last)||courses[0];let resumeIndex=Number.isFinite(Number(state.lastUnit))?Math.max(0,Math.min(c.units.length-1,Math.floor(Number(state.lastUnit)))):0;document.getElementById('resume-title').textContent=c.name;document.getElementById('resume-sub').textContent=c.units[resumeIndex]||'המשך המסלול';}
