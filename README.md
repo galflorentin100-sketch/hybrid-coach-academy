@@ -45,9 +45,9 @@ Important model limits: the published rigged file exposes superficial muscle geo
 
 ## Repository layout
 
-- academy/index.html — rebuilt mobile-first app
+- index.html — rebuilt mobile-first app (default live entry point)
+- academy/index.html — redirects to the root app
 - academy/data/muscles.json — muscle-part vocabulary for the rigged model
 - academy/assets/ — model attribution and licence
 - content/ — structured learning content and the wider anatomy catalogue
-- index.html — redirects to the rebuilt academy by default
 - legacy.html — previous app version retained as a fallback
