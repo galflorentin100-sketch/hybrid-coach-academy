@@ -1882,6 +1882,22 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
  #exam .exam-controls{padding:16px!important}
  .exam-actions{display:grid!important;grid-template-columns:1fr!important}
 }
+
+#anatomy .biomech-deep{border:1px solid #293e51;border-radius:13px;background:#0d1824;padding:13px;margin-top:10px}
+#anatomy .biomech-deep>summary{cursor:pointer;color:#b9d0dc;font-size:13px;font-weight:700;padding:3px 1px}
+#anatomy .biomech-deep[open]>summary{margin-bottom:12px}
+#anatomy .biomech-deep .movement-analysis-table{border-top:1px solid #293e51}
+#anatomy .length-tension-visual{margin-top:16px;padding-top:12px;border-top:1px solid #293e51}
+#anatomy .length-tension-visual h4{font-size:14px;color:#d9e8f0;margin:0 0 10px}
+#anatomy .length-tension-visual>svg{width:100%;height:auto;max-height:230px;overflow:visible}
+#anatomy .length-tension-visual p{font-size:12px;color:#a8bac8;line-height:1.65}
+#anatomy .insufficiency-visuals{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#anatomy .insufficiency-visuals article{padding:12px;border:1px solid #293e51;border-radius:12px;background:#111f2d}
+#anatomy .insufficiency-visuals article b{font-size:13px;color:#dbe8f0}
+#anatomy .insufficiency-visuals svg{display:block;width:100%;height:auto}
+#anatomy .biomech-deep .movement-analysis-value span[hidden]{display:none}
+#anatomy .biomech-deep .movement-analysis-value em,#anatomy .movement-analysis-value em{font-size:11px}
+@media(max-width:520px){#anatomy .insufficiency-visuals{grid-template-columns:1fr}}
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand"><div class="mark">H</div><div>HYBRID COACH <span style="color:var(--cyan)">ACADEMY</span></div></div><nav class="quick-nav" aria-label="ניווט ראשי"><button type="button" onclick="show('study')">לימוד</button><button type="button" onclick="show('exam')">מבחן</button><button type="button" class="lab-link" onclick="show('anatomy')">מעבדה אנטומית</button></nav></header>
@@ -2440,9 +2456,11 @@ function showPick(m){
    const demo=movementDemoMap?.[id];
    const currentAngle=demo&&typeof vals!=='undefined'?vals[demo.joint]:null;
    const rows=[['מפרק',d.joint],['מישור',d.plane],['ציר',d.axis],['אגוניסטים',d.agonist],['סינרגיסטים / מסייעים',d.synergist],['אנטגוניסטים',d.antagonist],['מייצבים',d.stabilizer],['כיווץ קונצנטרי',d.concentric],['כיווץ אקסצנטרי',d.eccentric],['כיווץ איזומטרי',d.isometric],['מומנט וזרוע מומנט',d.moment],['אורך–מתח',d.length],['אי־ספיקה אקטיבית',d.active],['אי־ספיקה פסיבית',d.passive],['יישום באימון',d.cues]];
-   const table='<div class="movement-analysis-table" role="table" aria-label="טבלת ניתוח תנועה">'+rows.filter(x=>x[1]!==undefined&&x[1]!==null&&x[1]!=='').map(x=>'<div class="movement-analysis-row" role="row"><div class="movement-analysis-key" role="rowheader">'+x[0]+'</div><button type="button" class="movement-analysis-value" role="cell" data-table-reveal aria-expanded="true"><span>'+x[1]+'</span><em>הסתר לתרגול</em></button></div>').join('')+'</div>';
+   const renderRows=(items,label)=>'<div class="movement-analysis-table" role="table" aria-label="'+label+'">'+items.filter(x=>x[1]!==undefined&&x[1]!==null&&x[1]!=='').map(x=>'<div class="movement-analysis-row" role="row"><div class="movement-analysis-key" role="rowheader">'+x[0]+'</div><button type="button" class="movement-analysis-value" role="cell" data-table-reveal aria-expanded="false"><span hidden>'+x[1]+'</span><em>חשוף תשובה</em></button></div>').join('')+'</div>';
+   const table=renderRows(rows.slice(0,7).concat([rows[14]]),'עיקרי ניתוח התנועה');
+   const advancedTable=renderRows(rows.slice(7,14),'ניתוח ביומכני מתקדם');
    const curve='<section class="length-tension-visual"><h4>איך אורך השריר משנה את יכולת הפקת הכוח?</h4><svg viewBox="0 0 560 230" role="img" aria-label="עקומה סכמטית של קשר אורך שריר ומתח פעיל, פסיבי ומשולב"><path d="M55 18 V184 H530" fill="none" stroke="#7d8998" stroke-width="2"/><path d="M65 178 C130 168 170 70 270 48 C365 70 420 160 510 178" fill="none" stroke="#6e62b5" stroke-width="4"/><path d="M65 178 C300 178 355 170 405 138 C455 105 490 55 520 20" fill="none" stroke="#269b82" stroke-width="4"/><path d="M65 178 C130 168 170 72 270 50 C360 75 405 150 430 148 C470 140 495 65 520 20" fill="none" stroke="#d18a45" stroke-width="3" stroke-dasharray="7 5"/><path d="M270 48 V184" stroke="#a2aabb" stroke-dasharray="4 5"/><text x="270" y="205" text-anchor="middle" fill="currentColor" font-size="13">אורך מנוחה בקירוב</text><text x="18" y="110" transform="rotate(-90 18 110)" text-anchor="middle" fill="currentColor" font-size="13">כוח / מתח</text><text x="86" y="30" fill="#6e62b5" font-size="13">מתח פעיל</text><text x="410" y="32" fill="#269b82" font-size="13">מתח פסיבי</text><text x="405" y="180" fill="#d18a45" font-size="13">מתח כולל</text><path id="lt-guide" d="M65 178 V178" stroke="#4f4268" stroke-width="1.5" stroke-dasharray="4 4"/><circle id="lt-marker" cx="65" cy="178" r="7" fill="#d18a45" stroke="#fff" stroke-width="2"/></svg><label class="lt-slider-label" for="length-tension-slider">אורך השריר: <b id="length-tension-value">50%</b></label><input id="length-tension-slider" type="range" min="0" max="100" value="50"><p id="length-tension-explanation">שנה את אורך השריר וראה כיצד משתנה התרומה של המתח הפעיל והפסיבי.</p><div class="insufficiency-visuals"><article><b>אי־ספיקה אקטיבית</b><svg viewBox="0 0 250 86" role="img" aria-label="שריר דו מפרקי במצב מקוצר"><circle cx="25" cy="42" r="9" fill="#ddd5e9" stroke="#6d5b8c" stroke-width="2"/><circle cx="225" cy="42" r="9" fill="#ddd5e9" stroke="#6d5b8c" stroke-width="2"/><path d="M36 42 Q125 4 214 42" stroke="#c45d69" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M36 42 L214 42" stroke="#6d5b8c" stroke-dasharray="4 4"/></svg><p>השריר קצר בשני המפרקים, חפיפת סיבי האקטין והמיוזין פחות מיטבית ולכן יכולת הכוח האקטיבי יורדת.</p></article><article><b>אי־ספיקה פסיבית</b><svg viewBox="0 0 250 86" role="img" aria-label="שריר דו מפרקי במצב מוארך"><circle cx="25" cy="42" r="9" fill="#ddd5e9" stroke="#6d5b8c" stroke-width="2"/><circle cx="225" cy="42" r="9" fill="#ddd5e9" stroke="#6d5b8c" stroke-width="2"/><path d="M36 42 Q125 -5 214 42" stroke="#269b82" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M36 42 L214 42" stroke="#6d5b8c" stroke-dasharray="4 4"/></svg><p>השריר מוארך מאוד בשני המפרקים; המתח הפסיבי עולה ועלול להגביל את טווח התנועה.</p></article></div></section>';
-   panel.innerHTML='<h3>'+d.title+'</h3>'+table+curve+(demo?.proxy?'<p class="model-limit-note">תנועת השכמה/האגן מוצגת כאן בקירוב של המקטע המחובר; המודל אינו מפריד אותם למפרקים עצמאיים.</p>':'');
+   panel.innerHTML='<h3>'+d.title+'</h3>'+table+'<details class="biomech-deep"><summary>ניתוח ביומכני מתקדם</summary>'+advancedTable+curve+'</details>'+(demo?.proxy?'<p class="model-limit-note">תנועת השכמה/האגן מוצגת בקירוב; המודל אינו מפריד אותם למפרקים עצמאיים.</p>':'');
    const ltSlider=panel.querySelector('#length-tension-slider');
    const ltUpdate=raw=>{
     const t=Math.max(0,Math.min(1,Number(raw)/100)),active=Math.exp(-Math.pow((t-.48)/.24,2)),passive=t<=.55?0:(Math.exp((t-.55)*3)-1)/(Math.exp(1.35)-1),total=Math.min(1,(active*.72+passive*.68));
