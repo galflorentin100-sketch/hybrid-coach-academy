@@ -2417,17 +2417,19 @@ function showPick(m){
 function applyMotion(){
   // Model convention: Y is vertical, +Z is anterior. Sagittal motion rotates about X,
   // frontal ab/adduction about Z, and axial rotation about Y.
+  // Coordinate convention: Y is vertical and +Z is anterior.
+  // Positive flexion values are converted to the correct segment rotations.
   arms.forEach(a=>{
    a.shoulder.rotation.set(deg(-vals.shoulder),deg(vals.shoulderRot),deg(a.side*vals.shoulderAbd),'XYZ');
-   a.elbow.rotation.set(deg(vals.elbow),deg(vals.forearm),0,'XYZ');
-   a.wrist.rotation.set(deg(vals.wrist),0,0,'XYZ');
+   a.elbow.rotation.set(deg(-vals.elbow),deg(vals.forearm),0,'XYZ');
+   a.wrist.rotation.set(deg(-vals.wrist),0,0,'XYZ');
   });
   legs.forEach(l=>{
-   l.hip.rotation.set(deg(vals.hip),deg(vals.hipRot),deg(l.side*vals.hipAbd),'XYZ');
-   l.knee.rotation.set(deg(-vals.knee),0,0,'XYZ');
-   l.ankle.rotation.set(deg(vals.ankle),0,0,'XYZ');
+   l.hip.rotation.set(deg(-vals.hip),deg(vals.hipRot),deg(l.side*vals.hipAbd),'XYZ');
+   l.knee.rotation.set(deg(vals.knee),0,0,'XYZ');
+   l.ankle.rotation.set(deg(-vals.ankle),0,0,'XYZ');
   });
-  if(trunkPivot)trunkPivot.rotation.set(deg(-vals.trunk),deg(vals.trunkRot),0,'XYZ');
+  if(trunkPivot)trunkPivot.rotation.set(deg(vals.trunk),deg(vals.trunkRot),0,'XYZ');
   jointIds.forEach(id=>{const v=document.getElementById('val-'+id);if(v)v.textContent=vals[id]+'°'});
   const read=document.getElementById('motion-readout');
   if(read)read.innerHTML='<b>הדגמת קינמטיקה:</b> כיפוף ופשיטה במישור הסגיטלי, הרחקה וקירוב במישור החזיתי וסיבוב סביב ציר האורך מוצגים בצירים נפרדים. ההנפשה עדיין סכמטית ואינה סימולציה של כוחות או דפורמציית רקמות.';
