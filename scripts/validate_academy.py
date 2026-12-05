@@ -197,6 +197,8 @@ if 'id="exercise-analyze"' not in html or "showExerciseAnalysis();" not in html 
     errors.append("Exercise analysis must initialize automatically and have a working analyze action")
 if 'onclick="anatomyIsolateSelected()"' not in html or 'onclick="anatomyShowAll()"' not in html:
     errors.append("The anatomy atlas must support isolating a selected structure and restoring the layer view")
+if 'data-anatomy-mode="exercise"' not in html or 'id="anatomy-exercise-panel"' not in html:
+    errors.append("Exercise analysis must be available as a separate first-level anatomy lab mode")
 if '<details class="lab-advanced exercise-advanced">' in html:
     errors.append("Exercise analysis must be visible without opening a hidden disclosure panel")
 if 'transform-origin:center' in html:
