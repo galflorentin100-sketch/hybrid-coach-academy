@@ -1823,7 +1823,39 @@ if(host){
   el.innerHTML='<h4>'+p.name+'</h4>'+rows.map(r=>'<div class="profile-row"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>').join('')+(ids.length?'<div class="profile-row"><b>תנועות קשורות במעבדה</b><div class="motion-actions">'+ids.map(id=>'<button type="button" data-movement="'+id+'">'+(names[id]||id)+'</button>').join('')+'</div></div>':'');
   el.querySelectorAll('[data-movement]').forEach(btn=>btn.addEventListener('click',()=>{const sel=document.getElementById('movement-select');window.setAnatomyMode?.('motion');if(sel)sel.value=btn.dataset.movement;showMovementAnalysis();document.getElementById('anatomy-motion-panel')?.scrollIntoView({behavior:'smooth',block:'start'});}));
  }
- function showPick(m){if(selected&&selected.material.emissive)selected.material.emissive.setHex(0x000000);selected=m;if(!m){label.textContent='בחר מבנה אנטומי';meta.textContent='לחץ על שריר או עצם כדי לראות את שמו והשכבה האנטומית.';renderAnatomyProfile('');return} if(m.material.emissive)m.material.emissive.setHex(0x267b91);const d=m.userData||{};label.textContent=d.name||m.name||'מבנה אנטומי';meta.textContent=[anatomyMetaLabels.layer[d.layer]||d.layer,anatomyMetaLabels.side[d.side]||d.side,anatomyMetaLabels.tissue[d.tissue]||(d.layer==='skeleton'?'':d.layer?'שריר':'')].filter(Boolean).join(' · ')||'מבנה במודל האנטומי';renderAnatomyProfile(d.name||m.name);const movementSelect=document.getElementById('movement-select');if(movementSelect)highlightMovementMuscles(movementSelect.value,true);}
+ function focusAnatomyObject(object){
+  if(!object||!camera||!controls)return;
+  const bounds=new THREE.Box3().setFromObject(object);
+  if(bounds.isEmpty())return;
+  const sphere=bounds.getBoundingSphere(new THREE.Sphere());
+  const center=sphere.center;
+  const direction=camera.position.clone().sub(controls.target);
+  if(direction.lengthSq()<1e-6)direction.set(.35,.2,1);
+  direction.normalize();
+  const distance=THREE.MathUtils.clamp(Math.max(sphere.radius*3.4,.72),.72,4.8);
+  controls.target.copy(center);
+  camera.position.copy(center.clone().add(direction.multiplyScalar(distance)));
+  camera.near=Math.max(.01,distance/150);
+  camera.far=Math.max(80,distance*30);
+  camera.updateProjectionMatrix();
+  controls.update();
+}
+function showPick(m){
+  selected=m||null;
+  if(!m){
+   label.textContent='בחר מבנה אנטומי';
+   meta.textContent='סובב את המודל ובחר שריר או עצם לקבלת מידע. אפשר לחפש לפי שם בעברית או באנגלית.';
+   renderAnatomyProfile('');
+   return;
+  }
+  const d=m.userData||{};
+  label.textContent=d.name||m.name||'מבנה אנטומי';
+  meta.textContent=[anatomyMetaLabels.layer[d.layer]||d.layer,anatomyMetaLabels.side[d.side]||d.side,anatomyMetaLabels.tissue[d.tissue]||(d.layer==='skeleton'?'':d.layer?'שריר':'')].filter(Boolean).join(' · ')||'מבנה במודל האנטומי';
+  focusAnatomyObject(m);
+  renderAnatomyProfile(d.name||m.name);
+  const movementSelect=document.getElementById('movement-select');
+  if(movementSelect)highlightMovementMuscles(movementSelect.value,true);
+}
  renderer.domElement.addEventListener('pointerup',e=>{pointer.set((e.clientX/renderer.domElement.clientWidth)*2-1,-(e.clientY/renderer.domElement.clientHeight)*2+1);ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(meshes.filter(m=>m.visible),false)[0];showPick(hit?hit.object:null)});
  window.anatomyReset=()=>{camera.position.set(1.35,1.2,4.2);controls.target.set(0,.9,0);controls.update();showPick(null)};
  window.anatomyView=(view)=>{const target=new THREE.Vector3(0,.9,0),distance=4.2;const positions={front:new THREE.Vector3(0,1.2,distance),side:new THREE.Vector3(distance,1.2,0),back:new THREE.Vector3(0,1.2,-distance)};camera.position.copy(positions[view]||positions.front);controls.target.copy(target);camera.lookAt(target);controls.update()};
@@ -2199,7 +2231,7 @@ function applyMotion(){
   const alias=findAnatomyAlias(q);
   const terms=[q,...(alias?[alias[1]]:[])];
   const found=meshes.find(m=>{const name=(m.userData.name||m.name||'').toLowerCase();return terms.some(term=>name.includes(term))});
-  if(found){window.anatomyLayer('both');showPick(found);const box=new THREE.Box3().setFromObject(found),center=box.getCenter(new THREE.Vector3());controls.target.copy(center);camera.position.copy(center.clone().add(new THREE.Vector3(.6,.25,1.2)));}
+  if(found){window.anatomyLayer('both');showPick(found);}
   else if(status){status.textContent='לא נמצאה התאמה. נסה שם בעברית או באנגלית, למשל "חזה גדול" או "pectoralis major".'}
  });
 }
