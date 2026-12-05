@@ -299,7 +299,7 @@ function displayMuscle(muscle,part,side){
  if(name)name.textContent=muscle.names?.en?.primary||muscle.id;
  if(meta)meta.textContent=(muscle.latin||'')+' · '+(muscle.layer||'')+' · '+(side==='L'?'שמאל':'ימין');
  const label=muscle.names?.en?.primary||muscle.id;
- const curated=(window.academyProfiles||[]).find(p=>(p.keys||[]).some(k=>norm(label).includes(norm(k))||norm(muscle.id).includes(norm(k))));
+ const curated=(window.academyProfiles||[]).find(p=>p.type!=='עצם'&&(p.keys||[]).some(k=>norm(label).includes(norm(k))||norm(muscle.id).includes(norm(k))));
  const rows=curated?[['מוצא',curated.origin],['אחז',curated.insertion],['עצבוב',curated.nerve],['פעולה',curated.action],['יישום באימון',curated.coach],['הערה מקצועית',curated.caution]]:[['פעולה',muscle.action],['קבוצת שרירים',muscle.group],['שכבה',muscle.layer]];
  if(profile)profile.innerHTML=rows.filter(x=>x[1]).map(x=>'<div class="profile-row"><b>'+x[0]+'</b><span>'+escapeHtml(x[1])+'</span></div>').join('')+'<p class="notice">הנתונים מוצגים לצורכי לימוד ואינם מדידה קלינית.</p>';document.getElementById('anatomy-result')?.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
