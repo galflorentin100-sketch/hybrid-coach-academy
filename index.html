@@ -2897,6 +2897,8 @@ function applyMotion(){
  if(!window.anatomyLayer)window.anatomyLayer=mode=>{const el=$('anatomy-status');if(el)el.textContent='בחירת שכבה: '+(mode==='bones'?'שלד':mode==='muscles'?'שרירים':'שרירים ושלד')+'. תצוגת 3D אינה זמינה.'};
  if(!window.anatomyView)window.anatomyView=()=>{const el=$('anatomy-status');if(el)el.textContent='שינוי זווית דורש מודל תלת־ממדי פעיל.'};
  if(!window.anatomyReset)window.anatomyReset=()=>{const el=$('anatomy-status');if(el)el.textContent='מודל התלת־ממד לא נטען; אפשר להמשיך בחיפוש ובניתוח התנועה.'};
+ if(!window.anatomyIsolateSelected)window.anatomyIsolateSelected=()=>{const el=$('anatomy-meta');if(el)el.textContent='בידוד מבנה זמין לאחר טעינת המודל המלא.'};
+ if(!window.anatomyShowAll)window.anatomyShowAll=()=>{const el=$('anatomy-meta');if(el)el.textContent='המודל המלא יוצג לאחר טעינת מנוע התלת־ממד.'};
 
  const movement=$('movement-select'),play=$('movement-demo-play'),scrub=$('movement-demo-scrub'),panel=$('biomech-panel'),status=$('motion-demo-status');
  
