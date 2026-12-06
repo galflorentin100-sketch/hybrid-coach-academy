@@ -112,6 +112,22 @@
 
 .anatomy-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .anatomy-actions .mini-btn{border:1px solid var(--line);background:var(--surface2);border-radius:8px;padding:7px 10px;color:var(--text);font-size:12px}
+
+/* Focused anatomy lab: one model, one topic selector, contextual analysis */
+.lab-workspace{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr);gap:16px;align-items:start;margin-top:16px}
+.lab-workspace .model-column{position:sticky;top:8px;align-self:start;min-width:0}
+.lab-workspace .model-box{height:min(68vh,650px);min-height:420px;position:relative;overflow:hidden;touch-action:none;overscroll-behavior:contain}
+.lab-workspace #lab-model-slot{height:100%;min-height:0;width:100%}
+.lab-workspace .lab-controls{min-width:0;max-height:calc(100vh - 28px);overflow:auto;overscroll-behavior:contain}
+.lab-workspace #lab-topic-select{width:100%;margin:0 0 12px;padding:13px;background:#081521;color:var(--text);border:1px solid var(--line);border-radius:11px;font:inherit}
+.lab-workspace .lab-play-row{display:flex;align-items:center;gap:10px;min-height:38px}
+.lab-workspace .lab-play-row .notice{margin:0}
+.lab-workspace .anatomy-result{border-top:1px solid var(--line);margin-top:14px;padding-top:13px}
+.lab-workspace .anatomy-result h3{margin:0 0 4px}
+.lab-workspace .lab-analysis{font-size:13px;line-height:1.8}
+.lab-workspace .lab-analysis p{color:#d2dfe6;margin:8px 0}
+.lab-workspace [hidden]{display:none!important}
+@media(max-width:760px){.lab-workspace{display:flex;flex-direction:column;gap:8px;margin-top:10px}.lab-workspace .model-column{position:sticky;top:0;z-index:5;width:100%;background:var(--bg);padding-bottom:5px}.lab-workspace .model-box{height:42svh;min-height:270px;max-height:390px;border-radius:14px}.lab-workspace .model-hints{margin:3px 2px;font-size:11px}.lab-workspace .lab-controls{width:100%;max-height:none;overflow:visible;padding:13px}.lab-workspace #lab-topic-select{font-size:16px}}
 </style></head>
 <body><div class="wrap">
 <header class="header"><button class="logo" type="button" onclick="go('home')"><i>H</i> HYBRID COACH ACADEMY</button><nav class="nav" aria-label="ניווט ראשי"><button data-screen="learn">לימוד</button><button data-screen="test">מבחן</button><button data-screen="lab">מעבדה</button></nav></header>
@@ -121,7 +137,37 @@
 <section id="learn" class="screen"><button class="back" onclick="go('home')">→ חזרה לראשי</button><div class="kicker">KNOWLEDGE LIBRARY</div><h1 class="page-title">לימוד</h1><p class="muted">בחר תחום, פתח יחידה ולמד דרך הסברים, דוגמאות ויישום מקצועי.</p><input id="course-search" class="search" placeholder="חיפוש תחום או נושא…" oninput="renderCourses()"><div id="course-list" class="course-grid"></div><div id="unit-area"></div></section>
 <section id="reader" class="screen"><button class="back" onclick="go('learn')">→ חזרה לתחום</button><div class="reader-layout"><details class="reader-sidebar"><summary>תוכן השיעור</summary><div id="reader-toc"></div></details><article id="reader-content" class="reader"></article></div><div id="reader-print-document" class="reader-print-document" hidden></div></section>
 <section id="test" class="screen"><button class="back" onclick="go('home')">→ חזרה לראשי</button><div class="kicker">KNOWLEDGE CHECK</div><h1 class="page-title">מבחן</h1><p class="muted">שאלות מכל תחומי האקדמיה. כל תשובה כוללת הסבר כדי להפוך טעויות ללמידה.</p><div class="quiz"><div class="stats"><span id="quiz-progress">שאלה 1</span><span id="quiz-score">ניקוד: 0</span><span id="review-count">0 חזרות ממתינות</span></div><div class="quiz-progress-track"><span id="quiz-progress-fill"></span></div><h2 id="question"></h2><div id="answers" class="answers"></div><div id="feedback"></div><button id="next-question" class="btn primary" onclick="nextQuestion()" disabled>לשאלה הבאה</button><button class="btn" onclick="startQuiz()">מבחן חדש</button><button class="btn" onclick="startQuiz(true)">תרגול חזרות</button></div></section>
-<section id="lab" class="screen"><button class="back" onclick="go('home')">→ חזרה</button><div class="kicker">ANATOMY · MOVEMENT · COACHING</div><h1 class="page-title">מעבדת הגוף</h1><div class="lab-workspace"><div class="model-column"><div class="model-box"><div id="lab-model-slot"></div><div class="model-overlay"><span id="anatomy-status">טוען מודל תלת־ממדי…</span><button class="mini-btn" type="button" onclick="window.resetAnatomyView?.()">איפוס מבט</button></div></div><div class="model-hints"><span>גרור לסיבוב · צבוט להגדלה · הקש לבחירה</span><label>תצוגה <select id="anatomy-layer-select" aria-label="תצוגת אנטומיה"><option value="both">הכול</option><option value="muscles">שרירים</option><option value="skeleton">שלד</option></select></label></div></div><aside class="side lab-controls"><label for="lab-topic-select" class="lab-prompt">מה ננתח?</label><select id="lab-topic-select"><option value="">טוען נושאים…</option></select><div id="anatomy-result" class="anatomy-result"><input id="anatomy-search" list="anatomy-search-list" placeholder="חיפוש שריר או עצם…" autocomplete="off"><datalist id="anatomy-search-list"></datalist><h3 id="anatomy-name">בחר שריר במודל</h3><p id="anatomy-meta" class="muted">הקש על אזור בגוף כדי לראות את המידע האנטומי שלו.</p><div id="anatomy-profile"></div><div class="anatomy-actions"><button class="mini-btn" type="button" onclick="window.anatomyIsolateSelected?.()">בודד מבנה</button><button class="mini-btn" type="button" onclick="window.anatomyShowAll?.()">הצג הכול</button></div><details class="anatomy-crosslinks"><summary>קישור בין מבנה לתנועה</summary><button type="button" onclick="window.setAnatomyMode?.('motion')">פתח ניתוח תנועה</button><button type="button" onclick="window.setAnatomyMode?.('structure')">חזור לאנטומיה</button></details></div><select id="movement-select" hidden aria-hidden="true" tabindex="-1"></select><select id="exercise-select" hidden aria-hidden="true" tabindex="-1"></select><div class="lab-play-row"><button class="btn primary" id="movement-demo-play" type="button" aria-pressed="false" hidden>▶ הדגם תנועה</button><span id="motion-demo-status" class="notice">בחר תנועה או תרגיל, או הקש על שריר במודל</span></div><div id="movement-demo-controls" class="demo-controls" hidden><label><span>שלב</span><input id="movement-demo-scrub" type="range" min="0" max="100" value="0"></label><label><span>מהירות</span><select id="motion-speed"><option value="0.65">איטי</option><option value="1" selected>רגיל</option><option value="1.5">מהיר</option></select></label><span id="movement-demo-angle">0%</span></div><div id="biomech-panel" class="lab-analysis"></div><div id="exercise-panel" class="lab-analysis" hidden></div><p class="notice">Heatsy Body Model · CC BY-SA 4.0 · BodyParts3D · Z-Anatomy · <a href="academy/assets/HEATSY-NOTICE.md" target="_blank" rel="noopener">מקורות ורישוי</a></p></aside></div></section>
+<section id="lab" class="screen">
+ <button class="back" onclick="go('home')">→ חזרה</button>
+ <div class="kicker">ANATOMY · MOVEMENT · COACHING</div>
+ <h1 class="page-title">מעבדת הגוף</h1>
+ <div class="lab-workspace">
+  <div class="model-column">
+   <div class="model-box">
+    <div id="lab-model-slot"></div>
+    <div class="model-overlay"><span id="anatomy-status">טוען מודל תלת־ממדי…</span></div>
+   </div>
+   <p class="model-hints">גרור לסיבוב · צבוט להגדלה · הקש על שריר או עצם לבחירה</p>
+  </div>
+  <aside class="side lab-controls">
+   <label for="lab-topic-select" class="lab-prompt">בחר תנועה או תרגיל לניתוח</label>
+   <select id="lab-topic-select"><option value="">טוען נושאים…</option></select>
+   <select id="movement-select" hidden aria-hidden="true" tabindex="-1"></select>
+   <select id="exercise-select" hidden aria-hidden="true" tabindex="-1"></select>
+   <div class="lab-play-row">
+    <button class="btn primary" id="movement-demo-play" type="button" aria-pressed="false" hidden>▶ הדגם תנועה</button>
+    <span id="motion-demo-status" class="notice">בחר נושא לניתוח או הקש ישירות על מבנה במודל</span>
+   </div>
+   <div id="biomech-panel" class="lab-analysis" hidden></div>
+   <div id="exercise-panel" class="lab-analysis" hidden></div>
+   <div id="anatomy-result" class="anatomy-result">
+    <h3 id="anatomy-name">בחר מבנה במודל</h3>
+    <p id="anatomy-meta" class="muted">הקש על שריר או עצם כדי לקבל מידע אנטומי ויישומי.</p>
+    <div id="anatomy-profile"></div>
+   </div>
+  </aside>
+ </div>
+</section>
 </main><footer class="notice">Hybrid Coach Academy · סביבת לימוד מקצועית. המידע חינוכי ואינו תחליף לאבחון רפואי או להכשרה מעשית.</footer></div>
 <script>
 const courseFiles=[['found','training-science-core.json','מדעי האימון'],['phys','physiology-core.json','פיזיולוגיה של המאמץ'],['biomech','biomechanics-core.json','ביומכניקה וקינזיולוגיה'],['strength','strength-core.json','אימון כוח'],['endurance','endurance-core.json','אימון סבולת וריצה'],['hybrid','hybrid-core.json','ביצועים היברידיים'],['special','special-core.json','אוכלוסיות ושיטות אימון'],['coach','coaching-core.json','תכנון ואימון אישי'],['nutrition','nutrition-core.json','תזונת ספורט'],['research','research-core.json','מחקר וחשיבה ביקורתית'],['systems','systems-core.json','מערכות הגוף']];
