@@ -465,7 +465,7 @@ function displayMuscle(muscle,part,side){
  const label=muscle.names?.en?.primary||muscle.id;
  const curated=(window.academyProfiles||[]).find(p=>p.type!=='עצם'&&(p.keys||[]).some(k=>norm(label).includes(norm(k))||norm(muscle.id).includes(norm(k))));
  const rows=curated?[['מוצא',curated.origin],['אחז',curated.insertion],['עצבוב',curated.nerve],['פעולה',curated.action],['יישום באימון',curated.coach],['הערה מקצועית',curated.caution]]:[['פעולה',muscle.action],['קבוצת שרירים',muscle.group],['שכבה',muscle.layer]];
- if(profile)profile.innerHTML=rows.filter(x=>x[1]).map(x=>'<div class="profile-row"><b>'+x[0]+'</b><span>'+escapeHtml(x[1])+'</span></div>').join('')+'<p class="notice">הנתונים מוצגים לצורכי לימוד ואינם מדידה קלינית.</p>';document.getElementById('anatomy-result')?.scrollIntoView({behavior:'smooth',block:'nearest'});
+ if(profile)profile.innerHTML=rows.filter(x=>x[1]).map(x=>'<div class="profile-row"><b>'+x[0]+'</b><span>'+escapeHtml(x[1])+'</span></div>').join('')+'<p class="notice">הנתונים מוצגים לצורכי לימוד ואינם מדידה קלינית.</p>';
 }
 function baseColor(pid){if(layerMode==='muscles'&&pid===0)return [.12,.18,.23];if(layerMode==='skeleton'&&pid>0)return [.12,.18,.23];return pid===0?[.77,.73,.66]:[.64,.34,.38]}
 function paint(predicate){if(!skin||!partAttribute||!colorAttribute)return;const arr=colorAttribute.array;for(let i=0;i<partAttribute.count;i++){const pid=partAttribute.getX(i),pi=pid>0?Math.floor((pid-1)/2):-1,c=predicate&&predicate(pi,pid)?[.25,.9,.83]:baseColor(pid);arr[i*3]=c[0];arr[i*3+1]=c[1];arr[i*3+2]=c[2]}colorAttribute.needsUpdate=true}
@@ -583,13 +583,23 @@ async function loadModel(){
  const label=document.getElementById('anatomy-load');let gltf=null,error=null;
  for(const url of urls){try{gltf=await loader.loadAsync(url,x=>{if(label&&x.total)label.textContent='טוען מודל אנטומי · '+Math.round(x.loaded/x.total*100)+'%'});break}catch(e){error=e}}
  if(!gltf)throw error||new Error('Model unavailable');
- const root=gltf.scene;scene.add(root);root.traverse(o=>{if(o.isSkinnedMesh)skin=o});
+ const root=gltf.scene;scene.add(root);root.traverse(o=>{if(o.isSkinnedMesh&&!skin)skin=o});
  if(!skin)throw new Error('No skinned mesh in anatomy model');
  skin.frustumCulled=false;skin.skeleton.pose();
+ // Fit the real asset bounds instead of assuming a particular model origin or scale.
+ root.updateMatrixWorld(true);
+ const bounds=new THREE.Box3().setFromObject(root),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
+ if(Number.isFinite(size.y)&&size.y>0.05){
+  root.position.x-=center.x;root.position.y-=bounds.min.y;root.position.z-=center.z;root.updateMatrixWorld(true);
+  const height=size.y,targetY=height*.49,distance=(height*.5)/Math.tan(THREE.MathUtils.degToRad(camera.fov*.5))*1.22;
+  controls.target.set(0,targetY,0);camera.position.set(height*.045,targetY+height*.035,distance);
+  camera.near=Math.max(.005,height/300);camera.far=Math.max(30,height*30);camera.updateProjectionMatrix();
+  controls.minDistance=height*.72;controls.maxDistance=height*3.2;controls.update();
+ }
  const mats=Array.isArray(skin.material)?skin.material:[skin.material];mats.forEach(m=>{if(m.color)m.color.set(0xffffff);m.roughness=.78;m.metalness=.04;m.vertexColors=true;m.needsUpdate=true});
  const g=skin.geometry;partAttribute=g.getAttribute('_part_id')||g.getAttribute('_PART_ID')||g.getAttribute('part_id');if(!partAttribute)throw new Error('Part id attribute missing');
  colorAttribute=new THREE.BufferAttribute(new Float32Array(partAttribute.count*3),3);g.setAttribute('color',colorAttribute);
- const data=await fetch('./academy/data/muscles.json').then(r=>{if(!r.ok)throw new Error('Muscle data unavailable');return r.json()});parts=data.parts||[];muscles=data.muscles||[];muscleById=new Map(muscles.map(m=>[m.id,m]));const originalIndex=g.index;if(!originalIndex)throw new Error('Indexed anatomy geometry required');const muscleIndices=[],skeletonIndices=[];visibleParts=new Set();for(let t=0;t<originalIndex.count;t+=3){const a=originalIndex.getX(t),b=originalIndex.getX(t+1),c=originalIndex.getX(t+2),ids=[partAttribute.getX(a),partAttribute.getX(b),partAttribute.getX(c)],pid=ids[0]===ids[1]||ids[0]===ids[2]?ids[0]:ids[1]===ids[2]?ids[1]:ids.find(v=>v>0)||0;if(pid===0)skeletonIndices.push(a,b,c);else{muscleIndices.push(a,b,c);visibleParts.add(Math.floor((pid-1)/2))}}const indexAttribute=arr=>new THREE.BufferAttribute(new Uint32Array(arr),1);layerIndices={both:originalIndex,muscles:indexAttribute(muscleIndices),skeleton:indexAttribute(skeletonIndices)};boneCatalog=(window.academyAnatomyCatalog||[]).filter(x=>x.layer==='skeleton');if(!boneCatalog.length)boneCatalog=(await fetch('./content/anatomy-structures.json').then(r=>r.json())).filter(x=>x.layer==='skeleton');
+ let data={parts:[],muscles:[]};try{const response=await fetch('./academy/data/muscles.json');if(response.ok)data=await response.json()}catch(dataError){console.warn('Anatomy metadata unavailable; rendering model without profiles',dataError)}parts=data.parts||[];muscles=data.muscles||[];muscleById=new Map(muscles.map(m=>[m.id,m]));const originalIndex=g.index;if(!originalIndex)throw new Error('Indexed anatomy geometry required');const muscleIndices=[],skeletonIndices=[];visibleParts=new Set();for(let t=0;t<originalIndex.count;t+=3){const a=originalIndex.getX(t),b=originalIndex.getX(t+1),c=originalIndex.getX(t+2),ids=[partAttribute.getX(a),partAttribute.getX(b),partAttribute.getX(c)],pid=ids[0]===ids[1]||ids[0]===ids[2]?ids[0]:ids[1]===ids[2]?ids[1]:ids.find(v=>v>0)||0;if(pid===0)skeletonIndices.push(a,b,c);else{muscleIndices.push(a,b,c);visibleParts.add(Math.floor((pid-1)/2))}}const indexAttribute=arr=>new THREE.BufferAttribute(new Uint32Array(arr),1);layerIndices={both:originalIndex,muscles:indexAttribute(muscleIndices),skeleton:indexAttribute(skeletonIndices)};boneCatalog=(window.academyAnatomyCatalog||[]).filter(x=>x.layer==='skeleton');if(!boneCatalog.length)boneCatalog=(await fetch('./content/anatomy-structures.json').then(r=>r.json())).filter(x=>x.layer==='skeleton');
  for(const b of skin.skeleton.bones){boneMap.set(b.name,b);baseQuaternions.set(b.name,b.quaternion.clone())}
  setLayerMode(layerMode);paint(null);controls.target.set(0,.91,0);camera.position.set(.15,1.02,3.45);controls.update();
  if(label)label.textContent='מודל אנטומי מוכן';
