@@ -161,11 +161,22 @@
    <div id="biomech-panel" class="lab-analysis" hidden></div>
    <div id="exercise-panel" class="lab-analysis" hidden></div>
    <div hidden aria-hidden="true"><input id="anatomy-search" list="anatomy-search-list" autocomplete="off"><datalist id="anatomy-search-list"></datalist></div>
+   <div id="movement-demo-controls" class="demo-controls" hidden>
+    <label><span>שלב</span><input id="movement-demo-scrub" type="range" min="0" max="100" value="0" aria-label="שלב ההדגמה"></label>
+    <label><span>מהירות</span><select id="motion-speed" aria-label="מהירות ההדגמה"><option value="0.65">איטי</option><option value="1" selected>רגיל</option><option value="1.5">מהיר</option></select></label>
+    <span id="movement-demo-angle">0%</span>
+   </div>
    <div id="anatomy-result" class="anatomy-result">
     <h3 id="anatomy-name">בחר מבנה במודל</h3>
     <p id="anatomy-meta" class="muted">הקש על שריר או עצם כדי לקבל מידע אנטומי ויישומי.</p>
     <div id="anatomy-profile"></div>
    </div>
+   <details class="anatomy-crosslinks">
+    <summary>קישור בין מבנה לתנועה</summary>
+    <button type="button" class="mini-btn" onclick="window.setAnatomyMode?.('motion')">פתח ניתוח תנועה</button>
+    <button type="button" class="mini-btn" onclick="window.setAnatomyMode?.('structure')">חזור לאנטומיה</button>
+   </details>
+   <p class="notice">מודל אנטומי: Heatsy Body Model · CC BY-SA 4.0 · BodyParts3D · Z-Anatomy · <a href="academy/assets/HEATSY-NOTICE.md" target="_blank" rel="noopener">מקורות ורישוי</a></p>
   </aside>
  </div>
 </section>
