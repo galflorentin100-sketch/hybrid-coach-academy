@@ -123,3 +123,9 @@
 - Added an advanced coaching unit, **Client Case Formulation and Decision-Making**, to the existing Coaching course. It contains ten structured teaching sections, nine explained retrieval questions, five applied deep dives, a coached case, and four professional references.
 - The unit teaches an evidence-to-decision workflow: separate reported information, measurements, operational facts, interpretations and hypotheses; define outcome/performance/process measures; select assessments only when they can change a decision; document alternatives; design a primary plan plus a realistic fallback; and define review rules for maintaining, progressing, reducing or reformulating the plan.
 - This is academy learning content, not a client-management or automated prescription feature. The separate coach workspace remains outside the Academy release scope until the Academy itself is ready.
+
+## Work completed — 9 December 2026 (hybrid programming)
+- Added the advanced hybrid-course unit **תכנון מיקרו־מחזור היברידי: תעדוף, עומסים וקבלת החלטות שבועית** to `content/hybrid-core.json`.
+- The unit includes ten structured teaching sections, eight explained retrieval questions, five applied deep dives, two contrasting case scenarios, and five professional references.
+- Topics include weekly priority setting, mapping mechanical/metabolic/skill demands, concurrent-session order and spacing, realistic scheduling and fallback sessions, combined internal/external load monitoring, and decision rules for retaining, progressing, reducing or rearranging training.
+- The unit explicitly avoids universal recovery-hour, HRV or load thresholds and distinguishes planning heuristics from evidence and individualized decisions.
