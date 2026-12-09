@@ -157,6 +157,17 @@
 .shoulder-girdle-note{font-size:11px;color:var(--muted)}
 @media(max-width:640px){.shoulder-girdle-svg{max-height:260px}.shoulder-girdle-controls{grid-template-columns:1fr}}
 
+
+.rotator-profile{margin:12px 0;padding:14px;border:1px solid #315267;border-radius:13px;background:linear-gradient(145deg,#102638,#091722);line-height:1.7}
+.rotator-profile h4{margin:0 0 8px;color:var(--aqua)}
+.rotator-profile .profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rotator-profile .profile-cell{padding:9px;border:1px solid #29465a;border-radius:9px;background:#071722}
+.rotator-profile .profile-cell b{display:block;color:#8debe4;font-size:12px}
+.rotator-profile .profile-cell span{font-size:12px}
+.rotator-profile .profile-callout{margin-top:10px;padding:10px;border-left:3px solid var(--aqua);background:#0a1c29;border-radius:7px;font-size:13px}
+.rotator-profile .profile-muted{font-size:11px;color:var(--muted)}
+@media(max-width:520px){.rotator-profile .profile-grid{grid-template-columns:1fr}}
+
 </style></head>
 <body><div class="wrap">
 <header class="header"><button class="logo" type="button" onclick="go('home')"><i>H</i> HYBRID COACH ACADEMY</button><nav class="nav" aria-label="ניווט ראשי"><button data-screen="learn">לימוד</button><button data-screen="test">מבחן</button><button data-screen="lab">מעבדה</button></nav></header>
@@ -228,6 +239,14 @@
       <button type="button" data-cuff-muscle="trapezius">Trapezius · טרפז</button>
      </div>
     </div>
+
+
+    <section id="rotator-cuff-profile" class="rotator-profile" aria-live="polite">
+     <h4 id="rotator-cuff-profile-title">כרטיס אנטומי · בחר אחד מארבעת שרירי השרוול המסובב</h4>
+     <p id="rotator-cuff-profile-intro">לכל שריר יוצגו מוצא, אחז, עצבוב, פעולות ותפקידו בשליטה במפרק. בחר שריר באטלס שמעל.</p>
+     <div id="rotator-cuff-profile-content"></div>
+     <p class="profile-muted">הערה: תיאורי מוצא/אחז הם תיאור אנטומי מקובל ברמת לימוד מאמן; קיימת שונות אנטומית, ופעולה תלויה במנח הזרוע ובמשימה.</p>
+    </section>
 
     <section class="shoulder-girdle-lab" aria-labelledby="shoulder-girdle-title">
      <h4 id="shoulder-girdle-title">מודל לימודי נפרד · חגורת הכתפיים</h4>
@@ -843,6 +862,27 @@ function initShoulderGirdleDiagram(){
  updateShoulderGirdleDiagram(slider.value);
 }
 
+
+const shoulderMuscleProfiles={
+ supraspinatus:{name:'Supraspinatus · Supraspinatus',he:'העל־קוצי',origin:'Supraspinous fossa של השכמה (הגומה העל־קוצית).',insertion:'הפסט העליון של ה־Greater Tubercle של ההומרוס; משתלב בקופסית המפרק.',nerve:'Suprascapular nerve · C5–C6.',action:'מסייע בהרחקת הזרוע; תורם לדחיסה ולייצוב דינמי של ראש ההומרוס בתוך הגלנואיד.',role:'מייצב ומרכז את ראש ההומרוס בזמן שהדלתואיד מייצר מומנט הרחקה. פעילותו אינה מוגבלת ל־0–15° ואינה מסתיימת לאחר מכן.',coach:'ב־Scaption והרחקה התנגדותית: שים לב להרמת כתף/פיצוי של הטרפז ולכאב. אין להסיק מיקום כאב לבדו על אבחנה של גיד.'},
+ infraspinatus:{name:'Infraspinatus · Infraspinatus',he:'התת־קוצי',origin:'Infraspinous fossa של השכמה (הגומה התת־קוצית).',insertion:'הפסט האמצעי של ה־Greater Tubercle של ההומרוס; משתלב בקופסית.',nerve:'Suprascapular nerve · C5–C6.',action:'סיבוב חיצוני של הזרוע; מסייע גם בבקרה על ראש ההומרוס ובייצוב אחורי.',role:'בן זוג של Teres Minor בסיבוב חיצוני. יחד עם Subscapularis יוצר זוג כוחות קדמי־אחורי המסייע לייצב את ראש ההומרוס.',coach:'בתרגיל סיבוב חיצוני עם מרפק צמוד: מנע פיצוי של הגו, הרחקת המרפק או משיכת השכמה לאחור במקום תנועה נקייה בכתף.'},
+ teres_minor:{name:'Teres Minor · Teres Minor',he:'העגול הקטן',origin:'החלק האמצעי של המשטח האחורי/הגבול הלטרלי של השכמה.',insertion:'הפסט התחתון של ה־Greater Tubercle של ההומרוס; משתלב בקופסית.',nerve:'Axillary nerve · C5–C6.',action:'סיבוב חיצוני של הזרוע; מסייע בקירוב אופקי ובייצוב ראש ההומרוס, בהתאם למנח.',role:'שריר קטן בשרוול האחורי. פועל יחד עם Infraspinatus; אינו זהה ל־Teres Major, שפועל בעיקר בסיבוב פנימי, קירוב ופשיטה.',coach:'חשוב להבחין בינו לבין Teres Major: Minor נאחז ב־Greater Tubercle ומסובב חיצונית; Major נאחז ב־Lesser Tubercle/רכסו ומסובב פנימית.'},
+ subscapularis:{name:'Subscapularis · Subscapularis',he:'התת־שכמי',origin:'Subscapular fossa על המשטח הקדמי/הצלעי של השכמה.',insertion:'ה־Lesser Tubercle של ההומרוס והקופסית הקדמית של מפרק הכתף.',nerve:'Upper and Lower Subscapular nerves · בעיקר C5–C7.',action:'סיבוב פנימי של הזרוע; מסייע בקירוב ובייצוב קדמי של ראש ההומרוס.',role:'השריר היחיד בשרוול המסובב שנמצא על המשטח הקדמי של השכמה. מאזן מאחור את Infraspinatus ו־Teres Minor ומסייע לשמור על מרכזיות ראש ההומרוס.',coach:'בבדיקת/אימון סיבוב פנימי: קבע את הזרוע והגו, ואל תאפשר לכתף לגלוש קדימה או לגו להסתובב כדי להשלים את הטווח.'}
+};
+function renderRotatorCuffProfile(id){
+ const p=shoulderMuscleProfiles[id],title=document.getElementById('rotator-cuff-profile-title'),intro=document.getElementById('rotator-cuff-profile-intro'),content=document.getElementById('rotator-cuff-profile-content');
+ if(!p||!content)return;
+ if(title)title.textContent=p.name+' · '+p.he;
+ if(intro)intro.textContent='פרופיל אנטומי ותפקודי · '+p.name;
+ content.innerHTML='<div class="profile-grid">'+
+ '<div class="profile-cell"><b>מוצא · Origin</b><span>'+p.origin+'</span></div>'+
+ '<div class="profile-cell"><b>אחז · Insertion</b><span>'+p.insertion+'</span></div>'+
+ '<div class="profile-cell"><b>עצבוב · Innervation</b><span>'+p.nerve+'</span></div>'+
+ '<div class="profile-cell"><b>פעולה · Action</b><span>'+p.action+'</span></div></div>'+
+ '<div class="profile-callout"><b>למה הוא חשוב בשרוול?</b><br>'+p.role+'</div>'+
+ '<div class="profile-callout"><b>יישום באימון</b><br>'+p.coach+'</div>';
+}
+
 function updateShoulderGuide(v){
  const topic=document.getElementById('lab-topic-select')?.value||'',panel=document.getElementById('shoulder-teaching-panel'),ab=document.getElementById('abduction-angle-steps'),rot=document.getElementById('rotation-angle-steps'),ex=document.getElementById('abduction-angle-explainer');
  const isAb=topic==='movement:shoulderAbduction',isRot=topic==='movement:shoulderExternalRotation'||topic==='movement:shoulderInternalRotation';
@@ -860,7 +900,7 @@ document.getElementById('movement-demo-play')?.addEventListener('click',()=>{if(
 document.getElementById('lab-topic-select')?.addEventListener('change',e=>{const value=e.target.value||'',play=document.getElementById('movement-demo-play'),motion=document.getElementById('biomech-panel'),exercise=document.getElementById('exercise-panel'),tuning=document.getElementById('movement-demo-controls');stopDemo();resetPose();phase=0;const scrub=document.getElementById('movement-demo-scrub');if(scrub)scrub.value=0;if(value.startsWith('movement:')){const id=value.slice(9),sel=document.getElementById('movement-select');if(sel){sel.value=id;sel.dispatchEvent(new Event('change'))}if(motion)motion.hidden=false;if(exercise)exercise.hidden=true;currentPreset=checkedPreset(movementPreset(id));if(play){play.hidden=!currentPreset;play.disabled=!skin;play.setAttribute('aria-pressed','false');play.textContent='▶ הדגם תנועה'}if(scrub)scrub.disabled=!skin||!currentPreset;const speed=document.getElementById('motion-speed');if(speed)speed.disabled=!skin||!currentPreset;if(tuning)tuning.hidden=!currentPreset;const note=document.getElementById('motion-demo-status');if(note)note.textContent=currentPreset?'ניתוח תנועה והדגמה על השלד':'הדגמה זו אינה תואמת כרגע לעצמות במודל; לא תוצג תנועה מדומה'}else if(value.startsWith('exercise:')){const id=value.slice(9),sel=document.getElementById('exercise-select');if(sel){sel.value=id;sel.dispatchEvent(new Event('change'))}if(motion)motion.hidden=true;if(exercise)exercise.hidden=false;currentPreset=checkedPreset(exercisePreset(id));if(play){play.hidden=!currentPreset;play.disabled=!skin;play.setAttribute('aria-pressed','false');play.textContent='▶ הדגם תרגיל'}if(scrub)scrub.disabled=!skin||!currentPreset;if(tuning)tuning.hidden=!currentPreset;const note=document.getElementById('motion-demo-status');if(note)note.textContent=currentPreset?'ניתוח תרגיל והדגמה על השלד':'לתרגיל זה אין כרגע הדגמה קינמטית'}syncActiveDemo();updateShoulderGuide(0)});
 document.getElementById('movement-select')?.addEventListener('change',()=>{currentPreset=checkedPreset(movementPreset(document.getElementById('movement-select').value));resetPose();const el=document.getElementById('movement-demo-scrub');if(el)el.value=0;applyDemo(0)});
 document.getElementById('exercise-select')?.addEventListener('change',()=>{currentPreset=checkedPreset(exercisePreset(document.getElementById('exercise-select').value))});
-document.querySelectorAll('[data-cuff-muscle]').forEach(button=>button.addEventListener('click',()=>{const id=button.dataset.cuffMuscle;if(window.selectMuscleFromBrowser)window.selectMuscleFromBrowser(id);else setStatus('מאגר האנטומיה עדיין נטען')}));
+document.querySelectorAll('[data-cuff-muscle]').forEach(button=>button.addEventListener('click',()=>{const id=button.dataset.cuffMuscle;if(window.selectMuscleFromBrowser)window.selectMuscleFromBrowser(id);else setStatus('מאגר האנטומיה עדיין נטען');if(shoulderMuscleProfiles[id]){renderRotatorCuffProfile(id);document.getElementById('rotator-cuff-profile')?.scrollIntoView({behavior:'smooth',block:'nearest'})}}));
 const loader=new GLTFLoader(),urls=['https://cdn.jsdelivr.net/gh/heatsy-app/heatsy-body-model@6cf6a0ae7c63bcffca1137ddcec14a31b7254a6d/model/body_superficial.app5m.glb','https://raw.githubusercontent.com/heatsy-app/heatsy-body-model/6cf6a0ae7c63bcffca1137ddcec14a31b7254a6d/model/body_superficial.app5m.glb'];
 async function loadModel(){
  const label=document.getElementById('anatomy-load');let gltf=null,error=null;
