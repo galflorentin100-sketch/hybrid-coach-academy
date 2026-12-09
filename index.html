@@ -444,7 +444,7 @@ function searchAnatomy(){
 }
 function selectAnatomy(i){
  const x=anatomyCatalog[i];if(!x)return;
- document.getElementById('anatomy-profile-card').innerHTML=profileCardFor(x.name)+'<p class="notice">'+(x.layer==='skeleton'?'שלד':'שריר')+' · '+(x.side||'')+' · '+(x.fma||'')+'</p>';;const profile=anatomyProfiles.find(p=>p.keys.some(k=>String(x.name||'').toLowerCase().includes(k.toLowerCase())));const ids=relatedExerciseIds(x.name);const card=document.getElementById('anatomy-profile-card');if(ids.length&&card){const section=document.createElement('div');section.innerHTML='<b>תרגילים רלוונטיים במעבדה</b>';ids.forEach(id=>{const btn=document.createElement('button');btn.className='mini-btn';btn.textContent=exerciseData[id].title;btn.onclick=()=>{go('lab');const topic=document.getElementById('lab-topic-select');topic.value='exercise:'+id;topic.dispatchEvent(new Event('change',{bubbles:true}))};section.appendChild(btn)});card.appendChild(section)}
+ document.getElementById('anatomy-profile-card').innerHTML=profileCardFor(x.name)+'<p class="notice">'+(x.layer==='skeleton'?'שלד':'שריר')+' · '+(x.side||'')+' · '+(x.fma||'')+'</p>';;const profile=anatomyProfiles.find(p=>p.keys.some(k=>String(x.name||'').toLowerCase().includes(k.toLowerCase())));const ids=window.relatedExerciseIds?.(x.name)||[];const card=document.getElementById('anatomy-profile-card');if(ids.length&&card){const section=document.createElement('div');section.innerHTML='<b>תרגילים רלוונטיים במעבדה</b>';ids.forEach(id=>{const btn=document.createElement('button');btn.className='mini-btn';btn.textContent=window.academyExerciseData[id].title;btn.onclick=()=>{go('lab');const topic=document.getElementById('lab-topic-select');topic.value='exercise:'+id;topic.dispatchEvent(new Event('change',{bubbles:true}))};section.appendChild(btn)});card.appendChild(section)}
 }
 
 init();
@@ -581,6 +581,7 @@ function relatedExerciseIds(name){
  const rule=rules.find(([keys])=>keys.some(k=>n.includes(k)));
  return rule?rule[1].filter(id=>window.academyExerciseData?.[id]):[];
 }
+window.relatedExerciseIds=relatedExerciseIds;
 function appendRelatedExercises(profile,name){
  const box=document.getElementById('anatomy-profile');if(!box)return;
  const ids=relatedExerciseIds(name||profile?.name);if(!ids.length)return;
