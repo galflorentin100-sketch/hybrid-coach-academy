@@ -136,6 +136,27 @@
 .lab-workspace .lab-analysis p{color:#d2dfe6;margin:8px 0}
 .lab-workspace [hidden]{display:none!important}
 @media(max-width:760px){.lab-workspace{display:flex;flex-direction:column;gap:8px;margin-top:10px}.lab-workspace .model-column{position:sticky;top:0;z-index:5;width:100%;background:var(--bg);padding-bottom:5px}.lab-workspace .model-box{height:42svh;min-height:270px;max-height:390px;border-radius:14px}.lab-workspace .model-hints{margin:3px 2px;font-size:11px}.lab-workspace .lab-controls{width:100%;max-height:none;overflow:visible;padding:13px}.lab-workspace #lab-topic-select{font-size:16px}}
+
+/* Interactive shoulder-girdle teaching schematic — explicitly separate from the GLB rig. */
+.shoulder-girdle-lab{margin-top:16px;padding:14px;border:1px solid #315267;border-radius:16px;background:linear-gradient(145deg,#102638,#091722)}
+.shoulder-girdle-lab h4{margin:0 0 5px;color:var(--aqua)}
+.shoulder-girdle-svg{display:block;width:100%;max-height:340px;background:radial-gradient(ellipse at 50% 55%,#16364a,#08131d 72%);border-radius:12px}
+.shoulder-girdle-svg .bone{fill:none;stroke:#d7e8ed;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.shoulder-girdle-svg .thin-bone{fill:none;stroke:#b9d0d9;stroke-width:5;stroke-linecap:round}
+.shoulder-girdle-svg .rib{fill:none;stroke:#456779;stroke-width:3;opacity:.8}
+.shoulder-girdle-svg .joint{fill:#63e7df;stroke:#eaffff;stroke-width:2}
+.shoulder-girdle-svg .moving{transform-box:view-box}
+.shoulder-girdle-svg text{font:12px Heebo,system-ui,sans-serif;fill:#d8edf2}
+.shoulder-girdle-svg .label{fill:#8debe4;font-weight:700}
+.shoulder-girdle-controls{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin:12px 0}
+.shoulder-girdle-controls input{width:100%;accent-color:var(--aqua)}
+.shoulder-girdle-picks{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.shoulder-girdle-picks button{border:1px solid #3c647a;background:#102638;border-radius:999px;padding:6px 10px;font-size:12px}
+.shoulder-girdle-picks button[aria-pressed=true]{border-color:var(--aqua);background:#17414b}
+.shoulder-girdle-readout{padding:10px 12px;background:#071722;border:1px solid #29465a;border-radius:10px;font-size:13px;min-height:68px}
+.shoulder-girdle-note{font-size:11px;color:var(--muted)}
+@media(max-width:640px){.shoulder-girdle-svg{max-height:260px}.shoulder-girdle-controls{grid-template-columns:1fr}}
+
 </style></head>
 <body><div class="wrap">
 <header class="header"><button class="logo" type="button" onclick="go('home')"><i>H</i> HYBRID COACH ACADEMY</button><nav class="nav" aria-label="ניווט ראשי"><button data-screen="learn">לימוד</button><button data-screen="test">מבחן</button><button data-screen="lab">מעבדה</button></nav></header>
@@ -207,6 +228,52 @@
       <button type="button" data-cuff-muscle="trapezius">Trapezius · טרפז</button>
      </div>
     </div>
+
+    <section class="shoulder-girdle-lab" aria-labelledby="shoulder-girdle-title">
+     <h4 id="shoulder-girdle-title">מודל לימודי נפרד · חגורת הכתפיים</h4>
+     <p class="shoulder-girdle-note">הדמיה סכמטית דו־ממדית נפרדת מהשלד התלת־ממדי: הומרוס, שכמה ובריח מוצגים כיחידות נעות כדי ללמוד את התיאום ביניהן. אין כאן מדידה אנטומית או סימולציה של כוחות.</p>
+     <svg id="shoulder-girdle-svg" class="shoulder-girdle-svg" viewBox="0 0 520 320" role="img" aria-label="תרשים קדמי סכמטי של בית החזה, עצם הבריח, השכמה ועצם הזרוע בזמן הרחקת הכתף">
+      <path class="rib" d="M170 74 Q260 35 350 74 M160 103 Q260 64 360 103 M158 134 Q260 95 362 134 M166 165 Q260 126 354 165 M181 195 Q260 158 339 195 M205 222 Q260 190 315 222"/>
+      <path class="thin-bone" d="M260 45 L260 247"/>
+      <path class="thin-bone" d="M242 56 Q260 45 278 56"/>
+      <g id="girdle-clavicle" class="moving">
+       <path class="bone" d="M260 68 Q230 58 204 72 Q176 83 155 101"/>
+       <path class="bone" d="M260 68 Q290 58 316 72 Q344 83 365 101"/>
+      </g>
+      <g id="girdle-scapula" class="moving">
+       <path class="bone" d="M365 101 L395 128 L384 204 L345 230 L327 172 Z"/>
+       <path class="thin-bone" d="M365 101 Q350 145 327 172"/>
+       <path class="thin-bone" d="M365 101 L402 112"/>
+      </g>
+      <g id="girdle-humerus" class="moving">
+       <path class="bone" d="M367 108 L385 151 L400 194 L414 235"/>
+       <path class="thin-bone" d="M414 235 L425 269"/>
+       <circle class="joint" cx="367" cy="108" r="9"/>
+      </g>
+      <circle class="joint" cx="260" cy="68" r="6"/>
+      <text x="275" y="52" class="label">SC joint</text>
+      <text x="405" y="93" class="label">AC joint</text>
+      <text x="408" y="285">Humerus</text>
+      <text x="320" y="250">Scapula</text>
+      <text x="125" y="116">Clavicle</text>
+      <text x="220" y="294">מבט קדמי · צד ימין סכמטי</text>
+     </svg>
+     <div class="shoulder-girdle-controls">
+      <label for="shoulder-girdle-angle">זווית הרמת הזרוע: <strong id="shoulder-girdle-angle-value">0°</strong>
+       <input id="shoulder-girdle-angle" type="range" min="0" max="180" step="5" value="0">
+      </label>
+      <button class="mini-btn" id="shoulder-girdle-reset" type="button">איפוס</button>
+     </div>
+     <div class="shoulder-girdle-picks" aria-label="בחר מבנה להסבר">
+      <button type="button" data-girdle-part="humerus" aria-pressed="true">Humerus</button>
+      <button type="button" data-girdle-part="scapula" aria-pressed="false">Scapula</button>
+      <button type="button" data-girdle-part="clavicle" aria-pressed="false">Clavicle</button>
+      <button type="button" data-girdle-part="muscles" aria-pressed="false">שרירים מניעים</button>
+     </div>
+     <div id="shoulder-girdle-readout" class="shoulder-girdle-readout" aria-live="polite"><b>Humerus:</b> עצם הזרוע נעה בהרחקה במפרק הגלנו־הומרלי. הדלתואיד והסופרה־ספינטוס יכולים להיות פעילים כבר מתחילת ההרמה.</div>
+     <p id="shoulder-girdle-phase" class="shoulder-girdle-note">השכמה והבריח מוצגות בתנועה יחסית משוערת לצורכי לימוד בלבד.</p>
+    </section>
+
     <p id="shoulder-model-limit" class="notice">המחשה סכמטית: זוויות הבחירה הן זוויות לימודיות; המודל מסובב את עצם הזרוע בלבד ואינו מדגים תנועה עצמאית מלאה של השכמה/בריח או כוחות פנימיים בגידים.</p>
    </div>
    <div id="anatomy-result" class="anatomy-result">
@@ -744,6 +811,38 @@ function shoulderAbductionText(deg){
  };
  return data[deg]||'בחר זווית כדי לבחון את תרומת השרירים ואת תנועת חגורת הכתפיים.';
 }
+
+const shoulderGirdleDescriptions={
+ humerus:'<b>Humerus · עצם הזרוע:</b> ההרחקה מתרחשת בעיקר במפרק Glenohumeral. Supraspinatus ו־Deltoid יכולים לייצר מומנט הרחקה מהתחלת התנועה; אין החלפת תפקיד חדה ב־15°. השרוול המסובב מייצב ומרכז את ראש ההומרוס.',
+ scapula:'<b>Scapula · השכמה:</b> במהלך הרמת הזרוע השכמה מבצעת בעיקר סיבוב מעלה, הטיה אחורית וסיבוב חיצוני. זו תנועת החלקה על בית החזה (scapulothoracic articulation), לא מפרק סינוביאלי אמיתי. Serratus Anterior יחד עם Upper ו־Lower Trapezius יוצרים force-couple חשוב.',
+ clavicle:'<b>Clavicle · עצם הבריח:</b> הבריח מתרוממת במפרק Sternoclavicular, נעה לאחור/רטרקציה במישור האופקי ומבצעת סיבוב אחורי סביב צירה הארוך. מפרק Acromioclavicular מאפשר התאמה של השכמה ביחס לבריח.',
+ muscles:'<b>השרירים המניעים:</b> Deltoid (בעיקר הסיבים האמצעיים) ו־Supraspinatus תורמים להרחקה; Serratus Anterior והטרפז העליון/תחתון תורמים לסיבוב מעלה של השכמה. Rotator cuff — Supraspinatus, Infraspinatus, Teres Minor, Subscapularis — מסייע בדחיסה ובקרה על ראש ההומרוס.'
+};
+function updateShoulderGirdleDiagram(deg){
+ const hum=document.getElementById('girdle-humerus'),scap=document.getElementById('girdle-scapula'),clav=document.getElementById('girdle-clavicle'),val=document.getElementById('shoulder-girdle-angle-value'),phase=document.getElementById('shoulder-girdle-phase');
+ if(!hum||!scap||!clav)return;
+ const a=Math.max(0,Math.min(180,Number(deg)||0)),scapRotation=a*.32,clavElevation=Math.min(12,a*.067);
+ hum.setAttribute('transform','rotate('+(-a)+ ' 367 108)');
+ scap.setAttribute('transform','rotate('+(-scapRotation)+' 367 108)');
+ clav.setAttribute('transform','rotate('+(-clavElevation)+' 260 68)');
+ if(val)val.textContent=a+'°';
+ if(phase){
+  const scapDeg=Math.round(scapRotation),clavDeg=Math.round(clavElevation);
+  phase.textContent='זווית זרוע: '+a+'° · סיבוב מעלה סכמטי של השכמה: כ־'+scapDeg+'° · הרמת בריח סכמטית: כ־'+clavDeg+'°. אלה ערכי המחשה ולא מדידות של אדם.';
+ }
+}
+function initShoulderGirdleDiagram(){
+ const slider=document.getElementById('shoulder-girdle-angle'),reset=document.getElementById('shoulder-girdle-reset'),readout=document.getElementById('shoulder-girdle-readout');
+ if(!slider||slider.dataset.ready)return;slider.dataset.ready='1';
+ slider.addEventListener('input',()=>updateShoulderGirdleDiagram(slider.value));
+ reset?.addEventListener('click',()=>{slider.value='0';updateShoulderGirdleDiagram(0)});
+ document.querySelectorAll('[data-girdle-part]').forEach(button=>button.addEventListener('click',()=>{
+  document.querySelectorAll('[data-girdle-part]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  if(readout)readout.innerHTML=shoulderGirdleDescriptions[button.dataset.girdlePart]||'';
+ }));
+ updateShoulderGirdleDiagram(slider.value);
+}
+
 function updateShoulderGuide(v){
  const topic=document.getElementById('lab-topic-select')?.value||'',panel=document.getElementById('shoulder-teaching-panel'),ab=document.getElementById('abduction-angle-steps'),rot=document.getElementById('rotation-angle-steps'),ex=document.getElementById('abduction-angle-explainer');
  const isAb=topic==='movement:shoulderAbduction',isRot=topic==='movement:shoulderExternalRotation'||topic==='movement:shoulderInternalRotation';
@@ -798,7 +897,8 @@ canvas.addEventListener('pointercancel',()=>{pointerStart=null});
 canvas.addEventListener('pointerup',e=>{if(!skin||!pointerStart)return;const moved=Math.hypot(e.clientX-pointerStart.x,e.clientY-pointerStart.y);pointerStart=null;if(moved>6)return;pointer.set((e.clientX/renderer.domElement.clientWidth)*2-1,-(e.clientY/renderer.domElement.clientHeight)*2+1);raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObject(skin,false)[0];if(hit)selectPartId(partIdFromHit(hit),hit.point)});
 if('ResizeObserver'in window)new ResizeObserver(resize).observe(stage);
 window.addEventListener('resize',resize,{passive:true});
-function animate(now){requestAnimationFrame(animate);const dt=Math.min(.05,(now-lastTime)/1000||0);lastTime=now;if(playing&&currentPreset){phase+=dt*Number(document.getElementById('motion-speed')?.value||1)/2.8;if(phase>2)phase-=2;const p=phase<=1?phase:2-phase;applyDemo(p)}if(active){controls.update();renderer.render(scene,camera)}}
+function animate(now){initShoulderGirdleDiagram();
+requestAnimationFrame(animate);const dt=Math.min(.05,(now-lastTime)/1000||0);lastTime=now;if(playing&&currentPreset){phase+=dt*Number(document.getElementById('motion-speed')?.value||1)/2.8;if(phase>2)phase-=2;const p=phase<=1?phase:2-phase;applyDemo(p)}if(active){controls.update();renderer.render(scene,camera)}}
 loadModel().catch(e=>{console.error('Anatomy model failed',e);const label=document.getElementById('anatomy-load'),detail=String(e?.message||e||'שגיאה לא ידועה');if(label)label.textContent='המודל לא נטען: '+detail.slice(0,110);setStatus('טעינת המודל נכשלה');const play=document.getElementById('movement-demo-play'),scrub=document.getElementById('movement-demo-scrub'),speed=document.getElementById('motion-speed'),layer=document.getElementById('anatomy-layer-select'),note=document.getElementById('motion-demo-status');if(play){play.disabled=true;play.hidden=true}if(scrub)scrub.disabled=true;if(layer)layer.disabled=true;if(note)note.textContent='הניתוח העיוני נשאר זמין; הנפשת המודל אינה זמינה במכשיר או בחיבור הנוכחי.'});
 requestAnimationFrame(animate);
 </script></body>
