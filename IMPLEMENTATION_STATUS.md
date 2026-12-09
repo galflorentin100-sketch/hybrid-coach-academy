@@ -154,3 +154,12 @@
 - Explicitly corrects the oversimplification that supraspinatus alone initiates the first 15 degrees: deltoid is active from the beginning, contributions overlap, and 15 degrees is a teaching approximation rather than a hard anatomical switch.
 - Includes 10 retrieval questions, four advanced teaching deep dives, a coaching case, common misconceptions and professional references.
 - This is a complete authored lesson in the existing Biomechanics course; it does not add a new top-level app mode. Interactive 3D highlighting remains dependent on the actual muscle meshes available in the shared anatomy asset, and the current rig does not simulate internal forces or muscle deformation.
+
+
+## Work completed — 9 December 2026 (angle-by-angle shoulder lab)
+- Added an interactive shoulder teaching panel inside the existing Anatomy Lab (no new top-level navigation).
+- For shoulder abduction, learners can jump directly to 0°, 15°, 30°, 60°, 90°, 120°, 150° and 180° and read a phase-specific explanation covering supraspinatus/deltoid overlap, rotator-cuff stabilization, scapular upward rotation and the combined overhead range.
+- For internal/external rotation, added selectable 0°, 45° and 70° checkpoints with muscle-role explanations and a cue to limit trunk substitution.
+- Connected the existing scrub slider to live pose updates; the angle readout now uses degrees for shoulder abduction and rotation instead of a generic percentage.
+- Extended the shoulder-abduction skeletal pose target to a 160° arm rotation. Important model limitation is disclosed in the lab: this is a schematic humerus-only rig pose; the current animation does not independently reproduce full scapular/clavicular kinematics, tendon forces or muscle activation.
+- Educational angle explanations explicitly avoid presenting 15° as a hard muscle switch or claiming that supraspinatus works alone.
