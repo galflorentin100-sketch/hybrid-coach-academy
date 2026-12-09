@@ -145,3 +145,12 @@
 
 - Added a visual, clickable muscle atlas inside the existing Anatomy Lab. It lists muscles from the shared anatomical metadata and supports search plus filters by region and anatomical layer (superficial, intermediate, deep). Selecting a muscle isolates its mesh in the 3D model when geometry is present and opens the curated anatomy profile; entries without a mesh remain selectable as anatomy records and are explicitly labeled as lacking a 3D surface in the current model asset.
 - The atlas uses the model's existing per-muscle part IDs, so selection is tied to the actual mesh rather than a decorative illustration. A "show all" control restores the full anatomical view.
+
+
+## Work completed — 9 December 2026 (shoulder mechanics)
+- Added a full advanced biomechanics unit, **Shoulder Mechanics: Rotator Cuff, Humeral Rotation and Initiation of Abduction**.
+- The unit teaches the four cuff muscles (Supraspinatus, Infraspinatus, Teres Minor, Subscapularis) with origin, insertion, innervation, actions and spatial orientation; differentiates Teres Minor from Teres Major; and explains dynamic stabilization of the humeral head.
+- Added practical internal/external rotation demonstrations, movement-plane and position caveats, the contribution of the deltoid and supraspinatus during early abduction, scapular upward rotation, scaption and the variable scapulohumeral rhythm.
+- Explicitly corrects the oversimplification that supraspinatus alone initiates the first 15 degrees: deltoid is active from the beginning, contributions overlap, and 15 degrees is a teaching approximation rather than a hard anatomical switch.
+- Includes 10 retrieval questions, four advanced teaching deep dives, a coaching case, common misconceptions and professional references.
+- This is a complete authored lesson in the existing Biomechanics course; it does not add a new top-level app mode. Interactive 3D highlighting remains dependent on the actual muscle meshes available in the shared anatomy asset, and the current rig does not simulate internal forces or muscle deformation.
