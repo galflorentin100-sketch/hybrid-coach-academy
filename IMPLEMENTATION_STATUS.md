@@ -118,3 +118,8 @@
 - Quiz answers lock after selection and visually reveal the correct choice after an incorrect response.
 - Major limb pivot centers are now anchored to named skeleton mesh endpoints when available; lookup excludes muscle meshes and uses source left/right metadata.
 - Release validation checks the authored content, all 31 movement profiles and demo mappings, anatomy catalog, model attribution, and inline JavaScript syntax before deployment.
+
+## Work completed — 9 December 2026
+- Added an advanced coaching unit, **Client Case Formulation and Decision-Making**, to the existing Coaching course. It contains ten structured teaching sections, nine explained retrieval questions, five applied deep dives, a coached case, and four professional references.
+- The unit teaches an evidence-to-decision workflow: separate reported information, measurements, operational facts, interpretations and hypotheses; define outcome/performance/process measures; select assessments only when they can change a decision; document alternatives; design a primary plan plus a realistic fallback; and define review rules for maintaining, progressing, reducing or reformulating the plan.
+- This is academy learning content, not a client-management or automated prescription feature. The separate coach workspace remains outside the Academy release scope until the Academy itself is ready.
