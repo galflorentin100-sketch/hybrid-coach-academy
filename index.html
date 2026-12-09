@@ -710,14 +710,14 @@ function syncActiveDemo(){
 function stopDemo(){playing=false;const b=document.getElementById('movement-demo-play'),topic=document.getElementById('lab-topic-select')?.value||'';if(b){b.setAttribute('aria-pressed','false');b.textContent=topic.startsWith('exercise:')?'▶ הדגם תרגיל':'▶ הדגם תנועה'}}
 function shoulderAbductionText(deg){
  const data={
- 0:'<b>0° · מנח התחלה.</b> הזרוע לצד הגוף. הדלתואיד והסופרה־ספינטוס יכולים להיות פעילים גם לפני שנראית תנועה משמעותית; השרוול מסייע בשליטה בראש ההומרוס.',
- 15:'<b>15° · תחילת ההרחקה.</b> Supraspinatus תורם למומנט ההרחקה, אך Deltoid פעיל גם הוא. אין החלפה חדה בין שריר ראשון לשני ואין גבול קסם ב־15°.',
- 30:'<b>30° · ההרמה מתבססת.</b> הדלתואיד האמצעי תורם יותר ויותר למומנט ההרחקה; השרוול ממשיך לייצב ולכוון את ראש ההומרוס.',
- 60:'<b>60° · שיתוף כתף ושכמה.</b> תנועת השכמה כלפי מעלה נעשית חלק חשוב יותר מההרמה. Serratus Anterior והטרפז העליון והתחתון משתפים פעולה.',
- 90:'<b>90° · זרוע בקירוב אופקית.</b> מומנט הכבידה בהרחקה עם משקולת חופשית עשוי להיות גדול יחסית, כי זרוע המומנט החיצונית גדולה. השכמה ממשיכה להסתובב מעלה.',
- 120:'<b>120° · מעל גובה הכתף.</b> נדרשת תרומה מתואמת של המפרק הגלנו־הומרלי והשכמה; גם עצם הבריח משתתפת בתנועת חגורת הכתפיים.',
- 150:'<b>150° · קרוב לטווח עליון.</b> השכמה ממשיכה להשתתף, והיכולת להגיע לטווח תלויה במבנה, בניידות, בשליטה ובמישור ההרמה.',
- 180:'<b>180° · הרמה מלאה בקירוב.</b> זו תנועה משולבת של הזרוע וחגורת הכתפיים, לא 180° גלנו־הומרליים טהורים. אין לצפות שכל אדם יגיע לאותו טווח.'
+ 0:'<b>0° · מנח התחלה.</b> אין פירוש הדבר שהשרירים "כבויים": הדלתואיד והסופרה־ספינטוס יכולים לייצר פעילות ומומנט כבר בתחילת ההרמה. השרוול המסובב יוצר כוחות דחיסה ובקרה על ראש ההומרוס; השכמה מתחילה ממנח המנוחה שלה.',
+ 15:'<b>15° · תחילת ההרחקה.</b> Supraspinatus תורם להרחקה, אך Deltoid פעיל גם הוא מההתחלה. אין "שריר ראשון" שמוסר את העבודה לדלתואיד בדיוק ב־15°. התרומה היחסית משתנה לפי מישור ההרמה, עומס, אנטומיה ואסטרטגיית התנועה.',
+ 30:'<b>30° · ההרמה מתבססת.</b> הדלתואיד האמצעי נעשה תורם משמעותי יותר למומנט ההרחקה. השרוול המסובב אינו רק מסובב: הוא מסייע לייצוב דינמי ולבקרה על תרגום ראש ההומרוס בזמן שהזרוע עולה.',
+ 60:'<b>60° · חגורת הכתפיים משתתפת בבירור.</b> השכמה מתחילה לתרום יותר באמצעות סיבוב כלפי מעלה, הטיה אחורית וסיבוב חיצוני. Serratus Anterior והטרפז העליון והתחתון יוצרים יחד כוח־צימוד שמסייע לסיבוב מעלה ולשמירת השכמה צמודה לבית החזה.',
+ 90:'<b>90° · הזרוע בקירוב בגובה הכתף.</b> בהרחקה עם משקולת חופשית, מומנט הכבידה החיצוני עשוי להיות גדול סביב אזור זה כי זרוע המומנט ביחס לכתף גדולה. השכמה כבר תרמה חלק מהטווח; אין לייחס את כל 90° למפרק הגלנו־הומרלי.',
+ 120:'<b>120° · תנועה משולבת.</b> נדרשת תיאום בין הומרוס, שכמה ובריח. עצם הבריח מתרוממת ומבצעת סיבוב אחורי, והשכמה ממשיכה בסיבוב מעלה ובהטיה אחורית. התרומה היחסית משתנה בין אנשים ובין שלבי התנועה.',
+ 150:'<b>150° · טווח עליון.</b> המשך ההרמה תלוי בתנועת השכמה והבריח, בניידות בית החזה, במבנה המפרק ובשליטה. פיצוי של הקשתה מותנית או הרמת צלעות עשוי להגדיל לכאורה את הטווח — אך אינו תחליף לתנועת כתף וחגורת כתפיים.',
+ 180:'<b>180° · הרמה מלאה בקירוב.</b> זהו יעד תנועתי משולב ולא 180° של תנועה גלנו־הומרלית טהורה. כלל 2:1 בין הומרוס לשכמה הוא קירוב הוראתי ממוצע בלבד; הקצב בפועל משתנה לאורך הטווח ובין אנשים.'
  };
  return data[deg]||'בחר זווית כדי לבחון את תרומת השרירים ואת תנועת חגורת הכתפיים.';
 }
@@ -727,7 +727,7 @@ function updateShoulderGuide(v){
  if(panel)panel.hidden=!(isAb||isRot);if(ab)ab.hidden=!isAb;if(rot)rot.hidden=!isRot;
  if(!isAb&&!isRot)return;
  if(isAb){const deg=Math.round(v*180/5)*5;if(ex)ex.innerHTML=shoulderAbductionText(Math.min(180,Math.max(0,deg)))}
- else{const deg=Math.round(v*70);const external=topic.endsWith('ExternalRotation');if(ex)ex.innerHTML='<b>'+deg+'° · סיבוב '+(external?'חיצוני':'פנימי')+'.</b> '+(external?'Infraspinatus ו־Teres Minor הם מסובבי החוץ המרכזיים בשרוול; Deltoid אחורי עשוי לסייע.':'Subscapularis הוא מסובב פנימי מרכזי בשרוול; Pectoralis Major, Latissimus Dorsi ו־Teres Major עשויים לסייע.')+' שמור את המרפק במנח קבוע כדי לצמצם פיצוי של הגו.'}
+ else{const deg=Math.round(v*70);const external=topic.endsWith('ExternalRotation');if(ex)ex.innerHTML='<b>'+deg+'° · סיבוב '+(external?'חיצוני':'פנימי')+'.</b> '+(external?'Infraspinatus ו־Teres Minor מייצרים מומנט סיבוב חיצוני; הדלתואיד האחורי עשוי לסייע בהתאם למנח הזרוע. השרוול כולו ממשיך לייצב את ראש ההומרוס.':'Subscapularis הוא מסובב פנימי מרכזי בשרוול. Pectoralis Major, Latissimus Dorsi ו־Teres Major עשויים לסייע, אך תרומתם תלויה במנח הזרוע ובמשימה.')+' <b>בביצוע:</b> שמור את המרפק במנח קבוע, צמצם סיבוב של הגו ואל תכפה טווח שאינו נשלט.'}
 }
 function applyDemo(v){if(!currentPreset)return;phase=v;applyPose(currentPreset,v,true);const el=document.getElementById('movement-demo-angle'),slider=document.getElementById('movement-demo-scrub'),topic=document.getElementById('lab-topic-select')?.value||'';if(el)el.textContent=topic==='movement:shoulderAbduction'?Math.round(v*180)+'°':topic.includes('Rotation')?Math.round(v*70)+'°':Math.round(v*100)+'%';if(slider)slider.value=Math.round(v*100);updateShoulderGuide(v)}
 document.getElementById('movement-demo-scrub')?.addEventListener('input',e=>{stopDemo();applyDemo(Number(e.target.value)/100)});
