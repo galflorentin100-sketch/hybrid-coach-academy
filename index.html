@@ -245,6 +245,18 @@
      <h4 id="rotator-cuff-profile-title">כרטיס אנטומי · בחר אחד מארבעת שרירי השרוול המסובב</h4>
      <p id="rotator-cuff-profile-intro">לכל שריר יוצגו מוצא, אחז, עצבוב, פעולות ותפקידו בשליטה במפרק. בחר שריר באטלס שמעל.</p>
      <div id="rotator-cuff-profile-content"></div>
+
+     <div class="profile-callout" id="cuff-quiz">
+      <b>בדיקת שליפה · 4 שאלות</b>
+      <p id="cuff-quiz-question">טען את המעבדה כדי להתחיל.</p>
+      <div id="cuff-quiz-options" class="shoulder-girdle-picks"></div>
+      <p id="cuff-quiz-feedback" aria-live="polite" class="profile-muted"></p>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+       <button type="button" class="mini-btn" id="cuff-quiz-next">הבא</button>
+       <button type="button" class="mini-btn" id="cuff-quiz-reset">התחל מחדש</button>
+       <b id="cuff-quiz-score" class="profile-muted">ציון: 0/4</b>
+      </div>
+     </div>
      <p class="profile-muted">הערה: תיאורי מוצא/אחז הם תיאור אנטומי מקובל ברמת לימוד מאמן; קיימת שונות אנטומית, ופעולה תלויה במנח הזרוע ובמשימה.</p>
     </section>
 
@@ -869,6 +881,32 @@ const shoulderMuscleProfiles={
  teres_minor:{name:'Teres Minor · Teres Minor',he:'העגול הקטן',origin:'החלק האמצעי של המשטח האחורי/הגבול הלטרלי של השכמה.',insertion:'הפסט התחתון של ה־Greater Tubercle של ההומרוס; משתלב בקופסית.',nerve:'Axillary nerve · C5–C6.',action:'סיבוב חיצוני של הזרוע; מסייע בקירוב אופקי ובייצוב ראש ההומרוס, בהתאם למנח.',role:'שריר קטן בשרוול האחורי. פועל יחד עם Infraspinatus; אינו זהה ל־Teres Major, שפועל בעיקר בסיבוב פנימי, קירוב ופשיטה.',coach:'חשוב להבחין בינו לבין Teres Major: Minor נאחז ב־Greater Tubercle ומסובב חיצונית; Major נאחז ב־Lesser Tubercle/רכסו ומסובב פנימית.'},
  subscapularis:{name:'Subscapularis · Subscapularis',he:'התת־שכמי',origin:'Subscapular fossa על המשטח הקדמי/הצלעי של השכמה.',insertion:'ה־Lesser Tubercle של ההומרוס והקופסית הקדמית של מפרק הכתף.',nerve:'Upper and Lower Subscapular nerves · בעיקר C5–C7.',action:'סיבוב פנימי של הזרוע; מסייע בקירוב ובייצוב קדמי של ראש ההומרוס.',role:'השריר היחיד בשרוול המסובב שנמצא על המשטח הקדמי של השכמה. מאזן מאחור את Infraspinatus ו־Teres Minor ומסייע לשמור על מרכזיות ראש ההומרוס.',coach:'בבדיקת/אימון סיבוב פנימי: קבע את הזרוע והגו, ואל תאפשר לכתף לגלוש קדימה או לגו להסתובב כדי להשלים את הטווח.'}
 };
+
+const cuffQuizItems=[
+ {q:'איזה עצב מעצבב את Supraspinatus ואת Infraspinatus?',a:['Axillary nerve','Suprascapular nerve','Musculocutaneous nerve'],c:1,e:'שניהם מקבלים עצבוב מה־Suprascapular nerve, בעיקר C5–C6.'},
+ {q:'איזה שריר בשרוול המסובב מקבל עצבוב מה־Axillary nerve?',a:['Teres Minor','Subscapularis','Supraspinatus'],c:0,e:'Teres Minor מעוצבב על ידי Axillary nerve. גם Deltoid מקבל עצבוב מאותו עצב, אך אינו חלק מהשרוול.'},
+ {q:'איזו פעולה מרכזית מיוחסת ל־Subscapularis?',a:['סיבוב חיצוני','הרחקת השכמה','סיבוב פנימי'],c:2,e:'Subscapularis הוא מסובב פנימי של הזרוע ומסייע בייצוב הקדמי של ראש ההומרוס.'},
+ {q:'מהו תפקיד משותף חשוב של ארבעת שרירי השרוול?',a:['ייצוב דינמי ודחיסת ראש ההומרוס אל הגלנואיד','הרמת השכמה בלבד','יישור המרפק'],c:0,e:'ארבעת השרירים תורמים לייצוב דינמי ולבקרה על ראש ההומרוס; לכל אחד גם פעולות ייחודיות.'}
+];
+let cuffQuizIndex=0,cuffQuizScore=0,cuffQuizAnswered=false;
+function renderCuffQuiz(){
+ const q=cuffQuizItems[cuffQuizIndex],question=document.getElementById('cuff-quiz-question'),options=document.getElementById('cuff-quiz-options'),feedback=document.getElementById('cuff-quiz-feedback'),score=document.getElementById('cuff-quiz-score'),next=document.getElementById('cuff-quiz-next');
+ if(!question||!options)return;
+ question.textContent='שאלה '+(cuffQuizIndex+1)+' מתוך '+cuffQuizItems.length+' · '+q.q;
+ options.innerHTML='';
+ q.a.forEach((answer,index)=>{const b=document.createElement('button');b.type='button';b.textContent=answer;b.addEventListener('click',()=>{if(cuffQuizAnswered)return;cuffQuizAnswered=true;const correct=index===q.c;if(correct)cuffQuizScore++;feedback.textContent=(correct?'נכון. ':'לא מדויק. ')+q.e;options.querySelectorAll('button').forEach((x,i)=>{x.disabled=true;if(i===q.c)x.setAttribute('aria-pressed','true')});score.textContent='ציון: '+cuffQuizScore+'/'+cuffQuizItems.length;next.disabled=false});options.appendChild(b)});
+ if(feedback)feedback.textContent='בחר תשובה כדי לקבל הסבר.';
+ if(next){next.disabled=true;next.textContent=cuffQuizIndex===cuffQuizItems.length-1?'סיום':'הבא'}
+ if(score)score.textContent='ציון: '+cuffQuizScore+'/'+cuffQuizItems.length;
+}
+function initCuffQuiz(){
+ const next=document.getElementById('cuff-quiz-next'),reset=document.getElementById('cuff-quiz-reset');
+ if(!next||next.dataset.ready)return;next.dataset.ready='1';
+ next.addEventListener('click',()=>{if(!cuffQuizAnswered)return;if(cuffQuizIndex<cuffQuizItems.length-1){cuffQuizIndex++;cuffQuizAnswered=false;renderCuffQuiz()}else{const q=document.getElementById('cuff-quiz-question');if(q)q.textContent='סיימת! הציון שלך: '+cuffQuizScore+'/'+cuffQuizItems.length+'. מומלץ לחזור לשרירים שבהם התבלבלת.';next.disabled=true}});
+ reset?.addEventListener('click',()=>{cuffQuizIndex=0;cuffQuizScore=0;cuffQuizAnswered=false;renderCuffQuiz()});
+ renderCuffQuiz();
+}
+
 function renderRotatorCuffProfile(id){
  const p=shoulderMuscleProfiles[id],title=document.getElementById('rotator-cuff-profile-title'),intro=document.getElementById('rotator-cuff-profile-intro'),content=document.getElementById('rotator-cuff-profile-content');
  if(!p||!content)return;
@@ -939,6 +977,7 @@ if('ResizeObserver'in window)new ResizeObserver(resize).observe(stage);
 window.addEventListener('resize',resize,{passive:true});
 function animate(now){requestAnimationFrame(animate);const dt=Math.min(.05,(now-lastTime)/1000||0);lastTime=now;if(playing&&currentPreset){phase+=dt*Number(document.getElementById('motion-speed')?.value||1)/2.8;if(phase>2)phase-=2;const p=phase<=1?phase:2-phase;applyDemo(p)}if(active){controls.update();renderer.render(scene,camera)}}
 loadModel().catch(e=>{console.error('Anatomy model failed',e);const label=document.getElementById('anatomy-load'),detail=String(e?.message||e||'שגיאה לא ידועה');if(label)label.textContent='המודל לא נטען: '+detail.slice(0,110);setStatus('טעינת המודל נכשלה');const play=document.getElementById('movement-demo-play'),scrub=document.getElementById('movement-demo-scrub'),speed=document.getElementById('motion-speed'),layer=document.getElementById('anatomy-layer-select'),note=document.getElementById('motion-demo-status');if(play){play.disabled=true;play.hidden=true}if(scrub)scrub.disabled=true;if(layer)layer.disabled=true;if(note)note.textContent='הניתוח העיוני נשאר זמין; הנפשת המודל אינה זמינה במכשיר או בחיבור הנוכחי.'});
+initCuffQuiz();
 initShoulderGirdleDiagram();
 requestAnimationFrame(animate);
 </script></body>
