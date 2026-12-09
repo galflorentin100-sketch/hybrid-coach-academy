@@ -26,7 +26,7 @@
 .model-overlay{position:absolute;left:12px;right:12px;bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none}
 .model-overlay>*{pointer-events:auto}
 #anatomy-status{font-size:11px;color:var(--muted);background:#07111bcc;border:1px solid var(--line);padding:5px 9px;border-radius:999px}
-.lab-controls{padding:16px}.lab-prompt{display:block;font-weight:700;margin-bottom:7px}.lab-controls>select#lab-topic-select{width:100%;background:#081521;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 0 10px}.lab-play-row{display:flex;align-items:center;gap:10px;min-height:42px}.lab-play-row .btn{min-width:132px;margin:0}.lab-play-row .notice{margin:0}.lab-analysis{font-size:13px;line-height:1.75}.anatomy-result{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}.anatomy-result h3{margin:0 0 4px}.anatomy-result .muted{font-size:12px}.lab-analysis[hidden],#movement-demo-play[hidden]{display:none!important}.mini-btn{background:#122536dd;border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-size:12px}
+.exercise-library{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:#0a1823}.exercise-library input{width:100%;background:#081521;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;margin:7px 0}.exercise-library-results{display:grid;gap:6px;max-height:310px;overflow:auto}.exercise-library-results button{display:block;text-align:right;width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#102332;color:var(--text)}.exercise-library-results button small{display:block;color:var(--muted);margin-top:3px}.exercise-library-results .empty{font-size:12px;color:var(--muted);padding:8px}.lab-controls{padding:16px}.lab-prompt{display:block;font-weight:700;margin-bottom:7px}.lab-controls>select#lab-topic-select{width:100%;background:#081521;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 0 10px}.lab-play-row{display:flex;align-items:center;gap:10px;min-height:42px}.lab-play-row .btn{min-width:132px;margin:0}.lab-play-row .notice{margin:0}.lab-analysis{font-size:13px;line-height:1.75}.anatomy-result{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}.anatomy-result h3{margin:0 0 4px}.anatomy-result .muted{font-size:12px}.lab-analysis[hidden],#movement-demo-play[hidden]{display:none!important}.mini-btn{background:#122536dd;border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-size:12px}
 .lab-block{padding:16px 0;border-bottom:1px solid var(--line)}
 .lab-block h3{margin:0 0 10px}
 .lab-block h4{margin:12px 0 4px}
@@ -152,6 +152,7 @@
   <aside class="side lab-controls">
    <label for="lab-topic-select" class="lab-prompt">בחר תנועה או תרגיל לניתוח</label>
    <select id="lab-topic-select"><option value="">טוען נושאים…</option></select>
+   <div class="exercise-library"><label class="lab-prompt" for="exercise-library-search">מאגר תרגילים במעבדה</label><input id="exercise-library-search" type="search" placeholder="חפש לפי שריר, מפרק, מטרה, ציוד או שם תרגיל"><div id="exercise-library-results" class="exercise-library-results" aria-live="polite"></div></div>
    <select id="movement-select" hidden aria-hidden="true" tabindex="-1"></select>
    <select id="exercise-select" hidden aria-hidden="true" tabindex="-1"></select>
    <div class="lab-play-row">
@@ -443,7 +444,7 @@ function searchAnatomy(){
 }
 function selectAnatomy(i){
  const x=anatomyCatalog[i];if(!x)return;
- document.getElementById('anatomy-profile-card').innerHTML=profileCardFor(x.name)+'<p class="notice">'+(x.layer==='skeleton'?'שלד':'שריר')+' · '+(x.side||'')+' · '+(x.fma||'')+'</p>';
+ document.getElementById('anatomy-profile-card').innerHTML=profileCardFor(x.name)+'<p class="notice">'+(x.layer==='skeleton'?'שלד':'שריר')+' · '+(x.side||'')+' · '+(x.fma||'')+'</p>';;const profile=anatomyProfiles.find(p=>p.keys.some(k=>String(x.name||'').toLowerCase().includes(k.toLowerCase())));const ids=relatedExerciseIds(x.name);const card=document.getElementById('anatomy-profile-card');if(ids.length&&card){const section=document.createElement('div');section.innerHTML='<b>תרגילים רלוונטיים במעבדה</b>';ids.forEach(id=>{const btn=document.createElement('button');btn.className='mini-btn';btn.textContent=exerciseData[id].title;btn.onclick=()=>{go('lab');const topic=document.getElementById('lab-topic-select');topic.value='exercise:'+id;topic.dispatchEvent(new Event('change',{bubbles:true}))};section.appendChild(btn)});card.appendChild(section)}
 }
 
 init();
@@ -487,7 +488,7 @@ function displayMuscle(muscle,part,side){
  const label=muscle.names?.en?.primary||muscle.id;
  const curated=(window.academyProfiles||[]).find(p=>p.type!=='עצם'&&(p.keys||[]).some(k=>norm(label).includes(norm(k))||norm(muscle.id).includes(norm(k))));
  const rows=curated?[['מוצא',curated.origin],['אחז',curated.insertion],['עצבוב',curated.nerve],['פעולה',curated.action],['יישום באימון',curated.coach],['הערה מקצועית',curated.caution]]:[['פעולה',muscle.action],['קבוצת שרירים',muscle.group],['שכבה',muscle.layer]];
- if(profile)profile.innerHTML=rows.filter(x=>x[1]).map(x=>'<div class="profile-row"><b>'+x[0]+'</b><span>'+escapeHtml(x[1])+'</span></div>').join('')+'<p class="notice">הנתונים מוצגים לצורכי לימוד ואינם מדידה קלינית.</p>';
+ if(profile)profile.innerHTML=rows.filter(x=>x[1]).map(x=>'<div class="profile-row"><b>'+x[0]+'</b><span>'+escapeHtml(x[1])+'</span></div>').join('')+'<p class="notice">הנתונים מוצגים לצורכי לימוד ואינם מדידה קלינית.</p>';appendRelatedExercises(curated,label);
 }
 function baseColor(pid){if(layerMode==='muscles'&&pid===0)return [.12,.18,.23];if(layerMode==='skeleton'&&pid>0)return [.12,.18,.23];return pid===0?[.77,.73,.66]:[.64,.34,.38]}
 function paint(predicate){if(!skin||!partAttribute||!colorAttribute)return;const arr=colorAttribute.array;for(let i=0;i<partAttribute.count;i++){const pid=partAttribute.getX(i),pi=pid>0?Math.floor((pid-1)/2):-1,c=predicate&&predicate(pi,pid)?[.25,.9,.83]:baseColor(pid);arr[i*3]=c[0];arr[i*3+1]=c[1];arr[i*3+2]=c[2]}colorAttribute.needsUpdate=true}
@@ -548,6 +549,48 @@ function showExerciseAnalysis(){
 }
 window.showExerciseAnalysis=showExerciseAnalysis;
 document.getElementById('exercise-select')?.addEventListener('change',showExerciseAnalysis);
+function renderExerciseLibrary(query=''){
+ const box=document.getElementById('exercise-library-results');if(!box)return;
+ const q=String(query||'').trim().toLowerCase();
+ const terms=q.split(/\\s+/).filter(Boolean);
+ const entries=Object.entries(window.academyExerciseData||{}).filter(([id,d])=>{
+  const hay=[id,d.title,d.category,d.goal,d.equipment,d.level,d.setup,d.joints,d.muscles,d.cues].join(' ').toLowerCase();
+  return !terms.length||terms.every(t=>hay.includes(t));
+ }).slice(0,60);
+ box.innerHTML=entries.length?entries.map(([id,d])=>'<button type="button" data-exercise-id="'+escapeHtml(id)+'"><b>'+escapeHtml(d.title)+'</b><small>'+escapeHtml(d.category||d.equipment||'תרגיל')+'</small></button>').join(''):'<div class="empty">לא נמצאו תרגילים. נסה מונח אחר או שם שריר באנגלית.</div>';
+ box.querySelectorAll('[data-exercise-id]').forEach(btn=>btn.addEventListener('click',()=>{
+  const id=btn.dataset.exerciseId,topic=document.getElementById('lab-topic-select');
+  if(topic){topic.value='exercise:'+id;topic.dispatchEvent(new Event('change',{bubbles:true}));}
+  const result=document.getElementById('exercise-panel');result?.scrollIntoView({behavior:'smooth',block:'nearest'});
+ }));
+}
+document.getElementById('exercise-library-search')?.addEventListener('input',e=>renderExerciseLibrary(e.target.value));
+renderExerciseLibrary();
+function relatedExerciseIds(name){
+ const n=String(name||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const rules=[
+  [['supraspinatus','infraspinatus','teresminor','subscapularis','rotatorcuff'],['cableExternalRotation','cableInternalRotation','proneYRaise','wallSlidePlus','reverseFly']],
+  [['serratusanterior'],['wallSlidePlus','pushup']],
+  [['trapezius','lowertrapezius'],['proneYRaise','wallSlidePlus','facePull','overheadPress']],
+  [['teresmajor','latissimusdorsi'],['latPulldown','chestSupportedRow','cableInternalRotation']],
+  [['deltoid'],['lateralRaise','reverseFly','overheadPress']],
+  [['bicepsbrachii'],['bicepsCurl','latPulldown','chestSupportedRow']],
+  [['tricepsbrachii'],['tricepsPushdown','overheadPress','inclineBench']],
+  [['pectoralismajor'],['inclineBench','dumbbellBench','cableInternalRotation']]
+ ];
+ const rule=rules.find(([keys])=>keys.some(k=>n.includes(k)));
+ return rule?rule[1].filter(id=>window.academyExerciseData?.[id]):[];
+}
+function appendRelatedExercises(profile,name){
+ const box=document.getElementById('anatomy-profile');if(!box)return;
+ const ids=relatedExerciseIds(name||profile?.name);if(!ids.length)return;
+ const wrap=document.createElement('div');wrap.className='profile-row';
+ const heading=document.createElement('b');heading.textContent='תרגילים רלוונטיים במעבדה';wrap.appendChild(heading);
+ const list=document.createElement('div');list.style.display='grid';list.style.gap='5px';list.style.marginTop='7px';
+ ids.forEach(id=>{const btn=document.createElement('button');btn.type='button';btn.className='mini-btn';btn.textContent=window.academyExerciseData[id].title;btn.addEventListener('click',()=>{go('lab');const topic=document.getElementById('lab-topic-select');if(topic){topic.value='exercise:'+id;topic.dispatchEvent(new Event('change',{bubbles:true}));}});list.appendChild(btn)});
+ wrap.appendChild(list);box.appendChild(wrap);
+}
+
 document.getElementById('exercise-analyze')?.addEventListener('click',showExerciseAnalysis);
 function resetPose(){for(const [n,b] of boneMap){const q=baseQuaternions.get(n);if(q)b.quaternion.copy(q)}}
 function rotateBone(n,axis,angle){const b=boneMap.get(n),base=baseQuaternions.get(n);if(!b||!base)return;const v=axis==='z'?new THREE.Vector3(0,0,1):axis==='y'?new THREE.Vector3(0,1,0):new THREE.Vector3(1,0,0);b.quaternion.copy(base).multiply(new THREE.Quaternion().setFromAxisAngle(v,THREE.MathUtils.degToRad(angle)))}
@@ -585,7 +628,19 @@ function movementPreset(id){
  if(id.toLowerCase().includes('knee'))return both('shin','x',90);
  return null;
 }
+
+// הרחבת ספריית המעבדה: שרוול מסובבים, מייצבי שכמה ותנועות כתף.
+Object.assign(exerciseData,{
+ cableExternalRotation:{title:'Cable / band external rotation · סיבוב חיצוני',category:'כתף · שרוול מסובבים',goal:'תרגול מדורג של סיבוב חיצוני בכתף ושליטה דינמית; דגש יחסי על Infraspinatus ו־Teres minor.',equipment:'כבל או גומייה',level:'מתחיל–מתקדם',setup:'עמוד זקוף, מרפק כפוף בקירוב ל־90° וצמוד לגו או מורם למנח שנבחר. קבע את השכמה בנוחות ויישר את קו המשיכה עם מטרת התרגול.',phases:'התרחקות היד מהבטן בסיבוב חיצוני מבוקר; חזרה איטית לסיבוב פנימי תחת שליטה.',joints:'Glenohumeral: סיבוב חיצוני קונצנטרי וחזרה מבוקרת. המרפק נשאר בכפיפה; השכמה והגו מייצבים.',muscles:'Infraspinatus ו־Teres minor כמסובבים חיצוניים; Deltoid אחורי ושרירים נוספים עשויים לסייע לפי הזווית. Subscapularis ושרירים מסובבים פנימיים מתנגדים/בולמים בחזרה.',contraction:'קונצנטרי בסיבוב החיצוני; אקסצנטרי בחזרה; מייצבי כתף ושכמה פועלים איזומטרית לפי הצורך.',mechanics:'מומנט ההתנגדות תלוי בכיוון הכבל/גומייה ובמרחק קו הכוח מציר הסיבוב. שמור על מרפק ומנח גו יציבים כדי לצמצם פיצוי.',length:'מנח הזרוע משנה את אורך שרירי השרוול ואת דרישת הייצוב. אין מנח יחיד שמבודד שריר אחד.',variants:'מרפק לצד הגוף עם מגבת; זרוע בהרחקה של 30–90°; שכיבה על הצד עם משקולת קלה.',cues:'התחל בעומס קל, שמור על תנועה חלקה ואל תסובב את הגו כדי להשלים טווח.',regression:'טווח קצר יותר, גומייה קלה או איזומטריה עדינה.',progression:'הגדל בהדרגה התנגדות, טווח או מנח זרוע – משתנה אחד בכל פעם.',caution:'כאב חד, חולשה חדשה או תחושת אי־יציבות מצריכים עצירה והערכה מתאימה; אין להשתמש בתרגיל לאבחון.'},
+ cableInternalRotation:{title:'Cable / band internal rotation · סיבוב פנימי',category:'כתף · שרוול מסובבים',goal:'תרגול סיבוב פנימי ושליטה בכתף; Subscapularis הוא המסובב הפנימי המרכזי מבין שרירי השרוול.',equipment:'כבל או גומייה',level:'מתחיל–מתקדם',setup:'מרפק כפוף בקירוב ל־90°; בחר מרחק מהעוגן כך שהכבל יוצר מומנט סיבובי ברור בלי למשוך את הגו.',phases:'משוך את האמה לכיוון הבטן בסיבוב פנימי; חזור באיטיות לסיבוב חיצוני תחת שליטה.',joints:'Glenohumeral: סיבוב פנימי וחיצוני מבוקר. המרפק נשאר כפוף; השכמה והגו מייצבים.',muscles:'Subscapularis; Pectoralis major, Latissimus dorsi ו־Teres major עשויים לסייע בהתאם למנח ולמשימה.',contraction:'קונצנטרי בסיבוב הפנימי ואקסצנטרי בחזרה; ייצוב איזומטרי של הגו והשכמה.',mechanics:'ההתנגדות נוצרת ממומנט הכבל סביב ציר הכתף; שינוי מיקום העוגן ומנח הזרוע משנה את דרישת המומנט.',length:'מנח הכתף משפיע על אורך Subscapularis ועל יחסי התרומה של המסייעים.',variants:'מרפק לצד הגוף; זרוע בהרחקה; איזומטריה בזוויות שונות.',cues:'שמור מרפק במקומו, הימנע מסיבוב גו ושמור טווח נטול כאב.',regression:'גומייה קלה, טווח קטן או לחיצה איזומטרית כנגד קיר.',progression:'הגדלת התנגדות או שינוי מנח הזרוע בהדרגה.',caution:'אין צורך לרדוף אחרי טווח קצה; כאב או אי־יציבות מחייבים התאמה.'},
+ proneYRaise:{title:'Prone Y raise · הרמת Y בשכיבה',category:'כתף · שליטת שכמה',goal:'תרגול הרמת הזרוע במישור השכמה ושליטה בסיבוב מעלה/הטיה אחורית של השכמה; דגש על Lower trapezius לצד סינרגיסטים.',equipment:'ספסל או רצפה; משקל גוף או משקולות קלות',level:'מתחיל–מתקדם',setup:'שכב על הבטן, זרועות בצורת Y באלכסון מעל הראש, אגודלים לכיוון התקרה. בחר טווח שניתן לבצע בלי להקשת את הגב.',phases:'הרם את הזרועות מעט תוך שליטה בשכמה; עצור קצר והורד באיטיות.',joints:'כתף: הרחקה/כפיפה במישור השכמה; שכמה: סיבוב מעלה והטיה אחורית בהתאם לתנועה.',muscles:'Lower trapezius תורם לסיבוב מעלה ולהטיה אחורית; Middle/Upper trapezius ו־Serratus anterior משתתפים בקואורדינציה; Deltoid ושרירי השרוול מסייעים בהרמת הזרוע.',contraction:'הרמה קונצנטרית, הורדה אקסצנטרית, עם ייצוב איזומטרי של הגו.',mechanics:'העומס החיצוני קטן אך זרוע המומנט בכתף גדלה עם מיקום היד ביחס לגו; משקל קטן עשוי להספיק.',variants:'שכיבה על ספסל בשיפוע; הרמה ללא משקל; wall Y slide.',cues:'אל תמשוך כתפיים לאוזניים ואל תפצה בהקשתת גב; חפש תנועה נשלטת ולא גובה מרבי.',regression:'טווח קצר, זרועות קרובות יותר או ללא משקל.',progression:'הוסף משקל קטן או עצירה מבוקרת.',caution:'אין תרגיל שמבודד לחלוטין את הטרפז התחתון; התנועה היא שיתוף פעולה בין שרירים.'},
+ wallSlidePlus:{title:'Wall slide + reach · החלקה על קיר והושטת שכמה',category:'כתף · Serratus anterior',goal:'תרגול הרמת זרועות יחד עם פרוטרקציה וסיבוב מעלה של השכמה; דגש תפקודי על Serratus anterior.',equipment:'קיר; אפשר גומייה סביב האמות',level:'מתחיל–מתקדם',setup:'עמוד מול הקיר, אמות נתמכות, צלעות מעל האגן ולחץ עדין של האמות לקיר.',phases:'החלק את האמות מעלה תוך הושטת השכמות סביב בית החזה; חזור באיטיות בלי לאבד שליטה בגו.',joints:'כתף: כפיפה/הרחקה במישור השכמה; שכמה: סיבוב מעלה, פרוטרקציה והטיה אחורית.',muscles:'Serratus anterior תורם לפרוטרקציה, הצמדת השכמה וסיבוב מעלה; Upper ו־Lower trapezius מסייעים בסיבוב מעלה; השרוול מייצב את ראש ההומרוס.',contraction:'הרמה קונצנטרית והורדה אקסצנטרית; שרירי הגו ומייצבי השכמה פועלים איזומטרית.',mechanics:'הקיר מספק משוב ומגע; כיוון הלחץ ומיקום הידיים משנים את דרישת השרירים. אין צורך להצמיד בכוח או להקשית גב.',length:'תנועת השכמה והזרוע משנה את אורך השרירים באופן מתמשך; אין זווית אחת מיטבית לכולם.',variants:'עם גליל/מגבת; גומייה סביב האמות; טווח חלקי.',cues:'שמור צלעות ואגן בשליטה, דחוף בעדינות את הקיר והמשך להגיע מעלה בלי לכווץ צוואר.',regression:'טווח קטן יותר או אמות בגובה נמוך.',progression:'הוסף גומייה קלה או טווח נוסף תוך שמירה על איכות.',caution:'אם מופיע כאב, נימול או חולשה חריגה – עצור והתאם; אין לאבחן winging מתרגיל יחיד.'},
+ reverseFly:{title:'Reverse fly · הרחקה אופקית',category:'כתף · חגורת כתפיים',goal:'תרגול הרחקה אופקית של הכתף; דגש יחסי על Deltoid posterior לצד שרירים מקרבי השכמה בהתאם לביצוע.',equipment:'משקולות או מכונת reverse fly',level:'מתחיל–מתקדם',setup:'הטה גו או שב במכונה, שמור מרפקים רכים ובחר טווח נוח.',phases:'העבר זרועות לאחור בהרחקה אופקית; חזור באיטיות לקירוב אופקי.',joints:'כתף: הרחקה אופקית; השכמה נעה לפי טווח, עומס ותנוחת הגו.',muscles:'Deltoid posterior; Infraspinatus ו־Teres minor עשויים לסייע בסיבוב חיצוני/ייצוב; Middle trapezius ו־Rhomboids משתתפים בתנועת השכמה.',contraction:'קונצנטרי בהרחקה האופקית ואקסצנטרי בחזרה; מייצבי הגו פועלים איזומטרית.',mechanics:'זרוע המומנט גדלה ככל שהזרוע מתרחקת מקו ההתנגדות; שינוי זווית הגו משנה את כיוון המומנט.',variants:'כבל חד־צדדי, מכונה, משקולות בשכיבה על ספסל.',cues:'הימנע מתנופה; אל תכפה קירוב שכמות מוגזם אם המטרה היא תנועת כתף.',regression:'משקל קל וטווח קצר.',progression:'הגדל עומס או שליטה אקסצנטרית בהדרגה.',caution:'אין להניח שכל תחושת עבודה אחורית מעידה על הפעלה מבודדת של שריר מסוים.'},
+ overheadPress:{title:'Overhead press · לחיצת כתפיים',category:'כתף · דחיפה אנכית',goal:'דחיפה אנכית רב־מפרקית עם תיאום כתף–שכמה–גו.',equipment:'משקולות או מוט',level:'מתחיל–מתקדם',setup:'עמוד או שב, אחיזה נוחה, צלעות מעל האגן, משקל בתחילת התנועה בגובה כתף.',phases:'דחוף מעלה תוך תנועת שכמה טבעית; הורד בשליטה לנקודת התחלה.',joints:'כתף: כפיפה/הרחקה במישור השכמה; מרפק: יישור; שכמה: סיבוב מעלה והטיה אחורית.',muscles:'Deltoid anterior ו־middle ו־Triceps brachii תורמים לדחיפה; Serratus anterior ו־Trapezius מתאמים סיבוב מעלה של השכמה; שרוול המסובבים מייצב.',contraction:'דחיפה קונצנטרית והורדה אקסצנטרית; גו ושכמה מייצבים בהתאם לעומס.',mechanics:'קו המשקל ביחס למפרקי הכתף והמרפק קובע מומנטים; מסלול המוט ומשתני מבנה גוף משנים דרישה.',variants:'Dumbbell press, landmine press, half-kneeling press.',cues:'אפשר לשכמה להסתובב מעלה; שמור גו בשליטה ואל תכפה מסלול אחיד לכל מתאמן.',regression:'Landmine press או טווח חלקי.',progression:'הגדלת עומס, טווח או עבודה חד־צדדית באופן הדרגתי.',caution:'כאב, מגבלת טווח או חוסר יציבות מחייבים התאמת וריאציה וטווח.'}
+});
+
 function exercisePreset(id){
+ if(id==='cableExternalRotation')return movementPreset('shoulderExternalRotation');if(id==='cableInternalRotation')return movementPreset('shoulderInternalRotation');if(id==='proneYRaise'||id==='wallSlidePlus'||id==='overheadPress')return movementPreset('shoulderAbduction');if(id==='reverseFly')return movementPreset('shoulderHorizontalAbduction');
  const both=(bone,axis,angle)=>[[bone+'.L',axis,angle],[bone+'.R',axis,angle]];
  if(id==='squat'||id==='frontSquat'||id==='gobletSquat'||id==='legPress')return movementPreset('squat');if(id==='deadlift')return movementPreset('deadlift');if(id==='splitSquat'||id==='stepUp')return exercisePreset('lunge');if(id==='legExtension')return both('shin','x',-75);if(id==='legCurl')return both('shin','x',75);if(id==='hipAbductionMachine')return movementPreset('hipAbduction');if(id==='gluteBridge')return movementPreset('hipExtension');if(id==='inclineBench'||id==='dumbbellBench')return exercisePreset('bench');if(id==='chestSupportedRow')return exercisePreset('row');if(id==='latPulldown')return exercisePreset('pullup');if(id==='facePull')return movementPreset('shoulderHorizontalAbduction');if(id==='lateralRaise')return movementPreset('shoulderAbduction');if(id==='bicepsCurl')return movementPreset('elbowFlexion');if(id==='tricepsPushdown')return movementPreset('elbowExtension');if(id==='backExtension')return movementPreset('hinge');if(id==='hangingKneeRaise')return movementPreset('hipFlexion');if(id==='seatedCalfRaise')return movementPreset('anklePlantarflexion');
  if(id==='bench')return [...movementPreset('shoulderHorizontalAbduction'),...movementPreset('elbowFlexion')];
