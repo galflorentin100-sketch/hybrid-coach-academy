@@ -129,3 +129,10 @@
 - The unit includes ten structured teaching sections, eight explained retrieval questions, five applied deep dives, two contrasting case scenarios, and five professional references.
 - Topics include weekly priority setting, mapping mechanical/metabolic/skill demands, concurrent-session order and spacing, realistic scheduling and fallback sessions, combined internal/external load monitoring, and decision rules for retaining, progressing, reducing or rearranging training.
 - The unit explicitly avoids universal recovery-hour, HRV or load thresholds and distinguishes planning heuristics from evidence and individualized decisions.
+
+## Work completed — 9 December 2026 (anatomy lab exercise library)
+- Expanded the existing in-lab exercise catalogue with 21 additional entries, retaining the single Anatomy Lab workspace and its shared 3D anatomy model.
+- New exercises cover front/goblet squat, split squat, step-up, leg press, leg extension/curl, hip abduction machine, glute bridge, incline and dumbbell bench press, chest-supported row, lat pulldown, face pull, lateral raise, biceps curl, triceps pushdown, back extension, side plank, hanging knee raise and seated calf raise.
+- Exercise choices are grouped by movement/training family in the existing lab topic selector; no new top-level app mode was added.
+- Each new entry includes movement goal, setup, phases, joint actions, muscle roles, contraction types, biomechanics, variations, coaching cues, safety notes, equipment/level and regression/progression options.
+- Added skeletal kinematic presets for the new exercises where the current rig supports a useful approximation. The lab explicitly labels these as schematic skeleton demonstrations: they do not simulate external equipment, resistance vectors, tissue forces or actual loading. Static/isometric and unsupported presets remain analysis-first rather than showing a misleading animation.
