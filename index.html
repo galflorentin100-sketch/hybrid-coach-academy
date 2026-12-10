@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-title" content="Hybrid Academy">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.webmanifest"><title>Hybrid Coach Academy</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <style>
 :root{--bg:#07111b;--surface:#0d1b29;--surface2:#122536;--line:#20394b;--text:#f1f7fa;--muted:#9bb0bd;--aqua:#63e7df;--blue:#91b9ff;--good:#b9f2cf}
@@ -136,18 +136,371 @@
 .lab-workspace .lab-analysis p{color:#d2dfe6;margin:8px 0}
 .lab-workspace [hidden]{display:none!important}
 @media(max-width:760px){.lab-workspace{display:flex;flex-direction:column;gap:8px;margin-top:10px}.lab-workspace .model-column{position:sticky;top:0;z-index:5;width:100%;background:var(--bg);padding-bottom:5px}.lab-workspace .model-box{height:42svh;min-height:270px;max-height:390px;border-radius:14px}.lab-workspace .model-hints{margin:3px 2px;font-size:11px}.lab-workspace .lab-controls{width:100%;max-height:none;overflow:visible;padding:13px}.lab-workspace #lab-topic-select{font-size:16px}}
+
+/* Interactive shoulder-girdle teaching schematic — explicitly separate from the GLB rig. */
+.shoulder-girdle-lab{margin-top:16px;padding:14px;border:1px solid #315267;border-radius:16px;background:linear-gradient(145deg,#102638,#091722)}
+.shoulder-girdle-lab h4{margin:0 0 5px;color:var(--aqua)}
+.shoulder-girdle-svg{display:block;width:100%;max-height:340px;background:radial-gradient(ellipse at 50% 55%,#16364a,#08131d 72%);border-radius:12px}
+.shoulder-girdle-svg .bone{fill:none;stroke:#d7e8ed;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.shoulder-girdle-svg .thin-bone{fill:none;stroke:#b9d0d9;stroke-width:5;stroke-linecap:round}
+.shoulder-girdle-svg .rib{fill:none;stroke:#456779;stroke-width:3;opacity:.8}
+.shoulder-girdle-svg .joint{fill:#63e7df;stroke:#eaffff;stroke-width:2}
+.shoulder-girdle-svg .moving{transform-box:view-box}
+.shoulder-girdle-svg text{font:12px Heebo,system-ui,sans-serif;fill:#d8edf2}
+.shoulder-girdle-svg .label{fill:#8debe4;font-weight:700}
+.shoulder-girdle-controls{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin:12px 0}
+.shoulder-girdle-controls input{width:100%;accent-color:var(--aqua)}
+.shoulder-girdle-picks{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.shoulder-girdle-picks button{border:1px solid #3c647a;background:#102638;border-radius:999px;padding:6px 10px;font-size:12px}
+.shoulder-girdle-picks button[aria-pressed=true]{border-color:var(--aqua);background:#17414b}
+.shoulder-girdle-readout{padding:10px 12px;background:#071722;border:1px solid #29465a;border-radius:10px;font-size:13px;min-height:68px}
+.shoulder-girdle-note{font-size:11px;color:var(--muted)}
+@media(max-width:640px){.shoulder-girdle-svg{max-height:260px}.shoulder-girdle-controls{grid-template-columns:1fr}}
+
+
+.rotator-profile{margin:12px 0;padding:14px;border:1px solid #315267;border-radius:13px;background:linear-gradient(145deg,#102638,#091722);line-height:1.7}
+.rotator-profile h4{margin:0 0 8px;color:var(--aqua)}
+.rotator-profile .profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rotator-profile .profile-cell{padding:9px;border:1px solid #29465a;border-radius:9px;background:#071722}
+.rotator-profile .profile-cell b{display:block;color:#8debe4;font-size:12px}
+.rotator-profile .profile-cell span{font-size:12px}
+.rotator-profile .profile-callout{margin-top:10px;padding:10px;border-left:3px solid var(--aqua);background:#0a1c29;border-radius:7px;font-size:13px}
+.rotator-profile .profile-muted{font-size:11px;color:var(--muted)}
+@media(max-width:520px){.rotator-profile .profile-grid{grid-template-columns:1fr}}
+
+.scapula-motion-lab{margin-top:14px;padding:13px;border:1px solid #315267;border-radius:13px;background:#091a27}
+.scapula-motion-lab h4{margin:0 0 6px;color:var(--aqua)}
+.scapula-motion-layout{display:grid;grid-template-columns:minmax(130px,.8fr) minmax(0,1.4fr);gap:12px;align-items:stretch}
+.scapula-motion-visual{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:170px;padding:12px;border-radius:11px;background:radial-gradient(circle at 50% 40%,#1a4051,#07131d 75%);text-align:center}
+.scapula-motion-symbol{font-size:58px;line-height:1.1;color:var(--aqua);font-weight:800;text-shadow:0 0 20px #42d9d080}
+.scapula-motion-visual b{font-size:13px;color:#e5f8fa}
+.scapula-motion-visual span{font-size:12px;line-height:1.55;color:#c4d8df}
+.scapula-motion-visual small{font-size:10px;color:var(--muted)}
+.scapula-motion-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-content:center}
+.scapula-motion-controls button{border:1px solid #31566a;background:#102638;border-radius:9px;padding:9px 6px;font-size:12px;text-align:center}
+.scapula-motion-controls button[aria-pressed=true]{border-color:var(--aqua);background:#17414b;color:#fff;box-shadow:inset 0 0 0 1px #63e7df55}
+.scapula-motion-detail{margin-top:10px;padding:12px;border:1px solid #29465a;border-radius:10px;background:#071722;font-size:12px;line-height:1.75}
+.scapula-motion-detail b{color:#8debe4}
+.scapula-motion-detail p{margin:5px 0}
+@media(max-width:520px){.scapula-motion-layout{grid-template-columns:1fr}.scapula-motion-visual{min-height:135px}.scapula-motion-controls{grid-template-columns:repeat(2,minmax(0,1fr))}} 
+.shoulder-exercise-coach{margin-top:14px;padding:13px;border:1px solid #315267;border-radius:12px;background:#091a27}.shoulder-exercise-coach h4{margin:0 0 7px;color:var(--aqua)}.shoulder-phase-card{margin:9px 0;padding:11px;border:1px solid #29465a;border-radius:9px;background:#0c1d2a;font-size:12px;line-height:1.7}.shoulder-phase-card>b{color:#8debe4}.shoulder-phase-card p{margin:5px 0}.shoulder-motion-jumps{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:10px}.shoulder-motion-jumps>b{width:100%;color:#8debe4;font-size:12px}.exercise-compare{margin-top:14px;padding:13px;border:1px solid #315267;border-radius:12px;background:#091a27}.exercise-compare h4{margin:0 0 6px;color:var(--aqua)}.exercise-compare-selects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0}.exercise-compare-selects label{display:grid;gap:5px;font-size:12px}.exercise-compare-selects select{min-width:0;width:100%;padding:9px;border-radius:8px;background:#102638;color:inherit;border:1px solid #31566a}.exercise-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:12px;background:#29465a;border:1px solid #29465a;border-radius:9px;overflow:hidden}.exercise-compare-grid>div{min-width:0;padding:9px;background:#0c1d2a;font-size:11px;line-height:1.65;overflow-wrap:anywhere}.exercise-compare-grid .exercise-compare-head{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;background:#153246;color:#8debe4;font-size:12px}.exercise-compare-label{grid-column:1/-1;background:#102638!important;color:#8debe4;font-weight:700}.exercise-decision-prompts{margin-top:12px;padding:11px;border:1px solid #29465a;border-radius:9px;font-size:12px;line-height:1.7}.exercise-decision-prompts ul{padding-inline-start:20px;margin:6px 0}@media(max-width:520px){.exercise-compare-selects{grid-template-columns:1fr}.exercise-compare-grid>div{font-size:10px;padding:7px}}
+.case-studio{margin-top:16px;padding:14px;border:1px solid #315267;border-radius:13px;background:linear-gradient(145deg,#0b1c2a,#102638)}.case-studio h4{margin:0 0 6px;color:var(--aqua)}.case-select-label{display:block;margin:12px 0 5px;font-size:12px;font-weight:700}.case-studio select{width:100%;padding:10px;border-radius:8px;background:#102638;color:inherit;border:1px solid #31566a}.case-brief{margin-top:10px;padding:12px;border:1px solid #29465a;border-radius:9px;background:#0a1925;font-size:12px;line-height:1.75}.case-brief ul{padding-inline-start:20px;margin:5px 0}.case-progress{display:flex;justify-content:space-between;gap:8px;margin:12px 0 5px;font-size:11px;color:#a9c4d2}.case-progress-track{height:5px;border-radius:9px;background:#20394b;overflow:hidden}.case-progress-track span{display:block;height:100%;width:0;background:var(--aqua);transition:width .2s}.case-question{margin:14px 0 9px;font-size:14px;font-weight:700;line-height:1.65}.case-options{display:grid;gap:7px}.case-option{width:100%;text-align:start;padding:11px;border:1px solid #315267;border-radius:9px;background:#102638;color:inherit;font:inherit;font-size:12px;line-height:1.6;cursor:pointer}.case-option:focus-visible,.case-option:hover{outline:2px solid var(--aqua);outline-offset:1px}.case-option.correct{border-color:#40c89a;background:#10392f}.case-option.incorrect{border-color:#d99a5b;background:#3a291d}.case-option:disabled{cursor:default;opacity:1}.case-feedback{margin-top:10px;padding:11px;border-radius:9px;background:#142b3a;border:1px solid #315267;font-size:12px;line-height:1.7}.case-feedback strong{color:var(--aqua)}.case-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.case-actions button:disabled{opacity:.45;cursor:not-allowed}.case-complete{margin-top:12px;padding:13px;border-radius:10px;border:1px solid #34715f;background:#102e29;font-size:13px;line-height:1.7}.case-complete h5{margin:0 0 5px;color:#8ee5c3}@media(max-width:520px){.case-studio{padding:11px}.case-option{padding:10px}}
+.program-studio{margin:18px 0;padding:15px;border:1px solid #315267;border-radius:14px;background:linear-gradient(145deg,#0b1b29,#102638)}.program-heading{display:flex;justify-content:space-between;gap:12px;align-items:start}.program-studio h4{margin:0 0 5px;color:var(--aqua)}.program-tag{font-size:9px;letter-spacing:.12em;color:#8db7c9;border:1px solid #315267;padding:5px 7px;border-radius:20px;white-space:nowrap}.program-controls{display:grid;grid-template-columns:1fr 1.7fr;gap:9px;margin-top:12px}.program-controls label,.program-number label{display:grid;gap:4px;font-size:11px;color:#a9c4d2}.program-controls select,.program-controls input,.program-controls textarea{width:100%;min-width:0;padding:9px;border:1px solid #315267;border-radius:8px;background:#091a27;color:var(--text);font:inherit;font-size:12px}.program-number{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.program-controls>label:has(textarea){grid-column:1/-1}.program-exercise-info{margin-top:10px;padding:10px;border:1px solid #29465a;border-radius:9px;color:#bad0dc;font-size:11px;line-height:1.65;min-height:34px}.program-week-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0 8px;font-size:12px}.program-week-head>div{display:flex;align-items:center;gap:8px;color:#a9c4d2}.program-week{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.program-day{padding:10px;border:1px solid #315267;border-radius:9px;background:#0a1a27;min-width:0}.program-day h5{margin:0 0 7px;color:var(--aqua);font-size:12px}.program-entry{display:grid;grid-template-columns:1fr auto;gap:7px;padding:8px 0;border-top:1px solid #20394b;font-size:11px}.program-entry small{display:block;color:#a9c4d2;line-height:1.5}.program-entry button{align-self:start;border:1px solid #634b4b;background:#2d2025;color:#ffc2b2;border-radius:7px;padding:3px 7px;font-size:10px}.program-empty{font-size:11px;color:#718b9b}.program-quality{margin-top:10px;padding:10px;border-radius:9px;background:#0a1a27;border:1px solid #29465a;font-size:11px;line-height:1.7;color:#b8cbd5}.program-quality strong{color:var(--aqua)}@media(max-width:600px){.program-controls{grid-template-columns:1fr}.program-number{grid-template-columns:repeat(2,minmax(0,1fr))}.program-week{grid-template-columns:1fr}.program-heading{display:block}.program-tag{display:inline-block;margin-top:7px}.program-week-head{align-items:start}.program-week-head>div{flex-wrap:wrap;justify-content:end}}.cycle-tracker{margin-top:14px;padding:12px;border:1px solid #315267;border-radius:11px;background:#091a27}.cycle-head{display:flex;justify-content:space-between;gap:10px;align-items:start}.cycle-head h4{margin:0 0 4px;color:var(--aqua)}.cycle-head label,.cycle-review label{display:grid;gap:5px;color:#a9c4d2;font-size:11px;min-width:130px}.cycle-head select,.cycle-review select,.cycle-review textarea,.cycle-log input{background:#102638;color:var(--text);border:1px solid #315267;border-radius:7px;padding:7px;min-width:0;font:inherit;font-size:11px}.cycle-progress{margin:12px 0 8px;color:#a9c4d2;font-size:11px}.cycle-track{height:6px;border-radius:8px;background:#20394b;overflow:hidden;margin-top:6px}.cycle-track i{display:block;height:100%;width:0;background:var(--aqua);transition:width .2s}.cycle-log{display:grid;gap:7px}.cycle-log-row{display:grid;grid-template-columns:minmax(100px,1.5fr) repeat(4,minmax(55px,.7fr));gap:6px;align-items:center;padding:8px;border:1px solid #20394b;border-radius:8px;font-size:10px}.cycle-log-row strong{font-size:11px}.cycle-log-row label{display:grid;gap:3px;color:#91adbd}.cycle-log-row .done-label{display:flex;align-items:center;gap:4px;color:#b7d3df}.cycle-review{display:grid;grid-template-columns:1fr 2fr auto;gap:8px;align-items:end;margin-top:12px}.cycle-review textarea{width:100%}.cycle-feedback{margin-top:10px}@media(max-width:600px){.cycle-head{display:block}.cycle-head label{margin-top:8px}.cycle-log-row{grid-template-columns:1fr 1fr 1fr}.cycle-log-row strong{grid-column:1/-1}.cycle-review{grid-template-columns:1fr}.cycle-review button{justify-self:start}}.baseline-studio{margin-top:12px}.baseline-studio .cycle-log-row{grid-template-columns:minmax(110px,1fr) repeat(3,minmax(70px,.7fr)) auto}.baseline-studio .cycle-log-row button{font-size:10px}@media(max-width:600px){.baseline-studio .cycle-log-row{grid-template-columns:1fr 1fr}.baseline-studio .cycle-log-row strong{grid-column:1/-1}}.decision-studio{margin:14px 0}.decision-output{display:grid;gap:10px}.decision-card{border:1px solid var(--line);background:#0b1b28;border-radius:12px;padding:12px 14px}.decision-card strong{display:block;color:var(--aqua);margin-bottom:4px}.decision-card p{margin:0;color:#c5d5df}.decision-card ul{margin:6px 0 0;padding-right:20px;color:#c5d5df}.decision-status{font-size:12px;color:var(--muted)}.intake-studio{margin:12px 0 16px;padding:13px;border:1px solid #315267;border-radius:11px;background:#0a1c29}.intake-title{display:flex;justify-content:space-between;gap:10px;align-items:start}.intake-title h4{margin:0 0 4px;color:var(--aqua)}.intake-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}.intake-grid label{display:grid;gap:5px;color:#a9c4d2;font-size:11px}.intake-grid input,.intake-grid select,.intake-grid textarea{width:100%;min-width:0;background:#102638;color:var(--text);border:1px solid #315267;border-radius:7px;padding:8px;font:inherit;font-size:12px}.intake-wide{grid-template-columns:repeat(2,minmax(0,1fr))}.intake-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:10px}.intake-actions span{font-size:10px;color:#9db9c8}.intake-review{margin-top:10px;padding:10px;border-radius:8px;background:#102638;color:#c5d8e2;font-size:11px;line-height:1.65}.intake-review ul{margin:6px 0;padding-right:18px}@media(max-width:600px){.intake-title{display:block}.intake-grid,.intake-wide{grid-template-columns:1fr 1fr}}@media(max-width:400px){.intake-grid,.intake-wide{grid-template-columns:1fr}}
+.methods-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.methods-controls label{display:grid;gap:6px;font-size:13px;color:var(--muted,#9ba8b7)}.methods-controls input,.methods-controls select{width:100%;min-width:0;padding:11px;border:1px solid var(--line,#344052);border-radius:10px;background:var(--panel,#111927);color:inherit;font:inherit}.methods-library{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}.method-card{padding:15px;border:1px solid var(--line,#344052);border-radius:14px;background:var(--panel,#111927);min-width:0}.method-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}.method-card h5{margin:0;font-size:16px}.method-card>p{color:var(--muted,#aab5c4);line-height:1.55}.method-detail{padding-top:10px;margin-top:10px;border-top:1px solid var(--line,#344052)}.method-detail b{font-size:13px}.method-detail p{margin:5px 0 0;line-height:1.55;font-size:13px;color:var(--muted,#aab5c4)}.methods-principle{margin-top:14px;padding:13px;border-inline-start:3px solid var(--accent,#6aa8ff);background:var(--panel,#111927);border-radius:8px;line-height:1.6}.methods-empty{grid-column:1/-1;padding:18px;color:var(--muted,#aab5c4)}@media(max-width:600px){.methods-controls{grid-template-columns:1fr}.method-card-head{display:block}.method-card-head .program-tag{display:inline-block;margin-top:8px}}
+
+/* Unslop design pass — product direction: precise, athletic, instructional.
+   World: coaching floor + anatomy lab. Signature: restrained teal movement marker.
+   Adapted from heydamir/unslop by Damir Sokolovsky, CC BY 4.0. */
+:root{
+ --bg:#111416;--surface:#191d20;--surface2:#22282b;--line:#343c40;
+ --text:#edf0ee;--muted:#a8b1b3;--aqua:#83bdb5;--blue:#aab8c1;--good:#91c4a5;
+ --accent:#83bdb5;--panel:#191d20;--panel2:#22282b;--radius:14px;
+}
+html{background:var(--bg);scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Noto Sans Hebrew",system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:1440px;padding:20px 28px 80px}
+.header{height:64px;border-color:var(--line)}
+.logo{font-weight:600;letter-spacing:0;gap:8px}
+.logo i{font-style:normal;color:var(--aqua);background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:3px 9px}
+.nav{gap:4px}
+.nav button,.back{border-radius:9px;padding:8px 14px;color:var(--muted);transition:background-color .16s,border-color .16s,color .16s}
+.nav button.active,.nav button:hover{background:var(--surface2);color:var(--text);border-color:var(--line)}
+.hero{gap:36px;min-height:380px;padding:32px 0 20px}
+.kicker{color:var(--aqua);font-size:12px;letter-spacing:0;font-weight:600}
+.hero h1{font-size:clamp(36px,5.2vw,60px);font-weight:500;line-height:1.2;letter-spacing:0;margin:12px 0}
+.hero h1 span{color:var(--text)}
+.hero p{color:var(--muted);font-size:16px;line-height:1.7}
+.hero-figure:before{display:none}
+.hero-actions{gap:8px;margin-top:20px}
+.btn{border:1px solid var(--line);background:var(--surface2);border-radius:9px;padding:10px 16px;font-weight:500;transition:background-color .16s,border-color .16s,color .16s}
+.btn.primary{background:var(--aqua);color:#10201e;border-color:var(--aqua)}
+.btn:hover{border-color:#668f89}
+.modes{gap:12px}
+.mode,.course,.unit,.method-card,.program-day,.program-quality,.decision-card,.intake-studio,.cycle-tracker,.baseline-studio,.lab-block,.shoulder-explainer,.shoulder-muscle-group{
+ background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:none
+}
+.mode{padding:20px;min-height:128px}
+.mode .num{color:var(--muted);font-size:12px;letter-spacing:0}
+.mode h2{font-size:19px;font-weight:500}
+.mode p,.course small{color:var(--muted)}
+.mode:hover,.course:hover{transform:none;border-color:#668f89;background:var(--surface2)}
+.course{padding:16px}
+.course strong{font-weight:500}
+.section-title h2{font-size:21px;font-weight:500}
+.page-title{font-weight:500;letter-spacing:0;line-height:1.2}
+.search{background:var(--surface);border:1px solid var(--line);border-radius:9px;color:var(--text)}
+input,select,textarea{accent-color:var(--aqua)}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+.progress,.cycle-track{background:#30383b}
+.progress span,.cycle-track i{background:var(--aqua)}
+/* Quiet, consistent component chrome; preserve rich color inside the anatomy and data visualizations. */
+:where(.program-controls select,.program-controls input,.program-controls textarea,.cycle-head select,.cycle-review select,.cycle-review textarea,.cycle-log input,.intake-grid input,.intake-grid select,.intake-grid textarea,.methods-controls input,.methods-controls select,.side select,.side input){
+ background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:8px
+}
+:where(.program-entry button,.mini-btn){border-radius:8px}
+:where(.course,.mode,.method-card,.decision-card,.program-day,.program-quality,.intake-studio,.cycle-tracker,.baseline-studio,.lab-block){padding:16px}
+:where(.course,.mode,.method-card,.program-day,.decision-card){transition:background-color .16s,border-color .16s}
+@media(max-width:760px){.wrap{padding:14px 16px 60px}.hero{gap:20px;min-height:0;padding:24px 0 18px}.hero h1{font-size:clamp(34px,9vw,46px);line-height:1.22}.modes{gap:8px}.mode{padding:14px}}
+@media(max-width:600px){.wrap{padding:12px 14px 52px}.header{height:58px}.nav button{padding:8px 10px}.mode{min-height:116px}}
+
+
+/* Unslop full-app pass
+   Product: a Hebrew-first professional academy for coaches who study, assess and program.
+   Character: analytical, athletic, human.
+   World: a coaching floor and an anatomy teaching lab.
+   Moments: the interactive 3D body and the movement-analysis demonstrations.
+   Signature: one restrained teal motion marker; quiet graphite chrome around it.
+   Adapted from unslop by Damir Sokolovsky, CC BY 4.0. */
+:root{
+  color-scheme:dark;
+  --bg:#141516;
+  --surface:#1b1d1f;
+  --surface2:#242729;
+  --line:#383d40;
+  --text:#f0f2ef;
+  --muted:#b0b7b5;
+  --aqua:#91c9bf;
+  --blue:#b2bec4;
+  --good:#9ac9aa;
+  --accent:#91c9bf;
+  --panel:#1b1d1f;
+  --panel2:#242729;
+  --radius:14px;
+}
+html{background:var(--bg);scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:"Noto Sans Hebrew",system-ui,sans-serif;
+  font-size:15px;
+  line-height:1.6;
+  letter-spacing:0;
+}
+.wrap{width:min(100%,1480px);max-width:1480px;margin-inline:auto;padding:20px 28px 80px}
+.header{height:64px;min-height:64px;border-bottom:1px solid var(--line);gap:16px}
+.logo{font-family:inherit;font-size:16px;font-weight:600;letter-spacing:0;color:var(--text);gap:10px;white-space:nowrap}
+.logo i{font-style:normal;font-weight:600;color:var(--aqua);background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:3px 9px}
+.nav{display:flex;gap:4px;align-items:center}
+.nav button,.back{font-family:inherit;font-size:14px;font-weight:400;border:1px solid transparent;background:transparent;color:var(--muted);padding:8px 14px;border-radius:9px;transition:background-color .16s,border-color .16s,color .16s}
+.nav button.active,.nav button:hover{background:var(--surface2);border-color:var(--line);color:var(--text)}
+.screen{min-width:0}
+.hero{grid-template-columns:minmax(0,1fr) minmax(360px,.95fr);gap:36px;padding:32px 0 20px;min-height:380px}
+.kicker{color:var(--aqua);font-size:12px;letter-spacing:0;font-weight:500;line-height:1.5}
+.hero h1{font-size:clamp(38px,5vw,60px);line-height:1.2;letter-spacing:0;font-weight:500;margin:12px 0 16px}
+.hero h1 span{color:var(--text)}
+.hero p{color:var(--muted);font-size:16px;line-height:1.7;max-width:560px}
+.hero-figure{height:420px;min-width:0}
+.hero-figure:before{content:none;display:none}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.btn{font-family:inherit;font-size:14px;font-weight:500;border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:9px;padding:10px 16px;min-height:40px;transition:background-color .16s,border-color .16s,color .16s}
+.btn.primary{background:var(--aqua);color:#14201e;border-color:var(--aqua)}
+.btn:hover{border-color:#739f98;background:#2b3031}
+.btn.primary:hover{background:#a2d3ca;border-color:#a2d3ca}
+.btn:active,.mini-btn:active{transform:scale(.98)}
+.modes{gap:12px;margin:8px 0 30px}
+.mode{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;min-height:128px;transition:background-color .16s,border-color .16s}
+.mode:hover,.course:hover{transform:none;background:var(--surface2);border-color:#647e79}
+.mode .num{color:var(--muted);font-size:12px;letter-spacing:0;font-variant-numeric:tabular-nums}
+.mode h2{font-size:19px;font-weight:500;margin:7px 0 3px}
+.mode p{font-size:13px;color:var(--muted);line-height:1.6}
+.section-title{margin:28px 0 12px;align-items:center;gap:12px}
+.section-title h2{font-size:21px;font-weight:500;margin:0}
+.muted{color:var(--muted)}
+.course-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.course{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;transition:background-color .16s,border-color .16s}
+.course strong{font-size:15px;font-weight:500;line-height:1.5}
+.course small{font-size:12px;color:var(--muted)}
+.back{padding:8px 0;color:var(--muted)}
+.back:hover{color:var(--aqua);background:transparent}
+.page-title{font-size:clamp(30px,4vw,40px);font-weight:500;line-height:1.2;letter-spacing:0;margin:12px 0 8px}
+.search{width:100%;max-width:520px;padding:11px 13px;background:var(--surface);border:1px solid var(--line);border-radius:9px;color:var(--text);margin:16px 0}
+input,select,textarea{font-family:inherit;font-size:14px;accent-color:var(--aqua);color:var(--text)}
+input::placeholder,textarea::placeholder{color:#89928f;opacity:1}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+.unit-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.unit{background:var(--surface);border:1px solid var(--line);padding:14px;border-radius:12px;transition:background-color .16s,border-color .16s}
+.unit strong{font-size:14px;font-weight:500}
+.unit small{font-size:12px;color:var(--muted)}
+.unit.completed{border-color:#557c6b;background:#202a25}
+.reader-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+.reader-sidebar{position:sticky;top:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px}
+.reader-sidebar summary{font-size:14px;font-weight:500;color:var(--text)}
+.reader{max-width:940px;margin:20px auto;color:var(--text)}
+.reader h1,.reader h2,.reader h3,.reader h4{font-weight:500;line-height:1.3;color:var(--text)}
+.reader h1{font-size:clamp(28px,4vw,40px)}
+.reader h2{font-size:24px;margin-top:28px}
+.reader h3{font-size:19px;margin-top:22px}
+.reader p,.reader li{color:#d0d5d2;line-height:1.8;font-size:15px}
+.reader strong,.reader b{font-weight:600;color:var(--text)}
+.reader-page-kicker{color:var(--aqua);font-size:12px;letter-spacing:0;font-weight:500;margin-bottom:16px}
+.reader-sheet{min-height:400px;padding:clamp(20px,3vw,36px);border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:none}
+.reader-page-content{font-size:16px;line-height:1.85;color:#d0d5d2}
+.reader-toc-item{font-family:inherit;font-size:13px;font-weight:400;text-align:start;padding:8px;border-radius:7px}
+.reader-toc-item.active{color:var(--text);background:var(--surface2)}
+.callout{border-inline-start:3px solid var(--aqua);border-right:0;background:var(--surface2);padding:14px 16px;border-radius:9px;margin:16px 0;color:var(--text)}
+.quiz{max-width:820px;margin:24px auto}
+.quiz h2{font-size:21px;line-height:1.5;font-weight:500}
+.answers{gap:8px;margin:16px 0}
+.answers button{font-family:inherit;font-size:14px;font-weight:400;line-height:1.6;text-align:start;padding:12px 14px;border:1px solid var(--line);background:var(--surface);border-radius:9px;transition:background-color .16s,border-color .16s}
+.answers button:hover:not(:disabled){background:var(--surface2);border-color:#71847f}
+.answers button.chosen{border-color:var(--aqua);background:#25312f}
+.answers button:disabled{cursor:default}
+.feedback{padding:12px 14px;border-radius:9px;margin:12px 0;line-height:1.7}
+.ok{background:#202b25;color:#b6d7c0;border:1px solid #405b49}
+.no{background:#302425;color:#e5b9b9;border:1px solid #634747}
+.progress,.quiz-progress-track,.course-completion,.case-progress-track,.reader-progress{background:#33383a;border-radius:5px;overflow:hidden}
+.progress span,.quiz-progress-track span,.course-completion span,.case-progress-track span,.reader-progress span{background:var(--aqua)}
+.stats{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;margin-top:10px}
+.lab-workspace{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);gap:16px;align-items:start;margin-top:16px}
+.model-column{position:sticky;top:8px;align-self:start;z-index:2;min-width:0}
+.model-box{position:relative;height:min(68vh,640px);min-height:420px;max-height:640px;background:#181b1d;border:1px solid var(--line);border-radius:14px;box-shadow:none;overflow:hidden;touch-action:none;overscroll-behavior:contain;isolation:isolate}
+#anatomy-stage{position:relative;width:100%;height:100%;min-height:0;overflow:hidden;touch-action:none;overscroll-behavior:contain}
+.model-overlay{inset-inline:12px;left:auto;right:auto;bottom:10px}
+.model-status,#anatomy-status{background:#1b1f20;color:var(--muted);border:1px solid var(--line);border-radius:8px;backdrop-filter:none}
+.model-label{background:#1b1f20;color:var(--aqua);border:1px solid var(--line);border-radius:8px}
+.model-hints{font-size:12px;color:var(--muted);line-height:1.5}
+.side{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.side h3{font-size:17px;font-weight:500}
+.side p{color:var(--muted);font-size:13px;line-height:1.65}
+.side select,.side input,.muscle-browser input,.muscle-browser select,.exercise-library input,.lab-controls>select#lab-topic-select,.lab-workspace #lab-topic-select,.lab-block input,.lab-block select,.anatomy-result input,.demo-controls select,.model-hints select{width:100%;min-width:0;background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit}
+.muscle-browser,.exercise-library{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.muscle-browser-results button,.exercise-library-results button,.angle-step-grid button,.shoulder-muscle-group button,.scapula-motion-controls button,.case-option{background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:8px;font-family:inherit;font-weight:400;transition:background-color .16s,border-color .16s,color .16s}
+.muscle-browser-results button.active,.layer-switch button.selected,.shoulder-girdle-picks button[aria-pressed=true],.scapula-motion-controls button[aria-pressed=true]{background:#293431;border-color:var(--aqua);color:var(--text);box-shadow:none}
+.layer-switch{background:var(--surface2);border:1px solid var(--line);border-radius:8px}
+.layer-switch button{border-radius:6px}
+.exercise-compare,.case-studio,.program-studio,.intake-studio,.cycle-tracker,.baseline-studio,.decision-card,.program-day,.program-quality,.methods-principle,.shoulder-girdle-lab,.rotator-profile,.scapula-motion-lab,.shoulder-explainer,.shoulder-muscle-atlas,.shoulder-muscle-group,.shoulder-exercise-coach,.exercise-compare,.lab-block{
+ background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:none
+}
+.exercise-compare,.case-studio,.program-studio,.intake-studio,.cycle-tracker,.baseline-studio,.decision-card,.program-quality,.shoulder-girdle-lab,.rotator-profile,.scapula-motion-lab,.shoulder-explainer,.shoulder-muscle-atlas,.shoulder-exercise-coach{padding:14px}
+.case-studio h4,.program-studio h4,.intake-title h4,.cycle-head h4,.shoulder-exercise-coach h4,.exercise-compare h4{font-size:16px;font-weight:500;color:var(--text)}
+.case-brief,.case-feedback,.case-complete,.program-exercise-info,.program-quality,.intake-review,.decision-card,.cycle-log-row,.cycle-review,.baseline-studio .cycle-log-row,.method-card,.method-detail,.methods-principle,.rotator-profile .profile-cell,.rotator-profile .profile-callout,.scapula-motion-detail,.shoulder-phase-card,.exercise-decision-prompts,.exercise-compare-grid>div{
+ background:var(--surface2);border-color:var(--line);color:#d0d5d2;box-shadow:none
+}
+.program-tag{display:inline-block;font-size:11px;font-weight:400;letter-spacing:0;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:4px 7px;white-space:nowrap}
+.program-controls label,.program-number label,.cycle-head label,.cycle-review label,.intake-grid label,.methods-controls label{font-size:12px;color:var(--muted);font-weight:400}
+.program-controls select,.program-controls input,.program-controls textarea,.cycle-head select,.cycle-review select,.cycle-review textarea,.cycle-log input,.intake-grid input,.intake-grid select,.intake-grid textarea,.methods-controls input,.methods-controls select,.exercise-compare-selects select{background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:8px;font-family:inherit}
+.program-day{padding:12px}
+.program-day h5{font-size:13px;font-weight:500;color:var(--text)}
+.program-entry{border-color:var(--line);font-size:12px}
+.program-entry button{border:1px solid #604747;background:#302526;color:#e4b9b5;border-radius:7px}
+.program-entry small,.program-empty{color:var(--muted)}
+.decision-card strong,.exercise-muscle-links>b,.scapula-motion-detail b,.shoulder-phase-card>b{color:var(--aqua);font-weight:500}
+.decision-card p,.decision-card ul{color:#d0d5d2}
+.decision-card ul,.intake-review ul{padding-inline-start:20px;padding-right:0}
+.case-question,.case-select-label,.lab-prompt{font-weight:500}
+.case-progress{color:var(--muted)}
+.case-option{text-align:start;font-size:13px}
+.case-option.correct{border-color:#5a8c70;background:#23342b}
+.case-option.incorrect{border-color:#8c6651;background:#382b25}
+.case-feedback strong{color:var(--aqua)}
+.case-complete{border-color:#506d5a}
+.intake-grid{gap:8px}
+.intake-grid label{line-height:1.5}
+.intake-actions span,.intake-review,.program-quality,.cycle-progress{font-size:12px}
+.methods-library{gap:12px}
+.method-card{padding:14px}
+.method-card h5{font-size:15px;font-weight:500}
+.method-card>p,.method-detail p{color:var(--muted);font-size:13px}
+.methods-principle{border-inline-start:3px solid var(--aqua);line-height:1.7}
+.muscle-chip{background:var(--surface2);border:1px solid var(--line);color:var(--text);border-radius:6px;padding:5px 8px}
+.shoulder-girdle-svg,.scapula-motion-visual{background:var(--surface2);border-radius:10px}
+.shoulder-girdle-svg text{font-family:"Noto Sans Hebrew",system-ui,sans-serif}
+.shoulder-girdle-svg .label{fill:var(--aqua);font-weight:500}
+.rotator-profile .profile-cell b{color:var(--aqua);font-weight:500}
+.rotator-profile .profile-callout{border-inline-start:3px solid var(--aqua);border-left:0}
+.scapula-motion-symbol{font-weight:500;text-shadow:none;color:var(--aqua)}
+.scapula-motion-visual b{font-weight:500;color:var(--text)}
+.shoulder-muscle-group>b{color:var(--muted);font-weight:500}
+.shoulder-girdle-picks button{border:1px solid var(--line);background:var(--surface2);border-radius:7px;padding:6px 10px}
+.exercise-compare-label{background:#2a302f!important;color:var(--text);font-weight:500}
+.exercise-compare-grid{background:var(--line);border-color:var(--line)}
+.exercise-compare-grid .exercise-compare-head{background:#2b3332;color:var(--text);font-weight:500}
+.mini-btn{font-family:inherit;background:var(--surface2);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:7px 10px;font-size:12px;transition:background-color .16s,border-color .16s}
+.mini-btn:hover{border-color:#71847f;background:#2b3031}
+.lab-play-row{gap:8px}
+.lab-play-row .btn{min-width:120px}
+.notice{font-size:12px;color:var(--muted);line-height:1.65}
+.anatomy-result{border-color:var(--line)}
+.model-box .model-overlay{inset-inline:12px}
+.progress,.quiz-progress-track,.case-progress-track,.reader-progress{height:5px}
+.progress span,.quiz-progress-track span,.case-progress-track span,.reader-progress span{height:100%}
+button,select,input,textarea{font-family:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
+@media(max-width:1000px){
+ .wrap{padding:16px 20px 64px}
+ .hero{grid-template-columns:minmax(0,1fr) minmax(300px,.85fr);gap:20px}
+ .course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lab-workspace{grid-template-columns:minmax(0,1fr) minmax(280px,.9fr);gap:12px}
+}
+@media(max-width:760px){
+ .wrap{padding:12px 16px 56px}
+ .header{height:auto;min-height:58px;flex-wrap:wrap;padding:0 0 8px;gap:8px}
+ .logo{font-size:15px}
+ .nav{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .nav button{min-height:36px;padding:7px 8px;font-size:13px}
+ .hero{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:22px 0 16px;min-height:0}
+ .hero-copy{order:0}
+ .hero-figure{order:1;height:clamp(240px,68vw,330px);margin:0;min-height:0}
+ .hero h1{font-size:clamp(34px,8.8vw,44px);line-height:1.22}
+ .hero p{font-size:15px;line-height:1.65}
+ .modes{grid-template-columns:1fr;gap:8px;margin:8px 0 24px}
+ .mode{min-height:0;padding:14px}
+ .mode h2{font-size:17px}
+ .section-title{margin:22px 0 10px}
+ .course-grid{grid-template-columns:1fr;gap:8px}
+ .course{padding:14px}
+ .unit-list{grid-template-columns:1fr}
+ .reader-layout{display:block}
+ .reader-sidebar{position:static;margin:12px 0}
+ .reader{margin:14px auto}
+ .reader-sheet{min-height:0;padding:18px}
+ .reader-page-content{font-size:15px}
+ .reader h2{font-size:21px}
+ .quiz{margin:18px auto}
+ .quiz h2{font-size:19px}
+ .answers button{padding:12px}
+ .lab-workspace{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+ .model-column{position:static;top:auto;width:100%;padding:0;background:transparent}
+ .model-box{height:min(48svh,420px);min-height:290px;max-height:420px;border-radius:12px}
+ .model-hints{font-size:11px}
+ .side{width:100%;padding:12px}
+ .program-controls{grid-template-columns:1fr}
+ .program-number{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .program-week{grid-template-columns:1fr}
+ .intake-grid,.intake-wide{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .methods-controls{grid-template-columns:1fr}
+ .stats{gap:8px 14px}
+ .reader-layout{gap:12px}
+}
+@media(max-width:420px){
+ .wrap{padding:10px 12px 48px}
+ .logo{font-size:14px}
+ .hero h1{font-size:34px}
+ .hero-figure{height:250px}
+ .model-box{height:44svh;min-height:270px}
+ .intake-grid,.intake-wide{grid-template-columns:1fr}
+ .program-number{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cycle-log-row,.baseline-studio .cycle-log-row{grid-template-columns:1fr 1fr}
+ .cycle-log-row strong,.baseline-studio .cycle-log-row strong{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style></head>
 <body><div class="wrap">
-<header class="header"><button class="logo" type="button" onclick="go('home')"><i>H</i> HYBRID COACH ACADEMY</button><nav class="nav" aria-label="ניווט ראשי"><button data-screen="learn">לימוד</button><button data-screen="test">מבחן</button><button data-screen="lab">מעבדה</button></nav></header>
+<header class="header"><button class="logo" type="button" onclick="go('home')"><i>H</i> Hybrid Coach Academy</button><nav class="nav" aria-label="ניווט ראשי"><button data-screen="learn">לימוד</button><button data-screen="test">מבחן</button><button data-screen="lab">מעבדה</button></nav></header>
 <main>
-<section id="home" class="screen active"><div class="hero"><div class="hero-copy"><div class="kicker">SCIENCE · PERFORMANCE · COACHING</div><h1>תבין את הגוף.<br><span>תאמן ברמה אחרת.</span></h1><p>האקדמיה המקצועית למאמן ההיברידי — אנטומיה, פיזיולוגיה, כוח, סבולת, תזונה, ביומכניקה ותכנון אימונים. לומדים לעומק ומיישמים בשטח.</p><button id="resume-action" class="btn primary" onclick="resumeLesson()">התחל ללמוד</button></div><div class="hero-figure"><div id="hero-model-slot" style="width:100%;height:100%"><div id="anatomy-stage-slot"><div id="anatomy-stage"><canvas id="anatomy-canvas" aria-label="מודל אנטומי תלת ממדי"></canvas><div id="anatomy-load">טוען מודל אנטומי…</div></div></div></div></div></div>
+<section id="home" class="screen active"><div class="hero"><div class="hero-copy"><div class="kicker">מדע · ביצועים · אימון</div><h1>להבין את הגוף.<br><span>לתכנן אימון מדויק.</span></h1><p>האקדמיה המקצועית למאמן ההיברידי — אנטומיה, פיזיולוגיה, כוח, סבולת, תזונה, ביומכניקה ותכנון אימונים. לומדים לעומק ומיישמים בשטח.</p><button id="resume-action" class="btn primary" onclick="resumeLesson()">התחל ללמוד</button></div><div class="hero-figure"><div id="hero-model-slot" style="width:100%;height:100%"><div id="anatomy-stage-slot"><div id="anatomy-stage"><canvas id="anatomy-canvas" aria-label="מודל אנטומי תלת ממדי"></canvas><div id="anatomy-load">טוען מודל אנטומי…</div></div></div></div></div></div>
 <div class="section-title"><h2>ספריית הידע</h2><span class="muted" id="course-count">טוען תחומים…</span></div><p id="home-courses" class="muted"></p><div class="section-title"><h2>ההתקדמות שלך</h2></div><div class="progress"><span id="progress-bar"></span></div><div class="stats"><span id="progress-text">0 שיעורים הושלמו</span><span id="question-count">טוען שאלות…</span></div></section>
-<section id="learn" class="screen"><button class="back" onclick="go('home')">→ חזרה לראשי</button><div class="kicker">KNOWLEDGE LIBRARY</div><h1 class="page-title">לימוד</h1><p class="muted">בחר תחום, פתח יחידה ולמד דרך הסברים, דוגמאות ויישום מקצועי.</p><input id="course-search" class="search" placeholder="חיפוש תחום או נושא…" oninput="renderCourses()"><div id="course-list" class="course-grid"></div><div id="unit-area"></div></section>
+<section id="learn" class="screen"><button class="back" onclick="go('home')">→ חזרה לראשי</button><div class="kicker">ספריית ידע מקצועית</div><h1 class="page-title">לימוד</h1><p class="muted">בחר תחום, פתח יחידה ולמד דרך הסברים, דוגמאות ויישום מקצועי.</p><input id="course-search" class="search" placeholder="חיפוש תחום או נושא…" oninput="renderCourses()"><div id="course-list" class="course-grid"></div><div id="unit-area"></div></section>
 <section id="reader" class="screen"><button class="back" onclick="go('learn')">→ חזרה לתחום</button><div class="reader-layout"><details class="reader-sidebar"><summary>תוכן השיעור</summary><div id="reader-toc"></div></details><article id="reader-content" class="reader"></article></div><div id="reader-print-document" class="reader-print-document" hidden></div></section>
-<section id="test" class="screen"><button class="back" onclick="go('home')">→ חזרה לראשי</button><div class="kicker">KNOWLEDGE CHECK</div><h1 class="page-title">מבחן</h1><p class="muted">שאלות מכל תחומי האקדמיה. כל תשובה כוללת הסבר כדי להפוך טעויות ללמידה.</p><div class="quiz"><div class="stats"><span id="quiz-progress">שאלה 1</span><span id="quiz-score">ניקוד: 0</span><span id="review-count">0 חזרות ממתינות</span></div><div class="quiz-progress-track"><span id="quiz-progress-fill"></span></div><h2 id="question"></h2><div id="answers" class="answers"></div><div id="feedback"></div><button id="next-question" class="btn primary" onclick="nextQuestion()" disabled>לשאלה הבאה</button><button class="btn" onclick="startQuiz()">מבחן חדש</button><button class="btn" onclick="startQuiz(true)">תרגול חזרות</button></div></section>
+<section id="test" class="screen"><button class="back" onclick="go('home')">→ חזרה לראשי</button><div class="kicker">בדיקת ידע</div><h1 class="page-title">מבחן</h1><p class="muted">שאלות מכל תחומי האקדמיה. כל תשובה כוללת הסבר כדי להפוך טעויות ללמידה.</p><div class="quiz"><div class="stats"><span id="quiz-progress">שאלה 1</span><span id="quiz-score">ניקוד: 0</span><span id="review-count">0 חזרות ממתינות</span></div><div class="quiz-progress-track"><span id="quiz-progress-fill"></span></div><h2 id="question"></h2><div id="answers" class="answers"></div><div id="feedback"></div><button id="next-question" class="btn primary" onclick="nextQuestion()" disabled>לשאלה הבאה</button><button class="btn" onclick="startQuiz()">מבחן חדש</button><button class="btn" onclick="startQuiz(true)">תרגול חזרות</button></div></section>
 <section id="lab" class="screen">
  <button class="back" onclick="go('home')">→ חזרה</button>
- <div class="kicker">ANATOMY · MOVEMENT · COACHING</div>
+ <div class="kicker">אנטומיה · תנועה · אימון</div>
  <h1 class="page-title">מעבדת הגוף</h1>
  <div class="lab-workspace">
   <div class="model-column">
@@ -166,7 +519,72 @@
     <div class="muscle-browser-filters"><select id="muscle-group-filter" aria-label="סינון לפי אזור"><option value="">כל האזורים</option></select><select id="muscle-layer-filter" aria-label="סינון לפי שכבה"><option value="">כל השכבות</option><option value="superficial">שטחית</option><option value="intermediate">ביניים</option><option value="deep">עמוקה</option></select></div>
     <div id="muscle-browser-results" class="muscle-browser-results" aria-live="polite"><p class="muted">טוען מאגר שרירים…</p></div>
    </div>
-   <div class="exercise-library"><label class="lab-prompt" for="exercise-library-search">מאגר תרגילים במעבדה</label><input id="exercise-library-search" type="search" placeholder="חפש לפי שריר, מפרק, מטרה, ציוד או שם תרגיל"><div id="exercise-library-results" class="exercise-library-results" aria-live="polite"></div></div>
+   <div class="exercise-library"><label class="lab-prompt" for="exercise-library-search">מאגר תרגילים במעבדה</label><input id="exercise-library-search" type="search" placeholder="חפש לפי שריר, מפרק, מטרה, ציוד או שם תרגיל"><div id="exercise-library-results" class="exercise-library-results" aria-live="polite"></div><section class="exercise-compare" aria-labelledby="exercise-compare-title"><h4 id="exercise-compare-title">השוואת תרגילים · קבלת החלטה מקצועית</h4><p class="notice">בחר שני תרגילים והשווה מטרה, מפרקים, שרירים, דרישות מכניות, וריאציות ודגשי הדרכה. ההשוואה מציגה הבדלים מתוארים במאגר — היא אינה מדרגת תרגיל כטוב יותר באופן מוחלט.</p><div class="exercise-compare-selects"><label>תרגיל א׳ <select id="exercise-compare-a"></select></label><label>תרגיל ב׳ <select id="exercise-compare-b"></select></label></div><button type="button" class="mini-btn" id="exercise-compare-run">השווה תרגילים</button><div id="exercise-compare-result" aria-live="polite"></div></section><section class="case-studio" aria-labelledby="case-studio-title"><h4 id="case-studio-title">סטודיו למקרי לקוח · מתרגלים חשיבה של מאמן</h4><p class="notice">בחר מקרה, קרא את הנתונים, וקבל שלוש החלטות מקצועיות. לאחר כל בחירה תקבל משוב שמסביר את העיקרון ואת ההיגיון — לא רק אם צדקת.</p><label class="case-select-label" for="coach-case-select">מקרה לתרגול</label><select id="coach-case-select"><option value="beginner-strength">מתאמן מתחיל · כוח ובריאות כללית</option><option value="hybrid-runner">מתאמן היברידי · בניית בסיס ריצה</option><option value="home-training">אימון ביתי · שמירה על מסת שריר</option></select><div id="coach-case-brief" class="case-brief" aria-live="polite"></div><div class="case-progress"><span id="coach-case-step">החלטה 1 מתוך 3</span><span id="coach-case-score">ניקוד: 0</span></div><div class="case-progress-track"><span id="coach-case-progress-fill"></span></div><div id="coach-case-question" class="case-question" aria-live="polite"></div><div id="coach-case-options" class="case-options"></div><div id="coach-case-feedback" aria-live="polite"></div><div class="case-actions"><button type="button" class="mini-btn" id="coach-case-next" disabled>החלטה הבאה</button><button type="button" class="mini-btn" id="coach-case-reset">התחל מקרה מחדש</button></div></section></div>
+<section class="program-studio" aria-labelledby="program-studio-title">
+ <div class="program-heading"><div><h4 id="program-studio-title">בונה תוכנית אימונים · מהחלטה לתוכנית שאפשר לבצע</h4><p class="notice">בנה שבוע אימונים למקרה שבחרת. בחר תרגילים מהמאגר הקיים, קבע מינון, וראה את התוכנית מתעדכנת. ההצעות הן נקודת פתיחה מקצועית — לא תחליף להערכה ולמעקב.</p></div><span class="program-tag">סדנת אימון</span></div>
+ <div class="intake-studio">
+  <div class="intake-title"><div><h4>תיק מתאמן · קליטה והערכה ראשונית</h4><p class="notice">תרגל איסוף מידע לפני בחירת תרגילים. זהו כלי אימוני ולא שאלון רפואי או תחליף לאישור רפואי כשנדרש.</p></div><span class="program-tag">קליטת מתאמן</span></div>
+  <div class="intake-grid">
+   <label>מטרה עיקרית<select id="intake-goal"><option value="">בחר מטרה</option><option>כוח ובריאות כללית</option><option>היפרטרופיה / מסת שריר</option><option>ירידה בשומן ושימור שריר</option><option>שיפור סבולת / ריצה</option><option>ביצועים היברידיים</option><option>חזרה לפעילות</option><option>מיומנות / יכולת תנועתית</option></select></label>
+   <label>ניסיון אימוני<select id="intake-experience"><option value="">בחר</option><option>מתחיל / לא עקבי</option><option>בינוני</option><option>מתקדם</option><option>חזרה לאחר הפסקה</option></select></label>
+   <label>זמינות שבועית (מפגשים)<input id="intake-frequency" type="number" min="1" max="14" placeholder="למשל 3"></label>
+   <label>משך מפגש (דקות)<input id="intake-duration" type="number" min="15" max="240" placeholder="למשל 45"></label>
+   <label>ציוד זמין<select id="intake-equipment"><option value="">בחר</option><option>חדר כושר מלא</option><option>בית: משקולות וגומיות</option><option>משקל גוף בלבד</option><option>מתקני חוץ</option><option>ציוד מעורב</option></select></label>
+   <label>פעילות נוספת<select id="intake-activity"><option value="">בחר</option><option>ללא כרגע</option><option>ריצה</option><option>ספורט קבוצתי / משחקי</option><option>אומנויות לחימה</option><option>אופניים / שחייה</option><option>כמה ענפי ספורט</option></select></label>
+  </div>
+  <div class="intake-grid intake-wide">
+   <label>היסטוריה וניסיון<textarea id="intake-history" rows="2" placeholder="מה התאמן בעבר, מה עבד, הפסקות, העדפות..."></textarea></label>
+   <label>מגבלות, כאב או מידע שדורש בירור<textarea id="intake-limitations" rows="2" placeholder="תעד באופן עובדתי. אין לאבחן; במקרה הצורך יש לברר התאמה ואישור מגורם מוסמך."></textarea></label>
+   <label>יעד מדיד וטווח זמן<textarea id="intake-target" rows="2" placeholder="למשל: לרוץ 5 ק״מ ברצף בתוך 12 שבועות."></textarea></label>
+   <label>הערות נוספות / העדפות<textarea id="intake-preferences" rows="2" placeholder="תרגילים אהובים, זמני אימון, חסמי התמדה..."></textarea></label>
+  </div>
+  <div class="intake-actions"><button type="button" class="mini-btn" id="intake-save">שמור תיק מתאמן</button><button type="button" class="mini-btn" id="intake-clear">נקה שדות</button><span id="intake-status" aria-live="polite">התיק נשמר מקומית בדפדפן לפי המקרה הפעיל.</span></div>
+  <div id="intake-review" class="intake-review" aria-live="polite">לאחר שמירה יוצג סיכום קליטה ופערי מידע שכדאי להשלים לפני בניית התוכנית.</div>
+ </div>
+ <section class="intake-studio baseline-studio" aria-labelledby="baseline-title">
+ <div class="intake-title"><div><h4 id="baseline-title">מדדי בסיס ומעקב התקדמות</h4><p class="notice">תעד מדד רלוונטי למטרה, באותם תנאים ככל האפשר. בחר רק בדיקות שמתאימות למתאמן ולרמתו; אין חובה לבצע מבחן מרבי.</p></div><span class="program-tag">מדדי בסיס</span></div>
+ <div class="intake-grid">
+  <label>מדד<select id="baseline-metric"><option value="bodyweight">משקל גוף</option><option value="waist">היקף מותניים</option><option value="resting-hr">דופק מנוחה</option><option value="pushups">שכיבות סמיכה רצופות</option><option value="plank">זמן פלאנק</option><option value="run-distance">מרחק ריצה בזמן קבוע</option><option value="run-time">זמן למרחק קבוע</option><option value="custom">מדד אחר</option></select></label>
+  <label>תוצאה מספרית<input id="baseline-value" type="number" step="any" placeholder="הזן תוצאה"></label>
+  <label>יחידה<select id="baseline-unit"><option value="ק״ג">ק״ג</option><option value="ס״מ">ס״מ</option><option value="פעימות/דקה">פעימות/דקה</option><option value="חזרות">חזרות</option><option value="שניות">שניות</option><option value="מטר">מטר</option><option value="דקות">דקות</option><option value="נקודות">נקודות</option></select></label>
+  <label>תאריך<input id="baseline-date" type="date"></label>
+ </div>
+ <div class="intake-grid intake-wide"><label>תנאי מדידה<textarea id="baseline-conditions" rows="2" placeholder="למשל: בבוקר, לפני אוכל; אותו מסלול; אותו קצב/פרוטוקול..."></textarea></label><label>הערות / הקשר<textarea id="baseline-notes" rows="2" placeholder="ציוד, פרוטוקול, תחושת מאמץ, מגבלות, סביבה..."></textarea></label></div>
+ <div class="intake-actions"><button type="button" class="mini-btn" id="baseline-save">שמור מדידה</button><span id="baseline-status" aria-live="polite">היסטוריית מדידות נשמרת מקומית לפי מקרה.</span></div>
+ <div id="baseline-summary" class="intake-review" aria-live="polite">עדיין אין מדידות. התחל במדד אחד או שניים שרלוונטיים למטרה.</div><div id="baseline-history" class="cycle-log" aria-live="polite"></div>
+</section>
+<section class="intake-studio decision-studio" aria-labelledby="decision-title">
+ <div class="intake-title"><div><h4 id="decision-title">מנוע חשיבה וקבלת החלטות למאמן</h4><p class="notice">המערכת מחברת בין הקליטה, מדדי הבסיס והתוכנית. היא מציפה שאלות והמלצות לבדיקה — לא מחליפה שיקול דעת, תשאול או הערכה מקצועית.</p></div><span class="program-tag">מנוע קבלת החלטות</span></div>
+ <div id="decision-output" class="decision-output" aria-live="polite">בחר מקרה, השלם את תיק המתאמן ובנה תוכנית כדי לקבל תמונת מצב והמלצות.</div>
+</section>
+<section class="intake-studio methods-studio" aria-labelledby="methods-title">
+ <div class="intake-title"><div><h4 id="methods-title">מעבדת שיטות ומתודולוגיות אימון</h4><p class="notice">ספריית תכנון והדרכה: בחר שיטה כדי להבין את המבנה, מטרת האימון, ניהול העומס, ההתאמות והסיכונים. אותה שיטה אינה מתאימה אוטומטית לכל מתאמן.</p></div><span class="program-tag">מעבדת שיטות אימון</span></div>
+ <div class="methods-controls">
+  <label>תחום<select id="methods-category"><option value="all">כל התחומים</option><option value="endurance">סבולת ואימון מחזורי</option><option value="circuit">תחנות ומחזורי</option><option value="crossfit">קרוספיט ואימונים פונקציונליים</option><option value="tactical">כושר קרבי</option><option value="group">אימון קבוצתי</option><option value="acts">מבנה אימון לפי אקטים</option><option value="mental">פן מנטלי וחוסן</option><option value="multisport">שילוב ענפים</option><option value="periodization">תכנון תקופתי</option></select></label>
+  <label>חיפוש בספרייה<input id="methods-search" type="search" placeholder="למשל: EMOM, שחייה, תחנות, פרטלק..."></label>
+ </div>
+ <div id="methods-library" class="methods-library" aria-live="polite"></div>
+ <div class="methods-principle"><b>עיקרון מקצועי:</b> שם השיטה אינו תוכנית. צריך להגדיר מטרה, אוכלוסייה, רמת יכולת, מינון, עצימות, צפיפות, התאוששות, סביבת אימון וקריטריון הצלחה. אימון קשה אינו בהכרח אימון יעיל.</div>
+</section>
+<div class="program-controls">
+  <label>יום / יחידה<select id="program-session"><option value="0">אימון A</option><option value="1">אימון B</option><option value="2">אימון C</option><option value="3">אימון D</option></select></label>
+  <label>תרגיל מהמאגר<select id="program-exercise"></select></label>
+  <div class="program-number"><label>סטים<input id="program-sets" type="number" min="1" max="10" value="3"></label><label>חזרות / זמן<input id="program-reps" type="text" maxlength="18" value="8–12"></label><label>RIR<input id="program-rir" type="number" min="0" max="5" value="2"></label><label>מנוחה (שניות)<input id="program-rest" type="number" min="0" max="600" step="15" value="120"></label></div>
+  <label>דגש / התאמה<textarea id="program-note" rows="2" placeholder="למשל: טווח תנועה נוח, לעצור 2 חזרות לפני כשל..."></textarea></label>
+  <button type="button" class="mini-btn" id="program-add">＋ הוסף לאימון</button>
+ </div>
+ <div id="program-exercise-info" class="program-exercise-info" aria-live="polite"></div>
+ <div class="program-week-head"><b>התוכנית השבועית</b><div><span id="program-summary">0 תרגילים · 0 סטים</span><button type="button" class="mini-btn" id="program-reset">איפוס שבוע</button></div></div>
+ <div id="program-week" class="program-week" aria-live="polite"></div>
+ <div id="program-quality" class="program-quality" aria-live="polite"></div>
+ <div class="cycle-tracker">
+  <div class="cycle-head"><div><h4>מעקב מחזור אימונים · 4 שבועות</h4><p class="notice">תעד מה בוצע בפועל, עומס, חזרות ומאמץ. ההיסטוריה נשמרת בדפדפן במכשיר הזה.</p></div><label>שבוע במחזור<select id="cycle-week"><option value="1">שבוע 1 · כיול</option><option value="2">שבוע 2 · צבירת חזרות</option><option value="3">שבוע 3 · התקדמות</option><option value="4">שבוע 4 · הערכה</option></select></label></div>
+  <div class="cycle-progress"><span id="cycle-adherence">0 / 0 תרגילים סומנו כהושלמו</span><div class="cycle-track"><i id="cycle-progress-fill"></i></div></div>
+  <div id="cycle-log" class="cycle-log"></div>
+  <div class="cycle-review"><label>התאוששות כללית<select id="cycle-recovery"><option value="">לא דווח</option><option value="good">טובה</option><option value="moderate">בינונית</option><option value="poor">ירודה</option></select></label><label>הערת מאמן<textarea id="cycle-notes" rows="2" placeholder="שינה, כאבים, עומס חיצוני, היענות, שינויים..."></textarea></label><button type="button" class="mini-btn" id="cycle-save-review">שמור הערכת שבוע</button></div>
+  <div id="cycle-feedback" class="program-quality" aria-live="polite">הוסף תרגילים לתוכנית כדי להתחיל לתעד ביצועים.</div>
+ </div>
+</section>
    <select id="movement-select" hidden aria-hidden="true" tabindex="-1"></select>
    <select id="exercise-select" hidden aria-hidden="true" tabindex="-1"></select>
    <div class="lab-play-row">
@@ -207,6 +625,96 @@
       <button type="button" data-cuff-muscle="trapezius">Trapezius · טרפז</button>
      </div>
     </div>
+
+
+    <section id="rotator-cuff-profile" class="rotator-profile" aria-live="polite">
+     <h4 id="rotator-cuff-profile-title">כרטיס אנטומי · בחר אחד מארבעת שרירי השרוול המסובב</h4>
+     <p id="rotator-cuff-profile-intro">לכל שריר יוצגו מוצא, אחז, עצבוב, פעולות ותפקידו בשליטה במפרק. בחר שריר באטלס שמעל.</p>
+     <div id="rotator-cuff-profile-content"></div>
+
+     <div class="profile-callout" id="cuff-quiz">
+      <b>בדיקת שליפה · 4 שאלות</b>
+      <p id="cuff-quiz-question">טען את המעבדה כדי להתחיל.</p>
+      <div id="cuff-quiz-options" class="shoulder-girdle-picks"></div>
+      <p id="cuff-quiz-feedback" aria-live="polite" class="profile-muted"></p>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+       <button type="button" class="mini-btn" id="cuff-quiz-next">הבא</button>
+       <button type="button" class="mini-btn" id="cuff-quiz-reset">התחל מחדש</button>
+       <b id="cuff-quiz-score" class="profile-muted">ציון: 0/4</b>
+      </div>
+     </div>
+     <p class="profile-muted">הערה: תיאורי מוצא/אחז הם תיאור אנטומי מקובל ברמת לימוד מאמן; קיימת שונות אנטומית, ופעולה תלויה במנח הזרוע ובמשימה.</p>
+    </section>
+
+    <section class="shoulder-girdle-lab" aria-labelledby="shoulder-girdle-title">
+     <h4 id="shoulder-girdle-title">מודל לימודי נפרד · חגורת הכתפיים</h4>
+     <p class="shoulder-girdle-note">הדמיה סכמטית דו־ממדית נפרדת מהשלד התלת־ממדי: הומרוס, שכמה ובריח מוצגים כיחידות נעות כדי ללמוד את התיאום ביניהן. אין כאן מדידה אנטומית או סימולציה של כוחות.</p>
+     <svg id="shoulder-girdle-svg" class="shoulder-girdle-svg" viewBox="0 0 520 320" role="img" aria-label="תרשים קדמי סכמטי של בית החזה, עצם הבריח, השכמה ועצם הזרוע בזמן הרחקת הכתף">
+      <path class="rib" d="M170 74 Q260 35 350 74 M160 103 Q260 64 360 103 M158 134 Q260 95 362 134 M166 165 Q260 126 354 165 M181 195 Q260 158 339 195 M205 222 Q260 190 315 222"/>
+      <path class="thin-bone" d="M260 45 L260 247"/>
+      <path class="thin-bone" d="M242 56 Q260 45 278 56"/>
+      <g id="girdle-clavicle" class="moving">
+       <path class="bone" d="M260 68 Q230 58 204 72 Q176 83 155 101"/>
+       <path class="bone" d="M260 68 Q290 58 316 72 Q344 83 365 101"/>
+      </g>
+      <g id="girdle-scapula" class="moving">
+       <path class="bone" d="M365 101 L395 128 L384 204 L345 230 L327 172 Z"/>
+       <path class="thin-bone" d="M365 101 Q350 145 327 172"/>
+       <path class="thin-bone" d="M365 101 L402 112"/>
+      </g>
+      <g id="girdle-humerus" class="moving">
+       <path class="bone" d="M367 108 L367 153 L367 205 L367 253"/>
+       <path class="thin-bone" d="M367 253 L367 284"/>
+       <circle class="joint" cx="367" cy="108" r="9"/>
+      </g>
+      <circle class="joint" cx="260" cy="68" r="6"/>
+      <text x="275" y="52" class="label">SC joint</text>
+      <text x="405" y="93" class="label">AC joint</text>
+      <text x="408" y="285">Humerus</text>
+      <text x="320" y="250">Scapula</text>
+      <text x="125" y="116">Clavicle</text>
+      <text x="220" y="294">מבט קדמי · צד ימין סכמטי</text>
+     </svg>
+     <div class="shoulder-girdle-controls">
+      <label for="shoulder-girdle-angle">זווית הרמת הזרוע: <strong id="shoulder-girdle-angle-value">0°</strong>
+       <input id="shoulder-girdle-angle" type="range" min="0" max="180" step="5" value="0">
+      </label>
+      <button class="mini-btn" id="shoulder-girdle-reset" type="button">איפוס</button>
+     </div>
+     <div class="shoulder-girdle-picks" aria-label="בחר מבנה להסבר">
+      <button type="button" data-girdle-part="humerus" aria-pressed="true">Humerus</button>
+      <button type="button" data-girdle-part="scapula" aria-pressed="false">Scapula</button>
+      <button type="button" data-girdle-part="clavicle" aria-pressed="false">Clavicle</button>
+      <button type="button" data-girdle-part="muscles" aria-pressed="false">שרירים מניעים</button>
+     </div>
+     <div id="shoulder-girdle-readout" class="shoulder-girdle-readout" aria-live="polite"><b>Humerus:</b> עצם הזרוע נעה בהרחקה במפרק הגלנו־הומרלי. הדלתואיד והסופרה־ספינטוס יכולים להיות פעילים כבר מתחילת ההרמה.</div>
+     <p id="shoulder-girdle-phase" class="shoulder-girdle-note">השכמה והבריח מוצגות בתנועה יחסית משוערת לצורכי לימוד בלבד.</p>
+     <section class="scapula-motion-lab" aria-labelledby="scapula-motion-title">
+      <h4 id="scapula-motion-title">מעבדת תנועות השכמה · Scapular Kinematics</h4>
+      <p class="shoulder-girdle-note">בחר תנועה כדי לראות כיוון, שרירים עיקריים, תפקיד בתרגילים ואיך לזהות פיצוי. ההמחשה היא לימודית; תנועות השכמה תלת־ממדיות ומשולבות ואינן ציר יחיד.</p>
+      <div class="scapula-motion-layout">
+       <div class="scapula-motion-visual" aria-live="polite">
+        <div class="scapula-motion-symbol" id="scapula-motion-symbol">↗</div>
+        <b id="scapula-motion-name">Upward Rotation · סיבוב מעלה</b>
+        <span id="scapula-motion-direction">הזווית התחתונה של השכמה נעה לטרלית ומעלה; הגלנואיד פונה יותר מעלה.</span>
+        <small id="scapula-motion-plane">מישור תנועה משולב · מבט אחורי סכמטי</small>
+       </div>
+       <div class="scapula-motion-controls" role="group" aria-label="בחירת תנועת שכמה">
+        <button type="button" data-scapula-action="upward" aria-pressed="true">↗ סיבוב מעלה</button>
+        <button type="button" data-scapula-action="downward" aria-pressed="false">↙ סיבוב מטה</button>
+        <button type="button" data-scapula-action="elevation" aria-pressed="false">↑ הרמה</button>
+        <button type="button" data-scapula-action="depression" aria-pressed="false">↓ הורדה</button>
+        <button type="button" data-scapula-action="protraction" aria-pressed="false">→ פרוטרקציה</button>
+        <button type="button" data-scapula-action="retraction" aria-pressed="false">← רטרקציה</button>
+        <button type="button" data-scapula-action="posteriorTilt" aria-pressed="false">⤴ הטיה אחורית</button>
+        <button type="button" data-scapula-action="anteriorTilt" aria-pressed="false">⤵ הטיה קדמית</button>
+       </div>
+      </div>
+      <div class="scapula-motion-detail" id="scapula-motion-detail" aria-live="polite"></div>
+      <p class="shoulder-girdle-note"><b>דיוק אנטומי:</b> Scapulothoracic articulation היא ממשק תפקודי של החלקת השכמה על בית החזה, לא מפרק סינוביאלי אמיתי. התנועה מתאפשרת בשילוב SC ו־AC joints ובתיאום עם GH joint.</p>
+     </section>
+    </section>
+
     <p id="shoulder-model-limit" class="notice">המחשה סכמטית: זוויות הבחירה הן זוויות לימודיות; המודל מסובב את עצם הזרוע בלבד ואינו מדגים תנועה עצמאית מלאה של השכמה/בריח או כוחות פנימיים בגידים.</p>
    </div>
    <div id="anatomy-result" class="anatomy-result">
@@ -225,7 +733,7 @@
 </section>
 </main><footer class="notice">Hybrid Coach Academy · סביבת לימוד מקצועית. המידע חינוכי ואינו תחליף לאבחון רפואי או להכשרה מעשית.</footer></div>
 <script>
-const courseFiles=[['found','training-science-core.json','מדעי האימון'],['phys','physiology-core.json','פיזיולוגיה של המאמץ'],['biomech','biomechanics-core.json','ביומכניקה וקינזיולוגיה'],['strength','strength-core.json','אימון כוח'],['endurance','endurance-core.json','אימון סבולת וריצה'],['hybrid','hybrid-core.json','ביצועים היברידיים'],['special','special-core.json','אוכלוסיות ושיטות אימון'],['coach','coaching-core.json','תכנון ואימון אישי'],['nutrition','nutrition-core.json','תזונת ספורט'],['research','research-core.json','מחקר וחשיבה ביקורתית'],['systems','systems-core.json','מערכות הגוף']];
+const courseFiles=[['found','training-science-core.json','מדעי האימון'],['phys','physiology-core.json','פיזיולוגיה של המאמץ'],['biomech','biomechanics-core.json','ביומכניקה וקינזיולוגיה'],['strength','strength-core.json','אימון כוח'],['endurance','endurance-core.json','אימון סבולת וריצה'],['hybrid','hybrid-core.json','ביצועים היברידיים'],['special','special-core.json','אוכלוסיות ושיטות אימון'],['coach','coaching-core.json','תכנון ואימון אישי'],['methods','training-methodologies.json','מתודולוגיות ושיטות אימון'],['nutrition','nutrition-core.json','תזונת ספורט'],['research','research-core.json','מחקר וחשיבה ביקורתית'],['systems','systems-core.json','מערכות הגוף']];
 let courses=[],allQuestions=[],quiz=[],qIndex=0,score=0,answered=false,currentCourse=null,currentUnit=null,lessonPages=[],lessonPageIndex=0,lessonUnit=null,lessonLoadToken=0,lastLessonState=JSON.parse(localStorage.getItem('hca_last_lesson')||'null'),anatomyCatalog=[],reviewState=JSON.parse(localStorage.getItem('hca_review')||'{}');
 const done=new Set(JSON.parse(localStorage.getItem('hca_done')||'[]'));
 function placeAnatomyStage(destination){const stage=document.getElementById('anatomy-stage-slot'),target=document.getElementById(destination==='lab'?'lab-model-slot':'hero-model-slot');if(stage&&target&&stage.parentElement!==target)target.appendChild(stage);return !!(stage&&target)}
@@ -265,7 +773,7 @@ function lessonEscape(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;
 function renderLessonPage(){
  const requestToken=lessonLoadToken,el=document.getElementById('reader-content'),page=lessonPages[lessonPageIndex];if(!el||!page||!lessonUnit)return;if(requestToken!==lessonLoadToken)return;
  const percent=Math.round((lessonPageIndex+1)/lessonPages.length*100);
- el.innerHTML='<div class="reader-top"><div><div class="kicker">'+lessonEscape(currentCourse?.name||'')+'</div><h1>'+lessonEscape(lessonUnit.title)+'</h1></div><div class="reader-tools"><span class="reader-count">עמוד '+(lessonPageIndex+1)+' / '+lessonPages.length+'</span><button class="mini-btn" onclick="printLesson()">הדפס / שמור PDF</button></div></div><div class="reader-progress"><span style="width:'+percent+'%"></span></div><div class="reader-sheet"><div class="reader-page-kicker">HYBRID COACH ACADEMY · '+lessonEscape(lessonUnit.level||'')+'</div><h2>'+lessonEscape(page.title)+'</h2><div class="reader-page-content">'+page.html+'</div></div><div class="reader-nav"><button class="btn" onclick="moveLessonPage(-1)" '+(lessonPageIndex===0?'disabled':'')+'>העמוד הקודם</button><span>'+percent+'% מהשיעור</span><button class="btn primary" onclick="'+(lessonPageIndex===lessonPages.length-1?'finishLesson()':'moveLessonPage(1)')+'">'+(lessonPageIndex===lessonPages.length-1?'סיום השיעור':'העמוד הבא')+'</button></div>';
+ el.innerHTML='<div class="reader-top"><div><div class="kicker">'+lessonEscape(currentCourse?.name||'')+'</div><h1>'+lessonEscape(lessonUnit.title)+'</h1></div><div class="reader-tools"><span class="reader-count">עמוד '+(lessonPageIndex+1)+' / '+lessonPages.length+'</span><button class="mini-btn" onclick="printLesson()">הדפס / שמור PDF</button></div></div><div class="reader-progress"><span style="width:'+percent+'%"></span></div><div class="reader-sheet"><div class="reader-page-kicker">Hybrid Coach Academy · '+lessonEscape(lessonUnit.level||'')+'</div><h2>'+lessonEscape(page.title)+'</h2><div class="reader-page-content">'+page.html+'</div></div><div class="reader-nav"><button class="btn" onclick="moveLessonPage(-1)" '+(lessonPageIndex===0?'disabled':'')+'>העמוד הקודם</button><span>'+percent+'% מהשיעור</span><button class="btn primary" onclick="'+(lessonPageIndex===lessonPages.length-1?'finishLesson()':'moveLessonPage(1)')+'">'+(lessonPageIndex===lessonPages.length-1?'סיום השיעור':'העמוד הבא')+'</button></div>';
  lastLessonState={courseId:currentCourse.id,unitIndex:currentCourse.units.findIndex(x=>x.id===lessonUnit.id),lastPage:lessonPageIndex};localStorage.setItem('hca_last_lesson',JSON.stringify(lastLessonState));updateResumeButton();
  const toc=document.getElementById('reader-toc');if(toc){toc.innerHTML=lessonPages.map((item,i)=>'<button class="reader-toc-item'+(i===lessonPageIndex?' active':'')+'" data-page="'+i+'">'+(i+1)+'. '+lessonEscape(item.title)+'</button>').join('');toc.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{lessonPageIndex=Number(b.dataset.page);renderLessonPage()}))}
  const sidebar=document.querySelector('.reader-sidebar');if(sidebar&&window.matchMedia('(min-width: 901px)').matches)sidebar.open=true;
@@ -286,7 +794,25 @@ function openUnit(id,index){
  const prerequisites=(u.prerequisites||[]).length?'<h3>ידע מקדים</h3><ul>'+u.prerequisites.map(x=>'<li>'+lessonEscape(x)+'</li>').join('')+'</ul>':'';
  const source=u.courseSource?'<div class="callout"><b>מקור בחומר הקורס</b><p>'+lessonEscape(u.courseSource.name)+' · '+lessonEscape(u.courseSource.pages||'')+'</p><p>'+lessonEscape(u.courseSource.note||'')+'</p></div>':'';
  add('מפת השיעור','<div class="callout"><b>מטרות הלמידה</b><ul>'+objectives+'</ul></div>'+prerequisites+source);
- (u.sections||[]).forEach(([heading,body])=>add(heading,'<p>'+lessonEscape(body)+'</p>'));
+ if(u.foundation){
+  const f=u.foundation;
+  const opening=f.opening?'<p>'+lessonEscape(f.opening)+'</p>':'';
+  const why=f.why?'<div class="callout"><b>למה לומדים את זה?</b><p>'+lessonEscape(f.why)+'</p></div>':'';
+  add('מתחילים מהיסוד',opening+why);
+  (f.explanations||[]).forEach(item=>add(item.heading,'<p>'+lessonEscape(item.body)+'</p>'));
+  if((f.glossary||[]).length){const rows=f.glossary.map(item=>'<div class="profile-row"><b>'+lessonEscape(item.term)+'</b><span>'+lessonEscape(item.definition)+'</span></div>').join('');add('מילון מושגים בסיסי','<p>אלה המילים המקצועיות שיופיעו בהמשך הקורס. חשוב להבין את המשמעות שלהן ולא רק לזכור את השם.</p>'+rows);}
+  if(f.checkpoint)add('בדיקת הבנה לפני שממשיכים','<div class="callout"><b>מה צריך לדעת להסביר?</b><p>'+lessonEscape(f.checkpoint)+'</p></div>');
+ }
+ if((u.chapters||[]).length){(u.chapters||[]).forEach(ch=>{const html=(ch.sections||[]).map(sec=>'<section class="lesson-subsection"><h3>'+lessonEscape(sec.heading)+'</h3><p>'+lessonEscape(sec.body)+'</p></section>').join('');add(ch.title,html)})}else{(u.sections||[]).forEach(([heading,body])=>add(heading,'<p>'+lessonEscape(body)+'</p>'));}
+ (u.workedExamples||[]).forEach((example,i)=>{
+  const steps=(example.walkthrough||[]).map((step,n)=>'<li><b>שלב '+(n+1)+':</b> '+lessonEscape(step)+'</li>').join('');
+  const decision=example.coachDecision?'<div class="callout"><b>החלטת המאמן</b><p>'+lessonEscape(example.coachDecision)+'</p></div>':'';
+  const mistake=example.commonMistake?'<div class="callout"><b>טעות נפוצה</b><p>'+lessonEscape(example.commonMistake)+'</p></div>':'';
+  const takeaway=example.takeaway?'<div class="callout"><b>עיקרון לזכור</b><p>'+lessonEscape(example.takeaway)+'</p></div>':'';
+  add('דוגמה מודרכת '+(i+1)+': '+example.title,'<div class="callout"><b>התרחיש</b><p>'+lessonEscape(example.context)+'</p></div><h3>פתרון ודרך חשיבה</h3><ol>'+steps+'</ol>'+decision+mistake+takeaway);
+ });
+ if((u.practicals||[]).length){(u.practicals||[]).forEach((p,i)=>{const tasks=(p.tasks||[]).map((t,n)=>'<li><b>משימה '+(n+1)+':</b> '+lessonEscape(t)+'</li>').join('');add(p.title,'<div class="callout"><b>מטרת המעבדה</b><p>'+lessonEscape(p.objective)+'</p></div><h3>תרחיש עבודה</h3><p>'+lessonEscape(p.scenario)+'</p><h3>משימות לביצוע</h3><ol>'+tasks+'</ol><div class="callout"><b>קריטריוני הערכה</b><p>'+lessonEscape(p.assessment)+'</p></div>')})}
+
  (u.deepDive||[]).forEach(d=>add(d.title,'<p>'+lessonEscape(d.body)+'</p><div class="callout"><b>יישום מקצועי</b><p>'+lessonEscape(d.application)+'</p></div>'));
  if(u.coach)add('יישום כמאמן','<p>'+lessonEscape(u.coach)+'</p>');
  if(u.case)add('מקרה ליישום','<div class="callout">'+lessonEscape(u.case)+'</div>');
@@ -454,6 +980,7 @@ const exerciseData={
    chestSupportedRow:{title:'Chest-supported row · חתירה עם תמיכת חזה',category:'פלג גוף עליון · משיכה',goal:'משיכה אופקית תוך הפחתת דרישת ייצוב הגו ביחס לחתירה בכפיפה.',setup:'כוון ספסל/מכונה, הנח חזה בתמיכה, כתפיים חופשיות ואחיזה יציבה.',phases:'משוך מרפקים לאחור לפי המסלול; החזר קדימה בשליטה.',joints:'כתף, מרפק ושכמה; בית החזה נתמך והגו פחות נדרש לייצוב.',muscles:'Latissimus dorsi, Rhomboids, Middle trapezius, Posterior deltoid, Biceps ו־Brachialis.',contraction:'משיכה קונצנטרית וחזרה אקסצנטרית; אחיזה איזומטרית.',mechanics:'זווית הספסל ומסלול המרפק משנים דגש יחסי בין פשיטת כתף לקירוב אופקי.',variants:'Dumbbell chest-supported row, machine row, incline bench row.',cues:'שמור חזה בתמיכה, אל תמשוך בכתפיים לאוזניים ובחר מסלול מרפק לפי המטרה.',caution:'התאם טווח כדי למנוע משיכת כתף קדימה בכוח.',regression:'מכונת חתירה עם תמיכה ועומס קל.',progression:'עומס נוסף, עצירה בכיווץ או עבודה חד־צדדית.',equipment:'ספסל שיפוע ודאמבלים או מכונה',level:'מתחיל–מתקדם'},
    latPulldown:{title:'Lat pulldown · פולי עליון',category:'פלג גוף עליון · משיכה',goal:'משיכה אנכית עם עומס חיצוני מתכוונן.',setup:'ייצב ירכיים מתחת לכריות, אחיזה נוחה והתחל עם זרועות מעל הראש.',phases:'משוך את הידית לכיוון החזה העליון לפי טווח נוח; החזר מעלה בשליטה.',joints:'כתף בקירוב/פשיטה, מרפק בכפיפה ושכמה בתנועה מבוקרת.',muscles:'Latissimus dorsi, Teres major, Biceps brachii, Brachialis ושרירי השכמה.',contraction:'משיכה קונצנטרית והחזרה אקסצנטרית.',mechanics:'רוחב ואופי האחיזה, נטיית הגו ומסלול המרפק משנים את חלוקת הדרישה; אין צורך למשוך מאחורי הראש.',variants:'Neutral grip, close grip, single-arm pulldown.',cues:'התחל בתנועת כתף ושכמה מתואמת, שמור גו יציב והימנע מתנופה גדולה.',caution:'בחר אחיזה וטווח נוחים לכתף; אל תכפה מסלול מאחורי הראש.',regression:'גומיית משיכה או עומס נמוך.',progression:'הגדלת עומס או גרסה חד־צדדית.',equipment:'מכונת פולי עליון',level:'מתחיל–מתקדם'},
    facePull:{title:'Cable face pull · משיכת חבל לפנים',category:'פלג גוף עליון · כתף ושכמה',goal:'תרגיל משיכה בכבל המשלב תנועת כתף, סיבוב חיצוני ושליטת שכמה בהתאם לטכניקה.',setup:'כבל בגובה פנים, אחוז בחבל, עמידה יציבה ומשיכה לכיוון הפנים.',phases:'משוך את החבל לאחור תוך כפיפת מרפק וסיבוב חיצוני; חזור קדימה בשליטה.',joints:'כתף: הרחקה אופקית/סיבוב חיצוני; מרפק בכפיפה; שכמה ברטרקציה מבוקרת.',muscles:'Posterior deltoid, Infraspinatus, Teres minor, Middle trapezius ו־Rhomboids; תפקידים משתנים לפי מסלול.',contraction:'משיכה קונצנטרית וחזרה אקסצנטרית; מייצבי הכתף פועלים לאורך הטווח.',mechanics:'גובה הכבל ומיקום המרפק משנים את כיוון המומנט; אין לראות בתרגיל בידוד נקי של השרוול המסובב.',variants:'Rope face pull, external rotation cable, band face pull.',cues:'משוך לכיוון המצח/אף לפי המסלול, שמור צלעות יציבות ואל תכפה טווח סיבוב.',caution:'השתמש בעומס שמאפשר שליטה ולא פיצוי בגו.',regression:'גומייה קלה או תרגול סיבוב חיצוני מבודד.',progression:'עצירה איזומטרית או שינוי זווית הכבל.',equipment:'כבל וחבל',level:'מתחיל–מתקדם'},
+   wallSlidePlus:{title:'Wall Slide + Reach · החלקה על קיר והושטת שכמה',goal:'תרגיל שליטה מוטורית וסבולת מקומית לתיאום הרמת זרוע, תנועת שכמה ופעולת Serratus Anterior.',equipment:'קיר; אפשר להשתמש בגומייה קלה סביב האמות',level:'מתחיל עד בינוני',setup:'עמידה מול קיר, אמות על הקיר ברוחב כתפיים, מרפקים כפופים בנוחות, לחץ עדין של האמות פנימה והגו מאורגן מעל האגן.',phases:'החלקה מעלה: הזרועות עולות במישור השכמה. הושטת Reach: דחיפה עדינה של האמות/הידיים מהקיר תוך תנועת שכמה קדימה. חזרה: החלקה מטה בשליטה.',joints:'כתף: כפיפה/הרמה במישור השכמה. שכמה: סיבוב מעלה, הטיה אחורית ופרוטרקציה מותאמת. מרפק: נשאר כפוף במידה דומה. עמוד השדרה והאגן שומרים על יציבות יחסית.',muscles:'Serratus Anterior תורם לפרוטרקציה, הצמדת השכמה לבית החזה וסיבוב מעלה. Upper ו־Lower Trapezius מסייעים בסיבוב מעלה ובהטיה אחורית. Deltoid מניע את הרמת הזרוע; השרוול המסובב מייצב את ראש ההומרוס.',contraction:'שרירי השכמה והכתף פועלים בעיקר קונצנטרית במהלך ההחלקה/הושטת היד, ואקסצנטרית בחזרה; מייצבי הגו פועלים בעיקר איזומטרית.',mechanics:'הקיר מספק משוב תחושתי ותמיכה חלקית. שינוי גובה ההחלקה, לחץ האמות, מרחק הרגליים מהקיר והוספת גומייה משנים את דרישת השליטה. אין להסיק מהתרגיל לבדו על כוח השריר או על תיקון מנח.',length:'בגובה גבוה משתנים מנחי הכתף והשכמה; אין להניח ששריר יחיד מבודד או פועל באופן אחיד בכל הטווח.',variants:'Wall slide ללא גומייה; Wall slide עם גומייה סביב האמות; Foam roller wall slide; Wall push-up plus.',cues:'שמור צלעות מעל האגן, לחץ עדין ורציף של האמות, אפשר לשכמה לנוע סביב בית החזה, והימנע מהקשתת גב כדי להשיג עוד גובה.',regression:'הקטן את טווח ההחלקה, הפחת לחץ על הקיר, או בצע Wall Push-up Plus בטווח נוח.',progression:'הוסף גומייה קלה, הארך זמן תחת מתח או שלב הרמה גבוהה יותר — רק אם התנועה נשארת חלקה.',caution:'אין לכפות טווח מעל הראש או להתעלם מכאב. התאם גובה, לחץ ומנח לפי יכולת ותגובה.'},
    lateralRaise:{title:'Dumbbell lateral raise · הרחקת כתף',category:'פלג גוף עליון · כתף ושכמה',goal:'העמסה של מרחיקי הכתף בדגש על הדלתא האמצעית.',setup:'עמידה יציבה, דאמבלים לצד הגוף, מרפקים רכים ומנח כתף נוח.',phases:'הרם זרועות לצדדים במישור השכמה עד טווח נשלט; הורד בשליטה.',joints:'הרחקת כתף; השכמה מסתובבת מעלה; המרפק נשאר בכפיפה קלה.',muscles:'Middle deltoid, Supraspinatus ושרירי סיבוב/ייצוב השכמה בהתאם לטווח.',contraction:'הרמה קונצנטרית והורדה אקסצנטרית.',mechanics:'במשקולת חופשית המומנט החיצוני משתנה לפי הזווית ביחס לכבידה; בתחילת התנועה זרוע המומנט קטנה יחסית.',variants:'Cable lateral raise, leaning lateral raise, machine lateral raise.',cues:'הרם במישור השכמה, שמור צוואר רגוע והימנע מתנופה.',caution:'אין צורך להגיע לגובה כתף אם הטווח אינו נוח.',regression:'הרחקה ללא משקל או בכבל קל.',progression:'הגדלת עומס קטנה, כבל או עצירה מבוקרת.',equipment:'דאמבלים או כבל',level:'מתחיל–מתקדם'},
    bicepsCurl:{title:'Dumbbell biceps curl · כפיפת מרפק',category:'פלג גוף עליון · זרועות',goal:'העמסת מכופפי המרפק עם דגש על Biceps brachii.',setup:'עמידה או ישיבה, מרפקים לצד הגוף, אחיזה supinated או ניטרלית.',phases:'כפיפת מרפק בהרמה; יישור מבוקר בהורדה.',joints:'מפרק המרפק; האמה יכולה לבצע סופינציה לפי הגרסה.',muscles:'Biceps brachii, Brachialis ו־Brachioradialis; Supinator משתתף בסופינציה.',contraction:'כפיפה קונצנטרית והורדה אקסצנטרית.',mechanics:'מנח האמה משנה את היתרון המכני היחסי של Biceps; מומנט המשקולת תלוי במרחקה מהמרפק.',variants:'Hammer curl, incline curl, preacher curl, cable curl.',cues:'שמור מרפקים יציבים יחסית, שלוט בהורדה ואל תשתמש בתנופת גו.',caution:'הימנע מכאב חד במרפק או בשורש היד; התאם אחיזה.',regression:'כבל קל או טווח נוח.',progression:'הגדלת עומס, עבודה חד־צדדית או וריאציה באורך שריר שונה.',equipment:'דאמבלים או כבל',level:'מתחיל–מתקדם'},
    tricepsPushdown:{title:'Cable triceps pushdown · פשיטת מרפק בכבל',category:'פלג גוף עליון · זרועות',goal:'העמסת מיישרי המרפק בעמידה.',setup:'כבל עליון, מרפקים לצד הגוף, שורש יד יציב ועמידה מאוזנת.',phases:'פשיטת מרפק כלפי מטה; חזרה מבוקרת לכפיפה.',joints:'מפרק המרפק; הכתף נשמרת יציבה יחסית.',muscles:'Triceps brachii — כל הראשים תורמים ליישור; הראש הארוך חוצה גם את הכתף.',contraction:'פשיטה קונצנטרית וחזרה אקסצנטרית.',mechanics:'מיקום הכבל משנה את זרוע המומנט לאורך הטווח; מנח כתף משפיע על אורך הראש הארוך.',variants:'Rope, straight bar, single-arm pushdown.',cues:'שמור מרפקים יציבים, השלם טווח נשלט ואל תטה גו כדי להזיז משקל.',caution:'הפחת עומס אם המרפק רגיש או אם נדרש פיצוי.',regression:'גומייה קלה או עומס נמוך.',progression:'הגדלת עומס או עצירה בתחתית.',equipment:'כבל וחבל/ידית',level:'מתחיל–מתקדם'},
@@ -461,7 +988,16 @@ const exerciseData={
    sidePlank:{title:'Side plank · פלאנק צידי',category:'ליבה · אנטי־תנועה',goal:'אימון סבולת/שליטה של מייצבי הגו נגד כפיפה צידית וסיבוב.',setup:'מרפק מתחת לכתף, רגליים מסודרות, אגן מורם וגוף בקו רציף.',phases:'החזקת מנח סטטי; נשימה רציפה ושמירת אגן וגו.',joints:'כתף, עמוד שדרה, אגן וירך; אין תנועה גדולה רצויה.',muscles:'Obliques, Quadratus lumborum, Transversus abdominis, Gluteus medius ושרירי כתף מייצבים.',contraction:'כיווץ איזומטרי נגד מומנט כפיפה צידית.',mechanics:'אורך המנוף ותמיכת הברכיים משנים את מומנט הכבידה; מנח אגן וגו משפיע על הדרישה.',variants:'Knee side plank, star side plank, loaded side plank.',cues:'דחוף את הרצפה, שמור אגן גבוה ונשום; הפסק לפני אובדן מנח.',caution:'הפחת מנוף אם הכתף או הגב אינם סובלים את העומס.',regression:'Side plank על ברכיים.',progression:'רגל עליונה מורמת או עומס חיצוני.',equipment:'משקל גוף',level:'מתחיל–מתקדם'},
    hangingKneeRaise:{title:'Hanging knee raise · הרמת ברכיים בתלייה',category:'ליבה · כפיפת ירך ואגן',goal:'תרגול שליטה באגן ובגפיים התחתונות בתלייה.',setup:'אחיזה יציבה, כתפיים פעילות ותלייה נשלטת ללא נדנוד.',phases:'הרמת ברכיים באמצעות כפיפת ירך ושליטה באגן; הורדה איטית.',joints:'ירך בכפיפה, ברך בכפיפה; חגורת כתפיים וגו מייצבים.',muscles:'Iliopsoas ו־Rectus femoris בכפיפת ירך; שרירי הבטן מסייעים בהטיית אגן אחורית ובשליטה; מכופפי אצבעות/אמה לאחיזה.',contraction:'הרמה קונצנטרית והורדה אקסצנטרית; אחיזה וייצוב איזומטריים.',mechanics:'כפיפת ירך לבדה אינה שקולה לכפיפת גו; תנועת האגן משנה את דרישת שרירי הבטן.',variants:'Captain chair knee raise, bent-knee raise, straight-leg raise.',cues:'התחל ללא תנופה, הרם בטווח נשלט ושלוט בירידה.',caution:'הפחת טווח אם יש נדנוד או עומס כתף/גב לא רצוי.',regression:'Reverse crunch על הרצפה או captain chair נתמך.',progression:'הרמת רגליים ישרות או toes-to-bar לפי שליטה.',equipment:'מתח או כיסא רומי',level:'בינוני–מתקדם'},
    seatedCalfRaise:{title:'Seated calf raise · תאומים בישיבה',category:'רגליים · שוק',goal:'העמסת מכופפי הקרסול הפלנטריים עם ברך כפופה, המדגישה יחסית את Soleus.',setup:'שב עם כרית מעל הירכיים/ברכיים, כריות כף הרגל על המשטח ועקבים חופשיים.',phases:'הרם עקבים לפלנטרפלקשן; הורד בשליטה לדורסיפלקשן נוח.',joints:'מפרק הקרסול; הברך כפופה ומקבעת את מנח Gastrocnemius.',muscles:'Soleus הוא תורם מרכזי; Gastrocnemius משתתף אך מושפע מקיצורו בברך כפופה.',contraction:'הרמה קונצנטרית והורדה אקסצנטרית.',mechanics:'כפיפת הברך מקצרת את Gastrocnemius הדו־מפרקי ומשנה את התרומה היחסית; עקומת ההתנגדות תלויה במכונה.',variants:'Single-leg seated calf raise, bent-knee calf raise with dumbbell.',cues:'השתמש בטווח קרסול נשלט, עצור בקצוות ללא ניתור ושמור ברך יציבה.',caution:'התקדם בהדרגה במיוחד אם יש רגישות בגיד אכילס.',regression:'הרמות עקב בישיבה ללא עומס.',progression:'עומס חיצוני או עבודה חד־רגלית.',equipment:'מכונת תאומים בישיבה או משקולת',level:'מתחיל–מתקדם'}
-
+,
+   bulgarianSplitSquat:{"title":"Bulgarian split squat · מכרע בולגרי","goal":"כוח חד-צדדי בירך ובברך.","setup":"רגל אחורית נתמכת, רגל קדמית במרחק יציב, אגן בשליטה.","phases":"ירידה בכפיפת ירך וברך; עלייה בפשיטה מבוקרת.","joints":"ירך, ברך וקרסול ברגל הקדמית; אגן וגו מייצבים.","muscles":"Quadriceps, Gluteus maximus, Gluteus medius, Adductors ושרירי גו.","contraction":"ירידה אקסצנטרית, עלייה קונצנטרית וייצוב איזומטרי.","mechanics":"אורך צעד, גובה תמיכה ונטיית גו משנים את חלוקת המומנט בין ירך לברך.","variants":"משקל גוף, דאמבלים, מוט או תמיכה ביד.","cues":"מצא בסיס יציב, שמור לחץ בכף הרגל וירידה נשלטת.","regression":"Split squat עם שתי רגליים על הרצפה.","progression":"הוסף עומס או טווח בהדרגה.","caution":"אין לכפות עומק; התאם לשיווי משקל, טווח ונוחות."},
+   copenhagenPlank:{"title":"Copenhagen plank · פלאנק קופנהגן","goal":"כוח איזומטרי למקרבי הירך וייצוב צדדי.","setup":"תמיכת ברך או קרסול על ספסל, מרפק מתחת לכתף.","phases":"הרמת אגן ושמירת מנח צדדי תוך נשימה.","joints":"קירוב ירך איזומטרי; גו ואגן מתנגדים לכפיפה צדית.","muscles":"Adductors, Obliques, Quadratus lumborum ומייצבי כתף.","contraction":"איזומטרי בעיקר.","mechanics":"תמיכה בקרסול יוצרת מנוף ארוך וקשה יותר מתמיכה בברך.","variants":"תמיכת ברך, תמיכת קרסול או חזרות דינמיות.","cues":"התחל במנוף קצר, שמור אגן מורם ונשום.","regression":"Side plank עם ברכיים כפופות.","progression":"הארך מנוף או הוסף זמן בהדרגה.","caution":"כאב חד במפשעה מחייב עצירה ובירור."},
+   nordicHamstringCurl:{"title":"Nordic hamstring curl · כפיפת ברך נורדית","goal":"פיתוח יכולת אקסצנטרית של מכופפי הברך.","setup":"כריעה ועיגון בטוח של הקרסוליים, ירך בקו עם הגו.","phases":"הטיית הגוף קדימה תוך בלימת הנפילה בעזרת ההמסטרינג והידיים.","joints":"יישור ברך תחת שליטה אקסצנטרית; ירך נשמרת יציבה.","muscles":"Hamstrings, Gluteus maximus ומייצבי גו.","contraction":"אקסצנטרי בירידה; הידיים מסייעות בחזרה.","mechanics":"ככל שהגו מתרחק מהברך, מומנט הכפיפה החיצוני גדל.","variants":"טווח חלקי, גומייה מסייעת או Nordic מלא.","cues":"שמור ירך-גו בקו, התנגד לירידה והשתמש בידיים לפני אובדן שליטה.","regression":"כפיפת ברך במכונה או טווח קצר.","progression":"הגדל טווח או הפחת סיוע, לא שניהם יחד.","caution":"התחל בנפח קטן בגלל כאבי שרירים מאוחרים אפשריים."},
+   singleLegRDL:{"title":"Single-leg RDL · דדליפט רומני רגל אחת","goal":"Hip hinge חד-רגלי עם שליטת אגן ושיווי משקל.","setup":"עמידה על רגל אחת, ברך רכה, אגן פונה קדימה.","phases":"כפיפה בירך והעברת הרגל החופשית לאחור; חזרה בפשיטת ירך.","joints":"ירך תומכת נעה; קרסול, ברך ואגן מייצבים.","muscles":"Hamstrings, Gluteus maximus, Gluteus medius ושרירי כף רגל/גו.","contraction":"ירידה אקסצנטרית, עלייה קונצנטרית וייצוב איזומטרי.","mechanics":"מיקום המשקל והרגל החופשית משנים מומנט ודרישת איזון.","variants":"תמיכה ביד, B-stance, דאמבל ביד נגדית.","cues":"דחוף ירך לאחור ושמור אגן מאוזן.","regression":"B-stance RDL או hinge עם תמיכה.","progression":"הוסף עומס או טווח לפני מהירות.","caution":"אין צורך להגיע לרצפה; הטווח נקבע לפי שליטה."},
+   turkishGetUp:{"title":"Turkish get-up · קימה טורקית","goal":"רצף מיומנות של מעבר משכיבה לעמידה עם שליטת כתף וגו.","setup":"מתחילים ללא משקל או עם משקל קל מאוד מעל הכתף.","phases":"גלגול לאמה, תמיכה בכף יד, הרמת אגן, מעבר לחצי כריעה, עמידה וחזרה בסדר הפוך.","joints":"כתף מתייצבת; גו מסתובב; ירך וברך עוברות בין מנחים.","muscles":"Rotator cuff, Deltoid, Serratus anterior, שרירי גו, עכוז וארבע-ראשי.","contraction":"שילוב איזומטרי, קונצנטרי ואקסצנטרי לפי שלב.","mechanics":"המשקל מעל בסיס התמיכה דורש שליטה במרכז המסה ובכתף.","variants":"לימוד שלבים, נעל על כף היד, קטלבל קל.","cues":"למד שלב אחד בכל פעם, שמור מבט על המשקל ואל תמהר.","regression":"תרגול רצף ללא עומס.","progression":"חבר שלבים והעלה עומס רק לאחר שליטה.","caution":"לא להתחיל בעומס כבד; יש צורך במרחב ובהדרכה."},
+   landminePress:{"title":"Landmine press · לחיצת לנדמיין","goal":"דחיפה אלכסונית עם תנועת כתף, מרפק ושליטת גו.","setup":"מוט מקובע, עמידת פסיעה או חצי כריעה ואחיזה בקצה.","phases":"דחיפה קדימה ולמעלה לאורך קשת המוט; חזרה מבוקרת.","joints":"כתף בכפיפה/הרחקה במישור השכמה, מרפק ביישור ושכמה בסיבוב מעלה.","muscles":"Deltoid, Triceps, Serratus anterior, Trapezius ומייצבי גו.","contraction":"דחיפה קונצנטרית, חזרה אקסצנטרית וייצוב איזומטרי.","mechanics":"קשת המוט משנה את כיוון הכוח ואת זרוע המומנט לאורך הטווח.","variants":"יד אחת, שתי ידיים, חצי כריעה או עמידה.","cues":"אפשר לשכמה לנוע ושמור אגן ללא סיבוב עודף.","regression":"דחיפת גומייה אלכסונית.","progression":"הוסף עומס או מעבר ליד אחת.","caution":"בדוק עיגון מוט ומרחב; התאם טווח לכתף."},
+   pogoJump:{"title":"Pogo jumps · קפיצות קרסול מהירות","goal":"תרגול מחזור מתיחה-קיצור וקצב מגע מהיר בקרקע.","setup":"עמידה זקופה, קפיצות נמוכות על משטח מתאים.","phases":"קפיצות קצרות וחוזרות תוך שמירת קצב וגובה.","joints":"קרסול נע במהירות; ברך וירך משתתפות ומייצבות.","muscles":"Gastrocnemius, Soleus, שרירי כף רגל ומייצבי ירך/גו.","contraction":"בלימה אקסצנטרית קצרה ומעבר מהיר לקונצנטרי.","mechanics":"זמן מגע, גובה, משטח וקצב משנים דרישת עומס.","variants":"דו-רגלי, רגל אחת, במקום או קדימה.","cues":"קפוץ נמוך, נחת בשקט ועצור כשהאיכות יורדת.","regression":"עליות עקב מהירות או דילוגים נמוכים.","progression":"הוסף מנות קצרות ובהמשך כיוון או רגל אחת.","caution":"נדרשת הסתגלות הדרגתית של גיד אכילס וכף הרגל."},
+   broadJump:{"title":"Standing broad jump · קפיצה לרוחק מהמקום","goal":"כוח מתפרץ אופקי ותיאום בין ירך, ברך וקרסול.","setup":"עמידה מאחורי קו, הכנה בכפיפת ירך וברך.","phases":"טעינה, דחיפה, מעוף, נחיתה וספיגת עומס.","joints":"פשיטת ירך/ברך/קרסול בדחיפה; כפיפה מבוקרת בנחיתה.","muscles":"Gluteus maximus, Quadriceps, Gastrocnemius/Soleus ומייצבי גו.","contraction":"קונצנטרי מהיר, מעוף, בלימה אקסצנטרית.","mechanics":"זווית המראה, מהירות דחיפה ותיאום משפיעים על המרחק.","variants":"קפיצה קצרה עם עצירה, קפיצות רציפות או רגל אחת לפי רמה.","cues":"דחוף את הקרקע, נחת בשקט והחזק את הנחיתה.","regression":"קפיצה קטנה למרחק קצר.","progression":"הגדל מרחק או סדרות רק לאחר שליטה.","caution":"נדרשת יכולת נחיתה בסיסית; הפסק כשהשליטה יורדת."},
+   pushPress:{"title":"Push press · דחיקת כתפיים בסיוע רגליים","goal":"העברת כוח מהרגליים דרך הגו אל דחיפה מעל הראש.","setup":"מוט בגובה כתף, עמידה יציבה וטבילה קצרה ואנכית.","phases":"Dip, Drive, Press וחזרה מבוקרת.","joints":"פשיטת ברך/ירך, הרמת כתף, יישור מרפק וסיבוב מעלה של השכמה.","muscles":"Quadriceps, Gluteus maximus, Deltoid, Triceps, Serratus anterior ומייצבי גו.","contraction":"דחיפה קונצנטרית מהירה, חזרה אקסצנטרית וייצוב.","mechanics":"תזמון העברת הכוח ומסלול המוט קובעים יעילות.","variants":"דאמבלים, מוט, חצי כריעה או Push jerk מתקדם.","cues":"טבילה אנכית, דחוף רצפה והעבר כוח למוט.","regression":"לחיצת כתפיים קפדנית או מוט קל.","progression":"העלה עומס רק לאחר תזמון וטכניקה עקביים.","caution":"דורש שליטה בדחיקה מעל הראש; לא מלמדים בעומס כבד."}
   };
 function profileCardFor(name){
  const n=(name||'').toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -469,7 +1005,8 @@ function profileCardFor(name){
  if(!p)return '<div class="callout"><b>'+name+'</b><p class="muted">הפריט קיים בקטלוג, אך אין לו פרופיל מקצועי מורחב במאגר. לא נציג פרטים משוערים.</p></div>';
  return '<div class="callout"><b>'+p.name+'</b>'+[['מוצא',p.origin],['אחז',p.insertion],['עצבוב',p.nerve],['פעולה',p.action],['יישום באימון',p.coach],['הערה מקצועית',p.caution]].filter(x=>x[1]).map(x=>'<p><b>'+x[0]+':</b> '+x[1]+'</p>').join('')+'</div>';
 }
-function renderLabTopicOptions(){const topic=document.getElementById('lab-topic-select'),moves=document.getElementById('movement-select'),exercises=document.getElementById('exercise-select');if(!topic||!moves||!exercises)return;const previous=topic.value;const movementOptions=[...moves.options].map(o=>'<option value="movement:'+o.value+'">'+o.textContent+'</option>').join('');const family=id=>{const groups=[['רגליים · סקוואט',['squat','frontSquat','gobletSquat','legPress']],['רגליים · חד־צדדי',['lunge','splitSquat','stepUp','sandbagLunge']],['שרשרת אחורית · ציר ירך',['deadlift','romanianDeadlift','kettlebellSwing','backExtension','hipThrust','gluteBridge']],['רגליים · בידוד ושוק',['legExtension','legCurl','calfRaise','seatedCalfRaise','hipAbductionMachine']],['פלג גוף עליון · דחיפה',['bench','inclineBench','dumbbellBench','pushup']],['פלג גוף עליון · משיכה',['pullup','row','chestSupportedRow','latPulldown','sledPull']],['כתפיים וזרועות',['overheadPress','facePull','lateralRaise','bicepsCurl','tricepsPushdown']],['ליבה וייצוב',['plank','sidePlank','hangingKneeRaise','farmerCarry']],['כוח מתפרץ והרמות',['boxJump','clean','snatch']],['כושר משולב ותחנות',['burpee','burpeeBroadJump','wallBall','sledPush','thruster','skiErg','rowingErg']],['סבולת מחזורית',['running','swimming','cycling']]];return groups.find(([,ids])=>ids.includes(id))?.[0]||'תרגילים נוספים'};const groups=new Map();[...exercises.options].forEach(o=>{const d=window.academyExerciseData?.[o.value]||{},category=d.category||family(o.value);if(!groups.has(category))groups.set(category,[]);groups.get(category).push('<option value="exercise:'+o.value+'">'+o.textContent+'</option>')});const exerciseGroups=[...groups].map(([name,items])=>'<optgroup label="'+name+'">'+items.join('')+'</optgroup>').join('');topic.innerHTML='<optgroup label="תנועות מפרקים">'+movementOptions+'</optgroup>'+exerciseGroups;if([...topic.options].some(o=>o.value===previous))topic.value=previous;else topic.value=topic.querySelector('option')?.value||'';if(topic.value)topic.dispatchEvent(new Event('change',{bubbles:true}))}
+function renderLabTopicOptions(){const topic=document.getElementById('lab-topic-select'),moves=document.getElementById('movement-select'),exercises=document.getElementById('exercise-select');if(!topic||!moves||!exercises)return;const previous=topic.value;const movementOptions=[...moves.options].map(o=>'<option value="movement:'+o.value+'">'+o.textContent+'</option>').join('');const family=id=>{const groups=[['רגליים · סקוואט',['squat','frontSquat','gobletSquat','legPress']],['רגליים · חד־צדדי',['lunge','splitSquat','stepUp','sandbagLunge']],['שרשרת אחורית · ציר ירך',['deadlift','romanianDeadlift','kettlebellSwing','backExtension','hipThrust','gluteBridge']],['רגליים · בידוד ושוק',['legExtension','legCurl','calfRaise','seatedCalfRaise','hipAbductionMachine']],['פלג גוף עליון · דחיפה',['bench','inclineBench','dumbbellBench','pushup']],['פלג גוף עליון · משיכה',['pullup','row','chestSupportedRow','latPulldown','sledPull']],['כתפיים וזרועות',['overheadPress','facePull','lateralRaise','bicepsCurl','tricepsPushdown']],['ליבה וייצוב',['plank','sidePlank','hangingKneeRaise','farmerCarry']],['כוח מתפרץ והרמות',['boxJump','clean','snatch']],['כושר משולב ותחנות',['burpee','burpeeBroadJump','wallBall','sledPush','thruster','skiErg','rowingErg']],['סבולת מחזורית',['running','swimming','cycling']]];return groups.find(([,ids])=>ids.includes(id))?.[0]||'תרגילים נוספים';
+};const groups=new Map();[...exercises.options].forEach(o=>{const d=window.academyExerciseData?.[o.value]||{},category=d.category||family(o.value);if(!groups.has(category))groups.set(category,[]);groups.get(category).push('<option value="exercise:'+o.value+'">'+o.textContent+'</option>')});const exerciseGroups=[...groups].map(([name,items])=>'<optgroup label="'+name+'">'+items.join('')+'</optgroup>').join('');topic.innerHTML='<optgroup label="תנועות מפרקים">'+movementOptions+'</optgroup>'+exerciseGroups;if([...topic.options].some(o=>o.value===previous))topic.value=previous;else topic.value=topic.querySelector('option')?.value||'';if(topic.value)topic.dispatchEvent(new Event('change',{bubbles:true}))}
 function renderMovementOptions(){const sel=document.getElementById('movement-select');if(!sel||!window.academyMovementData)return;const previous=sel.value,entries=Object.entries(window.academyMovementData);sel.innerHTML=entries.map(([id,d])=>'<option value="'+id+'">'+d.title+'</option>').join('');if(entries.some(([id])=>id===previous))sel.value=previous;renderLabTopicOptions()}
 function renderExerciseOptions(){const sel=document.getElementById('exercise-select');if(!sel||!window.academyExerciseData)return;const previous=sel.value,entries=Object.entries(window.academyExerciseData);sel.innerHTML=entries.map(([id,d])=>'<option value="'+id+'">'+d.title+'</option>').join('');if(entries.some(([id])=>id===previous))sel.value=previous;renderLabTopicOptions()}
 
@@ -607,17 +1144,77 @@ function toggleTableReveal(button){const answer=button.querySelector('span[hidde
 
 window.showMovementAnalysis=showMovementAnalysis;
 document.getElementById('movement-select')?.addEventListener('change',()=>{stopDemo();showMovementAnalysis()});
+const shoulderExerciseCoachProfiles={
+ overheadPress:{phases:[
+  {phase:'1 · עמדת התחלה',gh:'הזרוע במנח הרמה קדמי/במישור השכמה, המרפק כפוף והעומס סמוך לכתף.',scap:'השכמה במנח מותאם לבית החזה; אין צורך להצמיד אותה בכוח למטה ולאחור.',muscles:'Rotator cuff מייצב את ראש ההומרוס; שרירי הגו מייצבים את בית החזה והאגן.',check:'שורש היד בקו סביר מעל המרפק, צלעות מעל האגן, והעומס נשלט.'},
+  {phase:'2 · דחיקה מעל הראש',gh:'שילוב של כפיפה/הרחקה במישור השכמה בכתף ויישור מרפק. מסלול התנועה תלוי באחיזה ובמבנה.',scap:'Upward rotation, posterior tilt ופרוטרקציה מסוימת מתרחשות כחלק מתנועת ההרמה.',muscles:'Deltoid ו־Triceps מניעים; Serratus Anterior עם Upper ו־Lower Trapezius תורמים לתנועת השכמה; השרוול מייצב.',check:'האם השכמה מאפשרת תנועה חלקה? האם המתאמן מפצה בהקשתת גב או בהרמת צלעות?'},
+  {phase:'3 · הורדה',gh:'כפיפה/הרחקה יורדות ויישור המרפק מתהפך לכפיפה באופן נשלט.',scap:'השכמה חוזרת בהדרגה מסיבוב מעלה והטיה אחורית; לא נדרשת נעילה נוקשה.',muscles:'מניעי הדחיקה בולמים אקסצנטרית; מייצבי השכמה והשרוול ממשיכים לשלוט.',check:'הורדה רציפה, ללא נפילה חופשית או פיצוי מוגזם בגו.'}
+ ],scale:'Landmine press, לחיצה בישיבה עם תמיכה, הפחתת עומס או טווח חלקי שנשלט היטב.',actions:[{id:'upward',label:'סיבוב מעלה'},{id:'posteriorTilt',label:'הטיה אחורית'},{id:'protraction',label:'פרוטרקציה'}]},
+ pushup:{phases:[
+  {phase:'1 · עמדת פלאנק',gh:'הכתף נושאת עומס סגור; המרפקים ביישור.',scap:'השכמה נעה בחופשיות על בית החזה. אין צורך לכווץ אותה לאחור לאורך כל הסט.',muscles:'Serratus Anterior, שרוול מסובב ושרירי הגו מייצבים את חגורת הכתפיים והגוף.',check:'ראש, גו ואגן מאורגנים; אין שקיעה בין השכמות או קריסה בגו.'},
+  {phase:'2 · ירידה',gh:'המרפקים מתכופפים והכתף נעה לכיוון קירוב אופקי/פשיטה אופקית בהתאם למסלול.',scap:'השכמות מתקרבות יחסית (retraction) במידה משתנה תוך שמירה על מגע ותנועה מבוקרת.',muscles:'Pectoralis Major ו־Triceps בולמים אקסצנטרית; Serratus והשרוול תורמים לייצוב.',check:'האם החזה יורד בין הידיים ללא צביטה/כנף שכמה בולטת או שקיעת אגן?'},
+  {phase:'3 · דחיפה וסיום Plus',gh:'יישור מרפק ודחיקת הגוף הרחק מהרצפה.',scap:'ב־Push-up Plus מוסיפים פרוטרקציה מבוקרת בסוף, בלי לכופף מרפקים.',muscles:'Pectoralis Major ו־Triceps מניעים את הדחיפה; Serratus Anterior בולט במיוחד בפרוטרקציה ובשליטת השכמה.',check:'בסיום השכמות מתרחקות מעט זו מזו והגו נשאר יציב; אין לעגל את הגב המותני.'}
+ ],scale:'שכיבות סמיכה בשיפוע על קיר/ספסל; לקושי נוסף הנמך תמיכה או הוסף עצירה/טווח רק תוך שמירת איכות.',actions:[{id:'protraction',label:'פרוטרקציה'},{id:'retraction',label:'רטרקציה'},{id:'upward',label:'סיבוב מעלה'}]},
+ pullup:{phases:[
+  {phase:'1 · תלייה',gh:'הזרוע מעל הראש במנח הרמה; העומס מועבר דרך הידיים.',scap:'השכמה עשויה להיות מורמת ומסובבת מעלה בתלייה. תלייה פסיבית ואקטיבית הן אפשרויות תלויות מטרה ויכולת.',muscles:'אחיזה, שרוול מסובב ומייצבי שכמה שומרים על שליטה במפרק ובחגורה.',check:'נוחות הכתף, שליטה בגו והיעדר כאב או תחושת חוסר יציבות.'},
+  {phase:'2 · משיכה',gh:'הכתף נעה בקירוב/פשיטה בהתאם למישור ולמסלול; המרפק מתכופף.',scap:'מתרחשת תנועה משולבת, לרוב עם רכיבי סיבוב מטה וירידה יחסית של השכמה; אין לצמצם אותה ל־“למטה ואחורה” בלבד.',muscles:'Latissimus Dorsi ו־Teres Major תורמים לתנועת הכתף; Biceps/Brachialis לכפיפת מרפק; שרירי השכמה והשרוול מייצבים.',check:'האם המתאמן מושך ללא תנופה מוגזמת, ללא כאב וללא קיבוע שכמות מלאכותי?'},
+  {phase:'3 · ירידה',gh:'הכתף חוזרת להרמה והמרפק מתיישר בשליטה.',scap:'השכמה חוזרת בהדרגה לכיוון סיבוב מעלה/הרמה בהתאם למנח התלייה.',muscles:'מושכי הכתף וכופפי המרפק שולטים אקסצנטרית; האחיזה נשארת פעילה.',check:'האם הירידה נשלטת והכתף אינה נופלת בבת אחת לטווח שאינו נסבל?'}
+ ],scale:'Assisted pull-up, Lat pulldown או חזרות חלקיות בשליטה; התקדמות דרך הפחתת סיוע וטווח מלא נסבל.',actions:[{id:'downward',label:'סיבוב מטה'},{id:'elevation',label:'הרמה'},{id:'upward',label:'סיבוב מעלה'}]},
+ row:{phases:[
+  {phase:'1 · הושטת הידיים',gh:'הכתף נעה קדימה בהתאם למסלול; המרפק מתיישר.',scap:'פרוטרקציה מבוקרת מאפשרת לשכמה לנוע קדימה סביב בית החזה.',muscles:'מייצבי הגו שומרים על hinge; השרוול שומר על ראש ההומרוס.',check:'האם הגו נשאר יציב והמתאמן אינו מאבד שליטה בעומס בתחתית?'},
+  {phase:'2 · משיכה',gh:'פשיטת כתף או קירוב אופקי לפי מסלול המרפק; כפיפת מרפק.',scap:'רטרקציה מתרחשת במידה המתאימה לתרגיל, לא כמשיכה מקסימלית של השכמות בכל חזרה.',muscles:'Latissimus Dorsi, Posterior Deltoid, Rhomboids ו־Middle Trapezius; Biceps ו־Brachialis מסייעים בכפיפת מרפק.',check:'האם מסלול המרפק מתאים למטרה? האם אין משיכת כתפיים לאוזניים או תנופת גו?'},
+  {phase:'3 · חזרה',gh:'הכתף חוזרת קדימה והמרפק מתיישר בשליטה.',scap:'פרוטרקציה חוזרת באופן נשלט; אין צורך להחזיק רטרקציה סטטית לאורך כל הסט.',muscles:'מושכי הכתף וכופפי המרפק בולמים אקסצנטרית; זוקפי הגו והבטן מייצבים.',check:'האם טווח ההושטת הידיים נשלט ללא עיגול/כיפוף לא רצוי של הגב?'}
+ ],scale:'Chest-supported row מפחית דרישת ייצוב גו; כבל קל מאפשר ללמוד תנועה בקצב איטי.',actions:[{id:'retraction',label:'רטרקציה'},{id:'protraction',label:'פרוטרקציה'},{id:'elevation',label:'הרמה'}]},
+ chestSupportedRow:{phases:[
+  {phase:'1 · הושטת הידיים',gh:'הכתף נעה קדימה והמרפק מתיישר.',scap:'פרוטרקציה נשלטת; התמיכה בחזה מפחיתה את דרישת הייצוב של הגו.',muscles:'שרוול מסובב ומייצבי שכמה שומרים על שליטה.',check:'החזה נשאר בתמיכה והכתפיים אינן נמשכות קדימה בכוח.'},
+  {phase:'2 · חתירה',gh:'פשיטת כתף/קירוב אופקי בהתאם למסלול המרפק וכפיפת מרפק.',scap:'רטרקציה הדרגתית; כמותה תלויה במסלול ובמטרה.',muscles:'Rhomboids, Middle Trapezius, Latissimus Dorsi, Posterior Deltoid ומכופפי מרפק.',check:'האם המרפקים נעים במסלול שנבחר והאם אין shrug או קיצור טווח באמצעות הרמת חזה?'},
+  {phase:'3 · חזרה',gh:'הושטת הזרועות קדימה בשליטה.',scap:'השכמות נעות קדימה, בלי לאבד מגע יציב של החזה בתמיכה.',muscles:'מושכי הכתף בולמים אקסצנטרית; מייצבי הכתף נשארים פעילים.',check:'האם החזרה איטית מספיק כדי לשלוט במנח הכתף?'}
+ ],scale:'הפחתת עומס, קיצור טווח, שינוי זווית הספסל או שימוש במכונה.',actions:[{id:'retraction',label:'רטרקציה'},{id:'protraction',label:'פרוטרקציה'}]},
+ wallSlidePlus:{phases:[
+  {phase:'1 · מגע עם הקיר',gh:'הזרועות במנח הרמה קדמי; האמות מקבלות משוב מהקיר.',scap:'השכמה מונחת על בית החזה, עם פרוטרקציה עדינה ולא קיבוע לאחור.',muscles:'Serratus Anterior ושרירי השרוול מתחילים לייצב.',check:'צלעות מעל האגן, צוואר רפוי ולחץ עדין של האמות בקיר.'},
+  {phase:'2 · החלקה מעלה',gh:'כפיפה/הרחקה במישור השכמה.',scap:'סיבוב מעלה והטיה אחורית יחד עם פרוטרקציה מתונה.',muscles:'Serratus Anterior יחד עם Upper/Lower Trapezius; השרוול מייצב את ראש ההומרוס.',check:'האם השכמה נעה סביב בית החזה בלי הקשתת גב או shrug מוקדם ומוגזם?'},
+  {phase:'3 · הושטת Plus וחזרה',gh:'הזרוע נשארת בטווח הרמה נסבל.',scap:'הושטת השכמה קדימה סביב בית החזה, ואז חזרה נשלטת.',muscles:'Serratus Anterior מדגיש פרוטרקציה והצמדת השכמה; הטרפז מסייע בתיאום.',check:'האם התנועה מגיעה מהשכמה ולא רק מהזזת הראש קדימה או הקשתת הגב?'}
+ ],scale:'הפחתת גובה ההחלקה, הורדת לחץ האמות או ביצוע Wall Push-up Plus בטווח קטן.',actions:[{id:'upward',label:'סיבוב מעלה'},{id:'posteriorTilt',label:'הטיה אחורית'},{id:'protraction',label:'פרוטרקציה'}]},
+ facePull:{phases:[
+  {phase:'1 · התחלה',gh:'הכתף בכפיפה קדמית בהתאם לגובה הכבל; המרפקים כמעט ישרים.',scap:'השכמות בפרוטרקציה יחסית בהתאם למנח הידיים.',muscles:'שרוול מסובב ומייצבי גו שולטים במנח.',check:'הכבל בגובה מתאים והגו נשאר יציב.'},
+  {phase:'2 · משיכה וסיבוב חיצוני',gh:'הרחקה אופקית וסיבוב חיצוני משתנים לפי מסלול הידיים; המרפקים מתכופפים.',scap:'רטרקציה מבוקרת, ללא צורך בכיווץ מקסימלי או בהרמת כתפיים.',muscles:'Posterior Deltoid, Infraspinatus, Teres Minor, Middle Trapezius ו־Rhomboids תורמים לפי המסלול.',check:'האם הכתף מסתובבת חיצונית בלי פיצוי של הגו או כאב?'},
+  {phase:'3 · חזרה',gh:'הזרועות חוזרות קדימה והמרפקים מתיישרים.',scap:'פרוטרקציה מבוקרת לפי הטווח.',muscles:'מושכי הכתף ומסובבי הכתף החיצוניים בולמים אקסצנטרית.',check:'שמור על חזרה רציפה ועל עומס שאינו מכריח טווח.'}
+ ],scale:'גומייה קלה, כבל קל, או סיבוב חיצוני מבודד עם מרפק צמוד אם מטרת הלמידה היא שליטה בסיסית.',actions:[{id:'retraction',label:'רטרקציה'},{id:'protraction',label:'פרוטרקציה'}]},
+ lateralRaise:{phases:[
+  {phase:'1 · התחלה',gh:'הזרוע לצד הגוף; מומנט הכבידה החיצוני קטן יחסית כשהדאמבל קרוב לציר.',scap:'השכמה במנח מנוחה יחסי, עם אפשרות לתנועה טבעית כבר מתחילת ההרמה.',muscles:'Deltoid האמצעי ו־Supraspinatus יכולים לתרום מהתחלת ההרחקה; השרוול מייצב.',check:'האם התנועה מתחילה מהכתף בלי תנופה או משיכת צוואר?'},
+  {phase:'2 · הרמה',gh:'הרחקה או Scaption בהתאם למישור שבחרת.',scap:'סיבוב מעלה, הטיה אחורית וסיבוב חיצוני משתתפים בהדרגה.',muscles:'Deltoid ו־Supraspinatus מניעים; Serratus Anterior והטרפז מתאמים את השכמה.',check:'האם היד עולה במישור נוח? האם אין shrug מוקדם שמחליף את תנועת הכתף?'},
+  {phase:'3 · הורדה',gh:'הזרוע חוזרת לכיוון הגוף; מומנט הכבידה משתנה לאורך הטווח.',scap:'השכמה חוזרת בהדרגה, לא חייבת להישאר מקובעת.',muscles:'מרחיקי הכתף בולמים אקסצנטרית; השרוול ממשיך לייצב.',check:'האם ההורדה נשלטת והטווח נטול כאב?'}
+ ],scale:'Scaption עם אגודל כלפי מעלה, הפחתת משקל, טווח חלקי או כבל קל לפי תגובת המתאמן.',actions:[{id:'upward',label:'סיבוב מעלה'},{id:'elevation',label:'הרמה'},{id:'posteriorTilt',label:'הטיה אחורית'}]}
+};
 function showExerciseAnalysis(){
  const id=document.getElementById('exercise-select')?.value,d=window.academyExerciseData?.[id],panel=document.getElementById('exercise-panel');if(!d||!panel)return;
  const rows=[['מטרה ודפוס',d.goal],['ציוד ורמה',[(d.equipment||'לא צוין'),(d.level||'לא צוין')].join(' · ')],['הכנה ועמדת מוצא',d.setup],['שלבי התנועה',d.phases],['מפרקים ותנועות',d.joints],['שרירים ותפקידיהם',d.muscles],['סוגי כיווץ',d.contraction],['ביומכניקה ומומנטים',d.mechanics],['אורך–מתח ואי־ספיקה',d.length],['וריאציות',d.variants],['דגשי הדרכה',d.cues],['רגרסיה',d.regression],['התקדמות',d.progression],['דיוק ובטיחות',d.caution]].filter(x=>x[1]);
+ panel.hidden=false;
  panel.innerHTML='<div class="callout"><b>'+escapeHtml(d.title)+'</b>'+rows.map(x=>'<p><b>'+x[0]+':</b> '+escapeHtml(x[1])+'</p>').join('')+'<p class="notice">הדגמת תלת־ממד: המחשה קינמטית סכמטית של מנחי השלד. היא אינה מדמה משקולות, כבלים, מגע עם ציוד, כוחות חיצוניים או עומס רקמתי.</p></div>';
+ const coach=shoulderExerciseCoachProfiles[id];
+ if(coach){
+  const section=document.createElement('section');section.className='shoulder-exercise-coach';
+  const heading=document.createElement('h4');heading.textContent='ניתוח כתף ושכמה לפי שלבי התרגיל';section.appendChild(heading);
+  const caveat=document.createElement('p');caveat.className='notice';caveat.textContent='הניתוח מתאר דרישות תנועה שכיחות. טכניקה, אחיזה, ציוד, מבנה גוף ומטרת האימון עשויים לשנות את הדגשים.';section.appendChild(caveat);
+  coach.phases.forEach(p=>{
+   const card=document.createElement('article');card.className='shoulder-phase-card';
+   const title=document.createElement('b');title.textContent=p.phase;card.appendChild(title);
+   [['כתף / GH',p.gh],['שכמה',p.scap],['שרירים ותפקיד',p.muscles],['מה המאמן בודק',p.check]].forEach(([label,value])=>{const para=document.createElement('p');const strong=document.createElement('b');strong.textContent=label+': ';para.append(strong,document.createTextNode(value));card.appendChild(para)});
+   section.appendChild(card);
+  });
+  const scale=document.createElement('p');const scaleLabel=document.createElement('b');scaleLabel.textContent='התאמה ורגרסיה: ';scale.append(scaleLabel,document.createTextNode(coach.scale));section.appendChild(scale);
+  const jumps=document.createElement('div');jumps.className='shoulder-motion-jumps';
+  const jumpTitle=document.createElement('b');jumpTitle.textContent='למד את תנועת השכמה הרלוונטית:';jumps.appendChild(jumpTitle);
+  coach.actions.forEach(a=>{const btn=document.createElement('button');btn.type='button';btn.className='mini-btn';btn.textContent=a.label;btn.addEventListener('click',()=>{renderScapulaAction(a.id);document.querySelector('.scapula-motion-lab')?.scrollIntoView({behavior:'smooth',block:'center'})});jumps.appendChild(btn)});
+  section.appendChild(jumps);panel.appendChild(section);
+ }
 }
 window.showExerciseAnalysis=showExerciseAnalysis;
 document.getElementById('exercise-select')?.addEventListener('change',showExerciseAnalysis);
 function renderExerciseLibrary(query=''){
  const box=document.getElementById('exercise-library-results');if(!box)return;
  const q=String(query||'').trim().toLowerCase();
- const terms=q.split(/\\s+/).filter(Boolean);
+ const terms=q.split(/\s+/).filter(Boolean);
  const entries=Object.entries(window.academyExerciseData||{}).filter(([id,d])=>{
   const hay=[id,d.title,d.category,d.goal,d.equipment,d.level,d.setup,d.joints,d.muscles,d.cues].join(' ').toLowerCase();
   return !terms.length||terms.every(t=>hay.includes(t));
@@ -629,8 +1226,316 @@ function renderExerciseLibrary(query=''){
   const result=document.getElementById('exercise-panel');result?.scrollIntoView({behavior:'smooth',block:'nearest'});
  }));
 }
+function initExerciseComparator(){
+ const a=document.getElementById('exercise-compare-a'),b=document.getElementById('exercise-compare-b');if(!a||!b||a.dataset.ready)return;
+ const entries=Object.entries(window.academyExerciseData||{});const options=entries.map(([id,d])=>'<option value="'+escapeHtml(id)+'">'+escapeHtml(d.title||id)+'</option>').join('');
+ a.innerHTML=options;b.innerHTML=options;a.dataset.ready='1';
+ const preferredA=entries.some(([id])=>id==='squat')?'squat':entries[0]?.[0],preferredB=entries.some(([id])=>id==='legPress')?'legPress':entries.find(([id])=>id!==preferredA)?.[0];
+ if(preferredA)a.value=preferredA;if(preferredB)b.value=preferredB;
+ document.getElementById('exercise-compare-run')?.addEventListener('click',compareSelectedExercises);
+ compareSelectedExercises();
+}
+function compareSelectedExercises(){
+ const aId=document.getElementById('exercise-compare-a')?.value,bId=document.getElementById('exercise-compare-b')?.value;
+ const a=window.academyExerciseData?.[aId],b=window.academyExerciseData?.[bId],out=document.getElementById('exercise-compare-result');if(!a||!b||!out)return;
+ const fields=[['מטרה ודפוס','goal'],['מפרקים ותנועות','joints'],['שרירים ותפקידיהם','muscles'],['ביומכניקה ומומנטים','mechanics'],['סוגי כיווץ','contraction'],['וריאציות','variants'],['דגשי הדרכה','cues'],['רגרסיה','regression'],['התקדמות','progression'],['דיוק ובטיחות','caution']];
+ out.innerHTML='<div class="exercise-compare-grid"><div class="exercise-compare-head"><b>'+escapeHtml(a.title)+'</b><b>'+escapeHtml(b.title)+'</b></div>'+fields.map(([label,key])=>'<div class="exercise-compare-label">'+label+'</div><div>'+escapeHtml(a[key]||'לא הוגדר במאגר')+'</div><div>'+escapeHtml(b[key]||'לא הוגדר במאגר')+'</div>').join('')+'</div><div class="exercise-decision-prompts"><b>שאלות שהמאמן צריך לשאול לפני בחירה:</b><ul><li>איזה דפוס תנועה ומיומנות רוצים לפתח?</li><li>איזו דרישת ייצוב, טווח תנועה וסבילות לעומס מתאימים למתאמן כרגע?</li><li>איזה ציוד זמין ומה אפשר למדוד או להתקדם בו?</li><li>איזו וריאציה מאפשרת לבצע את המטרה באיכות ובבטיחות?</li></ul></div>';
+}
+const coachingCaseLibrary={
+ 'beginner-strength':{title:'מתאמן מתחיל · כוח ובריאות כללית',profile:'בן 32, ללא ניסיון אימוני עקבי בשנים האחרונות. זמין לשלושה אימונים בני 45 דקות בשבוע. יש גישה לחדר כושר מלא. המטרה: לבנות כוח, לשפר כושר ולהתמיד לאורך זמן.',facts:['אין כרגע נתוני בסיס מסודרים על יכולת, העדפות או מגבלות.','המתאמן חושש מאימונים ארוכים ומורכבים.','העדיפות היא לבנות הרגל בר־קיימא ולא למצות יכולת בשבוע הראשון.'],steps:[
+ {q:'מה נכון לעשות לפני שבונים את התוכנית הראשונה?',options:['להתחיל מיד בבדיקת 1RM בכל התרגילים המרכזיים.','לברר מטרות, היסטוריית פעילות, זמינות, העדפות, מגבלות ולבצע הערכת בסיס מותאמת.','לתת תוכנית פיצול מתקדמת של שישה ימים כדי ליצור מחויבות.'],correct:1,why:'תכנון מקצועי מתחיל באיסוף מידע ובהבנת האדם: מטרות, ניסיון, זמינות, העדפות, היסטוריה, מגבלות ויכולת התחלתית. הערכת הבסיס צריכה להתאים למתאמן ולמטרת התהליך; אין צורך במבחן מרבי כדי להתחיל.'},
+ {q:'איזה מבנה פתיחה מתאים ביותר לנתונים האלה?',options:['שלושה אימוני גוף מלא קצרים, עם דפוסי squat, hinge, push, pull ועבודת גו, בנפח התחלתי שניתן להתאושש ממנו.','פיצול שרירים שבו כל קבוצת שרירים מקבלת אימון יחיד ארוך בשבוע.','אימון HIIT מרבי בכל מפגש כדי לזרז תוצאות.'],correct:0,why:'שלושה אימוני גוף מלא יכולים לאפשר תדירות תרגול טובה, חלוקת נפח נוחה ופשטות לוגיסטית. בוחרים וריאציות שהמתאמן שולט בהן, מתחילים במינון סביר ומשאירים מקום להתקדמות. המבנה אינו חוק מוחלט — הוא מתאים לאילוצים ולמטרה שתוארו.'},
+ {q:'איך תתקדם בארבעת השבועות הראשונים?',options:['להעלות משקל בכל אימון בלי קשר לאיכות החזרות.','להשאיר תמיד אותו עומס כדי להימנע מעומס יתר.','לתעד סטים, חזרות, עומס ומאמץ; להתקדם בהדרגה בחזרות או בעומס כאשר הטכניקה וההתאוששות מאפשרות.'],correct:2,why:'התקדמות צריכה להיות מבוססת ביצוע ותגובה. אפשר להשתמש בהתקדמות כפולה: תחילה להוסיף חזרות בטווח שנקבע, ובהמשך להעלות מעט עומס ולחזור לקצה התחתון של טווח החזרות. בודקים גם התמדה, מאמץ, התאוששות ויכולת לשמור על טכניקה.'}
+ ]},
+ 'hybrid-runner':{title:'מתאמן היברידי · בניית בסיס ריצה',profile:'בת 27, מתאמנת כוח פעמיים בשבוע. מסוגלת לרוץ ברצף כ־15 דקות בקצב נוח, אך לא רצה בעקביות בחודשים האחרונים. זמינה לשתי ריצות ושני אימוני כוח בשבוע. המטרה: לבנות בסיס לקראת ריצת 5 ק״מ.',facts:['אין צורך להפוך כל ריצה לאימון מהיר.','יש לשלב עומס ריצה עם עומס הכוח והחיים מחוץ לאימון.','המדד המרכזי בתחילת הדרך הוא עקביות ויכולת להתאושש.'],steps:[
+ {q:'מהו הצעד הראשון בבניית תוכנית הריצה?',options:['שתי ריצות עצימות בשבוע כדי לשפר VO₂max במהירות.','לברר קצב נוח, היסטוריית ריצה, משטח, זמינות ותגובה לעומס; להתחיל מנפח שניתן לבצע בעקביות.','להתחיל מיד בריצת 5 ק״מ בכל אימון.'],correct:1,why:'צריך להבין את נקודת הפתיחה ואת סבילות העומס. ריצה נוחה לפי תחושת מאמץ או מבחן הדיבור יכולה לעזור לווסת עצימות. המרחק והזמן ההתחלתיים צריכים להיות ברי־ביצוע ולא להיקבע לפי כלל אחוזי קשיח.'},
+ {q:'איך נכון לחלק את שתי הריצות בשלב הבסיס?',options:['ריצה נוחה לפיתוח נפח אירובי, וריצה שנייה נוחה עם שינוי קטן ומבוקר לפי התגובה — למשל מקטעי ריצה/הליכה או האצות קצרות רק אם מתאים.','שתי ריצות מבחן בקצב מרבי.','ריצה אחת ארוכה מאוד וריצה שנייה של ספרינטים מרביים.'],correct:0,why:'בשלב בניית בסיס, רוב העבודה צריכה להיות נוחה ומבוקרת. אפשר לגוון את מבנה הריצה השנייה, אך אין חובה להוסיף עצימות מוקדם. יש לשלב את הריצות סביב אימוני הכוח כך שלא יצטברו עומסים קשים ברצף.'},
+ {q:'מה יאותת שהגיע הזמן להתקדם?',options:['חלף שבוע, ולכן חייבים להעלות מרחק.','הדופק היה גבוה באימון אחד, ולכן צריך להחליף את כל התוכנית.','המתאמנת משלימה את האימונים, שומרת על מאמץ מתאים, מתאוששת היטב ואין סימני עומס מצטברים; אז מעלים בהדרגה משתנה אחד.'],correct:2,why:'התקדמות נקבעת לפי שילוב של ביצוע, תחושת מאמץ, התאוששות, עקביות ותסמינים. עדיף לשנות משתנה אחד בכל פעם — למשל משך הריצה או מספר המקטעים — כדי להבין כיצד הגוף מגיב.'}
+ ]},
+ 'home-training':{title:'אימון ביתי · שמירה על מסת שריר',profile:'בן 41, מתאמן בעבר, וכעת יכול להתאמן פעמיים בשבוע בבית. יש זוג משקולות מתכווננות וגומיות. המטרה: לשמר ולשפר כוח ומסת שריר במסגרת זמן מוגבלת.',facts:['ציוד מוגבל אינו מונע אימון התנגדות יעיל.','אפשר לשנות מנוף, טווח, יציבות, חזרות וקצב כדי להתאים דרישה.','העקביות והיכולת להתקדם חשובות יותר מתרגיל "מושלם".'],steps:[
+ {q:'איזה מבנה שבועי הוא נקודת פתיחה הגיונית?',options:['שני אימוני גוף מלא שמכסים דחיפה, משיכה, squat/lunge, hinge ועבודת גו.','אימון אחד ליד קדמית ואימון אחד לבטן בלבד.','אימון יומי קצר עד כשל מוחלט בכל סט.'],correct:0,why:'שני אימוני גוף מלא מאפשרים חשיפה חוזרת לדפוסים המרכזיים תוך ניצול יעיל של מעט מפגשים. יש להתאים נפח, בחירת תרגילים וזמן מנוחה ליכולת ולזמן הזמין.'},
+ {q:'כיצד תיצור התקדמות כשאין אפשרות להוסיף משקל רב?',options:['להוסיף חזרות ללא גבול גם כשהטכניקה מתפרקת.','להשתמש בטווחי חזרות, חד־צדדיות, טווח תנועה, עצירות וקצב מבוקר — ולנהל קרבה לכשל באופן מתאים.','להחליף את כל התרגילים בכל אימון כדי לבלבל את השריר.'],correct:1,why:'עומס חיצוני הוא רק משתנה אחד. ניתן להעלות דרישה באמצעות וריאציה קשה יותר, טווח תנועה מתאים, עבודה חד־צדדית, עצירה או יותר חזרות. יש לשמור על טכניקה ועל רמת מאמץ שניתנת להתאוששות.'},
+ {q:'איזה מידע חשוב לתעד כדי לדעת אם התוכנית עובדת?',options:['רק משקל הגוף.','רק כמה הזיע המתאמן.','תרגיל, וריאציה, סטים, חזרות, עומס, מאמץ, טווח/איכות ביצוע והיענות לאורך זמן.'],correct:2,why:'מעקב רב־ממדי מאפשר להבחין בין התקדמות אמיתית לבין שינוי מקרי. תיעוד ביצועים, מאמץ, איכות והיענות מסייע לקבל החלטה אם להעלות עומס, לשנות וריאציה או לשמור על התוכנית.'}
+ ]}
+};
+let activeCoachCase='beginner-strength',coachCaseStep=0,coachCaseScore=0,coachCaseAnswered=false;
+function renderCoachCase(){
+ const data=coachingCaseLibrary[activeCoachCase],brief=document.getElementById('coach-case-brief'),question=document.getElementById('coach-case-question'),options=document.getElementById('coach-case-options'),feedback=document.getElementById('coach-case-feedback'),next=document.getElementById('coach-case-next');if(!data||!brief||!question||!options||!feedback||!next)return;
+ brief.innerHTML='<b>'+escapeHtml(data.title)+'</b><p>'+escapeHtml(data.profile)+'</p><ul>'+data.facts.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+'</ul>';
+ document.getElementById('coach-case-score').textContent='ניקוד: '+coachCaseScore+' / '+data.steps.length;
+ document.getElementById('coach-case-progress-fill').style.width=(coachCaseStep/data.steps.length*100)+'%';
+ document.getElementById('coach-case-step').textContent=coachCaseStep<data.steps.length?'החלטה '+(coachCaseStep+1)+' מתוך '+data.steps.length:'הושלם';
+ feedback.innerHTML='';options.innerHTML='';next.disabled=true;
+ if(coachCaseStep>=data.steps.length){
+  question.textContent='סיימת את המקרה. עכשיו חשוב לא רק מה בחרת, אלא איך תתרגם את העקרונות לתוכנית אמיתית.';
+  const completion=document.createElement('div');completion.className='case-complete';completion.innerHTML='<h5>סיכום התרגול</h5><p>ענית נכון על '+coachCaseScore+' מתוך '+data.steps.length+' החלטות.</p><p>בעבודה אמיתית, ההחלטות הן השערה מקצועית שמתעדכנת לפי תגובת המתאמן. יש לאסוף מידע, לתכנן, לבצע, לתעד ולהתאים — ולא להיצמד לתוכנית רק מפני שנכתבה מראש.</p>';
+  options.appendChild(completion);next.textContent='תרגל שוב';next.disabled=false;return;
+ }
+ const step=data.steps[coachCaseStep];question.textContent=step.q;
+ step.options.forEach((label,index)=>{const btn=document.createElement('button');btn.type='button';btn.className='case-option';btn.textContent=['א','ב','ג'][index]+'. '+label;btn.addEventListener('click',()=>answerCoachCase(index));options.appendChild(btn)});
+ next.textContent=coachCaseStep===data.steps.length-1?'סיום וסיכום':'החלטה הבאה';
+}
+function answerCoachCase(index){
+ if(coachCaseAnswered)return;const data=coachingCaseLibrary[activeCoachCase],step=data?.steps[coachCaseStep];if(!step)return;coachCaseAnswered=true;
+ const correct=index===step.correct;if(correct)coachCaseScore++;
+ document.querySelectorAll('#coach-case-options .case-option').forEach((btn,i)=>{btn.disabled=true;if(i===step.correct)btn.classList.add('correct');else if(i===index)btn.classList.add('incorrect')});
+ const feedback=document.getElementById('coach-case-feedback');feedback.className='case-feedback';feedback.innerHTML='<strong>'+(correct?'נכון — החלטה טובה':'לא הבחירה המועדפת — זו הזדמנות ללמוד')+'</strong><p>'+escapeHtml(step.why)+'</p>';
+ document.getElementById('coach-case-score').textContent='ניקוד: '+coachCaseScore+' / '+data.steps.length;document.getElementById('coach-case-next').disabled=false;
+}
+function advanceCoachCase(){
+ if(coachCaseStep>=coachingCaseLibrary[activeCoachCase].steps.length){coachCaseStep=0;coachCaseScore=0;coachCaseAnswered=false;renderCoachCase();return}
+ if(!coachCaseAnswered)return;coachCaseStep++;coachCaseAnswered=false;renderCoachCase();
+}
+function resetCoachCase(){coachCaseStep=0;coachCaseScore=0;coachCaseAnswered=false;renderCoachCase()}
+document.getElementById('coach-case-select')?.addEventListener('change',e=>{activeCoachCase=e.target.value;resetCoachCase()});
+document.getElementById('coach-case-next')?.addEventListener('click',advanceCoachCase);
+document.getElementById('coach-case-reset')?.addEventListener('click',resetCoachCase);
+renderCoachCase();
+
+// Weekly program builder: shares the existing exercise catalogue and client-case selection.
+let coachProgram=[[],[],[],[]];
+const programSessionNames=['אימון A','אימון B','אימון C','אימון D'];
+function programExerciseOptions(){
+ const select=document.getElementById('program-exercise');if(!select)return;
+ const entries=Object.entries(window.academyExerciseData||{});
+ select.innerHTML=entries.map(([id,d])=>'<option value="'+escapeHtml(id)+'">'+escapeHtml(d.title||id)+'</option>').join('');
+ updateProgramExerciseInfo();
+}
+function updateProgramExerciseInfo(){
+ const id=document.getElementById('program-exercise')?.value,d=window.academyExerciseData?.[id],out=document.getElementById('program-exercise-info');if(!d||!out)return;
+ out.innerHTML='<b>'+escapeHtml(d.title||id)+'</b><br>'+escapeHtml(d.goal||'מטרה לא הוגדרה במאגר')+'<br><span>דגשי ביצוע: '+escapeHtml(d.cues||d.setup||'יש להגדיר דגשי הדרכה לפי המתאמן.')+'</span>';
+}
+function coachExerciseTags(id){
+ const map={
+  squat:['squat','quadriceps','glutes'],gobletSquat:['squat','quadriceps','glutes'],legPress:['squat','quadriceps','glutes'],legExtension:['knee-dominant','quadriceps'],
+  deadlift:['hinge','posterior-chain','glutes','hamstrings'],romanianDeadlift:['hinge','posterior-chain','hamstrings','glutes'],hipThrust:['hip-extension','glutes'],gluteBridge:['hip-extension','glutes'],backExtension:['hinge','posterior-chain'],
+  lunge:['single-leg','squat','quadriceps','glutes'],splitSquat:['single-leg','squat','quadriceps','glutes'],stepUp:['single-leg','squat','quadriceps','glutes'],sandbagLunge:['single-leg','squat','quadriceps','glutes'],
+  bench:['horizontal-push','chest','triceps'],inclineBench:['horizontal-push','chest','triceps'],dumbbellBench:['horizontal-push','chest','triceps'],pushup:['horizontal-push','chest','triceps'],
+  overheadPress:['vertical-push','shoulders','triceps'],thruster:['vertical-push','squat','shoulders','quadriceps'],
+  pullup:['vertical-pull','back','biceps'],latPulldown:['vertical-pull','back','biceps'],
+  row:['horizontal-pull','back','biceps'],chestSupportedRow:['horizontal-pull','back','biceps'],facePull:['horizontal-pull','upper-back','rear-delts'],
+  lateralRaise:['shoulders'],reverseFly:['upper-back','rear-delts'],bicepsCurl:['biceps'],tricepsPushdown:['triceps'],
+  calfRaise:['calves'],seatedCalfRaise:['calves'],plank:['core'],sidePlank:['core'],hangingKneeRaise:['core'],farmerCarry:['carry','core','grip'],
+  burpee:['conditioning','full-body'],burpeeBroadJump:['conditioning','full-body'],boxJump:['power','lower-body'],clean:['power','full-body'],snatch:['power','full-body'],kettlebellSwing:['hinge','power','posterior-chain'],wallBall:['conditioning','squat','shoulders'],sledPush:['conditioning','lower-body'],sledPull:['conditioning','back'],skiErg:['conditioning','upper-body'],rowingErg:['conditioning','full-body'],running:['running','conditioning'],swimming:['conditioning','full-body'],cycling:['conditioning','lower-body']
+ };
+ return map[id]||['other'];
+}
+function coachCasePrescription(){
+ if(activeCoachCase==='beginner-strength')return {sessions:3,label:'3 אימוני כוח קצרים',note:'המקרה מתאר שלושה אימונים של 45 דקות. התחלה בגוף מלא היא אפשרות הגיונית, תוך מינון שניתן להתאושש ממנו.'};
+ if(activeCoachCase==='hybrid-runner')return {sessions:2,label:'2 אימוני כוח + 2 ריצות',note:'בונה התוכנית כאן מתמקד בכוח. יש לשבץ בנוסף שתי ריצות בתוכנית השבועית המלאה ולנהל את העומס המשולב.'};
+ if(activeCoachCase==='home-training')return {sessions:2,label:'2 אימוני כוח ביתיים',note:'שני אימוני גוף מלא מתאימים כאפשרות פתיחה למגבלת הזמינות, עם התאמת בחירת התרגילים לציוד.'};
+ return {sessions:3,label:'תדירות לפי הערכת המאמן',note:'אין מספיק מידע כדי לקבוע תדירות מומלצת.'};
+}
+function renderCoachProgram(){
+ const week=document.getElementById('program-week'),summary=document.getElementById('program-summary'),quality=document.getElementById('program-quality');if(!week||!summary||!quality)return;
+ let total=0,sets=0;week.innerHTML='';
+ coachProgram.forEach((items,day)=>{
+  total+=items.length;sets+=items.reduce((n,x)=>n+x.sets,0);
+  const card=document.createElement('section');card.className='program-day';
+  const h=document.createElement('h5');h.textContent=programSessionNames[day]+' · '+items.length+' תרגילים';card.appendChild(h);
+  if(!items.length){const empty=document.createElement('div');empty.className='program-empty';empty.textContent='עדיין לא הוספת תרגילים ליחידה הזו.';card.appendChild(empty)}
+  items.forEach((item,index)=>{
+   const row=document.createElement('div');row.className='program-entry';const details=document.createElement('div'),name=document.createElement('b'),meta=document.createElement('small'),note=document.createElement('small');
+   name.textContent=window.academyExerciseData?.[item.id]?.title||item.id;
+   meta.textContent=item.sets+' סטים × '+item.reps+' · RIR '+item.rir+' · מנוחה '+item.rest+' שנ׳';
+   note.textContent=item.note||'ללא דגש נוסף';details.append(name,meta,note);
+   const remove=document.createElement('button');remove.type='button';remove.textContent='הסר';remove.setAttribute('aria-label','הסר '+name.textContent);remove.addEventListener('click',()=>{coachProgram[day].splice(index,1);renderCoachProgram();renderCoachDecision()});row.append(details,remove);card.appendChild(row);
+  });
+  week.appendChild(card);
+ });
+ const activeDays=coachProgram.filter(x=>x.length).length,caseData=coachingCaseLibrary[activeCoachCase],prescription=coachCasePrescription();
+ summary.textContent=total+' תרגילים · '+sets+' סטים · '+activeDays+' יחידות';
+ const messages=[];
+ messages.push('תדירות מוצעת למקרה: '+prescription.label+'. '+prescription.note);
+ if(activeDays===0)messages.push('התחל בהוספת תרגילים ובנה את מספר היחידות המתאים לזמינות.');
+ else if(activeDays!==prescription.sessions)messages.push('בדיקת תדירות: בנית '+activeDays+' יחידות כוח, לעומת נקודת הפתיחה של '+prescription.sessions+'. זו אינה שגיאה אוטומטית — בדוק זמינות, התאוששות ומטרה.');
+ else messages.push('תדירות היחידות תואמת לנקודת הפתיחה של המקרה. עדיין יש לבדוק עומס ואיכות ביצוע.');
+ if(coachProgram.some(x=>x.length>6))messages.push('בדיקת זמן: יש יחידה עם יותר משישה תרגילים. במקרה של אימון קצר, בדוק אם ניתן להשלים אותה בזמן כולל חימום ומנוחות.');
+ const patternCounts={},muscleSets={};
+ coachProgram.forEach(items=>items.forEach(item=>{
+  const tags=coachExerciseTags(item.id);
+  tags.filter(t=>['squat','hinge','single-leg','horizontal-push','vertical-push','horizontal-pull','vertical-pull','carry','conditioning','power'].includes(t)).forEach(t=>patternCounts[t]=(patternCounts[t]||0)+1);
+  tags.filter(t=>['quadriceps','glutes','hamstrings','chest','back','upper-back','shoulders','rear-delts','biceps','triceps','calves','core'].includes(t)).forEach(t=>muscleSets[t]=(muscleSets[t]||0)+item.sets);
+ }));
+ const patternLabels={squat:'סקוואט/ברך',hinge:'ציר ירך', 'single-leg':'חד־רגלי','horizontal-push':'דחיפה אופקית','vertical-push':'דחיפה אנכית','horizontal-pull':'משיכה אופקית','vertical-pull':'משיכה אנכית',carry:'נשיאה',conditioning:'התניה',power:'כוח מתפרץ'};
+ const present=Object.keys(patternCounts);
+ if(total){
+  const missing=['squat','hinge','horizontal-push','horizontal-pull'].filter(x=>!patternCounts[x]);
+  messages.push('כיסוי דפוסים: '+(present.length?present.map(x=>patternLabels[x]||x).join(' · '):'לא זוהו דפוסים')+'.');
+  if(missing.length)messages.push('דפוסים שלא זוהו בתוכנית: '+missing.map(x=>patternLabels[x]).join(', ')+'. שקול אם חסרים ביחס למטרה — אין חובה לכלול כל דפוס בכל תוכנית.');
+  const volume=Object.entries(muscleSets).sort((a,b)=>b[1]-a[1]).map(([m,n])=>m+': '+n).join(' · ');
+  if(volume)messages.push('אומדן סטים לפי שיוך ראשוני לתרגיל: '+volume+'. זהו אומדן גס בלבד: תרגיל רב־מפרקי עשוי לאמן כמה שרירים, והמאגר אינו מגדיר כאן סטים ישירים/עקיפים או מידת מאמץ לכל שריר.');
+ }
+ if(caseData)messages.push('התאמה למקרה: '+caseData.title+'. בדוק שהווריאציות מתאימות לציוד, לניסיון, להעדפות ולמגבלות שנאספו.');
+ messages.push('התקדמות מוצעת ל־4 שבועות: שבוע 1 כיול טכניקה ועומס; שבוע 2 הוספת חזרות בתוך הטווח אם נשמר RIR היעד; שבוע 3 העלאת עומס קטנה רק לאחר השלמת הטווח באיכות; שבוע 4 הערכת ביצועים, מאמץ, היענות והתאוששות — ואז החלטה אם להמשיך, להפחית או לשנות.');
+ messages.push('בדיקת התאוששות: הימנע ככל האפשר מהצמדת יחידות קשות לאותם שרירים/דפוסים ללא התאוששות מספקת. יש להתחשב גם בעבודה, שינה, כאב, ריצות ופעילות אחרת.');
+ quality.innerHTML='<strong>לוח בקרה מקצועי · המלצות לבדיקה</strong><br>'+messages.map(escapeHtml).join('<br>');
+}
+
+const trainingMethodsLibrary=[
+{id:'continuous',category:'endurance',title:'רצף מתמשך (Continuous)',type:'סבולת מחזורית',goal:'פיתוח בסיס אירובי, יעילות תנועה וסבילות למשך עבודה.',structure:'מאמץ רציף ללא הפסקות מתוכננות; אפשר בעצימות קלה, בינונית או קרובה לסף בהתאם למטרה.',dose:'מגדירים משך/מרחק, קצב או אזור עצימות, RPE, תדירות והתקדמות הדרגתית.',coach:'בדוק יכולת שיחה, RPE, דופק אם רלוונטי, טכניקה ותגובה ביום שאחרי.',adapt:'מתחיל: מקטעי ריצה-הליכה או שחייה עם הפסקות. מתקדם: הארכת משך או שינוי עצימות — לא הכול יחד.',risk:'קפיצה חדה בנפח, קצב מהיר מדי, התעלמות מכאב או מתנאי חום.'},
+{id:'interval',category:'endurance',title:'אימון הפוגות (Intervals)',type:'סבולת מחזורית',goal:'פיתוח יכולת אירובית/אנאירובית בהתאם לאורך המקטע, העצימות והמנוחה.',structure:'מקטעי עבודה מוגדרים שביניהם התאוששות פעילה או פסיבית; לדוגמה 6×2 דקות עם 2 דקות קלות.',dose:'יש להגדיר משך מקטע, עצימות, מספר חזרות, יחס עבודה:מנוחה ואיכות ביצוע נדרשת.',coach:'האם הקצב נשמר? האם הטכניקה מתפרקת? האם המנוחה מאפשרת את הגירוי המבוקש?',adapt:'להתחיל בפחות חזרות/עצימות, להאריך מנוחה או לבחור אופניים/שחייה להפחתת עומס ריצה.',risk:'להפוך כל אימון למבחן מרבי; עצימות שאינה תואמת את מטרת האימון.'},
+{id:'fartlek',category:'endurance',title:'פרטלק (Fartlek)',type:'סבולת מחזורית משתנה',goal:'לפתח יכולת לשנות קצב, שליטה במאמץ וגיוון בגירוי האירובי.',structure:'ריצה רציפה עם שינויי קצב לפי זמן, מרחק, שטח או תחושה; המבנה יכול להיות מתוכנן או חופשי.',dose:'מגדירים מסגרת כוללת, מספר/משך שינויי הקצב ועצימות יחסית; לא חייבים למדוד כל מקטע.',coach:'ללמד הבדל בין מהיר, בינוני וקל; לוודא שהקטעים הקלים באמת מאפשרים התאוששות.',adapt:'מתחיל: שינויי קצב קצרים ועדינים. מתקדם: התאמה לגבעות, שטח או קצבים ספציפיים.',risk:'שינויי קצב אקראיים ללא שליטה בעומס או התאוששות.'},
+{id:'tempo',category:'endurance',title:'ריצת קצב / סף (Tempo / Threshold)',type:'סבולת מחזורית',goal:'שיפור היכולת להתמיד במאמץ גבוה ויציב, בהתאם לפרופיל הספורטאי.',structure:'חימום, מקטע רציף או מקוטע בעצימות סף מותאמת, שחרור.',dose:'העצימות נקבעת לפי הערכה/בדיקות/קצבים מוכרים ו-RPE, לא לפי מספר אוניברסלי.',coach:'לשמור על מאמץ נשלט ויציב; לעקוב אחרי הידרדרות קצב, נשימה וטכניקה.',adapt:'אפשר לפצל למקטעים עם התאוששות קצרה במקום רצף ארוך.',risk:'בלבול בין קצב סף לבין מאמץ מרבי; הצטברות עומס עם אימוני איכות אחרים.'},
+{id:'circuit',category:'circuit',title:'אימון מחזורי / תחנות (Circuit)',type:'כוח, סבולת מקומית או כושר כללי',goal:'לארגן כמה תחנות ברצף ולפתח יכולות שונות בהתאם לבחירה ולמינון.',structure:'תחנות עם זמן עבודה/חזרות, מעבר ומנוחה; משלימים סבב אחד או יותר.',dose:'קובעים מספר תחנות, זמן עבודה, מנוחה, סבבים, סדר, ציוד וצפיפות.',coach:'למקם תחנות לפי ציוד, בטיחות, זרימת קבוצה ורמת מיומנות; לנטר איכות ולא רק הספק.',adapt:'להפחית מורכבות, עומס או צפיפות; להציע חלופה לכל תחנה.',risk:'תחנות טכניות בעייפות גבוהה, צווארי בקבוק בציוד, עומס מקומי חוזר.'},
+{id:'supercircuit',category:'circuit',title:'סופר־מחזורי / מחזורי משולב',type:'שילוב כוח וסבולת במבנה תחנות',goal:'לשלב כמה מרכיבי כושר ביחידה אחת תוך שליטה בסדר ובעומס.',structure:'מעגלים או בלוקים המשלבים כוח, אירובי, נשיאה, ליבה ומיומנות; לעיתים יש הפרדה בין מקטעים.',dose:'מגדירים עדיפות מרכזית, נפח לכל מרכיב, מעברים, מנוחות ואופן מדידת הצלחה.',coach:'להחליט מה האיכות העיקרית שרוצים לפתח; לא לדחוס את כל היכולות בעצימות גבוהה.',adapt:'להפריד תחנות מיומנות/כוח מהקטעים המטבוליים; להוריד סבבים או לשנות כלי אירובי.',risk:'עייפות מצטברת שמורידה איכות בכל התחומים בלי גירוי ברור.'},
+{id:'emom',category:'crossfit',title:'EMOM',type:'פורמט אימון לפי זמן',goal:'לתרגל עבודה בקצב קבוע, ניהול מאמץ וצפיפות.',structure:'בתחילת כל דקה מבצעים משימה; הזמן שנותר בדקה הוא מנוחה. אפשר להחליף משימה בין דקות.',dose:'מגדירים משך כולל, משימה, נפח לדקה ויעד זמן ביצוע שמשאיר התאוששות.',coach:'אם המתאמן אינו מספיק להתאושש או מסיים שוב ושוב ברגע האחרון — יש להקטין נפח/קושי.',adapt:'להקטין חזרות, לבחור וריאציה פשוטה, להאריך מחזור או להוסיף דקת מנוחה.',risk:'קצב מוכתב שמוביל לביצוע חפוז, טכניקה לקויה או הצטברות עייפות.'},
+{id:'amrap',category:'crossfit',title:'AMRAP',type:'פורמט אימון לפי זמן',goal:'לצבור עבודה איכותית במסגרת זמן מוגדרת ולתרגל ויסות קצב.',structure:'כמה שיותר סבבים/חזרות בפרק זמן, תוך שמירה על סטנדרט ביצוע מוגדר.',dose:'קובעים זמן, תרגילים, חזרות, סטנדרט תנועה, התאמות וקריטריון עצירה.',coach:'הסבר מה נחשב חזרה תקינה; תכנן קצב פתיחה ולא רק תוצאה סופית.',adapt:'להקטין נפח/טווח/עומס, להחליף תרגיל מורכב או להאריך זמן התאוששות.',risk:'רדיפה אחר ניקוד על חשבון טכניקה, התאמה אישית ובטיחות.'},
+{id:'fortime',category:'crossfit',title:'For Time',type:'פורמט אימון לפי משימה',goal:'להשלים נפח עבודה נתון בזמן, עם ניהול קצב ויכולת ביצוע תחת עייפות.',structure:'רצף משימות/סבבים; לעיתים יש cap זמן. חייבים להגדיר סטנדרט תנועה.',dose:'הנפח, המורכבות וה-cap נקבעים לפי רמה; אין חובה להפוך זאת למבחן.',coach:'להעריך אם העומס והנפח מתאימים; לתדרך חלוקת סטים, מעברים וטכניקה.',adapt:'להפחית חזרות, עומס או מורכבות; לבחור גרסה ללא תנועות בליסטיות אם נדרש.',risk:'תחרותיות לא מבוקרת, עבודה עד כשל או התעלמות מה-cap ומהטכניקה.'},
+{id:'acts',category:'acts',title:'אימון המחולק לאקטים / בלוקים',type:'ארכיטקטורת יחידת אימון',goal:'לשמור על סדר עדיפויות ולשלב מטרות שונות בלי לערבב הכול.',structure:'לדוגמה: אקט 1 חימום והכנה; אקט 2 מיומנות; אקט 3 כוח; אקט 4 מטקון/סבולת; אקט 5 אביזרים/ליבה; אקט 6 שחרור. לא כל אימון חייב לכלול את כולם.',dose:'מגדירים זמן, מטרה, עצימות ונפח לכל אקט; האקט המרכזי מקבל את המשאבים כשהוא בעדיפות.',coach:'הסבר למה כל אקט קיים ואיך הוא תומך במטרה. בדוק אם האקטים מתחרים זה בזה.',adapt:'אפשר להסיר אקט, לקצר בלוק או לשנות סדר בהתאם לזמן, ניסיון ועייפות.',risk:'יותר מדי אקטים, חימום שהופך לאימון, או מטקון שמבטל את איכות הכוח/מיומנות.'},
+{id:'tactical',category:'tactical',title:'כושר קרבי / הכנה טקטית',type:'הכנה גופנית רב־מרכיבית',goal:'לפתח יכולות רלוונטיות למשימות: סבולת, כוח, נשיאה, תנועה בשטח, שינויי קצב ועבודת צוות.',structure:'אפשר לשלב ריצה, עליות, זחילות, נשיאת משקל, תחנות, תרגילי צוות ומיומנויות שטח — לפי דרישות יעד מוגדרות.',dose:'ממפים דרישות משימה, רמת בסיס, משקל נשיאה, שטח, נפח ריצה, תדירות והתאוששות.',coach:'להתקדם בהדרגה בנשיאת משקל ובעומסי ריצה; ללמד טכניקת הרמה/נשיאה ולנהל חום ושתייה.',adapt:'לבנות רמות שונות באותה תחנה; להחליף זחילה/נשיאה או לקצר מרחק לפי יכולת.',risk:'העמסת יתר, אימוני ענישה, חשיפה לא מבוקרת לחום, נשיאת משקל ללא הכנה.'},
+{id:'group',category:'group',title:'אימון קבוצתי רב־רמות',type:'ניהול קבוצה והדרכה',goal:'לייצר חוויית אימון יעילה, בטוחה ומאתגרת לקבוצה הטרוגנית.',structure:'תדריך, הדגמה, חלוקה לתחנות/זוגות/קבוצות, סבבי עבודה, מעקב וסגירה.',dose:'מגדירים יחס מדריך-מתאמנים, מרחב, ציוד, זמני מעבר, רמות קושי ודרך ניטור.',coach:'תכנון זרימת קבוצה, זיהוי משתתפים שזקוקים לתיקון, מתן הוראות קצרות וסטנדרט אחיד.',adapt:'לכל תרגיל 2–3 רמות: בסיס, רגיל, מתקדם; חלופות לציוד ולמגבלות.',risk:'הנחה שכולם באותה רמה, צפיפות, זמני המתנה, חוסר השגחה ותרגילים לא מוסברים.'},
+{id:'mental',category:'mental',title:'אימון עם אתגר מנטלי וחוסן',type:'שילוב דרישה פסיכולוגית בתוך אימון גופני',goal:'לתרגל ויסות מאמץ, התמדה, קבלת החלטות, קשב והתמודדות עם אי־נוחות בטוחה.',structure:'משימה מדורגת עם יעד ברור, בחירה/אסטרטגיה, משוב ורפלקציה קצרה לאחר הביצוע.',dose:'קובעים קושי פיזי סביר, משך, רמת אי־ודאות, קריטריון הצלחה ואפשרות לעצור.',coach:'להבחין בין מאמץ רצוי לסימני מצוקה; לתת אוטונומיה, שפה לא משפילה ותחקור ענייני.',adapt:'לאפשר בחירת רמה, יעד אישי, הפסקה ושינוי משימה; להתאים גיל וניסיון.',risk:'לא להשתמש בהשפלה, כפייה, כאב, מניעת מים/מנוחה או סיכון כדי “לבנות אופי”.'},
+{id:'swim',category:'multisport',title:'שילוב שחייה בתוכנית משולבת',type:'סבולת מחזורית / מיומנות טכנית',goal:'לפתח כושר אירובי, מיומנות מים או נפח סבולת תוך ניהול עומס כולל.',structure:'יחידה יכולה לכלול תרגילי טכניקה, מקטעים קצרים, סטים אירוביים ושחרור; המינון תלוי ביכולת שחייה.',dose:'מתעדים מרחק, זמן, סוג משחה, הפסקות, RPE ואיכות טכנית; לא משווים נפח מים לריצה באופן ישיר.',coach:'יכולת במים ובטיחות קודמות לעצימות; יש להשגיח ולוודא סביבת שחייה מתאימה.',adapt:'מתחיל: לימוד מיומנות והשגחה מתאימה. מתקדם: סטים לפי מרחק/זמן/עצימות.',risk:'עייפות שפוגעת בטכניקה ובבטיחות, הערכת חסר של מיומנות מים.'},
+{id:'concurrent',category:'multisport',title:'אימון משולב כוח וסבולת (Concurrent)',type:'תכנון עומסים בין ענפים',goal:'לפתח כוח/מסת שריר לצד ריצה, שחייה, רכיבה או ענפי סבולת.',structure:'חלוקת אימוני הכוח והסבולת לאורך השבוע; אפשר באותו יום או בימים נפרדים לפי עדיפות ועומס.',dose:'מגדירים מה היכולת בעדיפות, כמה יחידות איכות יש, נפח שבועי, מרווח התאוששות וסימני עומס.',coach:'שקול השפעות עייפות והפרעה בין גירויים; הפרד יחידות קשות כשאפשר, במיוחד כשהאיכות חשובה.',adapt:'למתאמן מוגבל בזמן אפשר לשלב יחידות, אך להגן על החלק החשוב ביותר ולבחור נפח בר־התאוששות.',risk:'יותר מדי ימי עצימות, הצטברות עומס ריצה וכוח, וחוסר התאמה למטרה המרכזית.'},
+{id:'periodization',category:'periodization',title:'מחזוריות ותכנון תקופתי',type:'תכנון לטווח בינוני וארוך',goal:'לארגן עומסים לאורך זמן ולכוון הסתגלות, ביצועים והתאוששות.',structure:'תוכנית יכולה לכלול תקופות/בלוקים, שבועות עומס והפחתה, שינוי דגש ושלבי הכנה/שיא/מעבר.',dose:'בוחרים מודל לפי ענף, לוח תחרויות, ניסיון, תגובה אישית ויכולת לשנות תוכנית.',coach:'מחזוריות אינה לוח קשיח: בודקים ביצועים, היענות והתאוששות ומעדכנים לפי תגובה.',adapt:'מתחיל עשוי להתקדם בתכנון פשוט; ספורטאי עם כמה מטרות עשוי להזדקק לחלוקת דגשים מורכבת יותר.',risk:'תכנון מורכב שאינו מבוסס על נתונים, או העתקת מודל מספורטאי אחר.'}
+];
+function renderMethodsLibrary(){
+ const box=document.getElementById('methods-library');if(!box)return;
+ const category=document.getElementById('methods-category')?.value||'all',query=(document.getElementById('methods-search')?.value||'').trim().toLocaleLowerCase();
+ const items=trainingMethodsLibrary.filter(m=>(category==='all'||m.category===category)&&(!query||[m.title,m.type,m.goal,m.structure,m.dose,m.coach,m.adapt,m.risk].join(' ').toLocaleLowerCase().includes(query)));
+ box.replaceChildren();
+ if(!items.length){const empty=document.createElement('p');empty.className='methods-empty';empty.textContent='לא נמצאו שיטות לפי הסינון. נסה מונח אחר או בחר “כל התחומים”.';box.appendChild(empty);return}
+ items.forEach(m=>{const card=document.createElement('article');card.className='method-card';const head=document.createElement('div');head.className='method-card-head';const title=document.createElement('h5');title.textContent=m.title;const tag=document.createElement('span');tag.className='program-tag';tag.textContent=m.type;head.append(title,tag);card.appendChild(head);const goal=document.createElement('p');goal.textContent=m.goal;card.appendChild(goal);[['מבנה היחידה',m.structure],['תכנון ומינון',m.dose],['מה המאמן בודק',m.coach],['התאמות ורגרסיות',m.adapt],['טעויות וסיכונים',m.risk]].forEach(([label,value])=>{const row=document.createElement('div');row.className='method-detail';const b=document.createElement('b');b.textContent=label;const p=document.createElement('p');p.textContent=value;row.append(b,p);card.appendChild(row)});box.appendChild(card)});
+}
+document.getElementById('methods-category')?.addEventListener('change',renderMethodsLibrary);
+document.getElementById('methods-search')?.addEventListener('input',renderMethodsLibrary);
+renderMethodsLibrary();
+function renderCoachDecision(){
+ const out=document.getElementById('decision-output');if(!out)return;
+ const intake=intakeRecords?.[intakeScope()]||{},measurements=baselineRecords?.[baselineScope()]||[],sessions=coachProgram||[];
+ const exercises=sessions.flat(),activeDays=sessions.filter(x=>x.length).length;
+ const cards=[];
+ const add=(title,body,items=[])=>cards.push({title,body,items});
+ const missing=[];if(!intake.goal)missing.push('מטרה');if(!intake.experience)missing.push('ניסיון');if(!intake.frequency||!intake.duration)missing.push('זמינות ומשך מפגש');if(!intake.equipment)missing.push('ציוד');if(!intake.history)missing.push('היסטוריה אימונית');if(!intake.limitations)missing.push('בירור מגבלות / כאב');
+ add('1 · איכות המידע',missing.length?'התיק עדיין חלקי. לפני בחירת עומס ותוכנית סופית, השלם את הפרטים החסרים.':'שדות הליבה מולאו. אמת את התשובות בשיחה וודא שהמידע עדכני.',missing);
+ if(intake.goal){
+  let goalAdvice='בחר מדדי תוצאה שתואמים למטרה והגדר טווח זמן ריאלי יחד עם המתאמן.';
+  if(intake.goal.includes('ריצה')||intake.goal.includes('סבולת'))goalAdvice='תעד יכולת ריצה התחלתית בתנאים אחידים, נפח שבועי, תחושת מאמץ והיסטוריית עומס. שלב כוח וריצה כך שניתן להתאושש.';
+  else if(intake.goal.includes('ירידה'))goalAdvice='עקוב אחר מגמת משקל והיקף לצד ביצועי כוח, היענות והתנהגות אכילה. אל תסיק מסקנה ממדידה בודדת.';
+  else if(intake.goal.includes('מסת שריר'))goalAdvice='עקוב אחר ביצועי תרגילים, נפח נסבל, מגמת היקפים/משקל לפי הצורך והתקדמות לאורך זמן.';
+  else if(intake.goal.includes('כוח'))goalAdvice='הגדר תרגילי עוגן ומדדי ביצוע תת־מרביים בטוחים ומתאימים; תעד טכניקה, עומס, חזרות ו-RIR.';
+  add('2 · תרגום המטרה למדדים',goalAdvice);
+ }
+ const baselineCount=measurements.length;
+ add('3 · הערכת בסיס',baselineCount?('נשמרו '+baselineCount+' מדידות. בדוק שיש מדידה התחלתית לכל מדד חשוב, עם פרוטוקול ותנאים דומים להשוואה.'):'אין עדיין מדדי בסיס. בחר 1–3 מדדים משמעותיים למטרה, ולא סוללת מבחנים מיותרת.');
+ if(!exercises.length)add('4 · בניית התוכנית','עדיין אין תוכנית שבועית. בנה אותה מתוך זמינות, ציוד, ניסיון, העדפות ומגבלות — ולא מתוך תבנית קבועה.');
+ else{
+  const freq=Number(intake.frequency||0),duration=Number(intake.duration||0),issues=[];
+  if(freq&&activeDays>freq)issues.push('נבנו '+activeDays+' יחידות כוח אך דווחו '+freq+' מפגשים זמינים בשבוע. בדוק אם היחידות חורגות מהזמינות או אם הפעילות הנוספת נספרת בנפרד.');
+  if(duration&&sessions.some(x=>x.length>5))issues.push('משך המפגש הוא '+duration+' דקות ויש יחידות עם יותר מחמישה תרגילים. הערך זמן חימום, מנוחות ומעברים בפועל.');
+  if(intake.equipment==='משקל גוף בלבד'&&exercises.some(x=>/barbell|machine|cable|legPress/i.test(x.id)))issues.push('נמצאו תרגילים שעשויים לדרוש ציוד שאינו תואם לציוד שדווח. אמת את דרישת הציוד של כל וריאציה.');
+  if(intake.equipment&&intake.equipment.includes('בית')&&exercises.some(x=>/legPress|latPulldown|cable|machine/i.test(x.id)))issues.push('בדוק התאמת תרגילים לציוד הביתי המדווח.');
+  add('4 · בדיקת התאמה לתוכנית',issues.length?'נמצאו נקודות לבדיקה לפני אישור התוכנית.':'לא זוהתה סתירה בסיסית בין התוכנית לבין נתוני הזמינות/הציוד שהוזנו. עדיין נדרשת בדיקת איכות מקצועית.',issues);
+ }
+ const cycleWeek=document.getElementById('cycle-week')?.value||'1',cycleData=cycleLogData?.[cycleScope()+'-'+cycleWeek]||{},logs=Object.values(cycleData.entries||{}),completed=logs.filter(x=>x.done).length;
+ add('5 · תגובה והתקדמות',logs.length?'בשבוע '+cycleWeek+' תועדו '+completed+' השלמות מתוך '+logs.length+' רשומות ביצוע. השווה עומס, חזרות ו-RIR לאותו תרגיל ובתנאים דומים.':'אין עדיין רישומי ביצוע למחזור הנוכחי. תעד את מה שבוצע בפועל לפני החלטה על העלאת עומס.');
+ if(cycleData.recovery==='poor')add('6 · דגל התאוששות','דווחה התאוששות ירודה. אל תעלה עומס אוטומטית; ברר שינה, עומס חיים, כאב, מחלה והיענות. שקול התאמה שמרנית בהתאם להקשר.');
+ else if(cycleData.recovery==='moderate')add('6 · דגל התאוששות','דווחה התאוששות בינונית. בדוק מגמה לאורך מספר חשיפות ושקול לשמר עומס לפני הוספת דרישה.');
+ else if(cycleData.recovery==='good')add('6 · דגל התאוששות','דווחה התאוששות טובה. זהו סימן חיובי, אך יש לשקלל גם ביצועים, טכניקה, כאב והיענות.');
+ else add('6 · דגל התאוששות','לא דווחה התאוששות לשבוע הנבחר. הוסף הערכה קצרה לפני שינוי עומס או נפח.');
+ out.replaceChildren();
+ cards.forEach(c=>{const card=document.createElement('article');card.className='decision-card';const title=document.createElement('strong');title.textContent=c.title;const body=document.createElement('p');body.textContent=c.body;card.append(title,body);if(c.items.length){const ul=document.createElement('ul');c.items.forEach(v=>{const li=document.createElement('li');li.textContent=v;ul.appendChild(li)});card.appendChild(ul)}out.appendChild(card)});
+ const foot=document.createElement('div');foot.className='decision-status';foot.textContent='המלצות אלה הן נקודות לבדיקה ולא אבחנה או מרשם אוטומטי. כאב חדש/חריג, סימני אזהרה או צורך באישור רפואי מחייבים בירור מתאים.';out.appendChild(foot);
+}
+function addProgramExercise(){
+ const id=document.getElementById('program-exercise')?.value,session=Number(document.getElementById('program-session')?.value||0),sets=Number(document.getElementById('program-sets')?.value),reps=(document.getElementById('program-reps')?.value||'').trim(),rir=Number(document.getElementById('program-rir')?.value),rest=Number(document.getElementById('program-rest')?.value),note=(document.getElementById('program-note')?.value||'').trim();
+ if(!window.academyExerciseData?.[id])return;
+ if(!Number.isInteger(sets)||sets<1||sets>10||!reps||reps.length>18||!Number.isInteger(rir)||rir<0||rir>5||!Number.isFinite(rest)||rest<0||rest>600){const q=document.getElementById('program-quality');if(q)q.textContent='בדוק את הנתונים: 1–10 סטים, טווח חזרות/זמן, RIR בין 0–5 ומנוחה בין 0–600 שניות.';return}
+ coachProgram[session].push({id,sets,reps,rir,rest,note});document.getElementById('program-note').value='';renderCoachProgram();renderCoachDecision();
+}
+document.getElementById('program-exercise')?.addEventListener('change',updateProgramExerciseInfo);
+document.getElementById('program-add')?.addEventListener('click',addProgramExercise);
+document.getElementById('program-reset')?.addEventListener('click',()=>{coachProgram=[[],[],[],[]];renderCoachProgram();renderCoachDecision()});
+document.getElementById('coach-case-select')?.addEventListener('change',()=>{renderCoachProgram();renderCoachDecision()});
+programExerciseOptions();renderCoachProgram();
+
+// Local training log: records actual performance by case and cycle week.
+const cycleStorageKey='hybridCoachCycleLogV1';
+let cycleLogData={};
+try{cycleLogData=JSON.parse(localStorage.getItem(cycleStorageKey)||'{}')||{}}catch(e){cycleLogData={}}
+function cycleScope(){return activeCoachCase||'general'}
+function cycleWeekData(){const key=cycleScope()+'-'+(document.getElementById('cycle-week')?.value||'1');if(!cycleLogData[key])cycleLogData[key]={entries:{},recovery:'',notes:''};return cycleLogData[key]}
+function persistCycleLog(){try{localStorage.setItem(cycleStorageKey,JSON.stringify(cycleLogData))}catch(e){const out=document.getElementById('cycle-feedback');if(out)out.textContent='לא ניתן לשמור כרגע בדפדפן. אפשר להעתיק את הנתונים לפני סגירת העמוד.'}}
+function renderCycleLog(){
+ const box=document.getElementById('cycle-log');if(!box)return;
+ const data=cycleWeekData();box.innerHTML='';
+ let count=0,done=0;
+ coachProgram.forEach((items,day)=>items.forEach((item,index)=>{
+  count++;const key=day+'-'+index,record=data.entries[key]||{};
+  const row=document.createElement('div');row.className='cycle-log-row';
+  const title=document.createElement('strong');title.textContent=programSessionNames[day]+' · '+(window.academyExerciseData?.[item.id]?.title||item.id);
+  const doneLabel=document.createElement('label');doneLabel.className='done-label';const check=document.createElement('input');check.type='checkbox';check.checked=!!record.done;if(record.done)done++;check.addEventListener('change',()=>{data.entries[key]={...data.entries[key],done:check.checked};persistCycleLog();renderCycleLog()});doneLabel.append(check,document.createTextNode('בוצע'));
+  row.append(title,doneLabel);
+  [['load','עומס (ק״ג)','number'],['reps','חזרות בפועל','text'],['rir','RIR בפועל','number']].forEach(([field,label,type])=>{const wrap=document.createElement('label');wrap.textContent=label;const input=document.createElement('input');input.type=type;input.value=record[field]??'';if(field==='load'){input.min='0';input.step='0.5'}if(field==='rir'){input.min='0';input.max='10';input.step='1'}input.addEventListener('change',()=>{data.entries[key]={...data.entries[key],[field]:input.value};persistCycleLog();updateCycleSummary()});wrap.appendChild(input);row.appendChild(wrap)});
+  box.appendChild(row);
+ }));
+ const adherence=document.getElementById('cycle-adherence'),fill=document.getElementById('cycle-progress-fill');
+ if(adherence)adherence.textContent=done+' / '+count+' תרגילים סומנו כהושלמו';
+ if(fill)fill.style.width=(count?done/count*100:0)+'%';
+ const recovery=document.getElementById('cycle-recovery'),notes=document.getElementById('cycle-notes');if(recovery)recovery.value=data.recovery||'';if(notes)notes.value=data.notes||'';
+ updateCycleSummary();
+}
+function updateCycleSummary(){
+ renderCoachDecision();
+ const out=document.getElementById('cycle-feedback');if(!out)return;const data=cycleWeekData(),records=Object.values(data.entries||{}),done=records.filter(x=>x.done).length,loads=records.map(x=>Number(x.load)).filter(x=>Number.isFinite(x)&&x>0);
+ const messages=[];
+ messages.push('הושלמו '+done+' תרגילים שתועדו בשבוע הזה.');
+ if(loads.length>1)messages.push('תועדו עומסים ב־'+loads.length+' רישומים. השווה רק בין אותו תרגיל, אותה וריאציה ותנאים דומים.');
+ if(data.recovery==='poor')messages.push('ההתאוששות דווחה כירודה: בדוק שינה, עומס חיים, כאב ומאמץ. אל תעלה עומס אוטומטית; שקול להפחית נפח/עצימות או להוסיף התאוששות לפי ההקשר.');
+ else if(data.recovery==='moderate')messages.push('ההתאוששות בינונית: בדוק מגמות לפני התקדמות, ואל תעלה כמה משתנים יחד.');
+ else if(data.recovery==='good')messages.push('ההתאוששות דווחה כטובה. זו אינדיקציה חיובית אך לא מספיקה לבדה — בדוק גם ביצועים, טכניקה, היענות ותסמינים.');
+ messages.push('החלטת התקדמות: אם הושג קצה טווח החזרות בסטים המתוכננים, ב־RIR היעד ובטכניקה טובה לאורך החשיפות, אפשר לשקול תוספת עומס קטנה. אם לא — שמור עומס ונסה לשפר ביצוע. אם יש כאב חריג או ירידה מתמשכת בביצועים, עצור והערך מחדש.');
+ out.textContent=messages.join(' ');
+}
+document.getElementById('cycle-week')?.addEventListener('change',renderCycleLog);
+document.getElementById('cycle-recovery')?.addEventListener('change',e=>{cycleWeekData().recovery=e.target.value;persistCycleLog();updateCycleSummary()});
+document.getElementById('cycle-notes')?.addEventListener('change',e=>{cycleWeekData().notes=e.target.value;persistCycleLog()});
+document.getElementById('cycle-save-review')?.addEventListener('click',()=>{const d=cycleWeekData();d.recovery=document.getElementById('cycle-recovery')?.value||'';d.notes=document.getElementById('cycle-notes')?.value||'';persistCycleLog();updateCycleSummary();});
+renderCycleLog();
+// Client intake records are separated by practice case and remain on this device.
+const intakeStorageKey='hybridCoachClientIntakeV1';
+let intakeRecords={};try{intakeRecords=JSON.parse(localStorage.getItem(intakeStorageKey)||'{}')||{}}catch(e){intakeRecords={}}
+const intakeFields=['goal','experience','frequency','duration','equipment','activity','history','limitations','target','preferences'];
+function intakeScope(){return activeCoachCase||'general'}
+function renderIntake(){
+ const record=intakeRecords[intakeScope()]||{};
+ intakeFields.forEach(field=>{const el=document.getElementById('intake-'+field);if(el)el.value=record[field]??''});
+ const review=document.getElementById('intake-review');if(!review)return;
+ if(!Object.values(record).some(v=>String(v||'').trim())){review.textContent='לאחר שמירה יוצג סיכום קליטה ופערי מידע שכדאי להשלים לפני בניית התוכנית.';return}
+ const missing=[];if(!record.goal)missing.push('מטרה עיקרית');if(!record.experience)missing.push('ניסיון אימוני');if(!record.frequency||!record.duration)missing.push('זמינות ומשך מפגש');if(!record.equipment)missing.push('ציוד זמין');if(!record.history)missing.push('היסטוריה אימונית');if(!record.limitations)missing.push('בירור מגבלות, כאב ומידע רלוונטי');
+ review.innerHTML='<strong>סיכום תיק מתאמן</strong><ul>'+intakeFields.filter(k=>record[k]).map(k=>'<li><b>'+({goal:'מטרה',experience:'ניסיון',frequency:'מפגשים בשבוע',duration:'משך מפגש',equipment:'ציוד',activity:'פעילות נוספת',history:'היסטוריה',limitations:'מגבלות / בירור',target:'יעד',preferences:'העדפות'}[k])+'</b>: '+escapeHtml(record[k])+'</li>').join('')+'</ul><strong>פערים להשלמה לפני תכנון</strong><ul>'+(missing.length?missing.map(x=>'<li>'+escapeHtml(x)+'</li>').join(''):'<li>שדות הליבה מולאו. עדיין יש לאמת את המידע בשיחה ולבחור הערכת בסיס מתאימה.</li>')+'</ul><p>השלב הבא: להגדיר מדדי בסיס רלוונטיים למטרה, לבחור בדיקות שאינן מסוכנות או מיותרות, ולתעד תנאי בדיקה כדי שניתן יהיה להשוות בהמשך.</p>';
+}
+const baselineStorageKey='hca-baselines-v1';
+let baselineRecords={};try{baselineRecords=JSON.parse(localStorage.getItem(baselineStorageKey)||'{}')||{}}catch(e){baselineRecords={}}
+const baselineLabels={'bodyweight':'משקל גוף','waist':'היקף מותניים','resting-hr':'דופק מנוחה','pushups':'שכיבות סמיכה','plank':'פלאנק','run-distance':'מרחק ריצה בזמן קבוע','run-time':'זמן למרחק קבוע','custom':'מדד אחר'};
+function baselineScope(){return activeCoachCase||'general'}
+function renderBaselines(){
+ const box=document.getElementById('baseline-history'),summary=document.getElementById('baseline-summary');if(!box||!summary)return;
+ const rows=(baselineRecords[baselineScope()]||[]).slice().sort((a,b)=>(a.date||'').localeCompare(b.date||''));box.replaceChildren();
+ if(!rows.length){summary.textContent='עדיין אין מדידות. התחל במדד אחד או שניים שרלוונטיים למטרה.';return}
+ const grouped={};rows.forEach(r=>(grouped[r.metric]??=[]).push(r));const descriptions=[];
+ Object.entries(grouped).forEach(([metric,list])=>{const first=list[0],last=list[list.length-1],delta=Number(last.value)-Number(first.value);descriptions.push((baselineLabels[metric]||metric)+': '+list.length+' מדידות · אחרונה '+last.value+' '+last.unit+(list.length>1&&first.unit===last.unit?' · שינוי מאז הראשונה: '+(delta>0?'+':'')+delta.toFixed(2)+' '+last.unit:''))});
+ summary.textContent=descriptions.join(' | ');
+ rows.slice().reverse().forEach(r=>{const row=document.createElement('div');row.className='cycle-log-row';const title=document.createElement('strong');title.textContent=(baselineLabels[r.metric]||r.metric)+' · '+r.date;const value=document.createElement('span');value.textContent=r.value+' '+r.unit;const conditions=document.createElement('span');conditions.textContent=r.conditions||'ללא תנאים מתועדים';const notes=document.createElement('span');notes.textContent=r.notes||'';const remove=document.createElement('button');remove.type='button';remove.className='mini-btn';remove.textContent='הסר';remove.addEventListener('click',()=>{baselineRecords[baselineScope()]=(baselineRecords[baselineScope()]||[]).filter(x=>x.id!==r.id);saveBaselines();renderBaselines()});row.append(title,value,conditions,notes,remove);box.appendChild(row)});
+}
+function saveBaselines(){try{localStorage.setItem(baselineStorageKey,JSON.stringify(baselineRecords));return true}catch(e){return false}}
+document.getElementById('baseline-metric')?.addEventListener('change',e=>{const units={'bodyweight':'ק״ג','waist':'ס״מ','resting-hr':'פעימות/דקה','pushups':'חזרות','plank':'שניות','run-distance':'מטר','run-time':'דקות'};if(units[e.target.value])document.getElementById('baseline-unit').value=units[e.target.value]});
+document.getElementById('baseline-save')?.addEventListener('click',()=>{const metric=document.getElementById('baseline-metric').value,value=document.getElementById('baseline-value').value,unit=document.getElementById('baseline-unit').value;if(value===''||!Number.isFinite(Number(value))){document.getElementById('baseline-status').textContent='יש להזין תוצאה מספרית תקינה.';return}const record={id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),metric,value:Number(value),unit,date:document.getElementById('baseline-date').value||new Date().toISOString().slice(0,10),conditions:document.getElementById('baseline-conditions').value.trim(),notes:document.getElementById('baseline-notes').value.trim()};baselineRecords[baselineScope()]??=[];baselineRecords[baselineScope()].push(record);const ok=saveBaselines();document.getElementById('baseline-status').textContent=ok?'המדידה נשמרה במכשיר זה.':'השמירה נכשלה — בדוק את הגדרות האחסון בדפדפן.';document.getElementById('baseline-value').value='';document.getElementById('baseline-conditions').value='';document.getElementById('baseline-notes').value='';renderBaselines();renderCoachDecision()});
+document.getElementById('coach-case-select')?.addEventListener('change',renderBaselines);
+document.getElementById('baseline-date').value=new Date().toISOString().slice(0,10);renderBaselines();renderCoachDecision();
+document.getElementById('intake-save')?.addEventListener('click',()=>{
+ const record={};intakeFields.forEach(k=>{record[k]=document.getElementById('intake-'+k)?.value?.trim()||''});
+ intakeRecords[intakeScope()]=record;
+ try{localStorage.setItem(intakeStorageKey,JSON.stringify(intakeRecords));document.getElementById('intake-status').textContent='תיק המתאמן נשמר במכשיר זה.'}catch(e){document.getElementById('intake-status').textContent='השמירה נכשלה. בדוק הגדרות אחסון בדפדפן.'}
+ renderIntake();renderCoachDecision();
+});
+document.getElementById('intake-clear')?.addEventListener('click',()=>{intakeFields.forEach(k=>{const el=document.getElementById('intake-'+k);if(el)el.value=''});delete intakeRecords[intakeScope()];try{localStorage.setItem(intakeStorageKey,JSON.stringify(intakeRecords))}catch(e){}renderIntake();renderCoachDecision();document.getElementById('intake-status').textContent='השדות נוקו עבור המקרה הפעיל.'});
+document.getElementById('coach-case-select')?.addEventListener('change',renderIntake);
+renderIntake();
 document.getElementById('exercise-library-search')?.addEventListener('input',e=>renderExerciseLibrary(e.target.value));
 renderExerciseLibrary();
+initExerciseComparator();
 function relatedExerciseIds(name){
  const n=String(name||'').toLowerCase().replace(/[^a-z0-9]/g,'');
  const rules=[
@@ -706,6 +1611,7 @@ Object.assign(exerciseData,{
 });
 
 function exercisePreset(id){
+ if(id==='bulgarianSplitSquat')return exercisePreset('lunge');if(id==='copenhagenPlank')return null;if(id==='nordicHamstringCurl')return movementPreset('kneeFlexion');if(id==='singleLegRDL')return movementPreset('hinge');if(id==='turkishGetUp')return [...movementPreset('shoulderFlexion'),...movementPreset('hipFlexion')];if(id==='landminePress')return movementPreset('shoulderFlexion');if(id==='pogoJump')return movementPreset('anklePlantarflexion');if(id==='broadJump')return movementPreset('squat');if(id==='pushPress')return [...movementPreset('squat'),...movementPreset('shoulderFlexion'),...movementPreset('elbowExtension')];
  if(id==='cableExternalRotation')return movementPreset('shoulderExternalRotation');if(id==='cableInternalRotation')return movementPreset('shoulderInternalRotation');if(id==='proneYRaise'||id==='wallSlidePlus'||id==='overheadPress')return movementPreset('shoulderAbduction');if(id==='reverseFly')return movementPreset('shoulderHorizontalAbduction');
  const both=(bone,axis,angle)=>[[bone+'.L',axis,angle],[bone+'.R',axis,angle]];
  if(id==='squat'||id==='frontSquat'||id==='gobletSquat'||id==='legPress')return movementPreset('squat');if(id==='deadlift')return movementPreset('deadlift');if(id==='splitSquat'||id==='stepUp')return exercisePreset('lunge');if(id==='legExtension')return both('shin','x',-75);if(id==='legCurl')return both('shin','x',75);if(id==='hipAbductionMachine')return movementPreset('hipAbduction');if(id==='gluteBridge')return movementPreset('hipExtension');if(id==='inclineBench'||id==='dumbbellBench')return exercisePreset('bench');if(id==='chestSupportedRow')return exercisePreset('row');if(id==='latPulldown')return exercisePreset('pullup');if(id==='facePull')return movementPreset('shoulderHorizontalAbduction');if(id==='lateralRaise')return movementPreset('shoulderAbduction');if(id==='bicepsCurl')return movementPreset('elbowFlexion');if(id==='tricepsPushdown')return movementPreset('elbowExtension');if(id==='backExtension')return movementPreset('hinge');if(id==='hangingKneeRaise')return movementPreset('hipFlexion');if(id==='seatedCalfRaise')return movementPreset('anklePlantarflexion');
@@ -744,12 +1650,114 @@ function shoulderAbductionText(deg){
  };
  return data[deg]||'בחר זווית כדי לבחון את תרומת השרירים ואת תנועת חגורת הכתפיים.';
 }
+
+const shoulderGirdleDescriptions={
+ humerus:'<b>Humerus · עצם הזרוע:</b> ההרחקה מתרחשת בעיקר במפרק Glenohumeral. Supraspinatus ו־Deltoid יכולים לייצר מומנט הרחקה מהתחלת התנועה; אין החלפת תפקיד חדה ב־15°. השרוול המסובב מייצב ומרכז את ראש ההומרוס.',
+ scapula:'<b>Scapula · השכמה:</b> במהלך הרמת הזרוע השכמה מבצעת בעיקר סיבוב מעלה, הטיה אחורית וסיבוב חיצוני. זו תנועת החלקה על בית החזה (scapulothoracic articulation), לא מפרק סינוביאלי אמיתי. Serratus Anterior יחד עם Upper ו־Lower Trapezius יוצרים force-couple חשוב.',
+ clavicle:'<b>Clavicle · עצם הבריח:</b> הבריח מתרוממת במפרק Sternoclavicular, נעה לאחור/רטרקציה במישור האופקי ומבצעת סיבוב אחורי סביב צירה הארוך. מפרק Acromioclavicular מאפשר התאמה של השכמה ביחס לבריח.',
+ muscles:'<b>השרירים המניעים:</b> Deltoid (בעיקר הסיבים האמצעיים) ו־Supraspinatus תורמים להרחקה; Serratus Anterior והטרפז העליון/תחתון תורמים לסיבוב מעלה של השכמה. Rotator cuff — Supraspinatus, Infraspinatus, Teres Minor, Subscapularis — מסייע בדחיסה ובקרה על ראש ההומרוס.'
+};
+const scapulaActionProfiles={
+ upward:{name:'Upward Rotation · סיבוב מעלה',symbol:'↗',direction:'הזווית התחתונה של השכמה נעה לטרלית ומעלה; הגלנואיד פונה יותר מעלה.',plane:'סיבוב במישור החזיתי בקירוב · מבט אחורי',prime:'Serratus Anterior יחד עם Upper Trapezius ו־Lower Trapezius יוצרים force-couple. התרומה היחסית משתנה לאורך ההרמה.',examples:'הרמת יד מעל הראש, Overhead Press, Wall Slide ו־Pull-up בשלב שבו השכמה מסתובבת מעלה.',coach:'חפש תנועה חלקה של השכמה סביב בית החזה. אל תדרוש כתפיים “למטה ואחורה” בזמן הרמה מעל הראש; זה עלול להגביל תנועה טבעית.',avoid:'סיבוב מעלה אינו זהה להרמת השכמה. השכמה יכולה להסתובב מעלה בלי shrug גדול.'},
+ downward:{name:'Downward Rotation · סיבוב מטה',symbol:'↙',direction:'הזווית התחתונה נעה מדיאלית ומטה והגלנואיד פונה יותר מטה.',plane:'סיבוב במישור החזיתי בקירוב · מבט אחורי',prime:'Rhomboids ו־Levator Scapulae מסייעים; Pectoralis Minor עשוי לתרום בהתאם למנח. Latissimus Dorsi יכול להשפיע דרך החיבור להומרוס ולגוף.',examples:'הורדת הידיים ממצב מעל הראש, שלב הירידה ב־Pull-up, וחלק מתנועות המשיכה.',coach:'בדוק אם ההורדה נשלטת ומתואמת עם תנועת ההומרוס. אל תבלבל בין סיבוב מטה לבין רטרקציה.',avoid:'לא כל משיכה מטה היא רק פעילות של Latissimus; השכמה והזרוע פועלות יחד.'},
+ elevation:{name:'Elevation · הרמת השכמה',symbol:'↑',direction:'השכמה נעה כלפי מעלה ביחס לבית החזה; המרחק בין האקרומיון לצוואר עשוי להתקצר.',plane:'העתקה בעיקר בכיוון עליון · מבט אחורי',prime:'Upper Trapezius ו־Levator Scapulae; Rhomboids עשויים לסייע בהתאם למנח.',examples:'Shrug, נשיאת משקל בידיים, ושלב מסוים בהרמת הזרוע.',coach:'ב־Shrug אפשר לאפשר הרמה מכוונת. בתרגילים אחרים בדוק אם ההרמה היא פיצוי או חלק טבעי מהמשימה.',avoid:'Elevation אינה Upward Rotation: אלה תנועות שונות שיכולות להתרחש יחד.'},
+ depression:{name:'Depression · הורדת השכמה',symbol:'↓',direction:'השכמה נעה כלפי מטה ביחס לבית החזה.',plane:'העתקה בעיקר בכיוון תחתון · מבט אחורי',prime:'Lower Trapezius ו־Pectoralis Minor; Latissimus Dorsi עשוי לסייע בעקיפין דרך הזרוע והגוף.',examples:'לחיצת כתפיים מטה במקבילים, תמיכת גוף על ידיים, והשלב העליון/התחלתי בחלק מתרגילי המשיכה.',coach:'ב־Scapular Pull-up בקש תנועה מבוקרת בלי לכופף מרפקים. בתלייה, אל תכפה דיכוי קבוע אם הוא פוגע בנוחות.',avoid:'Depression אינה בהכרח רטרקציה; אפשר להוריד שכמה בלי לקרב אותה לעמוד השדרה.'},
+ protraction:{name:'Protraction · פרוטרקציה / הרחקה',symbol:'→',direction:'השכמה מחליקה קדימה ולטרלית סביב דופן בית החזה; המרחק בין השכמות גדל.',plane:'תנועה במישור האופקי בקירוב · מבט עליון',prime:'Serratus Anterior הוא מניע מרכזי; Pectoralis Minor עשוי לסייע ולשנות גם הטיה/סיבוב.',examples:'Push-up Plus, הושטת יד קדימה, Punch ו־Reach.',coach:'ב־Push-up Plus שמור מרפקים ישרים בשלב ה־Plus והנח לשכמות להתרחק זו מזו בלי לקרוס בגב.',avoid:'פרוטרקציה אינה בהכרח “כתפיים עגולות” או קריסה. אפשר לבצע אותה בשליטה ובית חזה יציב.'},
+ retraction:{name:'Retraction · רטרקציה / קירוב',symbol:'←',direction:'השכמות נעות מדיאלית לכיוון עמוד השדרה; המרחק ביניהן קטן.',plane:'תנועה במישור האופקי בקירוב · מבט עליון',prime:'Middle Trapezius ו־Rhomboids; Lower Trapezius מסייע בייצוב ובתיאום.',examples:'חתירה (Row) כאשר משלבים קירוב שכמות, ופתיחת חזה מבוקרת.',coach:'בחתירה תן לשכמה לנוע קדימה בשלב ההושטת/החזרה ולנוע לאחור בשלב המשיכה, לפי התרגיל והמטרה.',avoid:'רטרקציה אינה הרמת שכמה. אין צורך להצמיד שכמות בחוזקה לאורך כל תרגיל לחיצה או הרמה.'},
+ posteriorTilt:{name:'Posterior Tilt · הטיה אחורית',symbol:'⤴',direction:'הזווית התחתונה נעה קדימה לכיוון בית החזה והאקרומיון נוטה לאחור; זו תנועה תלת־ממדית עדינה.',plane:'סיבוב סביב ציר מדיו־לטרלי בקירוב · מבט צידי',prime:'Serratus Anterior ו־Lower Trapezius תורמים יחד לשליטה ולהטיה אחורית, בתיאום עם השרירים האחרים.',examples:'הרמת יד מעל הראש, Wall Slide ו־Overhead Reach עם תנועת בית חזה ושכמה מתואמת.',coach:'חפש שהשכמה תסתובב ותיטה על בית החזה, בלי להחליף את התנועה בהקשתת יתר של הגב המותני.',avoid:'Posterior Tilt אינה פשוט “למשוך שכמות לאחור”; זו תנועה שונה מרטרקציה.'},
+ anteriorTilt:{name:'Anterior Tilt · הטיה קדמית',symbol:'⤵',direction:'הזווית התחתונה בולטת/נעה לאחור והאקרומיון נוטה קדימה ביחס לבית החזה.',plane:'סיבוב סביב ציר מדיו־לטרלי בקירוב · מבט צידי',prime:'Pectoralis Minor עשוי למשוך להטיה קדמית; שליטה של Serratus Anterior ו־Lower Trapezius תורמת לאיזון ולתנועה מתואמת.',examples:'עשויה להופיע במנחי מנוחה מסוימים או במהלך תנועה; אינה תרגיל יעד בפני עצמה.',coach:'שים לב לתנועת השכמה על בית החזה וליכולת להרים יד בלי פיצוי מוגזם. אין לאבחן בעיה על סמך מראה סטטי בלבד.',avoid:'הטיה קדמית/אחורית אינה זהה לפרוטרקציה/רטרקציה.'}
+};
+function renderScapulaAction(id){
+ const p=scapulaActionProfiles[id]||scapulaActionProfiles.upward;
+ const symbol=document.getElementById('scapula-motion-symbol'),name=document.getElementById('scapula-motion-name'),direction=document.getElementById('scapula-motion-direction'),plane=document.getElementById('scapula-motion-plane'),detail=document.getElementById('scapula-motion-detail');
+ if(symbol)symbol.textContent=p.symbol;if(name)name.textContent=p.name;if(direction)direction.textContent=p.direction;if(plane)plane.textContent=p.plane;
+ if(detail)detail.innerHTML='<p><b>שרירים עיקריים / מסייעים:</b> '+p.prime+'</p><p><b>איפה נראה את זה?</b> '+p.examples+'</p><p><b>יישום כמאמן:</b> '+p.coach+'</p><p><b>טעות נפוצה:</b> '+p.avoid+'</p>';
+ document.querySelectorAll('[data-scapula-action]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scapulaAction===id)));
+}
+function initScapulaMovementLab(){
+ const root=document.querySelector('.scapula-motion-lab');if(!root||root.dataset.ready)return;root.dataset.ready='1';
+ root.querySelectorAll('[data-scapula-action]').forEach(b=>b.addEventListener('click',()=>renderScapulaAction(b.dataset.scapulaAction)));
+ renderScapulaAction('upward');
+}
+function updateShoulderGirdleDiagram(deg){
+ const hum=document.getElementById('girdle-humerus'),scap=document.getElementById('girdle-scapula'),clav=document.getElementById('girdle-clavicle'),val=document.getElementById('shoulder-girdle-angle-value'),phase=document.getElementById('shoulder-girdle-phase');
+ if(!hum||!scap||!clav)return;
+ const a=Math.max(0,Math.min(180,Number(deg)||0)),scapRotation=a*.32,clavElevation=Math.min(12,a*.067);
+ hum.setAttribute('transform','rotate('+(-a)+ ' 367 108)');
+ scap.setAttribute('transform','rotate('+(-scapRotation)+' 367 108)');
+ clav.setAttribute('transform','rotate('+(-clavElevation)+' 260 68)');
+ if(val)val.textContent=a+'°';
+ if(phase){
+  const scapDeg=Math.round(scapRotation),clavDeg=Math.round(clavElevation);
+  phase.textContent='זווית זרוע: '+a+'° · סיבוב מעלה סכמטי של השכמה: כ־'+scapDeg+'° · הרמת בריח סכמטית: כ־'+clavDeg+'°. אלה ערכי המחשה ולא מדידות של אדם.';
+ }
+}
+function initShoulderGirdleDiagram(){
+ const slider=document.getElementById('shoulder-girdle-angle'),reset=document.getElementById('shoulder-girdle-reset'),readout=document.getElementById('shoulder-girdle-readout');
+ if(!slider||slider.dataset.ready)return;slider.dataset.ready='1';
+ slider.addEventListener('input',()=>{updateShoulderGirdleDiagram(slider.value);if(document.getElementById('lab-topic-select')?.value==='movement:shoulderAbduction'&&currentPreset){stopDemo();applyDemo(Number(slider.value)/180)}});
+ reset?.addEventListener('click',()=>{slider.value='0';updateShoulderGirdleDiagram(0)});
+ document.querySelectorAll('[data-girdle-part]').forEach(button=>button.addEventListener('click',()=>{
+  document.querySelectorAll('[data-girdle-part]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  if(readout)readout.innerHTML=shoulderGirdleDescriptions[button.dataset.girdlePart]||'';
+ }));
+ updateShoulderGirdleDiagram(slider.value);
+ initScapulaMovementLab();
+}
+
+
+const shoulderMuscleProfiles={
+ supraspinatus:{name:'Supraspinatus · Supraspinatus',he:'העל־קוצי',origin:'Supraspinous fossa של השכמה (הגומה העל־קוצית).',insertion:'הפסט העליון של ה־Greater Tubercle של ההומרוס; משתלב בקופסית המפרק.',nerve:'Suprascapular nerve · C5–C6.',action:'מסייע בהרחקת הזרוע; תורם לדחיסה ולייצוב דינמי של ראש ההומרוס בתוך הגלנואיד.',role:'מייצב ומרכז את ראש ההומרוס בזמן שהדלתואיד מייצר מומנט הרחקה. פעילותו אינה מוגבלת ל־0–15° ואינה מסתיימת לאחר מכן.',coach:'ב־Scaption והרחקה התנגדותית: שים לב להרמת כתף/פיצוי של הטרפז ולכאב. אין להסיק מיקום כאב לבדו על אבחנה של גיד.'},
+ infraspinatus:{name:'Infraspinatus · Infraspinatus',he:'התת־קוצי',origin:'Infraspinous fossa של השכמה (הגומה התת־קוצית).',insertion:'הפסט האמצעי של ה־Greater Tubercle של ההומרוס; משתלב בקופסית.',nerve:'Suprascapular nerve · C5–C6.',action:'סיבוב חיצוני של הזרוע; מסייע גם בבקרה על ראש ההומרוס ובייצוב אחורי.',role:'בן זוג של Teres Minor בסיבוב חיצוני. יחד עם Subscapularis יוצר זוג כוחות קדמי־אחורי המסייע לייצב את ראש ההומרוס.',coach:'בתרגיל סיבוב חיצוני עם מרפק צמוד: מנע פיצוי של הגו, הרחקת המרפק או משיכת השכמה לאחור במקום תנועה נקייה בכתף.'},
+ teres_minor:{name:'Teres Minor · Teres Minor',he:'העגול הקטן',origin:'החלק האמצעי של המשטח האחורי/הגבול הלטרלי של השכמה.',insertion:'הפסט התחתון של ה־Greater Tubercle של ההומרוס; משתלב בקופסית.',nerve:'Axillary nerve · C5–C6.',action:'סיבוב חיצוני של הזרוע; מסייע בקירוב אופקי ובייצוב ראש ההומרוס, בהתאם למנח.',role:'שריר קטן בשרוול האחורי. פועל יחד עם Infraspinatus; אינו זהה ל־Teres Major, שפועל בעיקר בסיבוב פנימי, קירוב ופשיטה.',coach:'חשוב להבחין בינו לבין Teres Major: Minor נאחז ב־Greater Tubercle ומסובב חיצונית; Major נאחז ב־Lesser Tubercle/רכסו ומסובב פנימית.'},
+ subscapularis:{name:'Subscapularis · Subscapularis',he:'התת־שכמי',origin:'Subscapular fossa על המשטח הקדמי/הצלעי של השכמה.',insertion:'ה־Lesser Tubercle של ההומרוס והקופסית הקדמית של מפרק הכתף.',nerve:'Upper and Lower Subscapular nerves · בעיקר C5–C7.',action:'סיבוב פנימי של הזרוע; מסייע בקירוב ובייצוב קדמי של ראש ההומרוס.',role:'השריר היחיד בשרוול המסובב שנמצא על המשטח הקדמי של השכמה. מאזן מאחור את Infraspinatus ו־Teres Minor ומסייע לשמור על מרכזיות ראש ההומרוס.',coach:'בבדיקת/אימון סיבוב פנימי: קבע את הזרוע והגו, ואל תאפשר לכתף לגלוש קדימה או לגו להסתובב כדי להשלים את הטווח.'}
+};
+
+const cuffQuizItems=[
+ {q:'איזה עצב מעצבב את Supraspinatus ואת Infraspinatus?',a:['Axillary nerve','Suprascapular nerve','Musculocutaneous nerve'],c:1,e:'שניהם מקבלים עצבוב מה־Suprascapular nerve, בעיקר C5–C6.'},
+ {q:'איזה שריר בשרוול המסובב מקבל עצבוב מה־Axillary nerve?',a:['Teres Minor','Subscapularis','Supraspinatus'],c:0,e:'Teres Minor מעוצבב על ידי Axillary nerve. גם Deltoid מקבל עצבוב מאותו עצב, אך אינו חלק מהשרוול.'},
+ {q:'איזו פעולה מרכזית מיוחסת ל־Subscapularis?',a:['סיבוב חיצוני','הרחקת השכמה','סיבוב פנימי'],c:2,e:'Subscapularis הוא מסובב פנימי של הזרוע ומסייע בייצוב הקדמי של ראש ההומרוס.'},
+ {q:'מהו תפקיד משותף חשוב של ארבעת שרירי השרוול?',a:['ייצוב דינמי ודחיסת ראש ההומרוס אל הגלנואיד','הרמת השכמה בלבד','יישור המרפק'],c:0,e:'ארבעת השרירים תורמים לייצוב דינמי ולבקרה על ראש ההומרוס; לכל אחד גם פעולות ייחודיות.'}
+];
+let cuffQuizIndex=0,cuffQuizScore=0,cuffQuizAnswered=false;
+function renderCuffQuiz(){
+ const q=cuffQuizItems[cuffQuizIndex],question=document.getElementById('cuff-quiz-question'),options=document.getElementById('cuff-quiz-options'),feedback=document.getElementById('cuff-quiz-feedback'),score=document.getElementById('cuff-quiz-score'),next=document.getElementById('cuff-quiz-next');
+ if(!question||!options)return;
+ question.textContent='שאלה '+(cuffQuizIndex+1)+' מתוך '+cuffQuizItems.length+' · '+q.q;
+ options.innerHTML='';
+ q.a.forEach((answer,index)=>{const b=document.createElement('button');b.type='button';b.textContent=answer;b.addEventListener('click',()=>{if(cuffQuizAnswered)return;cuffQuizAnswered=true;const correct=index===q.c;if(correct)cuffQuizScore++;feedback.textContent=(correct?'נכון. ':'לא מדויק. ')+q.e;options.querySelectorAll('button').forEach((x,i)=>{x.disabled=true;if(i===q.c)x.setAttribute('aria-pressed','true')});score.textContent='ציון: '+cuffQuizScore+'/'+cuffQuizItems.length;next.disabled=false});options.appendChild(b)});
+ if(feedback)feedback.textContent='בחר תשובה כדי לקבל הסבר.';
+ if(next){next.disabled=true;next.textContent=cuffQuizIndex===cuffQuizItems.length-1?'סיום':'הבא'}
+ if(score)score.textContent='ציון: '+cuffQuizScore+'/'+cuffQuizItems.length;
+}
+function initCuffQuiz(){
+ const next=document.getElementById('cuff-quiz-next'),reset=document.getElementById('cuff-quiz-reset');
+ if(!next||next.dataset.ready)return;next.dataset.ready='1';
+ next.addEventListener('click',()=>{if(!cuffQuizAnswered)return;if(cuffQuizIndex<cuffQuizItems.length-1){cuffQuizIndex++;cuffQuizAnswered=false;renderCuffQuiz()}else{const q=document.getElementById('cuff-quiz-question');if(q)q.textContent='סיימת! הציון שלך: '+cuffQuizScore+'/'+cuffQuizItems.length+'. מומלץ לחזור לשרירים שבהם התבלבלת.';next.disabled=true}});
+ reset?.addEventListener('click',()=>{cuffQuizIndex=0;cuffQuizScore=0;cuffQuizAnswered=false;renderCuffQuiz()});
+ renderCuffQuiz();
+}
+
+function renderRotatorCuffProfile(id){
+ const p=shoulderMuscleProfiles[id],title=document.getElementById('rotator-cuff-profile-title'),intro=document.getElementById('rotator-cuff-profile-intro'),content=document.getElementById('rotator-cuff-profile-content');
+ if(!p||!content)return;
+ if(title)title.textContent=p.name+' · '+p.he;
+ if(intro)intro.textContent='פרופיל אנטומי ותפקודי · '+p.name;
+ content.innerHTML='<div class="profile-grid">'+
+ '<div class="profile-cell"><b>מוצא · Origin</b><span>'+p.origin+'</span></div>'+
+ '<div class="profile-cell"><b>אחז · Insertion</b><span>'+p.insertion+'</span></div>'+
+ '<div class="profile-cell"><b>עצבוב · Innervation</b><span>'+p.nerve+'</span></div>'+
+ '<div class="profile-cell"><b>פעולה · Action</b><span>'+p.action+'</span></div></div>'+
+ '<div class="profile-callout"><b>למה הוא חשוב בשרוול?</b><br>'+p.role+'</div>'+
+ '<div class="profile-callout"><b>יישום באימון</b><br>'+p.coach+'</div>';
+}
+
 function updateShoulderGuide(v){
  const topic=document.getElementById('lab-topic-select')?.value||'',panel=document.getElementById('shoulder-teaching-panel'),ab=document.getElementById('abduction-angle-steps'),rot=document.getElementById('rotation-angle-steps'),ex=document.getElementById('abduction-angle-explainer');
  const isAb=topic==='movement:shoulderAbduction',isRot=topic==='movement:shoulderExternalRotation'||topic==='movement:shoulderInternalRotation';
  if(panel)panel.hidden=!(isAb||isRot);if(ab)ab.hidden=!isAb;if(rot)rot.hidden=!isRot;
  if(!isAb&&!isRot)return;
- if(isAb){const deg=Math.round(v*180/5)*5;if(ex)ex.innerHTML=shoulderAbductionText(Math.min(180,Math.max(0,deg)))}
+ if(isAb){const deg=Math.round(v*180/5)*5;if(ex)ex.innerHTML=shoulderAbductionText(Math.min(180,Math.max(0,deg)));const slider=document.getElementById('shoulder-girdle-angle');if(slider&&Number(slider.value)!==deg)slider.value=String(deg);updateShoulderGirdleDiagram(deg)}
  else{const deg=Math.round(v*70);const external=topic.endsWith('ExternalRotation');if(ex)ex.innerHTML='<b>'+deg+'° · סיבוב '+(external?'חיצוני':'פנימי')+'.</b> '+(external?'Infraspinatus ו־Teres Minor מייצרים מומנט סיבוב חיצוני; הדלתואיד האחורי עשוי לסייע בהתאם למנח הזרוע. השרוול כולו ממשיך לייצב את ראש ההומרוס.':'Subscapularis הוא מסובב פנימי מרכזי בשרוול. Pectoralis Major, Latissimus Dorsi ו־Teres Major עשויים לסייע, אך תרומתם תלויה במנח הזרוע ובמשימה.')+' <b>בביצוע:</b> שמור את המרפק במנח קבוע, צמצם סיבוב של הגו ואל תכפה טווח שאינו נשלט.'}
 }
 function applyDemo(v){if(!currentPreset)return;phase=v;applyPose(currentPreset,v);const el=document.getElementById('movement-demo-angle'),slider=document.getElementById('movement-demo-scrub'),topic=document.getElementById('lab-topic-select')?.value||'';if(el)el.textContent=topic==='movement:shoulderAbduction'?Math.round(v*180)+'°':topic.includes('Rotation')?Math.round(v*70)+'°':Math.round(v*100)+'%';if(slider)slider.value=Math.round(v*100);updateShoulderGuide(v)}
@@ -761,7 +1769,7 @@ document.getElementById('movement-demo-play')?.addEventListener('click',()=>{if(
 document.getElementById('lab-topic-select')?.addEventListener('change',e=>{const value=e.target.value||'',play=document.getElementById('movement-demo-play'),motion=document.getElementById('biomech-panel'),exercise=document.getElementById('exercise-panel'),tuning=document.getElementById('movement-demo-controls');stopDemo();resetPose();phase=0;const scrub=document.getElementById('movement-demo-scrub');if(scrub)scrub.value=0;if(value.startsWith('movement:')){const id=value.slice(9),sel=document.getElementById('movement-select');if(sel){sel.value=id;sel.dispatchEvent(new Event('change'))}if(motion)motion.hidden=false;if(exercise)exercise.hidden=true;currentPreset=checkedPreset(movementPreset(id));if(play){play.hidden=!currentPreset;play.disabled=!skin;play.setAttribute('aria-pressed','false');play.textContent='▶ הדגם תנועה'}if(scrub)scrub.disabled=!skin||!currentPreset;const speed=document.getElementById('motion-speed');if(speed)speed.disabled=!skin||!currentPreset;if(tuning)tuning.hidden=!currentPreset;const note=document.getElementById('motion-demo-status');if(note)note.textContent=currentPreset?'ניתוח תנועה והדגמה על השלד':'הדגמה זו אינה תואמת כרגע לעצמות במודל; לא תוצג תנועה מדומה'}else if(value.startsWith('exercise:')){const id=value.slice(9),sel=document.getElementById('exercise-select');if(sel){sel.value=id;sel.dispatchEvent(new Event('change'))}if(motion)motion.hidden=true;if(exercise)exercise.hidden=false;currentPreset=checkedPreset(exercisePreset(id));if(play){play.hidden=!currentPreset;play.disabled=!skin;play.setAttribute('aria-pressed','false');play.textContent='▶ הדגם תרגיל'}if(scrub)scrub.disabled=!skin||!currentPreset;if(tuning)tuning.hidden=!currentPreset;const note=document.getElementById('motion-demo-status');if(note)note.textContent=currentPreset?'ניתוח תרגיל והדגמה על השלד':'לתרגיל זה אין כרגע הדגמה קינמטית'}syncActiveDemo();updateShoulderGuide(0)});
 document.getElementById('movement-select')?.addEventListener('change',()=>{currentPreset=checkedPreset(movementPreset(document.getElementById('movement-select').value));resetPose();const el=document.getElementById('movement-demo-scrub');if(el)el.value=0;applyDemo(0)});
 document.getElementById('exercise-select')?.addEventListener('change',()=>{currentPreset=checkedPreset(exercisePreset(document.getElementById('exercise-select').value))});
-document.querySelectorAll('[data-cuff-muscle]').forEach(button=>button.addEventListener('click',()=>{const id=button.dataset.cuffMuscle;if(window.selectMuscleFromBrowser)window.selectMuscleFromBrowser(id);else setStatus('מאגר האנטומיה עדיין נטען')}));
+document.querySelectorAll('[data-cuff-muscle]').forEach(button=>button.addEventListener('click',()=>{const id=button.dataset.cuffMuscle;if(window.selectMuscleFromBrowser)window.selectMuscleFromBrowser(id);else setStatus('מאגר האנטומיה עדיין נטען');if(shoulderMuscleProfiles[id]){renderRotatorCuffProfile(id);document.getElementById('rotator-cuff-profile')?.scrollIntoView({behavior:'smooth',block:'nearest'})}}));
 const loader=new GLTFLoader(),urls=['https://cdn.jsdelivr.net/gh/heatsy-app/heatsy-body-model@6cf6a0ae7c63bcffca1137ddcec14a31b7254a6d/model/body_superficial.app5m.glb','https://raw.githubusercontent.com/heatsy-app/heatsy-body-model/6cf6a0ae7c63bcffca1137ddcec14a31b7254a6d/model/body_superficial.app5m.glb'];
 async function loadModel(){
  const label=document.getElementById('anatomy-load');let gltf=null,error=null;
@@ -800,6 +1808,8 @@ if('ResizeObserver'in window)new ResizeObserver(resize).observe(stage);
 window.addEventListener('resize',resize,{passive:true});
 function animate(now){requestAnimationFrame(animate);const dt=Math.min(.05,(now-lastTime)/1000||0);lastTime=now;if(playing&&currentPreset){phase+=dt*Number(document.getElementById('motion-speed')?.value||1)/2.8;if(phase>2)phase-=2;const p=phase<=1?phase:2-phase;applyDemo(p)}if(active){controls.update();renderer.render(scene,camera)}}
 loadModel().catch(e=>{console.error('Anatomy model failed',e);const label=document.getElementById('anatomy-load'),detail=String(e?.message||e||'שגיאה לא ידועה');if(label)label.textContent='המודל לא נטען: '+detail.slice(0,110);setStatus('טעינת המודל נכשלה');const play=document.getElementById('movement-demo-play'),scrub=document.getElementById('movement-demo-scrub'),speed=document.getElementById('motion-speed'),layer=document.getElementById('anatomy-layer-select'),note=document.getElementById('motion-demo-status');if(play){play.disabled=true;play.hidden=true}if(scrub)scrub.disabled=true;if(layer)layer.disabled=true;if(note)note.textContent='הניתוח העיוני נשאר זמין; הנפשת המודל אינה זמינה במכשיר או בחיבור הנוכחי.'});
+initCuffQuiz();
+initShoulderGirdleDiagram();
 requestAnimationFrame(animate);
 </script></body>
 </html>

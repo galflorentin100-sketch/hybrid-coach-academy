@@ -55,3 +55,7 @@ Important model limits: the published rigged file exposes superficial muscle geo
 ## iPhone installation
 
 Open the live app in Safari, tap **Share**, then choose **Add to Home Screen**. The app manifest and icon are included.
+
+## Design skill
+
+The repository includes the [unslop design skill](.agents/skills/unslop/SKILL.md) by [Damir Sokolovsky](https://github.com/heydamir/unslop), adapted for this Hebrew RTL academy. Its guidance is used for interface audits and visual refinement; see [third-party notices](THIRD_PARTY_NOTICES.md).
