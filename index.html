@@ -2,10 +2,10 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07111b">
+<meta name="theme-color" content="#f4f6f8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Hybrid Academy">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="./manifest.webmanifest"><title>Hybrid Coach Academy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
@@ -488,6 +488,99 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  html{scroll-behavior:auto}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Light, welcoming academy redesign: keep the anatomy viewport dark for contrast only. */
+:root{
+ --bg:#f4f6f8;--surface:#ffffff;--surface2:#edf3f5;--line:#dce4e8;
+ --text:#172633;--muted:#637582;--aqua:#087f83;--blue:#3769b1;--good:#16764c;
+ color-scheme:light;
+}
+html,body{background:#f4f6f8!important;color:#172633!important}
+body{background:linear-gradient(180deg,#fbfcfd 0%,#f1f5f7 100%)!important;font-family:"Noto Sans Hebrew",Arial,sans-serif!important}
+.wrap{background:transparent}
+.header{border-bottom-color:#dce4e8}
+.logo{color:#172633!important;letter-spacing:0!important}
+.logo i{color:#087f83;border-color:#a9d4d2;background:#e8f5f3;border-radius:11px}
+.nav button,.back{color:#647783}
+.nav button.active,.nav button:hover{background:#e2f2f0!important;color:#087f83!important;border-color:#b6dcda!important}
+.hero{min-height:390px}
+.kicker{color:#087f83;letter-spacing:.04em}
+.hero h1{color:#172633}
+.hero h1 span{color:#087f83}
+.hero p,.muted,.notice,.stats{color:#637582!important}
+.hero-figure:before{background:radial-gradient(circle,#d8efec 0,transparent 70%);border-color:#c6e5e1}
+.btn{background:#fff!important;color:#243746!important;border:1px solid #d5e0e5!important;box-shadow:0 2px 5px #2437460a}
+.btn:hover{background:#edf7f6!important;border-color:#a7d4d0!important}
+.btn.primary{background:#087f83!important;color:#fff!important;border-color:#087f83!important;box-shadow:0 5px 14px #087f8325}
+.modes{gap:16px}
+.mode,.course,.unit,.side,.lab-controls,.callout,.quiz,.muscle-browser,.exercise-library,.shoulder-muscle-atlas,.shoulder-explainer{
+ background:#fff!important;color:#172633!important;border:1px solid #dce5e9!important;
+ box-shadow:0 5px 18px #213b4b0b;
+}
+.mode{position:relative;overflow:hidden;border-radius:18px}
+.mode:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#087f83,#5a9ec3)}
+.mode:nth-child(2):before{background:linear-gradient(90deg,#5478c4,#8ca9e4)}
+.mode:nth-child(3):before{background:linear-gradient(90deg,#d58b46,#efbd75)}
+.mode .num,.shoulder-muscle-atlas h4,.shoulder-explainer b,.anatomy-result .profile-row b{color:#087f83!important}
+.mode p,.course small,.unit small,.side p,.muscle-browser-head small,.muscle-browser-results button small,.exercise-library-results button small{color:#637582!important}
+.mode:hover,.course:hover,.unit:hover{border-color:#9bcac7!important;box-shadow:0 9px 24px #203b4b12;transform:translateY(-2px)}
+.course strong,.unit strong,.section-title h2,.page-title,.mode h2,.side h3{color:#172633!important}
+.course{border-radius:15px}
+.search,.side select,.side input,.muscle-browser input,.muscle-browser select,.exercise-library input,
+.lab-controls>select#lab-topic-select,.lab-block input,.lab-block select{
+ background:#fff!important;color:#172633!important;border:1px solid #d3dfe4!important;
+}
+input,select,textarea{color-scheme:light}
+.search::placeholder,input::placeholder{color:#8b9aa4}
+.reader{background:#fff;border:1px solid #e0e7ea;border-radius:18px;padding:clamp(18px,4vw,38px);box-shadow:0 6px 24px #1b34430a}
+.reader h1,.reader h2,.reader h3,.reader h4{color:#172633}
+.reader p,.reader li,#biomech-panel p,#exercise-panel p,#anatomy-profile .profile-row span{color:#435765!important}
+.callout{border-right:4px solid #087f83!important;background:#eaf5f3!important}
+.answers button,.muscle-browser-results button,.exercise-library-results button,.angle-step-grid button,
+.shoulder-muscle-group button,.mini-btn,.layer-switch{
+ background:#f5f8fa!important;color:#263b49!important;border:1px solid #dce5e9!important
+}
+.answers button:hover,.muscle-browser-results button:hover,.exercise-library-results button:hover,
+.angle-step-grid button:hover,.shoulder-muscle-group button:hover{background:#eaf4f3!important;border-color:#9ccbc7!important}
+.answers button.chosen,.muscle-browser-results button.active,.layer-switch button.selected{
+ background:#e2f2f0!important;color:#087f83!important;border-color:#78bdb8!important
+}
+.feedback{background:#f0f5f7;color:#344b59}
+.ok{background:#e5f4eb!important;color:#176b43!important}
+.no{background:#fff0ef!important;color:#a23c39!important}
+.progress{background:#e2e9ed}
+.progress span{background:#087f83}
+.side{border-radius:17px}
+.lab-workspace{gap:18px}
+.lab-controls{border-radius:18px}
+.lab-block{border-bottom-color:#e3e9ec}
+.lab-block h3,.lab-block h4,.anatomy-result h3{color:#172633}
+.lab-analysis,.anatomy-result,.lab-prompt{color:#334b59}
+.anatomy-result{border-top-color:#e0e7ea}
+.profile-grid,.profile-cell{color:#334b59}
+.profile-callout{background:#edf6f5!important;color:#344d59!important;border-color:#c8e3e0!important}
+.shoulder-muscle-group>b{color:#435765!important}
+.exercise-muscle-links>b{color:#087f83!important}
+.muscle-chip{background:#e8f4f3!important;color:#176d70!important;border-color:#b8dcd8!important}
+.model-box,#anatomy-stage,#anatomy-canvas{background:#132b3b!important}
+.model-box{border:1px solid #29495b!important;box-shadow:0 12px 30px #172c3b20}
+.model-status,#anatomy-status,.model-label{background:#183448eF!important;color:#e8f2f5!important;border-color:#456779!important}
+#anatomy-load{color:#e4eef2!important}
+.model-hints{color:#637582!important}
+.layer-switch{background:#f0f4f6!important}
+.layer-switch button{color:#647783!important}
+.layer-switch button.selected{background:#dcefed!important;color:#087f83!important}
+#anatomy-profile{color:#334b59}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #5aa9c0!important;outline-offset:2px}
+@media(max-width:760px){
+ .wrap{background:transparent}
+ .model-column{background:#f4f6f8!important}
+ .model-box{background:#132b3b!important;box-shadow:0 10px 24px #20374624}
+ .reader{padding:18px 15px}
+ .mode{min-height:94px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 </style></head>
 <body><div class="wrap">
