@@ -922,6 +922,27 @@ function updateProgramExerciseInfo(){
  const id=document.getElementById('program-exercise')?.value,d=window.academyExerciseData?.[id],out=document.getElementById('program-exercise-info');if(!d||!out)return;
  out.innerHTML='<b>'+escapeHtml(d.title||id)+'</b><br>'+escapeHtml(d.goal||'מטרה לא הוגדרה במאגר')+'<br><span>דגשי ביצוע: '+escapeHtml(d.cues||d.setup||'יש להגדיר דגשי הדרכה לפי המתאמן.')+'</span>';
 }
+function coachExerciseTags(id){
+ const map={
+  squat:['squat','quadriceps','glutes'],gobletSquat:['squat','quadriceps','glutes'],legPress:['squat','quadriceps','glutes'],legExtension:['knee-dominant','quadriceps'],
+  deadlift:['hinge','posterior-chain','glutes','hamstrings'],romanianDeadlift:['hinge','posterior-chain','hamstrings','glutes'],hipThrust:['hip-extension','glutes'],gluteBridge:['hip-extension','glutes'],backExtension:['hinge','posterior-chain'],
+  lunge:['single-leg','squat','quadriceps','glutes'],splitSquat:['single-leg','squat','quadriceps','glutes'],stepUp:['single-leg','squat','quadriceps','glutes'],sandbagLunge:['single-leg','squat','quadriceps','glutes'],
+  bench:['horizontal-push','chest','triceps'],inclineBench:['horizontal-push','chest','triceps'],dumbbellBench:['horizontal-push','chest','triceps'],pushup:['horizontal-push','chest','triceps'],
+  overheadPress:['vertical-push','shoulders','triceps'],thruster:['vertical-push','squat','shoulders','quadriceps'],
+  pullup:['vertical-pull','back','biceps'],latPulldown:['vertical-pull','back','biceps'],
+  row:['horizontal-pull','back','biceps'],chestSupportedRow:['horizontal-pull','back','biceps'],facePull:['horizontal-pull','upper-back','rear-delts'],
+  lateralRaise:['shoulders'],reverseFly:['upper-back','rear-delts'],bicepsCurl:['biceps'],tricepsPushdown:['triceps'],
+  calfRaise:['calves'],seatedCalfRaise:['calves'],plank:['core'],sidePlank:['core'],hangingKneeRaise:['core'],farmerCarry:['carry','core','grip'],
+  burpee:['conditioning','full-body'],burpeeBroadJump:['conditioning','full-body'],boxJump:['power','lower-body'],clean:['power','full-body'],snatch:['power','full-body'],kettlebellSwing:['hinge','power','posterior-chain'],wallBall:['conditioning','squat','shoulders'],sledPush:['conditioning','lower-body'],sledPull:['conditioning','back'],skiErg:['conditioning','upper-body'],rowingErg:['conditioning','full-body'],running:['running','conditioning'],swimming:['conditioning','full-body'],cycling:['conditioning','lower-body']
+ };
+ return map[id]||['other'];
+}
+function coachCasePrescription(){
+ if(activeCoachCase==='beginner-strength')return {sessions:3,label:'3 אימוני כוח קצרים',note:'המקרה מתאר שלושה אימונים של 45 דקות. התחלה בגוף מלא היא אפשרות הגיונית, תוך מינון שניתן להתאושש ממנו.'};
+ if(activeCoachCase==='hybrid-runner')return {sessions:2,label:'2 אימוני כוח + 2 ריצות',note:'בונה התוכנית כאן מתמקד בכוח. יש לשבץ בנוסף שתי ריצות בתוכנית השבועית המלאה ולנהל את העומס המשולב.'};
+ if(activeCoachCase==='home-training')return {sessions:2,label:'2 אימוני כוח ביתיים',note:'שני אימוני גוף מלא מתאימים כאפשרות פתיחה למגבלת הזמינות, עם התאמת בחירת התרגילים לציוד.'};
+ return {sessions:3,label:'תדירות לפי הערכת המאמן',note:'אין מספיק מידע כדי לקבוע תדירות מומלצת.'};
+}
 function renderCoachProgram(){
  const week=document.getElementById('program-week'),summary=document.getElementById('program-summary'),quality=document.getElementById('program-quality');if(!week||!summary||!quality)return;
  let total=0,sets=0;week.innerHTML='';
@@ -939,16 +960,33 @@ function renderCoachProgram(){
   });
   week.appendChild(card);
  });
- summary.textContent=total+' תרגילים · '+sets+' סטים בשבוע';
- const caseData=coachingCaseLibrary[activeCoachCase];
+ const activeDays=coachProgram.filter(x=>x.length).length,caseData=coachingCaseLibrary[activeCoachCase],prescription=coachCasePrescription();
+ summary.textContent=total+' תרגילים · '+sets+' סטים · '+activeDays+' יחידות';
  const messages=[];
- if(total===0)messages.push('התחל בבחירת תרגילים שמתאימים למטרה, לניסיון, לציוד ולזמן הזמינים.');
- if(total>0&&coachProgram.every(x=>!x.length))messages.push('אין עדיין חלוקה שבועית.');
- if(coachProgram.filter(x=>x.length).length>0)messages.push('פיזור יחידות: '+coachProgram.map((x,i)=>x.length?programSessionNames[i]+': '+x.length+' תרגילים':null).filter(Boolean).join(' · ')+'.');
- if(sets>0)messages.push('נפח מתוכנן: '+sets+' סטים שבועיים בכלל התרגילים. זהו סכום גולמי — לא מדד ישיר לסטים אפקטיביים לכל שריר.');
- if(caseData)messages.push('בדיקת התאמה למקרה: '+caseData.title+'. ודא שמספר היחידות, משך כל אימון, בחירת התרגילים והעומס תואמים לפרופיל ולתגובה בפועל.');
- messages.push('לפני אישור התוכנית בדוק: דפוסי תנועה מכוסים, עומס שריר מצטבר, זמן אימון, רמת מאמץ, התאוששות, מגבלות והתקדמות מדידה.');
- quality.innerHTML='<strong>בדיקת מאמן</strong><br>'+messages.map(escapeHtml).join('<br>');
+ messages.push('תדירות מוצעת למקרה: '+prescription.label+'. '+prescription.note);
+ if(activeDays===0)messages.push('התחל בהוספת תרגילים ובנה את מספר היחידות המתאים לזמינות.');
+ else if(activeDays!==prescription.sessions)messages.push('בדיקת תדירות: בנית '+activeDays+' יחידות כוח, לעומת נקודת הפתיחה של '+prescription.sessions+'. זו אינה שגיאה אוטומטית — בדוק זמינות, התאוששות ומטרה.');
+ else messages.push('תדירות היחידות תואמת לנקודת הפתיחה של המקרה. עדיין יש לבדוק עומס ואיכות ביצוע.');
+ if(coachProgram.some(x=>x.length>6))messages.push('בדיקת זמן: יש יחידה עם יותר משישה תרגילים. במקרה של אימון קצר, בדוק אם ניתן להשלים אותה בזמן כולל חימום ומנוחות.');
+ const patternCounts={},muscleSets={};
+ coachProgram.forEach(items=>items.forEach(item=>{
+  const tags=coachExerciseTags(item.id);
+  tags.filter(t=>['squat','hinge','single-leg','horizontal-push','vertical-push','horizontal-pull','vertical-pull','carry','conditioning','power'].includes(t)).forEach(t=>patternCounts[t]=(patternCounts[t]||0)+1);
+  tags.filter(t=>['quadriceps','glutes','hamstrings','chest','back','upper-back','shoulders','rear-delts','biceps','triceps','calves','core'].includes(t)).forEach(t=>muscleSets[t]=(muscleSets[t]||0)+item.sets);
+ }));
+ const patternLabels={squat:'סקוואט/ברך',hinge:'ציר ירך', 'single-leg':'חד־רגלי','horizontal-push':'דחיפה אופקית','vertical-push':'דחיפה אנכית','horizontal-pull':'משיכה אופקית','vertical-pull':'משיכה אנכית',carry:'נשיאה',conditioning:'התניה',power:'כוח מתפרץ'};
+ const present=Object.keys(patternCounts);
+ if(total){
+  const missing=['squat','hinge','horizontal-push','horizontal-pull'].filter(x=>!patternCounts[x]);
+  messages.push('כיסוי דפוסים: '+(present.length?present.map(x=>patternLabels[x]||x).join(' · '):'לא זוהו דפוסים')+'.');
+  if(missing.length)messages.push('דפוסים שלא זוהו בתוכנית: '+missing.map(x=>patternLabels[x]).join(', ')+'. שקול אם חסרים ביחס למטרה — אין חובה לכלול כל דפוס בכל תוכנית.');
+  const volume=Object.entries(muscleSets).sort((a,b)=>b[1]-a[1]).map(([m,n])=>m+': '+n).join(' · ');
+  if(volume)messages.push('אומדן סטים לפי שיוך ראשוני לתרגיל: '+volume+'. זהו אומדן גס בלבד: תרגיל רב־מפרקי עשוי לאמן כמה שרירים, והמאגר אינו מגדיר כאן סטים ישירים/עקיפים או מידת מאמץ לכל שריר.');
+ }
+ if(caseData)messages.push('התאמה למקרה: '+caseData.title+'. בדוק שהווריאציות מתאימות לציוד, לניסיון, להעדפות ולמגבלות שנאספו.');
+ messages.push('התקדמות מוצעת ל־4 שבועות: שבוע 1 כיול טכניקה ועומס; שבוע 2 הוספת חזרות בתוך הטווח אם נשמר RIR היעד; שבוע 3 העלאת עומס קטנה רק לאחר השלמת הטווח באיכות; שבוע 4 הערכת ביצועים, מאמץ, היענות והתאוששות — ואז החלטה אם להמשיך, להפחית או לשנות.');
+ messages.push('בדיקת התאוששות: הימנע ככל האפשר מהצמדת יחידות קשות לאותם שרירים/דפוסים ללא התאוששות מספקת. יש להתחשב גם בעבודה, שינה, כאב, ריצות ופעילות אחרת.');
+ quality.innerHTML='<strong>לוח בקרה מקצועי · המלצות לבדיקה</strong><br>'+messages.map(escapeHtml).join('<br>');
 }
 function addProgramExercise(){
  const id=document.getElementById('program-exercise')?.value,session=Number(document.getElementById('program-session')?.value||0),sets=Number(document.getElementById('program-sets')?.value),reps=(document.getElementById('program-reps')?.value||'').trim(),rir=Number(document.getElementById('program-rir')?.value),rest=Number(document.getElementById('program-rest')?.value),note=(document.getElementById('program-note')?.value||'').trim();
