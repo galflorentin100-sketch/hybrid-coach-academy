@@ -998,7 +998,7 @@ function renderCoachProgram(){
    name.textContent=window.academyExerciseData?.[item.id]?.title||item.id;
    meta.textContent=item.sets+' סטים × '+item.reps+' · RIR '+item.rir+' · מנוחה '+item.rest+' שנ׳';
    note.textContent=item.note||'ללא דגש נוסף';details.append(name,meta,note);
-   const remove=document.createElement('button');remove.type='button';remove.textContent='הסר';remove.setAttribute('aria-label','הסר '+name.textContent);remove.addEventListener('click',()=>{coachProgram[day].splice(index,1);renderCoachProgram()});row.append(details,remove);card.appendChild(row);
+   const remove=document.createElement('button');remove.type='button';remove.textContent='הסר';remove.setAttribute('aria-label','הסר '+name.textContent);remove.addEventListener('click',()=>{coachProgram[day].splice(index,1);renderCoachProgram();renderCoachDecision()});row.append(details,remove);card.appendChild(row);
   });
   week.appendChild(card);
  });
@@ -1029,7 +1029,6 @@ function renderCoachProgram(){
  messages.push('התקדמות מוצעת ל־4 שבועות: שבוע 1 כיול טכניקה ועומס; שבוע 2 הוספת חזרות בתוך הטווח אם נשמר RIR היעד; שבוע 3 העלאת עומס קטנה רק לאחר השלמת הטווח באיכות; שבוע 4 הערכת ביצועים, מאמץ, היענות והתאוששות — ואז החלטה אם להמשיך, להפחית או לשנות.');
  messages.push('בדיקת התאוששות: הימנע ככל האפשר מהצמדת יחידות קשות לאותם שרירים/דפוסים ללא התאוששות מספקת. יש להתחשב גם בעבודה, שינה, כאב, ריצות ופעילות אחרת.');
  quality.innerHTML='<strong>לוח בקרה מקצועי · המלצות לבדיקה</strong><br>'+messages.map(escapeHtml).join('<br>');
- renderCoachDecision();
 }
 function renderCoachDecision(){
  const out=document.getElementById('decision-output');if(!out)return;
@@ -1072,12 +1071,12 @@ function addProgramExercise(){
  const id=document.getElementById('program-exercise')?.value,session=Number(document.getElementById('program-session')?.value||0),sets=Number(document.getElementById('program-sets')?.value),reps=(document.getElementById('program-reps')?.value||'').trim(),rir=Number(document.getElementById('program-rir')?.value),rest=Number(document.getElementById('program-rest')?.value),note=(document.getElementById('program-note')?.value||'').trim();
  if(!window.academyExerciseData?.[id])return;
  if(!Number.isInteger(sets)||sets<1||sets>10||!reps||reps.length>18||!Number.isInteger(rir)||rir<0||rir>5||!Number.isFinite(rest)||rest<0||rest>600){const q=document.getElementById('program-quality');if(q)q.textContent='בדוק את הנתונים: 1–10 סטים, טווח חזרות/זמן, RIR בין 0–5 ומנוחה בין 0–600 שניות.';return}
- coachProgram[session].push({id,sets,reps,rir,rest,note});document.getElementById('program-note').value='';renderCoachProgram();
+ coachProgram[session].push({id,sets,reps,rir,rest,note});document.getElementById('program-note').value='';renderCoachProgram();renderCoachDecision();
 }
 document.getElementById('program-exercise')?.addEventListener('change',updateProgramExerciseInfo);
 document.getElementById('program-add')?.addEventListener('click',addProgramExercise);
-document.getElementById('program-reset')?.addEventListener('click',()=>{coachProgram=[[],[],[],[]];renderCoachProgram()});
-document.getElementById('coach-case-select')?.addEventListener('change',()=>{renderCoachProgram()});
+document.getElementById('program-reset')?.addEventListener('click',()=>{coachProgram=[[],[],[],[]];renderCoachProgram();renderCoachDecision()});
+document.getElementById('coach-case-select')?.addEventListener('change',()=>{renderCoachProgram();renderCoachDecision()});
 programExerciseOptions();renderCoachProgram();
 
 // Local training log: records actual performance by case and cycle week.
