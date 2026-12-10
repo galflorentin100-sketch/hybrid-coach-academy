@@ -168,6 +168,21 @@
 .rotator-profile .profile-muted{font-size:11px;color:var(--muted)}
 @media(max-width:520px){.rotator-profile .profile-grid{grid-template-columns:1fr}}
 
+.scapula-motion-lab{margin-top:14px;padding:13px;border:1px solid #315267;border-radius:13px;background:#091a27}
+.scapula-motion-lab h4{margin:0 0 6px;color:var(--aqua)}
+.scapula-motion-layout{display:grid;grid-template-columns:minmax(130px,.8fr) minmax(0,1.4fr);gap:12px;align-items:stretch}
+.scapula-motion-visual{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:170px;padding:12px;border-radius:11px;background:radial-gradient(circle at 50% 40%,#1a4051,#07131d 75%);text-align:center}
+.scapula-motion-symbol{font-size:58px;line-height:1.1;color:var(--aqua);font-weight:800;text-shadow:0 0 20px #42d9d080}
+.scapula-motion-visual b{font-size:13px;color:#e5f8fa}
+.scapula-motion-visual span{font-size:12px;line-height:1.55;color:#c4d8df}
+.scapula-motion-visual small{font-size:10px;color:var(--muted)}
+.scapula-motion-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-content:center}
+.scapula-motion-controls button{border:1px solid #31566a;background:#102638;border-radius:9px;padding:9px 6px;font-size:12px;text-align:center}
+.scapula-motion-controls button[aria-pressed=true]{border-color:var(--aqua);background:#17414b;color:#fff;box-shadow:inset 0 0 0 1px #63e7df55}
+.scapula-motion-detail{margin-top:10px;padding:12px;border:1px solid #29465a;border-radius:10px;background:#071722;font-size:12px;line-height:1.75}
+.scapula-motion-detail b{color:#8debe4}
+.scapula-motion-detail p{margin:5px 0}
+@media(max-width:520px){.scapula-motion-layout{grid-template-columns:1fr}.scapula-motion-visual{min-height:135px}.scapula-motion-controls{grid-template-columns:repeat(2,minmax(0,1fr))}} 
 </style></head>
 <body><div class="wrap">
 <header class="header"><button class="logo" type="button" onclick="go('home')"><i>H</i> HYBRID COACH ACADEMY</button><nav class="nav" aria-label="ניווט ראשי"><button data-screen="learn">לימוד</button><button data-screen="test">מבחן</button><button data-screen="lab">מעבדה</button></nav></header>
@@ -303,6 +318,30 @@
      </div>
      <div id="shoulder-girdle-readout" class="shoulder-girdle-readout" aria-live="polite"><b>Humerus:</b> עצם הזרוע נעה בהרחקה במפרק הגלנו־הומרלי. הדלתואיד והסופרה־ספינטוס יכולים להיות פעילים כבר מתחילת ההרמה.</div>
      <p id="shoulder-girdle-phase" class="shoulder-girdle-note">השכמה והבריח מוצגות בתנועה יחסית משוערת לצורכי לימוד בלבד.</p>
+     <section class="scapula-motion-lab" aria-labelledby="scapula-motion-title">
+      <h4 id="scapula-motion-title">מעבדת תנועות השכמה · Scapular Kinematics</h4>
+      <p class="shoulder-girdle-note">בחר תנועה כדי לראות כיוון, שרירים עיקריים, תפקיד בתרגילים ואיך לזהות פיצוי. ההמחשה היא לימודית; תנועות השכמה תלת־ממדיות ומשולבות ואינן ציר יחיד.</p>
+      <div class="scapula-motion-layout">
+       <div class="scapula-motion-visual" aria-live="polite">
+        <div class="scapula-motion-symbol" id="scapula-motion-symbol">↗</div>
+        <b id="scapula-motion-name">Upward Rotation · סיבוב מעלה</b>
+        <span id="scapula-motion-direction">הזווית התחתונה של השכמה נעה לטרלית ומעלה; הגלנואיד פונה יותר מעלה.</span>
+        <small id="scapula-motion-plane">מישור תנועה משולב · מבט אחורי סכמטי</small>
+       </div>
+       <div class="scapula-motion-controls" role="group" aria-label="בחירת תנועת שכמה">
+        <button type="button" data-scapula-action="upward" aria-pressed="true">↗ סיבוב מעלה</button>
+        <button type="button" data-scapula-action="downward" aria-pressed="false">↙ סיבוב מטה</button>
+        <button type="button" data-scapula-action="elevation" aria-pressed="false">↑ הרמה</button>
+        <button type="button" data-scapula-action="depression" aria-pressed="false">↓ הורדה</button>
+        <button type="button" data-scapula-action="protraction" aria-pressed="false">→ פרוטרקציה</button>
+        <button type="button" data-scapula-action="retraction" aria-pressed="false">← רטרקציה</button>
+        <button type="button" data-scapula-action="posteriorTilt" aria-pressed="false">⤴ הטיה אחורית</button>
+        <button type="button" data-scapula-action="anteriorTilt" aria-pressed="false">⤵ הטיה קדמית</button>
+       </div>
+      </div>
+      <div class="scapula-motion-detail" id="scapula-motion-detail" aria-live="polite"></div>
+      <p class="shoulder-girdle-note"><b>דיוק אנטומי:</b> Scapulothoracic articulation היא ממשק תפקודי של החלקת השכמה על בית החזה, לא מפרק סינוביאלי אמיתי. התנועה מתאפשרת בשילוב SC ו־AC joints ובתיאום עם GH joint.</p>
+     </section>
     </section>
 
     <p id="shoulder-model-limit" class="notice">המחשה סכמטית: זוויות הבחירה הן זוויות לימודיות; המודל מסובב את עצם הזרוע בלבד ואינו מדגים תנועה עצמאית מלאה של השכמה/בריח או כוחות פנימיים בגידים.</p>
@@ -849,6 +888,28 @@ const shoulderGirdleDescriptions={
  clavicle:'<b>Clavicle · עצם הבריח:</b> הבריח מתרוממת במפרק Sternoclavicular, נעה לאחור/רטרקציה במישור האופקי ומבצעת סיבוב אחורי סביב צירה הארוך. מפרק Acromioclavicular מאפשר התאמה של השכמה ביחס לבריח.',
  muscles:'<b>השרירים המניעים:</b> Deltoid (בעיקר הסיבים האמצעיים) ו־Supraspinatus תורמים להרחקה; Serratus Anterior והטרפז העליון/תחתון תורמים לסיבוב מעלה של השכמה. Rotator cuff — Supraspinatus, Infraspinatus, Teres Minor, Subscapularis — מסייע בדחיסה ובקרה על ראש ההומרוס.'
 };
+const scapulaActionProfiles={
+ upward:{name:'Upward Rotation · סיבוב מעלה',symbol:'↗',direction:'הזווית התחתונה של השכמה נעה לטרלית ומעלה; הגלנואיד פונה יותר מעלה.',plane:'סיבוב במישור החזיתי בקירוב · מבט אחורי',prime:'Serratus Anterior יחד עם Upper Trapezius ו־Lower Trapezius יוצרים force-couple. התרומה היחסית משתנה לאורך ההרמה.',examples:'הרמת יד מעל הראש, Overhead Press, Wall Slide ו־Pull-up בשלב שבו השכמה מסתובבת מעלה.',coach:'חפש תנועה חלקה של השכמה סביב בית החזה. אל תדרוש כתפיים “למטה ואחורה” בזמן הרמה מעל הראש; זה עלול להגביל תנועה טבעית.',avoid:'סיבוב מעלה אינו זהה להרמת השכמה. השכמה יכולה להסתובב מעלה בלי shrug גדול.'},
+ downward:{name:'Downward Rotation · סיבוב מטה',symbol:'↙',direction:'הזווית התחתונה נעה מדיאלית ומטה והגלנואיד פונה יותר מטה.',plane:'סיבוב במישור החזיתי בקירוב · מבט אחורי',prime:'Rhomboids ו־Levator Scapulae מסייעים; Pectoralis Minor עשוי לתרום בהתאם למנח. Latissimus Dorsi יכול להשפיע דרך החיבור להומרוס ולגוף.',examples:'הורדת הידיים ממצב מעל הראש, שלב הירידה ב־Pull-up, וחלק מתנועות המשיכה.',coach:'בדוק אם ההורדה נשלטת ומתואמת עם תנועת ההומרוס. אל תבלבל בין סיבוב מטה לבין רטרקציה.',avoid:'לא כל משיכה מטה היא רק פעילות של Latissimus; השכמה והזרוע פועלות יחד.'},
+ elevation:{name:'Elevation · הרמת השכמה',symbol:'↑',direction:'השכמה נעה כלפי מעלה ביחס לבית החזה; המרחק בין האקרומיון לצוואר עשוי להתקצר.',plane:'העתקה בעיקר בכיוון עליון · מבט אחורי',prime:'Upper Trapezius ו־Levator Scapulae; Rhomboids עשויים לסייע בהתאם למנח.',examples:'Shrug, נשיאת משקל בידיים, ושלב מסוים בהרמת הזרוע.',coach:'ב־Shrug אפשר לאפשר הרמה מכוונת. בתרגילים אחרים בדוק אם ההרמה היא פיצוי או חלק טבעי מהמשימה.',avoid:'Elevation אינה Upward Rotation: אלה תנועות שונות שיכולות להתרחש יחד.'},
+ depression:{name:'Depression · הורדת השכמה',symbol:'↓',direction:'השכמה נעה כלפי מטה ביחס לבית החזה.',plane:'העתקה בעיקר בכיוון תחתון · מבט אחורי',prime:'Lower Trapezius ו־Pectoralis Minor; Latissimus Dorsi עשוי לסייע בעקיפין דרך הזרוע והגוף.',examples:'לחיצת כתפיים מטה במקבילים, תמיכת גוף על ידיים, והשלב העליון/התחלתי בחלק מתרגילי המשיכה.',coach:'ב־Scapular Pull-up בקש תנועה מבוקרת בלי לכופף מרפקים. בתלייה, אל תכפה דיכוי קבוע אם הוא פוגע בנוחות.',avoid:'Depression אינה בהכרח רטרקציה; אפשר להוריד שכמה בלי לקרב אותה לעמוד השדרה.'},
+ protraction:{name:'Protraction · פרוטרקציה / הרחקה',symbol:'→',direction:'השכמה מחליקה קדימה ולטרלית סביב דופן בית החזה; המרחק בין השכמות גדל.',plane:'תנועה במישור האופקי בקירוב · מבט עליון',prime:'Serratus Anterior הוא מניע מרכזי; Pectoralis Minor עשוי לסייע ולשנות גם הטיה/סיבוב.',examples:'Push-up Plus, הושטת יד קדימה, Punch ו־Reach.',coach:'ב־Push-up Plus שמור מרפקים ישרים בשלב ה־Plus והנח לשכמות להתרחק זו מזו בלי לקרוס בגב.',avoid:'פרוטרקציה אינה בהכרח “כתפיים עגולות” או קריסה. אפשר לבצע אותה בשליטה ובית חזה יציב.'},
+ retraction:{name:'Retraction · רטרקציה / קירוב',symbol:'←',direction:'השכמות נעות מדיאלית לכיוון עמוד השדרה; המרחק ביניהן קטן.',plane:'תנועה במישור האופקי בקירוב · מבט עליון',prime:'Middle Trapezius ו־Rhomboids; Lower Trapezius מסייע בייצוב ובתיאום.',examples:'חתירה (Row) כאשר משלבים קירוב שכמות, ופתיחת חזה מבוקרת.',coach:'בחתירה תן לשכמה לנוע קדימה בשלב ההושטת/החזרה ולנוע לאחור בשלב המשיכה, לפי התרגיל והמטרה.',avoid:'רטרקציה אינה הרמת שכמה. אין צורך להצמיד שכמות בחוזקה לאורך כל תרגיל לחיצה או הרמה.'},
+ posteriorTilt:{name:'Posterior Tilt · הטיה אחורית',symbol:'⤴',direction:'הזווית התחתונה נעה קדימה לכיוון בית החזה והאקרומיון נוטה לאחור; זו תנועה תלת־ממדית עדינה.',plane:'סיבוב סביב ציר מדיו־לטרלי בקירוב · מבט צידי',prime:'Serratus Anterior ו־Lower Trapezius תורמים יחד לשליטה ולהטיה אחורית, בתיאום עם השרירים האחרים.',examples:'הרמת יד מעל הראש, Wall Slide ו־Overhead Reach עם תנועת בית חזה ושכמה מתואמת.',coach:'חפש שהשכמה תסתובב ותיטה על בית החזה, בלי להחליף את התנועה בהקשתת יתר של הגב המותני.',avoid:'Posterior Tilt אינה פשוט “למשוך שכמות לאחור”; זו תנועה שונה מרטרקציה.'},
+ anteriorTilt:{name:'Anterior Tilt · הטיה קדמית',symbol:'⤵',direction:'הזווית התחתונה בולטת/נעה לאחור והאקרומיון נוטה קדימה ביחס לבית החזה.',plane:'סיבוב סביב ציר מדיו־לטרלי בקירוב · מבט צידי',prime:'Pectoralis Minor עשוי למשוך להטיה קדמית; שליטה של Serratus Anterior ו־Lower Trapezius תורמת לאיזון ולתנועה מתואמת.',examples:'עשויה להופיע במנחי מנוחה מסוימים או במהלך תנועה; אינה תרגיל יעד בפני עצמה.',coach:'שים לב לתנועת השכמה על בית החזה וליכולת להרים יד בלי פיצוי מוגזם. אין לאבחן בעיה על סמך מראה סטטי בלבד.',avoid:'הטיה קדמית/אחורית אינה זהה לפרוטרקציה/רטרקציה.'}
+};
+function renderScapulaAction(id){
+ const p=scapulaActionProfiles[id]||scapulaActionProfiles.upward;
+ const symbol=document.getElementById('scapula-motion-symbol'),name=document.getElementById('scapula-motion-name'),direction=document.getElementById('scapula-motion-direction'),plane=document.getElementById('scapula-motion-plane'),detail=document.getElementById('scapula-motion-detail');
+ if(symbol)symbol.textContent=p.symbol;if(name)name.textContent=p.name;if(direction)direction.textContent=p.direction;if(plane)plane.textContent=p.plane;
+ if(detail)detail.innerHTML='<p><b>שרירים עיקריים / מסייעים:</b> '+p.prime+'</p><p><b>איפה נראה את זה?</b> '+p.examples+'</p><p><b>יישום כמאמן:</b> '+p.coach+'</p><p><b>טעות נפוצה:</b> '+p.avoid+'</p>';
+ document.querySelectorAll('[data-scapula-action]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scapulaAction===id)));
+}
+function initScapulaMovementLab(){
+ const root=document.querySelector('.scapula-motion-lab');if(!root||root.dataset.ready)return;root.dataset.ready='1';
+ root.querySelectorAll('[data-scapula-action]').forEach(b=>b.addEventListener('click',()=>renderScapulaAction(b.dataset.scapulaAction)));
+ renderScapulaAction('upward');
+}
 function updateShoulderGirdleDiagram(deg){
  const hum=document.getElementById('girdle-humerus'),scap=document.getElementById('girdle-scapula'),clav=document.getElementById('girdle-clavicle'),val=document.getElementById('shoulder-girdle-angle-value'),phase=document.getElementById('shoulder-girdle-phase');
  if(!hum||!scap||!clav)return;
@@ -872,6 +933,7 @@ function initShoulderGirdleDiagram(){
   if(readout)readout.innerHTML=shoulderGirdleDescriptions[button.dataset.girdlePart]||'';
  }));
  updateShoulderGirdleDiagram(slider.value);
+ initScapulaMovementLab();
 }
 
 
