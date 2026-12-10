@@ -492,6 +492,15 @@ function openUnit(id,index){
  const prerequisites=(u.prerequisites||[]).length?'<h3>ידע מקדים</h3><ul>'+u.prerequisites.map(x=>'<li>'+lessonEscape(x)+'</li>').join('')+'</ul>':'';
  const source=u.courseSource?'<div class="callout"><b>מקור בחומר הקורס</b><p>'+lessonEscape(u.courseSource.name)+' · '+lessonEscape(u.courseSource.pages||'')+'</p><p>'+lessonEscape(u.courseSource.note||'')+'</p></div>':'';
  add('מפת השיעור','<div class="callout"><b>מטרות הלמידה</b><ul>'+objectives+'</ul></div>'+prerequisites+source);
+ if(u.foundation){
+  const f=u.foundation;
+  const opening=f.opening?'<p>'+lessonEscape(f.opening)+'</p>':'';
+  const why=f.why?'<div class="callout"><b>למה לומדים את זה?</b><p>'+lessonEscape(f.why)+'</p></div>':'';
+  add('מתחילים מהיסוד',opening+why);
+  (f.explanations||[]).forEach(item=>add(item.heading,'<p>'+lessonEscape(item.body)+'</p>'));
+  if((f.glossary||[]).length){const rows=f.glossary.map(item=>'<div class="profile-row"><b>'+lessonEscape(item.term)+'</b><span>'+lessonEscape(item.definition)+'</span></div>').join('');add('מילון מושגים בסיסי','<p>אלה המילים המקצועיות שיופיעו בהמשך הקורס. חשוב להבין את המשמעות שלהן ולא רק לזכור את השם.</p>'+rows);}
+  if(f.checkpoint)add('בדיקת הבנה לפני שממשיכים','<div class="callout"><b>מה צריך לדעת להסביר?</b><p>'+lessonEscape(f.checkpoint)+'</p></div>');
+ }
  if((u.chapters||[]).length){(u.chapters||[]).forEach(ch=>{const html=(ch.sections||[]).map(sec=>'<section class="lesson-subsection"><h3>'+lessonEscape(sec.heading)+'</h3><p>'+lessonEscape(sec.body)+'</p></section>').join('');add(ch.title,html)})}else{(u.sections||[]).forEach(([heading,body])=>add(heading,'<p>'+lessonEscape(body)+'</p>'));}
  (u.workedExamples||[]).forEach((example,i)=>{
   const steps=(example.walkthrough||[]).map((step,n)=>'<li><b>שלב '+(n+1)+':</b> '+lessonEscape(step)+'</li>').join('');
