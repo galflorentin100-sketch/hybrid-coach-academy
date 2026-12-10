@@ -183,7 +183,8 @@
 .scapula-motion-detail b{color:#8debe4}
 .scapula-motion-detail p{margin:5px 0}
 @media(max-width:520px){.scapula-motion-layout{grid-template-columns:1fr}.scapula-motion-visual{min-height:135px}.scapula-motion-controls{grid-template-columns:repeat(2,minmax(0,1fr))}} 
-.shoulder-exercise-coach{margin-top:14px;padding:13px;border:1px solid #315267;border-radius:12px;background:#091a27}.shoulder-exercise-coach h4{margin:0 0 7px;color:var(--aqua)}.shoulder-phase-card{margin:9px 0;padding:11px;border:1px solid #29465a;border-radius:9px;background:#0c1d2a;font-size:12px;line-height:1.7}.shoulder-phase-card>b{color:#8debe4}.shoulder-phase-card p{margin:5px 0}.shoulder-motion-jumps{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:10px}.shoulder-motion-jumps>b{width:100%;color:#8debe4;font-size:12px}</style></head>
+.shoulder-exercise-coach{margin-top:14px;padding:13px;border:1px solid #315267;border-radius:12px;background:#091a27}.shoulder-exercise-coach h4{margin:0 0 7px;color:var(--aqua)}.shoulder-phase-card{margin:9px 0;padding:11px;border:1px solid #29465a;border-radius:9px;background:#0c1d2a;font-size:12px;line-height:1.7}.shoulder-phase-card>b{color:#8debe4}.shoulder-phase-card p{margin:5px 0}.shoulder-motion-jumps{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:10px}.shoulder-motion-jumps>b{width:100%;color:#8debe4;font-size:12px}.exercise-compare{margin-top:14px;padding:13px;border:1px solid #315267;border-radius:12px;background:#091a27}.exercise-compare h4{margin:0 0 6px;color:var(--aqua)}.exercise-compare-selects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0}.exercise-compare-selects label{display:grid;gap:5px;font-size:12px}.exercise-compare-selects select{min-width:0;width:100%;padding:9px;border-radius:8px;background:#102638;color:inherit;border:1px solid #31566a}.exercise-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:12px;background:#29465a;border:1px solid #29465a;border-radius:9px;overflow:hidden}.exercise-compare-grid>div{min-width:0;padding:9px;background:#0c1d2a;font-size:11px;line-height:1.65;overflow-wrap:anywhere}.exercise-compare-grid .exercise-compare-head{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;background:#153246;color:#8debe4;font-size:12px}.exercise-compare-label{grid-column:1/-1;background:#102638!important;color:#8debe4;font-weight:700}.exercise-decision-prompts{margin-top:12px;padding:11px;border:1px solid #29465a;border-radius:9px;font-size:12px;line-height:1.7}.exercise-decision-prompts ul{padding-inline-start:20px;margin:6px 0}@media(max-width:520px){.exercise-compare-selects{grid-template-columns:1fr}.exercise-compare-grid>div{font-size:10px;padding:7px}}
+</style></head>
 <body><div class="wrap">
 <header class="header"><button class="logo" type="button" onclick="go('home')"><i>H</i> HYBRID COACH ACADEMY</button><nav class="nav" aria-label="ניווט ראשי"><button data-screen="learn">לימוד</button><button data-screen="test">מבחן</button><button data-screen="lab">מעבדה</button></nav></header>
 <main>
@@ -213,7 +214,7 @@
     <div class="muscle-browser-filters"><select id="muscle-group-filter" aria-label="סינון לפי אזור"><option value="">כל האזורים</option></select><select id="muscle-layer-filter" aria-label="סינון לפי שכבה"><option value="">כל השכבות</option><option value="superficial">שטחית</option><option value="intermediate">ביניים</option><option value="deep">עמוקה</option></select></div>
     <div id="muscle-browser-results" class="muscle-browser-results" aria-live="polite"><p class="muted">טוען מאגר שרירים…</p></div>
    </div>
-   <div class="exercise-library"><label class="lab-prompt" for="exercise-library-search">מאגר תרגילים במעבדה</label><input id="exercise-library-search" type="search" placeholder="חפש לפי שריר, מפרק, מטרה, ציוד או שם תרגיל"><div id="exercise-library-results" class="exercise-library-results" aria-live="polite"></div></div>
+   <div class="exercise-library"><label class="lab-prompt" for="exercise-library-search">מאגר תרגילים במעבדה</label><input id="exercise-library-search" type="search" placeholder="חפש לפי שריר, מפרק, מטרה, ציוד או שם תרגיל"><div id="exercise-library-results" class="exercise-library-results" aria-live="polite"></div><section class="exercise-compare" aria-labelledby="exercise-compare-title"><h4 id="exercise-compare-title">השוואת תרגילים · קבלת החלטה מקצועית</h4><p class="notice">בחר שני תרגילים והשווה מטרה, מפרקים, שרירים, דרישות מכניות, וריאציות ודגשי הדרכה. ההשוואה מציגה הבדלים מתוארים במאגר — היא אינה מדרגת תרגיל כטוב יותר באופן מוחלט.</p><div class="exercise-compare-selects"><label>תרגיל א׳ <select id="exercise-compare-a"></select></label><label>תרגיל ב׳ <select id="exercise-compare-b"></select></label></div><button type="button" class="mini-btn" id="exercise-compare-run">השווה תרגילים</button><div id="exercise-compare-result" aria-live="polite"></div></section></div>
    <select id="movement-select" hidden aria-hidden="true" tabindex="-1"></select>
    <select id="exercise-select" hidden aria-hidden="true" tabindex="-1"></select>
    <div class="lab-play-row">
@@ -789,7 +790,25 @@ const shoulderExerciseCoachProfiles={
 function showExerciseAnalysis(){
  const id=document.getElementById('exercise-select')?.value,d=window.academyExerciseData?.[id],panel=document.getElementById('exercise-panel');if(!d||!panel)return;
  const rows=[['מטרה ודפוס',d.goal],['ציוד ורמה',[(d.equipment||'לא צוין'),(d.level||'לא צוין')].join(' · ')],['הכנה ועמדת מוצא',d.setup],['שלבי התנועה',d.phases],['מפרקים ותנועות',d.joints],['שרירים ותפקידיהם',d.muscles],['סוגי כיווץ',d.contraction],['ביומכניקה ומומנטים',d.mechanics],['אורך–מתח ואי־ספיקה',d.length],['וריאציות',d.variants],['דגשי הדרכה',d.cues],['רגרסיה',d.regression],['התקדמות',d.progression],['דיוק ובטיחות',d.caution]].filter(x=>x[1]);
+ panel.hidden=false;
  panel.innerHTML='<div class="callout"><b>'+escapeHtml(d.title)+'</b>'+rows.map(x=>'<p><b>'+x[0]+':</b> '+escapeHtml(x[1])+'</p>').join('')+'<p class="notice">הדגמת תלת־ממד: המחשה קינמטית סכמטית של מנחי השלד. היא אינה מדמה משקולות, כבלים, מגע עם ציוד, כוחות חיצוניים או עומס רקמתי.</p></div>';
+ const coach=shoulderExerciseCoachProfiles[id];
+ if(coach){
+  const section=document.createElement('section');section.className='shoulder-exercise-coach';
+  const heading=document.createElement('h4');heading.textContent='ניתוח כתף ושכמה לפי שלבי התרגיל';section.appendChild(heading);
+  const caveat=document.createElement('p');caveat.className='notice';caveat.textContent='הניתוח מתאר דרישות תנועה שכיחות. טכניקה, אחיזה, ציוד, מבנה גוף ומטרת האימון עשויים לשנות את הדגשים.';section.appendChild(caveat);
+  coach.phases.forEach(p=>{
+   const card=document.createElement('article');card.className='shoulder-phase-card';
+   const title=document.createElement('b');title.textContent=p.phase;card.appendChild(title);
+   [['כתף / GH',p.gh],['שכמה',p.scap],['שרירים ותפקיד',p.muscles],['מה המאמן בודק',p.check]].forEach(([label,value])=>{const para=document.createElement('p');const strong=document.createElement('b');strong.textContent=label+': ';para.append(strong,document.createTextNode(value));card.appendChild(para)});
+   section.appendChild(card);
+  });
+  const scale=document.createElement('p');const scaleLabel=document.createElement('b');scaleLabel.textContent='התאמה ורגרסיה: ';scale.append(scaleLabel,document.createTextNode(coach.scale));section.appendChild(scale);
+  const jumps=document.createElement('div');jumps.className='shoulder-motion-jumps';
+  const jumpTitle=document.createElement('b');jumpTitle.textContent='למד את תנועת השכמה הרלוונטית:';jumps.appendChild(jumpTitle);
+  coach.actions.forEach(a=>{const btn=document.createElement('button');btn.type='button';btn.className='mini-btn';btn.textContent=a.label;btn.addEventListener('click',()=>{renderScapulaAction(a.id);document.querySelector('.scapula-motion-lab')?.scrollIntoView({behavior:'smooth',block:'center'})});jumps.appendChild(btn)});
+  section.appendChild(jumps);panel.appendChild(section);
+ }
 }
 window.showExerciseAnalysis=showExerciseAnalysis;
 document.getElementById('exercise-select')?.addEventListener('change',showExerciseAnalysis);
@@ -808,8 +827,24 @@ function renderExerciseLibrary(query=''){
   const result=document.getElementById('exercise-panel');result?.scrollIntoView({behavior:'smooth',block:'nearest'});
  }));
 }
+function initExerciseComparator(){
+ const a=document.getElementById('exercise-compare-a'),b=document.getElementById('exercise-compare-b');if(!a||!b||a.dataset.ready)return;
+ const entries=Object.entries(window.academyExerciseData||{});const options=entries.map(([id,d])=>'<option value="'+escapeHtml(id)+'">'+escapeHtml(d.title||id)+'</option>').join('');
+ a.innerHTML=options;b.innerHTML=options;a.dataset.ready='1';
+ const preferredA=entries.some(([id])=>id==='squat')?'squat':entries[0]?.[0],preferredB=entries.some(([id])=>id==='legPress')?'legPress':entries.find(([id])=>id!==preferredA)?.[0];
+ if(preferredA)a.value=preferredA;if(preferredB)b.value=preferredB;
+ document.getElementById('exercise-compare-run')?.addEventListener('click',compareSelectedExercises);
+ compareSelectedExercises();
+}
+function compareSelectedExercises(){
+ const aId=document.getElementById('exercise-compare-a')?.value,bId=document.getElementById('exercise-compare-b')?.value;
+ const a=window.academyExerciseData?.[aId],b=window.academyExerciseData?.[bId],out=document.getElementById('exercise-compare-result');if(!a||!b||!out)return;
+ const fields=[['מטרה ודפוס','goal'],['מפרקים ותנועות','joints'],['שרירים ותפקידיהם','muscles'],['ביומכניקה ומומנטים','mechanics'],['סוגי כיווץ','contraction'],['וריאציות','variants'],['דגשי הדרכה','cues'],['רגרסיה','regression'],['התקדמות','progression'],['דיוק ובטיחות','caution']];
+ out.innerHTML='<div class="exercise-compare-grid"><div class="exercise-compare-head"><b>'+escapeHtml(a.title)+'</b><b>'+escapeHtml(b.title)+'</b></div>'+fields.map(([label,key])=>'<div class="exercise-compare-label">'+label+'</div><div>'+escapeHtml(a[key]||'לא הוגדר במאגר')+'</div><div>'+escapeHtml(b[key]||'לא הוגדר במאגר')+'</div>').join('')+'</div><div class="exercise-decision-prompts"><b>שאלות שהמאמן צריך לשאול לפני בחירה:</b><ul><li>איזה דפוס תנועה ומיומנות רוצים לפתח?</li><li>איזו דרישת ייצוב, טווח תנועה וסבילות לעומס מתאימים למתאמן כרגע?</li><li>איזה ציוד זמין ומה אפשר למדוד או להתקדם בו?</li><li>איזו וריאציה מאפשרת לבצע את המטרה באיכות ובבטיחות?</li></ul></div>';
+}
 document.getElementById('exercise-library-search')?.addEventListener('input',e=>renderExerciseLibrary(e.target.value));
 renderExerciseLibrary();
+initExerciseComparator();
 function relatedExerciseIds(name){
  const n=String(name||'').toLowerCase().replace(/[^a-z0-9]/g,'');
  const rules=[
