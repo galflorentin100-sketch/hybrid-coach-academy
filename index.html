@@ -183,7 +183,7 @@
 .scapula-motion-detail b{color:#8debe4}
 .scapula-motion-detail p{margin:5px 0}
 @media(max-width:520px){.scapula-motion-layout{grid-template-columns:1fr}.scapula-motion-visual{min-height:135px}.scapula-motion-controls{grid-template-columns:repeat(2,minmax(0,1fr))}} 
-</style></head>
+.shoulder-exercise-coach{margin-top:14px;padding:13px;border:1px solid #315267;border-radius:12px;background:#091a27}.shoulder-exercise-coach h4{margin:0 0 7px;color:var(--aqua)}.shoulder-phase-card{margin:9px 0;padding:11px;border:1px solid #29465a;border-radius:9px;background:#0c1d2a;font-size:12px;line-height:1.7}.shoulder-phase-card>b{color:#8debe4}.shoulder-phase-card p{margin:5px 0}.shoulder-motion-jumps{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:10px}.shoulder-motion-jumps>b{width:100%;color:#8debe4;font-size:12px}</style></head>
 <body><div class="wrap">
 <header class="header"><button class="logo" type="button" onclick="go('home')"><i>H</i> HYBRID COACH ACADEMY</button><nav class="nav" aria-label="ניווט ראשי"><button data-screen="learn">לימוד</button><button data-screen="test">מבחן</button><button data-screen="lab">מעבדה</button></nav></header>
 <main>
@@ -744,6 +744,48 @@ function toggleTableReveal(button){const answer=button.querySelector('span[hidde
 
 window.showMovementAnalysis=showMovementAnalysis;
 document.getElementById('movement-select')?.addEventListener('change',()=>{stopDemo();showMovementAnalysis()});
+const shoulderExerciseCoachProfiles={
+ overheadPress:{phases:[
+  {phase:'1 · עמדת התחלה',gh:'הזרוע במנח הרמה קדמי/במישור השכמה, המרפק כפוף והעומס סמוך לכתף.',scap:'השכמה במנח מותאם לבית החזה; אין צורך להצמיד אותה בכוח למטה ולאחור.',muscles:'Rotator cuff מייצב את ראש ההומרוס; שרירי הגו מייצבים את בית החזה והאגן.',check:'שורש היד בקו סביר מעל המרפק, צלעות מעל האגן, והעומס נשלט.'},
+  {phase:'2 · דחיקה מעל הראש',gh:'שילוב של כפיפה/הרחקה במישור השכמה בכתף ויישור מרפק. מסלול התנועה תלוי באחיזה ובמבנה.',scap:'Upward rotation, posterior tilt ופרוטרקציה מסוימת מתרחשות כחלק מתנועת ההרמה.',muscles:'Deltoid ו־Triceps מניעים; Serratus Anterior עם Upper ו־Lower Trapezius תורמים לתנועת השכמה; השרוול מייצב.',check:'האם השכמה מאפשרת תנועה חלקה? האם המתאמן מפצה בהקשתת גב או בהרמת צלעות?'},
+  {phase:'3 · הורדה',gh:'כפיפה/הרחקה יורדות ויישור המרפק מתהפך לכפיפה באופן נשלט.',scap:'השכמה חוזרת בהדרגה מסיבוב מעלה והטיה אחורית; לא נדרשת נעילה נוקשה.',muscles:'מניעי הדחיקה בולמים אקסצנטרית; מייצבי השכמה והשרוול ממשיכים לשלוט.',check:'הורדה רציפה, ללא נפילה חופשית או פיצוי מוגזם בגו.'}
+ ],scale:'Landmine press, לחיצה בישיבה עם תמיכה, הפחתת עומס או טווח חלקי שנשלט היטב.',actions:[{id:'upward',label:'סיבוב מעלה'},{id:'posteriorTilt',label:'הטיה אחורית'},{id:'protraction',label:'פרוטרקציה'}]},
+ pushup:{phases:[
+  {phase:'1 · עמדת פלאנק',gh:'הכתף נושאת עומס סגור; המרפקים ביישור.',scap:'השכמה נעה בחופשיות על בית החזה. אין צורך לכווץ אותה לאחור לאורך כל הסט.',muscles:'Serratus Anterior, שרוול מסובב ושרירי הגו מייצבים את חגורת הכתפיים והגוף.',check:'ראש, גו ואגן מאורגנים; אין שקיעה בין השכמות או קריסה בגו.'},
+  {phase:'2 · ירידה',gh:'המרפקים מתכופפים והכתף נעה לכיוון קירוב אופקי/פשיטה אופקית בהתאם למסלול.',scap:'השכמות מתקרבות יחסית (retraction) במידה משתנה תוך שמירה על מגע ותנועה מבוקרת.',muscles:'Pectoralis Major ו־Triceps בולמים אקסצנטרית; Serratus והשרוול תורמים לייצוב.',check:'האם החזה יורד בין הידיים ללא צביטה/כנף שכמה בולטת או שקיעת אגן?'},
+  {phase:'3 · דחיפה וסיום Plus',gh:'יישור מרפק ודחיקת הגוף הרחק מהרצפה.',scap:'ב־Push-up Plus מוסיפים פרוטרקציה מבוקרת בסוף, בלי לכופף מרפקים.',muscles:'Pectoralis Major ו־Triceps מניעים את הדחיפה; Serratus Anterior בולט במיוחד בפרוטרקציה ובשליטת השכמה.',check:'בסיום השכמות מתרחקות מעט זו מזו והגו נשאר יציב; אין לעגל את הגב המותני.'}
+ ],scale:'שכיבות סמיכה בשיפוע על קיר/ספסל; לקושי נוסף הנמך תמיכה או הוסף עצירה/טווח רק תוך שמירת איכות.',actions:[{id:'protraction',label:'פרוטרקציה'},{id:'retraction',label:'רטרקציה'},{id:'upward',label:'סיבוב מעלה'}]},
+ pullup:{phases:[
+  {phase:'1 · תלייה',gh:'הזרוע מעל הראש במנח הרמה; העומס מועבר דרך הידיים.',scap:'השכמה עשויה להיות מורמת ומסובבת מעלה בתלייה. תלייה פסיבית ואקטיבית הן אפשרויות תלויות מטרה ויכולת.',muscles:'אחיזה, שרוול מסובב ומייצבי שכמה שומרים על שליטה במפרק ובחגורה.',check:'נוחות הכתף, שליטה בגו והיעדר כאב או תחושת חוסר יציבות.'},
+  {phase:'2 · משיכה',gh:'הכתף נעה בקירוב/פשיטה בהתאם למישור ולמסלול; המרפק מתכופף.',scap:'מתרחשת תנועה משולבת, לרוב עם רכיבי סיבוב מטה וירידה יחסית של השכמה; אין לצמצם אותה ל־“למטה ואחורה” בלבד.',muscles:'Latissimus Dorsi ו־Teres Major תורמים לתנועת הכתף; Biceps/Brachialis לכפיפת מרפק; שרירי השכמה והשרוול מייצבים.',check:'האם המתאמן מושך ללא תנופה מוגזמת, ללא כאב וללא קיבוע שכמות מלאכותי?'},
+  {phase:'3 · ירידה',gh:'הכתף חוזרת להרמה והמרפק מתיישר בשליטה.',scap:'השכמה חוזרת בהדרגה לכיוון סיבוב מעלה/הרמה בהתאם למנח התלייה.',muscles:'מושכי הכתף וכופפי המרפק שולטים אקסצנטרית; האחיזה נשארת פעילה.',check:'האם הירידה נשלטת והכתף אינה נופלת בבת אחת לטווח שאינו נסבל?'}
+ ],scale:'Assisted pull-up, Lat pulldown או חזרות חלקיות בשליטה; התקדמות דרך הפחתת סיוע וטווח מלא נסבל.',actions:[{id:'downward',label:'סיבוב מטה'},{id:'elevation',label:'הרמה'},{id:'upward',label:'סיבוב מעלה'}]},
+ row:{phases:[
+  {phase:'1 · הושטת הידיים',gh:'הכתף נעה קדימה בהתאם למסלול; המרפק מתיישר.',scap:'פרוטרקציה מבוקרת מאפשרת לשכמה לנוע קדימה סביב בית החזה.',muscles:'מייצבי הגו שומרים על hinge; השרוול שומר על ראש ההומרוס.',check:'האם הגו נשאר יציב והמתאמן אינו מאבד שליטה בעומס בתחתית?'},
+  {phase:'2 · משיכה',gh:'פשיטת כתף או קירוב אופקי לפי מסלול המרפק; כפיפת מרפק.',scap:'רטרקציה מתרחשת במידה המתאימה לתרגיל, לא כמשיכה מקסימלית של השכמות בכל חזרה.',muscles:'Latissimus Dorsi, Posterior Deltoid, Rhomboids ו־Middle Trapezius; Biceps ו־Brachialis מסייעים בכפיפת מרפק.',check:'האם מסלול המרפק מתאים למטרה? האם אין משיכת כתפיים לאוזניים או תנופת גו?'},
+  {phase:'3 · חזרה',gh:'הכתף חוזרת קדימה והמרפק מתיישר בשליטה.',scap:'פרוטרקציה חוזרת באופן נשלט; אין צורך להחזיק רטרקציה סטטית לאורך כל הסט.',muscles:'מושכי הכתף וכופפי המרפק בולמים אקסצנטרית; זוקפי הגו והבטן מייצבים.',check:'האם טווח ההושטת הידיים נשלט ללא עיגול/כיפוף לא רצוי של הגב?'}
+ ],scale:'Chest-supported row מפחית דרישת ייצוב גו; כבל קל מאפשר ללמוד תנועה בקצב איטי.',actions:[{id:'retraction',label:'רטרקציה'},{id:'protraction',label:'פרוטרקציה'},{id:'elevation',label:'הרמה'}]},
+ chestSupportedRow:{phases:[
+  {phase:'1 · הושטת הידיים',gh:'הכתף נעה קדימה והמרפק מתיישר.',scap:'פרוטרקציה נשלטת; התמיכה בחזה מפחיתה את דרישת הייצוב של הגו.',muscles:'שרוול מסובב ומייצבי שכמה שומרים על שליטה.',check:'החזה נשאר בתמיכה והכתפיים אינן נמשכות קדימה בכוח.'},
+  {phase:'2 · חתירה',gh:'פשיטת כתף/קירוב אופקי בהתאם למסלול המרפק וכפיפת מרפק.',scap:'רטרקציה הדרגתית; כמותה תלויה במסלול ובמטרה.',muscles:'Rhomboids, Middle Trapezius, Latissimus Dorsi, Posterior Deltoid ומכופפי מרפק.',check:'האם המרפקים נעים במסלול שנבחר והאם אין shrug או קיצור טווח באמצעות הרמת חזה?'},
+  {phase:'3 · חזרה',gh:'הושטת הזרועות קדימה בשליטה.',scap:'השכמות נעות קדימה, בלי לאבד מגע יציב של החזה בתמיכה.',muscles:'מושכי הכתף בולמים אקסצנטרית; מייצבי הכתף נשארים פעילים.',check:'האם החזרה איטית מספיק כדי לשלוט במנח הכתף?'}
+ ],scale:'הפחתת עומס, קיצור טווח, שינוי זווית הספסל או שימוש במכונה.',actions:[{id:'retraction',label:'רטרקציה'},{id:'protraction',label:'פרוטרקציה'}]},
+ wallSlidePlus:{phases:[
+  {phase:'1 · מגע עם הקיר',gh:'הזרועות במנח הרמה קדמי; האמות מקבלות משוב מהקיר.',scap:'השכמה מונחת על בית החזה, עם פרוטרקציה עדינה ולא קיבוע לאחור.',muscles:'Serratus Anterior ושרירי השרוול מתחילים לייצב.',check:'צלעות מעל האגן, צוואר רפוי ולחץ עדין של האמות בקיר.'},
+  {phase:'2 · החלקה מעלה',gh:'כפיפה/הרחקה במישור השכמה.',scap:'סיבוב מעלה והטיה אחורית יחד עם פרוטרקציה מתונה.',muscles:'Serratus Anterior יחד עם Upper/Lower Trapezius; השרוול מייצב את ראש ההומרוס.',check:'האם השכמה נעה סביב בית החזה בלי הקשתת גב או shrug מוקדם ומוגזם?'},
+  {phase:'3 · הושטת Plus וחזרה',gh:'הזרוע נשארת בטווח הרמה נסבל.',scap:'הושטת השכמה קדימה סביב בית החזה, ואז חזרה נשלטת.',muscles:'Serratus Anterior מדגיש פרוטרקציה והצמדת השכמה; הטרפז מסייע בתיאום.',check:'האם התנועה מגיעה מהשכמה ולא רק מהזזת הראש קדימה או הקשתת הגב?'}
+ ],scale:'הפחתת גובה ההחלקה, הורדת לחץ האמות או ביצוע Wall Push-up Plus בטווח קטן.',actions:[{id:'upward',label:'סיבוב מעלה'},{id:'posteriorTilt',label:'הטיה אחורית'},{id:'protraction',label:'פרוטרקציה'}]},
+ facePull:{phases:[
+  {phase:'1 · התחלה',gh:'הכתף בכפיפה קדמית בהתאם לגובה הכבל; המרפקים כמעט ישרים.',scap:'השכמות בפרוטרקציה יחסית בהתאם למנח הידיים.',muscles:'שרוול מסובב ומייצבי גו שולטים במנח.',check:'הכבל בגובה מתאים והגו נשאר יציב.'},
+  {phase:'2 · משיכה וסיבוב חיצוני',gh:'הרחקה אופקית וסיבוב חיצוני משתנים לפי מסלול הידיים; המרפקים מתכופפים.',scap:'רטרקציה מבוקרת, ללא צורך בכיווץ מקסימלי או בהרמת כתפיים.',muscles:'Posterior Deltoid, Infraspinatus, Teres Minor, Middle Trapezius ו־Rhomboids תורמים לפי המסלול.',check:'האם הכתף מסתובבת חיצונית בלי פיצוי של הגו או כאב?'},
+  {phase:'3 · חזרה',gh:'הזרועות חוזרות קדימה והמרפקים מתיישרים.',scap:'פרוטרקציה מבוקרת לפי הטווח.',muscles:'מושכי הכתף ומסובבי הכתף החיצוניים בולמים אקסצנטרית.',check:'שמור על חזרה רציפה ועל עומס שאינו מכריח טווח.'}
+ ],scale:'גומייה קלה, כבל קל, או סיבוב חיצוני מבודד עם מרפק צמוד אם מטרת הלמידה היא שליטה בסיסית.',actions:[{id:'retraction',label:'רטרקציה'},{id:'protraction',label:'פרוטרקציה'}]},
+ lateralRaise:{phases:[
+  {phase:'1 · התחלה',gh:'הזרוע לצד הגוף; מומנט הכבידה החיצוני קטן יחסית כשהדאמבל קרוב לציר.',scap:'השכמה במנח מנוחה יחסי, עם אפשרות לתנועה טבעית כבר מתחילת ההרמה.',muscles:'Deltoid האמצעי ו־Supraspinatus יכולים לתרום מהתחלת ההרחקה; השרוול מייצב.',check:'האם התנועה מתחילה מהכתף בלי תנופה או משיכת צוואר?'},
+  {phase:'2 · הרמה',gh:'הרחקה או Scaption בהתאם למישור שבחרת.',scap:'סיבוב מעלה, הטיה אחורית וסיבוב חיצוני משתתפים בהדרגה.',muscles:'Deltoid ו־Supraspinatus מניעים; Serratus Anterior והטרפז מתאמים את השכמה.',check:'האם היד עולה במישור נוח? האם אין shrug מוקדם שמחליף את תנועת הכתף?'},
+  {phase:'3 · הורדה',gh:'הזרוע חוזרת לכיוון הגוף; מומנט הכבידה משתנה לאורך הטווח.',scap:'השכמה חוזרת בהדרגה, לא חייבת להישאר מקובעת.',muscles:'מרחיקי הכתף בולמים אקסצנטרית; השרוול ממשיך לייצב.',check:'האם ההורדה נשלטת והטווח נטול כאב?'}
+ ],scale:'Scaption עם אגודל כלפי מעלה, הפחתת משקל, טווח חלקי או כבל קל לפי תגובת המתאמן.',actions:[{id:'upward',label:'סיבוב מעלה'},{id:'elevation',label:'הרמה'},{id:'posteriorTilt',label:'הטיה אחורית'}]}
+};
 function showExerciseAnalysis(){
  const id=document.getElementById('exercise-select')?.value,d=window.academyExerciseData?.[id],panel=document.getElementById('exercise-panel');if(!d||!panel)return;
  const rows=[['מטרה ודפוס',d.goal],['ציוד ורמה',[(d.equipment||'לא צוין'),(d.level||'לא צוין')].join(' · ')],['הכנה ועמדת מוצא',d.setup],['שלבי התנועה',d.phases],['מפרקים ותנועות',d.joints],['שרירים ותפקידיהם',d.muscles],['סוגי כיווץ',d.contraction],['ביומכניקה ומומנטים',d.mechanics],['אורך–מתח ואי־ספיקה',d.length],['וריאציות',d.variants],['דגשי הדרכה',d.cues],['רגרסיה',d.regression],['התקדמות',d.progression],['דיוק ובטיחות',d.caution]].filter(x=>x[1]);
