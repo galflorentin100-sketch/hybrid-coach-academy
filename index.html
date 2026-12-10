@@ -875,7 +875,7 @@ function renderCoachCase(){
   options.appendChild(completion);next.textContent='תרגל שוב';next.disabled=false;return;
  }
  const step=data.steps[coachCaseStep];question.textContent=step.q;
- step.options.forEach((label,index)=>{const btn=document.createElement('button');btn.type='button';btn.className='case-option';btn.textContent=String.fromCharCode(א'.charCodeAt(0)+index)+'. '+label;btn.addEventListener('click',()=>answerCoachCase(index));options.appendChild(btn)});
+ step.options.forEach((label,index)=>{const btn=document.createElement('button');btn.type='button';btn.className='case-option';btn.textContent=['א','ב','ג'][index]+'. '+label;btn.addEventListener('click',()=>answerCoachCase(index));options.appendChild(btn)});
  next.textContent=coachCaseStep===data.steps.length-1?'סיום וסיכום':'החלטה הבאה';
 }
 function answerCoachCase(index){
