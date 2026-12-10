@@ -493,6 +493,13 @@ function openUnit(id,index){
  const source=u.courseSource?'<div class="callout"><b>מקור בחומר הקורס</b><p>'+lessonEscape(u.courseSource.name)+' · '+lessonEscape(u.courseSource.pages||'')+'</p><p>'+lessonEscape(u.courseSource.note||'')+'</p></div>':'';
  add('מפת השיעור','<div class="callout"><b>מטרות הלמידה</b><ul>'+objectives+'</ul></div>'+prerequisites+source);
  if((u.chapters||[]).length){(u.chapters||[]).forEach(ch=>{const html=(ch.sections||[]).map(sec=>'<section class="lesson-subsection"><h3>'+lessonEscape(sec.heading)+'</h3><p>'+lessonEscape(sec.body)+'</p></section>').join('');add(ch.title,html)})}else{(u.sections||[]).forEach(([heading,body])=>add(heading,'<p>'+lessonEscape(body)+'</p>'));}
+ (u.workedExamples||[]).forEach((example,i)=>{
+  const steps=(example.walkthrough||[]).map((step,n)=>'<li><b>שלב '+(n+1)+':</b> '+lessonEscape(step)+'</li>').join('');
+  const decision=example.coachDecision?'<div class="callout"><b>החלטת המאמן</b><p>'+lessonEscape(example.coachDecision)+'</p></div>':'';
+  const mistake=example.commonMistake?'<div class="callout"><b>טעות נפוצה</b><p>'+lessonEscape(example.commonMistake)+'</p></div>':'';
+  const takeaway=example.takeaway?'<div class="callout"><b>עיקרון לזכור</b><p>'+lessonEscape(example.takeaway)+'</p></div>':'';
+  add('דוגמה מודרכת '+(i+1)+': '+example.title,'<div class="callout"><b>התרחיש</b><p>'+lessonEscape(example.context)+'</p></div><h3>פתרון ודרך חשיבה</h3><ol>'+steps+'</ol>'+decision+mistake+takeaway);
+ });
  if((u.practicals||[]).length){(u.practicals||[]).forEach((p,i)=>{const tasks=(p.tasks||[]).map((t,n)=>'<li><b>משימה '+(n+1)+':</b> '+lessonEscape(t)+'</li>').join('');add(p.title,'<div class="callout"><b>מטרת המעבדה</b><p>'+lessonEscape(p.objective)+'</p></div><h3>תרחיש עבודה</h3><p>'+lessonEscape(p.scenario)+'</p><h3>משימות לביצוע</h3><ol>'+tasks+'</ol><div class="callout"><b>קריטריוני הערכה</b><p>'+lessonEscape(p.assessment)+'</p></div>')})}
 
  (u.deepDive||[]).forEach(d=>add(d.title,'<p>'+lessonEscape(d.body)+'</p><div class="callout"><b>יישום מקצועי</b><p>'+lessonEscape(d.application)+'</p></div>'));
